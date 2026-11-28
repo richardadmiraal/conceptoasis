@@ -4,9 +4,9 @@ if(!/^\/buildings\/view\//.test(location.pathname))return;
 function go(){var hero=document.querySelector('section.listing-hero');if(!hero||hero.querySelector('.kc-svhero'))return;
  var it=hero.querySelector('.item.active')||hero.querySelector('.item');if(!it||!/photos-coming-soon|no_photo/.test(getComputedStyle(it).backgroundImage))return;
  var src=null,emb=null;[].forEach.call(document.querySelectorAll('iframe'),function(f){if(!src&&/maps\.google\.com\/maps\?layer=c/.test(f.src)){src=f.src;emb=f;}});if(!src)return;
- hero.style.position='relative';var f=document.createElement('iframe');f.className='kc-svhero';f.src=src;f.title='Street View';f.setAttribute('allowfullscreen','');
+ hero.style.position='relative';var st=document.createElement('style');st.textContent='section.listing-main-info{position:relative;z-index:7;pointer-events:none;background:linear-gradient(0deg,rgba(10,20,40,.72),rgba(10,20,40,0))!important}section.listing-main-info a,section.listing-main-info button{pointer-events:auto}';document.head.appendChild(st);var f=document.createElement('iframe');f.className='kc-svhero';f.src=src;f.title='Street View';f.setAttribute('allowfullscreen','');
  f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5';hero.appendChild(f);
- var tip=document.createElement('div');tip.textContent='Drag to look around';tip.style.cssText='position:absolute;left:16px;top:16px;z-index:6;background:rgba(10,20,97,.85);color:#fff;font:700 12px/1 -apple-system,Segoe UI,sans-serif;padding:7px 11px;border-radius:999px;pointer-events:none';hero.appendChild(tip);setTimeout(function(){tip.style.transition='opacity .8s';tip.style.opacity='0';},5000);
+ var tip=document.createElement('div');tip.textContent='Drag to look around';tip.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:16px;z-index:6;background:rgba(10,20,97,.85);color:#fff;font:700 12px/1 -apple-system,Segoe UI,sans-serif;padding:7px 11px;border-radius:999px;pointer-events:none';hero.appendChild(tip);setTimeout(function(){tip.style.transition='opacity .8s';tip.style.opacity='0';},5000);
  if(emb&&emb.parentNode)emb.parentNode.removeChild(emb);}
 if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();</script>
