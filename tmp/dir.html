@@ -300,10 +300,15 @@ var MODE=(location.pathname.toLowerCase().indexOf('leasehold')>-1)?'lease':'main
 B=B.filter(function(b){return MODE=='lease'?!!b.lease:!b.lease;});
 var CS=function(b){return b.ar=="Chilliwack"||b.ar=="Sardis";};
 var S=[
- {k:"cs-condos",h:"Chilliwack & Sardis condos",d:"Apartment buildings with no age restriction.",f:function(b){return CS(b)&&b.t=="condo"&&!b.a55;}},
- {k:"cs-condos-55",h:"Chilliwack & Sardis condos · Age 55+",d:"Apartment buildings where the bylaws set an age restriction.",f:function(b){return CS(b)&&b.t=="condo"&&b.a55;}},
- {k:"cs-townhouses",h:"Chilliwack & Sardis townhouses",d:"Townhouse complexes with no age restriction.",f:function(b){return CS(b)&&b.t=="town"&&!b.a55;}},
- {k:"cs-townhouses-55",h:"Chilliwack & Sardis townhouses · Age 55+",d:"Townhouse complexes where the bylaws set an age restriction.",f:function(b){return CS(b)&&b.t=="town"&&b.a55;}},
+ {k:"condos-chilliwack",h:"Condos · Downtown & Chilliwack Proper",d:"Apartment buildings in central Chilliwack, no age restriction.",f:function(b){return b.ar=="Chilliwack"&&b.t=="condo"&&!b.a55;}},
+ {k:"condos-garrison",h:"Condos · Garrison Crossing",d:"Apartment buildings in Garrison Crossing, the former CFB Chilliwack in Sardis.",f:function(b){return b.sub=="Garrison Crossing"&&b.t=="condo"&&!b.a55;}},
+ {k:"condos-sardis",h:"Condos · Sardis & Vedder",d:"Apartment buildings in Sardis and Vedder Crossing, no age restriction.",f:function(b){return b.ar=="Sardis"&&b.sub!="Garrison Crossing"&&b.t=="condo"&&!b.a55;}},
+ {k:"condos-55",h:"Condos · Age 55+",d:"Apartment buildings where the bylaws set an age restriction.",f:function(b){return CS(b)&&b.t=="condo"&&b.a55;}},
+ {k:"town-garrison",h:"Townhomes · Garrison Crossing",d:"Townhome complexes in Garrison Crossing.",f:function(b){return b.sub=="Garrison Crossing"&&b.t=="town"&&!b.a55;}},
+ {k:"town-promontory",h:"Townhomes · Promontory",d:"Townhome complexes on the Promontory hillside above Sardis.",f:function(b){return b.sub=="Promontory"&&b.t=="town"&&!b.a55;}},
+ {k:"town-sardis",h:"Townhomes · Sardis & Vedder",d:"Townhome complexes in Sardis and Vedder Crossing.",f:function(b){return b.ar=="Sardis"&&b.sub!="Garrison Crossing"&&b.sub!="Promontory"&&b.t=="town"&&!b.a55;}},
+ {k:"town-chilliwack",h:"Townhomes · Chilliwack",d:"Townhome complexes in Chilliwack, from downtown to Chilliwack Mountain.",f:function(b){return b.ar=="Chilliwack"&&b.t=="town"&&!b.a55;}},
+ {k:"town-55",h:"Townhomes · Age 55+",d:"Townhome complexes where the bylaws set an age restriction.",f:function(b){return CS(b)&&b.t=="town"&&b.a55;}},
  {k:"agassiz",h:"Agassiz buildings",d:"Condos, townhouses and 55+ communities in Agassiz.",f:function(b){return b.ar=="Agassiz";}},
  {k:"harrison",h:"Harrison Hot Springs buildings",d:"Condos and townhouses in the village of Harrison Hot Springs.",f:function(b){return b.ar=="Harrison Hot Springs";}},
  {k:"detached-55-freehold",h:"Detached 55+ homes · freehold strata",d:"Ranchers and detached homes in 55+ bare-land and freehold strata communities.",f:function(b){return b.t=="detached"&&b.a55&&!b.lease&&b.ar!="Abbotsford";}},
@@ -322,7 +327,7 @@ function card(b){var m=[TL[b.t]];if(b.y)m.push("Built "+b.y);if(b.u)m.push(b.u+"
  return '<a class="bd-card rv" target="_blank" rel="noopener" href="/buildings/view/'+b.id+'" data-id="'+b.id+'"><div class="bd-ph ld" data-n="'+esc(b.n)+'" data-s="'+esc(b.sub)+'"><span class="bd-for"></span><button type="button" class="bd-sv" hidden aria-label="Look around in Street View">&#128065; Street View</button>'+(b.a55?'<span class="bd-tag55">55+</span>':'')+'</div><div class="bd-body"><div class="bd-n">'+esc(b.n)+'</div><div class="bd-a">'+esc(b.ad)+'<br>'+esc(b.sub)+', '+esc(b.ar)+'</div><div class="bd-meta">'+m.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div><div class="bd-go">Building page</div></div></a>';}
 function empty(s){return '<div class="bd-empty rv"><b>More coming</b><span>Own in a building that belongs in '+esc(s.h.replace(/ ·.*/,''))+'? Ask to have it added.</span><a href="#bd-add">Add a building</a></div>';}
 var html='',jl='',alt=0;
-S.forEach(function(s){if(s.hide)return;var list=B.filter(s.f);s.list=list;
+S.forEach(function(s){if(s.hide)return;var list=B.filter(s.f).sort(function(x,y){return x.n.replace(/^The /,'').localeCompare(y.n.replace(/^The /,''));});s.list=list;
  html+='<section class="bd-sec'+(alt++%2?' alt':'')+'" id="'+s.k+'" data-k="'+s.k+'"><div class="bd-sh"><div><h2 class="rv">'+esc(s.h)+'</h2><small>'+esc(s.d)+'</small></div><span class="bd-cnt" data-c="'+s.k+'"></span></div><div class="bd-grid">'+list.map(card).join('')+empty(s)+'</div></section>';
  jl+='<a href="#'+s.k+'">'+esc(s.h)+'</a>';});
 secsEl.innerHTML=html;jump.innerHTML=jl;
