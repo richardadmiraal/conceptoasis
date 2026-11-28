@@ -1,0 +1,12 @@
+<!-- Kai-C Nov 28 2026: structured data (JSON-LD) for building pages, built from the page itself. -->
+<script>(function(){
+if(!/^\/buildings\/view\//.test(location.pathname))return;
+var n=0,t=setInterval(function(){n++;var h=document.querySelector('section.listing-main-info h1')||document.querySelector('h1');var info=document.querySelector('section.listing-main-info');
+ if(!h||!info){if(n>40)clearInterval(t);return;}clearInterval(t);if(document.getElementById('kc-ld'))return;
+ var name=h.textContent.trim(),line=(info.textContent.replace(name,'').trim().split('\n')[0]||'').trim();
+ var street=line.split('.')[0].trim().replace(/\b\w+/g,function(w){return w.charAt(0)+w.slice(1).toLowerCase();});
+ var town=/SARDIS/i.test(line)?'Chilliwack':'Chilliwack',can=(document.querySelector('link[rel=canonical]')||{}).href||location.href;
+ var ld=[{"@context":"https://schema.org","@type":"Residence","name":name,"url":can,"address":{"@type":"PostalAddress","streetAddress":street,"addressLocality":town,"addressRegion":"BC","addressCountry":"CA"}},
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Admiraal Real Estate","item":"https://www.admiraal.ca/"},{"@type":"ListItem","position":2,"name":"Building directory","item":"https://www.admiraal.ca/building-directory"},{"@type":"ListItem","position":3,"name":name,"item":can}]}];
+ var s=document.createElement('script');s.type='application/ld+json';s.id='kc-ld';s.text=JSON.stringify(ld);document.head.appendChild(s);},300);
+})();</script>
