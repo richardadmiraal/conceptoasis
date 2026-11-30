@@ -277,7 +277,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal);box-s
 
 <script>
 (function(){
-  var ENDPOINT=''; var TO='info@conceptoasis.com';
+  var ENDPOINT='https://profile.recomemo.com/api/form'; var TO='info@conceptoasis.com';
   var OPT={
     room:['Board of directors','CEO / president','Executive director','Sales lead','Operations lead','Client service lead','Marketing lead','Finance lead'],
     find:['Referrals','Repeat clients','Website','Search','Social media','Events','Partners','Advertising'],
@@ -400,9 +400,9 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal);box-s
     var d={name:val('nm'),email:val('em'),position:val('pos'),website:val('web'),company:val('co'),industry:val('ind'),size:val('size'),horizon:val('horizon'),room:S.sel.room.join('; '),core:val('core'),find:S.sel.find.join('; '),slow:S.sel.slow.join('; '),serve:S.sel.serve.join('; '),grow:S.sel.grow.join('; '),
       scorecard:AREAS.map(function(a){return a+': '+(S.score[a]||'-')}).join('; '),strengths:val('sw_s'),weaknesses:val('sw_w'),opportunities:val('sw_o'),threats:val('sw_t'),mission:'We help '+val('m_who')+' to '+val('m_do'),vision:val('vision'),values:S.sel.values.join('; '),
       priorities:S.pri.map(function(t,i){var g=goal(t);return (i+1)+'. '+t+' | Goal: '+g.goal+' | Owner: '+(g.owner||'-')+' | By: '+g.when+' | Measure: '+g.measure+' | First step: '+(g.first||'-')}).join('\n'),platform:modules().join('; ')};
-    d._subject='Ideas to Results plan: '+(d.company||d.name);
+    d._subject='Ideas to Results plan: '+(d.company||d.name); d.form='Ideas to Results plan';
     function done(){$('sendBox').style.display='none';$('done').style.display='block'}
-    if(ENDPOINT){fetch(ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;done()}).catch(function(){e.textContent='That did not go through. Please email '+TO+'.'});return}
+    if(ENDPOINT){fetch(ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;done()})}).catch(function(j){e.textContent=(j&&j.error)||('That did not go through. Please email '+TO+'.')});return}
     var body=Object.keys(d).filter(function(k){return k!=='_subject'}).map(function(k){return k+': '+d[k]}).join('\n');
     location.href='mailto:'+TO+'?subject='+encodeURIComponent(d._subject)+'&body='+encodeURIComponent(body);done();
   }
