@@ -1,0 +1,27 @@
+<div class="tkf" style="max-width:1200px;margin:-12px auto 22px;padding:0 4px"><style>
+.tkf details{border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-family:"League Spartan",Arial,sans-serif}
+.tkf summary{cursor:pointer;list-style:none;padding:10px 14px;font:700 14px "League Spartan",sans-serif;color:#161e4a}.tkf summary::-webkit-details-marker{display:none}.tkf summary:after{content:"+";float:right;font-weight:800}.tkf details[open] summary:after{content:"–"}
+.tkf .rc{margin:0 14px 14px;border:2px solid #161e4a;border-radius:0 12px 12px 12px;position:relative;margin-top:26px}
+.tkf .rc .tab{position:absolute;left:-2px;top:-24px;height:24px;padding:5px 12px 0;background:#161e4a;color:#fff;border-radius:8px 8px 0 0;font:700 11px "League Spartan",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.tkf .rc .in{padding:12px}.tkf .rc p{margin:0 0 8px;font:400 14px/1.4 "League Spartan",sans-serif;color:#4a5160}
+.tkf .rc .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:600px){.tkf .rc .row{grid-template-columns:1fr}}
+.tkf input:not([type=checkbox]),.tkf textarea{width:100%;padding:9px 10px;border:1px solid #c9cdd6;border-radius:6px;font:400 14px "League Spartan",sans-serif;box-sizing:border-box}.tkf textarea{margin-top:8px}
+.tkf .cb{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font:400 13px/1.4 "League Spartan",sans-serif;color:#4a5160}.tkf .cb input{width:16px;height:16px;flex:none;margin:2px 0 0}
+.tkf button{margin-top:10px;background:#12a150;color:#fff;border:0;border-radius:6px;padding:10px 14px;font:800 14px "League Spartan",sans-serif;cursor:pointer}
+.tkf .fr{background:#fafbfd;border:1px dashed #d9dce3;border-radius:6px;padding:8px 10px;margin-bottom:10px;font:400 12px/1.4 "League Spartan",sans-serif;color:#4a5160}.tkf .fr b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#111}
+.tkf .an{font:400 12px/1.4 "League Spartan",sans-serif;color:#4a5160;margin:8px 0 0}.tkf .an a{color:#161e4a;text-decoration:underline}
+</style>
+<details><summary>💬 Ticker forum: suggest a ticker or share a ticker link</summary>
+<div class="rc"><div class="tab">Ticker suggestions · a reco</div><div class="in">
+<div class="fr"><b>From readers</b>The ticker forum opens when four suggestions are approved. Be one of the first.</div>
+<p>What should scroll across Chilliwack News? A stock or fund, a team's scores, a school, a charity, a business with news worth following.</p>
+<form class="tkff" action="https://formspree.io/f/xbggejnn" method="POST"><input type="hidden" name="_subject" value="Chilliwack News: ticker suggestion"><input type="hidden" name="section" value="Ticker">
+<div class="row"><input name="ticker" placeholder="Ticker or name (e.g. TSX:RY, Chilliwack Chiefs)"><input name="link" type="url" placeholder="Link to it (https://...)"></div>
+<textarea name="why" rows="2" placeholder="Why Chilliwack would want to follow it"></textarea>
+<input name="credit" placeholder="Take credit: your recomemo profile or first name" style="margin-top:8px">
+<label class="cb"><input type="checkbox" name="ok_to_feature" value="yes"><span>OK to show my suggestion publicly with my credit</span></label>
+<button>Suggest it</button>
+<p class="an">Kai-C curated: we check everything before posting your link publicly. Take credit for your link: <a href="https://recomemo.com" target="_blank" rel="noopener">set up your recomemo profile</a>.</p></form>
+</div></div></details>
+<script>(function(){[].slice.call(document.querySelectorAll('.tkff')).forEach(function(f){f.addEventListener('submit',function(e){var t=f.querySelector('[name=ticker]').value.trim(),l=f.querySelector('[name=link]').value.trim();if(!t&&!l){e.preventDefault();f.querySelector('.an').textContent='Add a ticker name or a link first.'}})})})();</script>
+</div>
