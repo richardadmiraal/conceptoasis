@@ -69,6 +69,32 @@
   </div>
 </div></section>
 
+<section class="s" id="build"><div class="wrap">
+  <form class="cofolder" data-tab="co|co" id="cobuild" novalidate>
+    <div class="cfband"><span class="cfmark">co<i>|</i>co</span><small>conceptoasis.com</small></div>
+    <h3>Workflow platforms for you and your customers.</h3>
+    <p>Let&rsquo;s build something. Ready?</p>
+    <input name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+    <div class="cff">
+      <label>Name of your enterprise<input name="enterprise" required autocomplete="organization"></label>
+      <label>Tag line<input name="tagline" placeholder="say it in one line"></label>
+      <label class="full">What you do: core services<textarea name="services" rows="3" placeholder="what you offer, and who buys it"></textarea></label>
+    </div>
+    <div class="cfu3"><span class="cflab">Affiliate partners · U + 3 <em>three links that know you</em></span>
+      <div class="u3l"><b class="u">U</b><input name="u" placeholder="your website" inputmode="url"></div>
+      <div class="u3l"><b>1</b><input name="p1" placeholder="partner" aria-label="Partner 1"><input name="p1u" placeholder="https://" inputmode="url" aria-label="Partner 1 link"></div>
+      <div class="u3l"><b>2</b><input name="p2" placeholder="partner" aria-label="Partner 2"><input name="p2u" placeholder="https://" inputmode="url" aria-label="Partner 2 link"></div>
+      <div class="u3l"><b>3</b><input name="p3" placeholder="partner" aria-label="Partner 3"><input name="p3u" placeholder="https://" inputmode="url" aria-label="Partner 3 link"></div>
+    </div>
+    <div class="cff">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <div class="cfgo"><button type="submit">Let&rsquo;s build &rarr;</button><span class="cfmsg" aria-live="polite"></span></div>
+    <p class="cfnote">Doesn&rsquo;t have to be big. Your U + 3 could be the start of a sphere of influence.</p>
+  </form>
+</div></section>
+
 <section class="now" id="now"><div class="wrap">
   <span class="kick">Now</span>
   <ul class="nowl">
@@ -269,5 +295,17 @@
   <span class="cocobar">workflow forms by co | co</span>
   <span><a href="mailto:info@conceptoasis.com">info@conceptoasis.com</a> · &copy; 2026 ConceptOasis, an ideas company</span>
 </div></footer>
+<script>
+(function(){var f=document.getElementById('cobuild');if(!f)return;var m=f.querySelector('.cfmsg'),b=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();m.textContent='';var d={form:'Let\u2019s build something'};
+[].forEach.call(f.elements,function(el){if(el.name)d[el.name]=el.value.trim()});
+if(!d.enterprise){m.textContent='Name of your enterprise, please.';return}
+if(!d.name){m.textContent='Your name, please.';return}
+if(!/^\S+@\S+\.\S+$/.test(d.email)){m.textContent='Your email, please.';return}
+b.disabled=true;b.textContent='Sending\u2026';
+fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+.then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw j;f.classList.add('sent');f.innerHTML='<div class="cfband"><span class="cfmark">co<i>|</i>co</span><small>conceptoasis.com</small></div><h3>Got it. Said and understood.</h3><p>We\u2019ll be in touch. Check your email for your reference number.</p>'})})
+.catch(function(j){b.disabled=false;b.innerHTML='Let\u2019s build &rarr;';m.textContent=(j&&j.error)||'That didn\u2019t go through. Email info@conceptoasis.com.'})});})();
+</script>
 </body>
 </html>
