@@ -61,6 +61,7 @@ form.su .drop{display:flex;position:relative;flex-direction:column;align-items:c
   <h2>Tell us about your business</h2>
   <p class="lead">A few minutes now helps us come prepared. We'll reply with next steps. Your documents stay private and are used only to prepare your report. Nothing is built or charged until you approve it.</p>
   <form class="su" id="su" novalidate>
+    <input name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <label>Name<input name="name" autocomplete="name" required></label>
     <label>Email<input name="email" type="email" autocomplete="email" required></label>
     <label>Company<input name="company" autocomplete="organization"></label>
@@ -70,7 +71,7 @@ form.su .drop{display:flex;position:relative;flex-direction:column;align-items:c
     <label class="full">Existing strategic plan <span>(optional: a shared link, or upload below)</span><input name="plan" placeholder="Shared link"></label>
     <label class="full">Describe your core services and products, and how you sell them<textarea data-mic name="describe" rows="5" placeholder="What you offer, who buys it, and how a sale happens today: from first contact to quote, order and follow-up."></textarea></label>
     <div class="full">
-      <span class="lbl">Upload your documents <span>(PDF, Word or images: strategic plan, sales forms, brochures. Up to 10 files, 10 MB each)</span></span>
+      <span class="lbl">Upload your documents <span>(PDF, Word or images: strategic plan, sales forms, brochures. Up to 3 MB together, or share a link)</span></span>
       <label class="drop" id="drop"><input type="file" id="files" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Drop files here or tap to choose</b><small>Your documents stay private and are used only to prepare your report.</small></label>
       <ul class="flist" id="flist"></ul>
     </div>
@@ -91,8 +92,8 @@ form.su .drop{display:flex;position:relative;flex-direction:column;align-items:c
   // SETUP: put a form service address here that accepts file uploads (e.g. a Formspree form on a plan with file uploads).
   // With it set, the form sends everything, documents included. Until then, sending opens a pre-filled email
   // and asks the person to attach their documents to it.
-  var ENDPOINT='';
-  var TO='info@conceptoasis.com', MAXF=10, MAXB=10*1024*1024;
+  var ENDPOINT='https://profile.recomemo.com/api/form';
+  var TO='info@conceptoasis.com', MAXF=10, MAXB=3*1024*1024;
   var f=document.getElementById('su'), msg=document.getElementById('sumsg'), ok=document.getElementById('suok');
   var input=document.getElementById('files'), drop=document.getElementById('drop'), list=document.getElementById('flist'), FILES=[];
   function size(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
@@ -100,7 +101,7 @@ form.su .drop{display:flex;position:relative;flex-direction:column;align-items:c
   function add(fl){ msg.textContent='';
     Array.prototype.forEach.call(fl,function(x){
       if(FILES.length>=MAXF){msg.textContent='Up to '+MAXF+' files, please.';return}
-      if(x.size>MAXB){msg.textContent=x.name+' is over 10 MB. Please send a smaller copy or a link.';return}
+      if(FILES.reduce(function(a,y){return a+y.size},0)+x.size>MAXB){msg.textContent=x.name+' would go over 3 MB. Share a link to it above instead.';return}
       if(!/\.(pdf|docx?|png|jpe?g)$/i.test(x.name)){msg.textContent=x.name+': please use PDF, Word or image files.';return}
       if(!FILES.some(function(y){return y.name===x.name&&y.size===x.size}))FILES.push(x);
     }); draw(); }
@@ -120,9 +121,13 @@ form.su .drop{display:flex;position:relative;flex-direction:column;align-items:c
     d._subject='Workflow Report request: '+(d.company||d.name)+(d.position?' ('+d.position+')':'');
     function done(note){ f.style.display='none'; ok.style.display='block'; document.getElementById('okfiles').innerHTML=note||''; ok.scrollIntoView({behavior:'smooth',block:'center'}); }
     if(ENDPOINT){
-      var fd=new FormData(); Object.keys(d).forEach(function(k){fd.append(k,d[k])}); FILES.forEach(function(x){fd.append('upload',x,x.name)});
       var btn=f.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Sending\u2026';
-      fetch(ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:fd}).then(function(r){ if(!r.ok) throw 0; done(FILES.length?' and your '+FILES.length+' document'+(FILES.length>1?'s':''):''); }).catch(function(){ btn.disabled=false; btn.innerHTML='Request my Workflow Report &rarr;'; msg.textContent='That did not go through. Please email '+TO+'.'; }); return; }
+      function b64(x){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok({name:x.name,type:x.type,data:String(r.result).split(',')[1]||''})};r.onerror=no;r.readAsDataURL(x)})}
+      d.form='Workflow Report request'; d._hp=f.elements._hp?f.elements._hp.value:'';
+      Promise.all(FILES.map(b64)).then(function(fl){ d.files=fl;
+        return fetch(ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)}); })
+      .then(function(r){ return r.json().catch(function(){return {}}).then(function(j){ if(!r.ok) throw j; done(FILES.length?' and your '+FILES.length+' document'+(FILES.length>1?'s':''):''); }); })
+      .catch(function(j){ btn.disabled=false; btn.innerHTML='Request my Workflow Report &rarr;'; msg.textContent=(j&&j.error)||('That did not go through. Please email '+TO+'.'); }); return; }
     var body=Object.keys(d).filter(function(k){ return k!=='_subject'; }).map(function(k){ return k+': '+d[k]; }).join('\n');
     if(FILES.length) body+='\n\nPlease attach these documents to this email before sending:\n- '+FILES.map(function(x){return x.name}).join('\n- ');
     location.href='mailto:'+TO+'?subject='+encodeURIComponent(d._subject)+'&body='+encodeURIComponent(body);
