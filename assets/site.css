@@ -456,3 +456,10 @@ input,select,textarea{background:#0a0f1f;color:var(--ink);border-color:rgba(160,
 .cfmsg{color:#a3361b;font-size:14px}
 .cfnote{margin:12px 0 0;color:#6b7180;font-size:13px}
 @media(max-width:560px){.cff{grid-template-columns:1fr}.u3l{grid-template-columns:28px minmax(0,1fr)}.u3l input+input{grid-column:2}}
+
+/* the feathers, laid across the back of the page: colour kept, turned down, where recomemo will live */
+body{position:relative;isolation:isolate}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:-10vh -20vw;
+  background:url(img/coco-feathers.png) 78% 40%/min(1500px,170vw) no-repeat;
+  opacity:.11;filter:blur(1.5px) saturate(1.15);transform:rotate(-14deg)}
+@media(max-width:860px){body::after{background-size:220vw;background-position:60% 30%;opacity:.09}}
