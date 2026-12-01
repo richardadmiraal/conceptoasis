@@ -27,7 +27,7 @@
 .sw{display:flex;gap:8px;flex-wrap:wrap}.sw label{display:grid;gap:3px;justify-items:center;font:11px "JetBrains Mono",monospace;color:#445}
 .sw input[type=color]{width:46px;height:46px;border:2px solid #0c0f24;border-radius:50%;padding:0;cursor:pointer;background:none}
 .sw input[type=color]::-webkit-color-swatch-wrapper{padding:0}.sw input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
-.panel input[type=text],.panel input[type=url],.panel input[type=email]{font:15px Inter,sans-serif;color:#111;background:#fff;border:1px solid #c9cfdf;border-radius:8px;padding:9px 11px;width:100%;min-width:0}
+.panel input[type=text],.panel input[type=url],.panel input[type=email],.panel input[type=tel]{font:15px Inter,sans-serif;color:#111;background:#fff;border:1px solid #c9cfdf;border-radius:8px;padding:9px 11px;width:100%;min-width:0}
 .panel input:focus{outline:2px solid #d4af37;outline-offset:1px}
 .u3{display:grid;gap:6px}.u3 .r{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.4fr);gap:6px;align-items:center}
 .u3 .r b{display:grid;place-items:center;height:28px;border-radius:7px;color:#fff;background:#0c0f24;font:700 12px "JetBrains Mono",monospace}
@@ -89,6 +89,17 @@
 .ar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px}@media(max-width:520px){.ar{grid-template-columns:1fr}}
 .inv{display:grid;gap:4px;justify-items:start}.inv .btn{color:#0c0f24!important;background:#fff!important;border:1.5px solid #0c0f24!important;padding:7px 14px;font-size:13px}.inv small{color:#5b6272}
 .g12{margin:4px 0 0;font-size:13px;color:#334}.g12 b{color:#0c0f24}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}@media(max-width:520px){.two{grid-template-columns:1fr}}
+.dsug{display:flex;gap:6px;flex-wrap:wrap}.dsug button{font:600 12.5px "JetBrains Mono",monospace;border:1.5px solid #13b6c6;border-radius:999px;padding:4px 10px;background:#e3f8fa;color:#0b5e66;cursor:pointer}
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(max-width:620px){.forms{grid-template-columns:1fr}}
+.fc{position:relative;display:grid;gap:3px;border:2px solid #0c0f24;border-radius:14px;padding:12px 12px 12px 38px;cursor:pointer;background:#fff;transition:transform .15s}
+.fc input{position:absolute;left:12px;top:14px;width:18px;height:18px;accent-color:#0c0f24}.fc b{font:800 14px Inter;color:#0c0f24}.fc small{color:#445;font-size:12.5px}
+.fc.o:has(input:checked){background:#fff1d6;border-color:#c97427}.fc.c:has(input:checked){background:#e3f8fa;border-color:#13b6c6}.fc.w:has(input:checked){background:#e2f8e8;border-color:#25a244}
+.tip{margin:4px 0 0;display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#24304a;background:#eef3ff;border-radius:12px;padding:8px 10px}
+.tip b{flex:none;font:800 11px Inter;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e4fd8;border-radius:999px;padding:3px 8px}
+.tip.claire b{background:linear-gradient(90deg,#1e4fd8,#e8288a)}
+.pv2 .wa{display:inline-block;margin:10px 0 0 8px;background:#25a244;color:#fff;font:700 14px Inter;border-radius:999px;padding:9px 16px}
+.pv2 .frm{border:1.5px dashed var(--c1);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}.pv2 .frm b{color:var(--c1)}
 </style>
 </head>
 <body>
@@ -110,6 +121,7 @@
         <div id="p-up">
           <label class="dz big" id="dz"><input type="file" id="files" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.txt,.csv,.xlsx"><b>upload your files here</b><small>logo, menus, price lists, photos, brochures, an old plan · up to 3 MB for now</small></label>
           <ul class="fl" id="fl"></ul>
+          <p class="tip claire"><b>CLaiRE</b> Drop it all in. I'll sort it: logo, menu, photos, numbers.</p>
         </div>
         <div id="p-desc" hidden>
           <label class="q1">Type of business<input type="text" id="btype" list="btypes" maxlength="60" placeholder="e.g. bakery, plumber, salon"></label>
@@ -133,8 +145,20 @@
         <div class="sw" id="sw"></div><small id="swh">Picked from your logo. Tap one to change it.</small></div>
       <div class="step"><h3><i>3</i>Name and tag line</h3>
         <input type="text" id="nm" maxlength="60" placeholder="name of your business" aria-label="Business name" autocomplete="organization">
-        <input type="text" id="tg" maxlength="110" placeholder="tag line: say it in one line" aria-label="Tag line"></div>
-      <div class="step"><h3><i>4</i>U + 3</h3>
+        <input type="text" id="tg" maxlength="110" placeholder="tag line: say it in one line" aria-label="Tag line">
+        <p class="tip fil"><b>Fil</b> Keep the tag line to one breath. Say what you do and who it's for.</p></div>
+      <div class="step"><h3><i>4</i>Domain, phone and email</h3>
+        <input type="text" id="dom" maxlength="70" placeholder="your domain, e.g. fvbakery.ca" aria-label="Domain name">
+        <div class="dsug" id="dsug"></div><small>Suggestions from your name. We check each one is free when you launch; new domains cost extra.</small>
+        <div class="two"><input type="tel" id="ph" maxlength="30" placeholder="phone number" aria-label="Phone number" autocomplete="tel"><input type="email" id="bem" maxlength="254" placeholder="business email" aria-label="Business email" autocomplete="email"></div></div>
+      <div class="step"><h3><i>5</i>Choose your forms</h3>
+        <div class="forms" id="forms">
+          <label class="fc o"><input type="checkbox" value="order" checked><b>Order form</b><small>orders and invoices, managed for you</small></label>
+          <label class="fc c"><input type="checkbox" value="contact" checked><b>Contact form</b><small>collect inquiries</small></label>
+          <label class="fc w"><input type="checkbox" value="whatsapp"><b>WhatsApp button</b><small>direct contact</small></label>
+        </div>
+        <p class="tip claire"><b>CLaiRE</b> I sort every order and inquiry as it comes in, so nothing gets lost.</p></div>
+      <div class="step"><h3><i>6</i>U + 3</h3>
         <div class="u3" id="u3">
           <div class="r"><b>U</b><input type="text" id="l0" maxlength="40" placeholder="your website" aria-label="U label"><input type="url" id="u0" maxlength="300" placeholder="https://" aria-label="Your website"></div>
           <div class="r"><b>1</b><span class="auto">your recomemo link</span><span class="auto mono" id="rcmlink">profile.recomemo.com/you</span></div>
@@ -148,7 +172,7 @@
           <div class="inv"><button type="button" class="btn btn-line" id="invite">copy an invite for them</button><small id="invs">They build their own reco, and you start more notepads together. You send the invite, so nobody gets mail they didn't ask for.</small></div>
           <p class="g12">Next: <b>join a group of 12</b> on sharedpromopage, businesses promoting together. Coming next.</p>
         </div></div>
-      <div class="step"><h3><i>5</i>Must-have links</h3>
+      <div class="step"><h3><i>7</i>Must-have links</h3>
         <div class="u3 ml">
           <div class="r1"><span>existing website</span><input type="url" id="m-web" maxlength="300" placeholder="https://"></div>
           <div class="r1"><span>Google Business page</span><input type="url" id="m-gbp" maxlength="300" placeholder="https://g.page/…"></div>
@@ -157,12 +181,12 @@
           <div class="r1"><span>TikTok or YouTube</span><input type="url" id="m-tt" maxlength="300" placeholder="https://"></div>
           <div class="r1"><span>LinkedIn</span><input type="url" id="m-li" maxlength="300" placeholder="https://linkedin.com/…"></div>
           <div class="r1"><span>more</span><input type="url" id="m-x1" maxlength="300" placeholder="https://"></div>
-        </div><small>Fil reads what's public on these to fill your pages.</small></div>
-      <div class="step"><h3><i>6</i>Pick a template look</h3>
+        </div><p class="tip fil"><b>Fil</b> I read what's public on these to fill your pages. Your Google Business page matters most.</p></div>
+      <div class="step"><h3><i>8</i>Pick a template look</h3>
         <div class="chips" id="style"><button type="button" data-s="clean">clean</button><button type="button" data-s="bold">bold</button><button type="button" data-s="warm and local">warm and local</button><button type="button" data-s="luxury">luxury</button><button type="button" data-s="playful">playful</button></div>
         <input type="text" id="inst" maxlength="240" placeholder="anything else? e.g. lots of photos, a booking button, keep it short">
         <input type="text" id="svc" maxlength="240" placeholder="your core services, separated by commas"></div>
-      <div class="step"><h3><i>7</i>Put your name on it</h3>
+      <div class="step"><h3><i>9</i>Put your name on it</h3>
         <input type="text" id="who" maxlength="60" placeholder="your name" aria-label="Your name" autocomplete="name">
         <input type="email" id="em" maxlength="254" placeholder="your email" aria-label="Your email" autocomplete="email">
         <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"></div>
@@ -229,7 +253,7 @@
     var q=new URLSearchParams({link:ok(L[0].u)?L[0].u:'',name:nm||'my business',u:who||nm||'',msg:tg});
     L.slice(1).forEach(function(x,i){ if(ok(x.u)){ q.set('l'+(i+1),x.l||host(x.u)); q.set('u'+(i+1),x.u); } });
     $('save').href='https://constructor.recomemo.com/reco?'+q.toString(); }
-  $('f').addEventListener('input',draw);
+  $('f').addEventListener('input',function(){ draw(); dsug(); });
   // send it to co|co: the reco starts the plan (forms service; the logo comes along as a file)
   $('send').onclick=function(){ var m=$('msg'), L=links(), nm=$('nm').value.trim(), who=$('who').value.trim(), em=$('em').value.trim();
     if(!nm){ m.textContent='Add the name of your business.'; $('nm').focus(); return; } if(!who){ m.textContent='Put your name on it.'; $('who').focus(); return; }
@@ -237,13 +261,20 @@
     var b=this; b.disabled=true; m.textContent='Sending…';
     var send=function(files){ return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({form:'Plan to website: start',name:who,email:em,business:nm,tagline:$('tg').value.trim(),colours:C.join(' '),
-        U:L[0].u,link1:L[1].l+' '+L[1].u,link2:L[2].l+' '+L[2].u,link3:L[3].l+' '+L[3].u,must:JSON.stringify(must()),style:STYLE,business_type:$('btype').value.trim(),service_areas:$('areas').value.trim(),customers:$('cust').value.trim(),different:$('diff').value.trim(),associates:assoc().map(function(x){ return x.n+' '+x.u; }).join('; '),instructions:$('inst').value.trim(),services:$('svc').value.trim(),_hp:$('hp').value,files:files})}); };
+        U:L[0].u,link1:L[1].l+' '+L[1].u,link2:L[2].l+' '+L[2].u,link3:L[3].l+' '+L[3].u,must:JSON.stringify(must()),style:STYLE,business_type:$('btype').value.trim(),service_areas:$('areas').value.trim(),customers:$('cust').value.trim(),domain:$('dom').value.trim(),phone:$('ph').value.trim(),business_email:$('bem').value.trim(),forms:forms().join(', '),different:$('diff').value.trim(),associates:assoc().map(function(x){ return x.n+' '+x.u; }).join('; '),instructions:$('inst').value.trim(),services:$('svc').value.trim(),_hp:$('hp').value,files:files})}); };
     var go=function(files){ send(files).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw j; }); })
       .then(function(){ m.textContent='Got it. Your reco starts your plan: check your email. Next, our AI asks a few questions.'; b.textContent='Sent ✓'; })
       .catch(function(j){ b.disabled=false; m.textContent=(j&&j.error)||'That didn’t go through. Email info@conceptoasis.com.'; }); };
     var rd=function(f){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res({name:f.name,type:f.type,data:String(r.result).split(',')[1]||''}); }; r.onerror=rej; r.readAsDataURL(f); }); };
     var all=FILES.slice(); if(logoFile&&FILES.indexOf(logoFile)<0&&/\.(png|jpe?g)$/i.test(logoFile.name)) all.unshift(logoFile);
     Promise.all(all.map(rd)).then(go).catch(function(){ go([]); }); };
+  // domain suggestions from the name (availability is checked at launch)
+  function dsug(){ var nm=$('nm').value.trim(), clean=function(x){ return String(x||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,''); }, base=clean(nm).replace(/(ltd|inc)$/,''), a=clean(($('areas').value||'').split(',')[0]), W=nm.split(/\s+/).filter(Boolean), short=W.length>1?W.slice(0,-1).map(function(w){ return clean(w).charAt(0); }).join('')+clean(W[W.length-1]):'';
+    var L=base?[base+'.ca',base+'.com',(short?short+'.ca':''),(a?base+a+'.ca':'')].filter(function(x,i,arr){ return x&&arr.indexOf(x)===i; }):[];
+    $('dsug').innerHTML=L.map(function(d){ return '<button type="button" data-d="'+esc(d)+'">'+esc(d)+'</button>'; }).join(''); }
+  $('dsug').onclick=function(e){ var b=e.target.closest('[data-d]'); if(b){ $('dom').value=b.getAttribute('data-d'); draw(); if(!$('site').hidden) build(); } };
+  function forms(){ return [].map.call(document.querySelectorAll('#forms input:checked'),function(x){ return x.value; }); }
+  $('forms').addEventListener('change',function(){ if(!$('site').hidden) build(); });
   // ── start: upload (CLaiRE and Fil sort it) or describe ──
   document.querySelector('.paths').onclick=function(e){ var b=e.target.closest('[data-path]'); if(!b) return; var up=b.getAttribute('data-path')==='up'; [].forEach.call(this.children,function(x){ x.setAttribute('aria-selected',x===b); }); $('p-up').hidden=!up; $('p-desc').hidden=up; };
   // sorting: in this preview by file type and name; at launch CLaiRE reads each file
@@ -268,19 +299,19 @@
   function must(){ var o={}; [['web','existing website'],['gbp','Google Business page'],['ig','Instagram'],['fb','Facebook'],['tt','TikTok / YouTube'],['li','LinkedIn'],['x1','more']].forEach(function(k){ var v=$('m-'+k[0]).value.trim(); if(ok(v)) o[k[1]]=v; }); return o; }
   // the website, page by page: filled in from the reco, the links and the style; every text editable
   var PAGES={}, cur='Home';
-  function build(){ var nm=$('nm').value.trim()||'Your business', tg=$('tg').value.trim()||'Say what you do in one line.', L=links(), M=must(),
+  function build(){ var F=forms(), ph=$('ph').value.trim(), bem=$('bem').value.trim(), nm=$('nm').value.trim()||'Your business', tg=$('tg').value.trim()||'Say what you do in one line.', L=links(), M=must(),
       svc=$('svc').value.split(',').map(function(x){ return x.trim(); }).filter(Boolean), web=L[0].u||M['existing website']||'';
     var tone={clean:['Simple, honest and on time.','We keep it simple.'],bold:['Big on quality. Bigger on service.','We go all in.'],'warm and local':['Your neighbours, at your service.','We’re part of this community.'],luxury:['Crafted with care, for those who notice.','Every detail matters.'],playful:['Serious about what we do, never too serious.','Come say hi.']}[STYLE]||['',''];
     var hero='<div class="shero">'+(logo?'<img src="'+logo+'" alt="">':'<span class="lt">'+esc(nm.charAt(0))+'</span>')+'<div><h2 contenteditable="true">'+esc(nm)+'</h2><p contenteditable="true"><em>'+esc(tg)+'</em></p></div></div>';
     PAGES={
-      Home: hero+'<p contenteditable="true">'+esc(tone[0])+' '+esc(nm)+' '+(svc.length?'offers '+esc(svc.slice(0,3).join(', '))+'.':'is ready to help.')+'</p><p contenteditable="true">'+(($('diff').value||'').trim()?esc($('diff').value.trim().replace(/^./,function(c){ return c.toUpperCase(); }))+'. ':'')+esc(tone[1])+' Ask us anything, and we’ll get back to you the same day.</p><span class="cta" contenteditable="true">Get in touch</span>',
+      Home: hero+'<p contenteditable="true">'+esc(tone[0])+' '+esc(nm)+' '+(svc.length?'offers '+esc(svc.slice(0,3).join(', '))+'.':'is ready to help.')+'</p><p contenteditable="true">'+(($('diff').value||'').trim()?esc($('diff').value.trim().replace(/^./,function(c){ return c.toUpperCase(); }))+'. ':'')+esc(tone[1])+' Ask us anything, and we’ll get back to you the same day.</p><span class="cta" contenteditable="true">'+(F.indexOf('order')>=0?'Order now':'Get in touch')+'</span>'+(F.indexOf('whatsapp')>=0?'<span class="wa">WhatsApp us</span>':''),
       About: '<h2 contenteditable="true">About '+esc(nm)+'</h2><p contenteditable="true">'+esc(nm)+' started with a simple idea: '+esc(tg.replace(/\.$/,'').toLowerCase())+'. Today we serve our customers with the same care.</p><h3 contenteditable="true">What people say</h3><p contenteditable="true">'+(M['Google Business page']?'Read our reviews on Google.':'Your reviews go here.')+'</p>',
       Services: '<h2 contenteditable="true">Services</h2>'+(svc.length?'<ul>'+svc.map(function(x){ return '<li contenteditable="true">'+esc(x)+'</li>'; }).join('')+'</ul>':'<p contenteditable="true">List your core services in step 7, or type them here.</p>')+'<p contenteditable="true">Prices and coupons from your recomemo affiliate program show here.</p>',
       'Find us': '<h2 contenteditable="true">Find us</h2>'+(($('areas').value||'').trim()?'<p contenteditable="true">Serving '+esc($('areas').value.trim())+'.</p>':'')+'<div class="lk">'+(web?'<a href="'+esc(web)+'" target="_blank" rel="noopener">'+esc(host(web))+'</a>':'')+Object.keys(M).filter(function(k){ return k!=='existing website'; }).map(function(k){ return '<a href="'+esc(M[k])+'" target="_blank" rel="noopener">'+esc(k)+'</a>'; }).join('')+L.slice(1).filter(function(x){ return ok(x.u); }).map(function(x){ return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.l||host(x.u))+'</a>'; }).join('')+'</div><p contenteditable="true">Your reco on recomemo links it all together.</p>',
-      Contact: '<h2 contenteditable="true">Contact</h2><p contenteditable="true">Send us a note and we’ll reply the same day.</p><p contenteditable="true">[contact form: a co|co form, sent straight to you]</p><p contenteditable="true">'+esc(($('inst').value||'').trim())+'</p>'
+      Contact: '<h2 contenteditable="true">Contact</h2><p contenteditable="true">Send us a note and we’ll reply the same day.</p>'+(ph?'<p contenteditable="true">Call '+esc(ph)+'</p>':'')+(bem?'<p contenteditable="true">'+esc(bem)+'</p>':'')+(F.indexOf('contact')>=0?'<div class="frm"><b>Contact form</b>: name, email, message · inquiries sorted by CLaiRE</div>':'')+(F.indexOf('order')>=0?'<div class="frm"><b>Order form</b>: what, how many, pick-up or delivery · invoices managed for you</div>':'')+(F.indexOf('whatsapp')>=0?'<span class="wa">WhatsApp us'+(ph?' · '+esc(ph):'')+'</span>':'')+'<p contenteditable="true">'+esc(($('inst').value||'').trim())+'</p>'
     };
     $('pg').innerHTML=Object.keys(PAGES).map(function(k){ return '<button type="button" role="tab" data-p="'+esc(k)+'" aria-selected="'+(k===cur)+'">'+esc(k)+'</button>'; }).join('');
-    $('s-url').textContent=(slug(nm)||'yourbusiness')+'.ca'; show(cur); view('site'); }
+    $('s-url').textContent=($('dom').value.trim()||(slug(nm)||'yourbusiness')+'.ca'); show(cur); view('site'); }
   function show(k){ cur=k; $('pv2').innerHTML=PAGES[k]+'<div class="stripe"></div>'; [].forEach.call($('pg').children,function(x){ x.setAttribute('aria-selected',x.getAttribute('data-p')===k); }); }
   $('pg').onclick=function(e){ var b=e.target.closest('[data-p]'); if(!b) return; PAGES[cur]=$('pv2').innerHTML.replace(/<div class="stripe"><\/div>$/,''); show(b.getAttribute('data-p')); };
   $('build').onclick=build;
