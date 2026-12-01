@@ -84,6 +84,11 @@
 .priv{border:1px solid #e1e4ec;border-radius:12px;background:#f7f8fb;padding:8px 12px;font-size:13px}.priv summary{font:800 13px Inter;cursor:pointer;color:#0c0f24}.priv ul{margin:6px 0 2px;padding-left:18px;display:grid;gap:4px}
 .fl li .to{color:#0b6e5a}
 @media(max-width:520px){.paths{grid-template-columns:1fr}}
+.u3 .auto{font:600 13px Inter;color:#2b3040;padding:8px 2px}.u3 .auto.mono{font:13px "JetBrains Mono",monospace;color:#0b6e5a;overflow-wrap:anywhere}
+.assoc{display:grid;gap:6px;margin-top:10px;padding:10px;border:1px dashed #0c0f24;border-radius:12px;background:#fafbfd}.assoc .q{font:800 13px Inter;color:#0c0f24}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px}@media(max-width:520px){.ar{grid-template-columns:1fr}}
+.inv{display:grid;gap:4px;justify-items:start}.inv .btn{color:#0c0f24!important;background:#fff!important;border:1.5px solid #0c0f24!important;padding:7px 14px;font-size:13px}.inv small{color:#5b6272}
+.g12{margin:4px 0 0;font-size:13px;color:#334}.g12 b{color:#0c0f24}
 </style>
 </head>
 <body>
@@ -101,7 +106,7 @@
   <section class="wrap bgrid">
     <form class="panel" data-tab="start here" id="f" novalidate>
       <div class="start">
-        <div class="paths" role="tablist" aria-label="How to start"><button type="button" role="tab" data-path="up" aria-selected="true"><b>Upload your files</b><small>CLaiRE and Fil do the sorting</small></button><button type="button" role="tab" data-path="desc" aria-selected="false"><b>Describe your business</b><small>a few quick answers</small></button></div>
+        <div class="paths" role="tablist" aria-label="How to start"><button type="button" role="tab" data-path="up" aria-selected="true"><b>Upload your files</b><small>CLaiRE and Fil do the sorting</small></button><button type="button" role="tab" data-path="desc" aria-selected="false"><b>Describe your business</b><small>your preferences guide your AI</small></button></div>
         <div id="p-up">
           <label class="dz big" id="dz"><input type="file" id="files" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.txt,.csv,.xlsx"><b>upload your files here</b><small>logo, menus, price lists, photos, brochures, an old plan · up to 3 MB for now</small></label>
           <ul class="fl" id="fl"></ul>
@@ -110,7 +115,9 @@
           <label class="q1">Type of business<input type="text" id="btype" list="btypes" maxlength="60" placeholder="e.g. bakery, plumber, salon"></label>
           <datalist id="btypes"><option>bakery or café</option><option>restaurant</option><option>trades: plumbing, electrical, building</option><option>salon or spa</option><option>health and wellness</option><option>retail shop</option><option>professional services</option><option>real estate</option><option>fitness</option><option>photography</option><option>cleaning</option><option>landscaping</option></datalist>
           <label class="q1">Service areas<input type="text" id="areas" maxlength="120" placeholder="e.g. Chilliwack, Sardis, Abbotsford"></label>
-          <small>Then pick a template look below, and fill in what you can.</small>
+          <label class="q1">Who your customers are<input type="text" id="cust" maxlength="120" placeholder="e.g. families, early commuters, cafés that buy wholesale"></label>
+          <label class="q1">What makes you different<input type="text" id="diff" maxlength="160" placeholder="e.g. baked overnight, local grain, delivery by 7 am"></label>
+          <small>Then pick a template look below, and fill in what you can. Fil follows your preferences.</small>
         </div>
         <details class="priv" open><summary>How CLaiRE and Fil handle your files</summary><ul>
           <li><b>Only to build yours.</b> Your files are used to make your plan and your site, nothing else. Never sold, never shared with other customers.</li>
@@ -130,10 +137,17 @@
       <div class="step"><h3><i>4</i>U + 3</h3>
         <div class="u3" id="u3">
           <div class="r"><b>U</b><input type="text" id="l0" maxlength="40" placeholder="your website" aria-label="U label"><input type="url" id="u0" maxlength="300" placeholder="https://" aria-label="Your website"></div>
-          <div class="r"><b>1</b><input type="text" id="l1" maxlength="40" placeholder="e.g. Google reviews" aria-label="Link 1 name"><input type="url" id="u1" maxlength="300" placeholder="https://" aria-label="Link 1"></div>
-          <div class="r"><b>2</b><input type="text" id="l2" maxlength="40" placeholder="e.g. a recomemo folder" aria-label="Link 2 name"><input type="url" id="u2" maxlength="300" placeholder="https://" aria-label="Link 2"></div>
-          <div class="r"><b>3</b><input type="text" id="l3" maxlength="40" placeholder="e.g. news story about you" aria-label="Link 3 name"><input type="url" id="u3l" maxlength="300" placeholder="https://" aria-label="Link 3"></div>
-        </div><small>Other recomemos, folders of your expertise, and what's already public about your company.</small></div>
+          <div class="r"><b>1</b><span class="auto">your recomemo link</span><span class="auto mono" id="rcmlink">profile.recomemo.com/you</span></div>
+          <div class="r"><b>2</b><input type="text" id="l1" maxlength="40" placeholder="your offer, e.g. first loaf free" aria-label="Offer name"><input type="url" id="u1" maxlength="300" placeholder="link to the offer on your website" aria-label="Offer link"></div>
+          <div class="r"><b>3</b><input type="text" id="l2" maxlength="40" placeholder="your notepad" aria-label="Notepad name"><input type="url" id="u2" maxlength="300" placeholder="link to your notepad (or we make it below)" aria-label="Notepad link"></div>
+        </div><small>Your free reco, in 4s: your website, your recomemo link, an offer, and a notepad of businesses you work with.</small>
+        <div class="assoc"><span class="q">Your notepad: businesses you're associated with</span>
+          <div class="ar"><input type="text" id="a1" maxlength="60" placeholder="business name" aria-label="Associated business 1"><input type="url" id="a1u" maxlength="300" placeholder="their website" aria-label="Associated business 1 website"></div>
+          <div class="ar"><input type="text" id="a2" maxlength="60" placeholder="business name" aria-label="Associated business 2"><input type="url" id="a2u" maxlength="300" placeholder="their website" aria-label="Associated business 2 website"></div>
+          <div class="ar"><input type="text" id="a3" maxlength="60" placeholder="business name" aria-label="Associated business 3"><input type="url" id="a3u" maxlength="300" placeholder="their website" aria-label="Associated business 3 website"></div>
+          <div class="inv"><button type="button" class="btn btn-line" id="invite">copy an invite for them</button><small id="invs">They build their own reco, and you start more notepads together. You send the invite, so nobody gets mail they didn't ask for.</small></div>
+          <p class="g12">Next: <b>join a group of 12</b> on sharedpromopage, businesses promoting together. Coming next.</p>
+        </div></div>
       <div class="step"><h3><i>5</i>Must-have links</h3>
         <div class="u3 ml">
           <div class="r1"><span>existing website</span><input type="url" id="m-web" maxlength="300" placeholder="https://"></div>
@@ -199,7 +213,9 @@
   $('sw').addEventListener('input',function(e){ var i=e.target.getAttribute('data-i'); if(i!=null){ C[+i]=e.target.value; draw(); } });
   $('logo').addEventListener('change',function(){ var f=this.files[0]; if(!f) return; if(f.size>2*1024*1024){ $('msg').textContent='Logo files up to 2 MB, please.'; return; }
     logoFile=f; var r=new FileReader(); r.onload=function(){ logo=r.result; var im=new Image(); im.onload=function(){ pick(im); }; im.src=logo; $('lgdrop').innerHTML='<img src="'+logo+'" alt="Your logo">'; draw(); }; r.readAsDataURL(f); });
-  function links(){ return [0,1,2,3].map(function(i){ return {l:$('l'+i).value.trim(),u:$(i===3?'u3l':'u'+i).value.trim()}; }); }
+  function assoc(){ return [1,2,3].map(function(i){ return {n:$('a'+i).value.trim(),u:$('a'+i+'u').value.trim()}; }).filter(function(x){ return x.n||x.u; }); }
+  function links(){ var who=$('who').value.trim(), nm=$('nm').value.trim();
+    return [{l:$('l0').value.trim(),u:$('u0').value.trim()},{l:'my recomemo',u:'https://profile.recomemo.com/'+slug(who||nm)},{l:$('l1').value.trim()||'my offer',u:$('u1').value.trim()},{l:$('l2').value.trim()||(assoc().length?'businesses I work with':'my notepad'),u:$('u2').value.trim()}]; }
   // what's already public: show each link's own share picture (via recomemo's preview service, when it's live)
   var PV={}; function preview(u){ if(!ok(u)||PV[u]!==undefined) return; PV[u]=null; fetch('https://profile.recomemo.com/api/preview?u='+encodeURIComponent(u)).then(function(r){ return r.ok?r.json():null; }).then(function(v){ PV[u]=v&&v.ok?v:false; draw(); }).catch(function(){ PV[u]=false; }); }
   function draw(){ C.forEach(function(c,i){ br.style.setProperty('--c'+(i+1),c); });
@@ -208,8 +224,8 @@
     $('r-lg').innerHTML=logo?'<img src="'+logo+'" alt="">':esc((nm||'?').charAt(0).toUpperCase());
     var g=$('r-go'); if(ok(L[0].u)){ g.href=L[0].u; g.textContent=(L[0].l||host(L[0].u))+' ↗'; } else { g.href='#'; g.textContent='your-website.com ↗'; }
     $('r-plus').innerHTML=L.slice(1).map(function(x,i){ var v=PV[x.u]||{}; preview(x.u); var inner=(v.img?'<img src="'+esc(v.img)+'" alt="" referrerpolicy="no-referrer">':'<i style="background:'+C[i+1]+'">'+(i+1)+'</i>')+'<em>'+esc(x.l||v.title||host(x.u)||('link '+(i+1)))+'</em>';
-      return ok(x.u)?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+inner+'</a>':'<span style="opacity:.45">'+inner+'</span>'; }).join('');
-    $('r-who').textContent=who||'your name'; $('r-sl').textContent=slug(who||nm);
+      return ok(x.u)?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+inner+'</a>':'<span'+(i===2&&assoc().length?'':' style="opacity:.45"')+'>'+inner+'</span>'; }).join('');
+    $('r-who').textContent=who||'your name'; $('r-sl').textContent=slug(who||nm); $('rcmlink').textContent='profile.recomemo.com/'+slug(who||nm);
     var q=new URLSearchParams({link:ok(L[0].u)?L[0].u:'',name:nm||'my business',u:who||nm||'',msg:tg});
     L.slice(1).forEach(function(x,i){ if(ok(x.u)){ q.set('l'+(i+1),x.l||host(x.u)); q.set('u'+(i+1),x.u); } });
     $('save').href='https://constructor.recomemo.com/reco?'+q.toString(); }
@@ -221,7 +237,7 @@
     var b=this; b.disabled=true; m.textContent='Sending…';
     var send=function(files){ return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({form:'Plan to website: start',name:who,email:em,business:nm,tagline:$('tg').value.trim(),colours:C.join(' '),
-        U:L[0].u,link1:L[1].l+' '+L[1].u,link2:L[2].l+' '+L[2].u,link3:L[3].l+' '+L[3].u,must:JSON.stringify(must()),style:STYLE,business_type:$('btype').value.trim(),service_areas:$('areas').value.trim(),instructions:$('inst').value.trim(),services:$('svc').value.trim(),_hp:$('hp').value,files:files})}); };
+        U:L[0].u,link1:L[1].l+' '+L[1].u,link2:L[2].l+' '+L[2].u,link3:L[3].l+' '+L[3].u,must:JSON.stringify(must()),style:STYLE,business_type:$('btype').value.trim(),service_areas:$('areas').value.trim(),customers:$('cust').value.trim(),different:$('diff').value.trim(),associates:assoc().map(function(x){ return x.n+' '+x.u; }).join('; '),instructions:$('inst').value.trim(),services:$('svc').value.trim(),_hp:$('hp').value,files:files})}); };
     var go=function(files){ send(files).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw j; }); })
       .then(function(){ m.textContent='Got it. Your reco starts your plan: check your email. Next, our AI asks a few questions.'; b.textContent='Sent ✓'; })
       .catch(function(j){ b.disabled=false; m.textContent=(j&&j.error)||'That didn’t go through. Email info@conceptoasis.com.'; }); };
@@ -257,7 +273,7 @@
     var tone={clean:['Simple, honest and on time.','We keep it simple.'],bold:['Big on quality. Bigger on service.','We go all in.'],'warm and local':['Your neighbours, at your service.','We’re part of this community.'],luxury:['Crafted with care, for those who notice.','Every detail matters.'],playful:['Serious about what we do, never too serious.','Come say hi.']}[STYLE]||['',''];
     var hero='<div class="shero">'+(logo?'<img src="'+logo+'" alt="">':'<span class="lt">'+esc(nm.charAt(0))+'</span>')+'<div><h2 contenteditable="true">'+esc(nm)+'</h2><p contenteditable="true"><em>'+esc(tg)+'</em></p></div></div>';
     PAGES={
-      Home: hero+'<p contenteditable="true">'+esc(tone[0])+' '+esc(nm)+' '+(svc.length?'offers '+esc(svc.slice(0,3).join(', '))+'.':'is ready to help.')+'</p><p contenteditable="true">'+esc(tone[1])+' Ask us anything, and we’ll get back to you the same day.</p><span class="cta" contenteditable="true">Get in touch</span>',
+      Home: hero+'<p contenteditable="true">'+esc(tone[0])+' '+esc(nm)+' '+(svc.length?'offers '+esc(svc.slice(0,3).join(', '))+'.':'is ready to help.')+'</p><p contenteditable="true">'+(($('diff').value||'').trim()?esc($('diff').value.trim().replace(/^./,function(c){ return c.toUpperCase(); }))+'. ':'')+esc(tone[1])+' Ask us anything, and we’ll get back to you the same day.</p><span class="cta" contenteditable="true">Get in touch</span>',
       About: '<h2 contenteditable="true">About '+esc(nm)+'</h2><p contenteditable="true">'+esc(nm)+' started with a simple idea: '+esc(tg.replace(/\.$/,'').toLowerCase())+'. Today we serve our customers with the same care.</p><h3 contenteditable="true">What people say</h3><p contenteditable="true">'+(M['Google Business page']?'Read our reviews on Google.':'Your reviews go here.')+'</p>',
       Services: '<h2 contenteditable="true">Services</h2>'+(svc.length?'<ul>'+svc.map(function(x){ return '<li contenteditable="true">'+esc(x)+'</li>'; }).join('')+'</ul>':'<p contenteditable="true">List your core services in step 7, or type them here.</p>')+'<p contenteditable="true">Prices and coupons from your recomemo affiliate program show here.</p>',
       'Find us': '<h2 contenteditable="true">Find us</h2>'+(($('areas').value||'').trim()?'<p contenteditable="true">Serving '+esc($('areas').value.trim())+'.</p>':'')+'<div class="lk">'+(web?'<a href="'+esc(web)+'" target="_blank" rel="noopener">'+esc(host(web))+'</a>':'')+Object.keys(M).filter(function(k){ return k!=='existing website'; }).map(function(k){ return '<a href="'+esc(M[k])+'" target="_blank" rel="noopener">'+esc(k)+'</a>'; }).join('')+L.slice(1).filter(function(x){ return ok(x.u); }).map(function(x){ return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.l||host(x.u))+'</a>'; }).join('')+'</div><p contenteditable="true">Your reco on recomemo links it all together.</p>',
@@ -291,6 +307,9 @@
       if(a==='warmer'&&!/^Hi there/.test(t)) p.textContent='Hi there! '+t;
       if(a==='more local'&&!/community/.test(t)) p.textContent=t.replace(/\.$/,'')+', right here in our community.'; });
     PAGES[cur]=$('pv2').innerHTML.replace(/<div class="stripe"><\/div>$/,''); };
+  $('invite').onclick=function(){ var nm=$('nm').value.trim()||'our business', who=$('who').value.trim(), A=assoc();
+    var t='Hi'+(A.length===1&&A[0].n?' '+A[0].n:'')+'! '+(who?who+' here, from ':'')+nm+'. We just made our business reco with ConceptOasis, and we put you in our notepad of businesses we work with. Build yours free, and let’s start more notepads together: https://www.conceptoasis.com/reco/?from='+slug(who||nm);
+    var s2=$('invs'); try{ navigator.clipboard.writeText(t).then(function(){ s2.textContent='Copied. Paste it in a text or email to them.'; },function(){ s2.textContent=t; }); }catch(x){ s2.textContent=t; } };
   swatches(); draw();
 })();
 </script>
