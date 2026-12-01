@@ -89,10 +89,14 @@
 .xq .track{display:none;background:var(--navy);color:#fff;padding:14px 16px;font:600 14px/1.5 "League Spartan",sans-serif;margin-top:10px}.xq .track.on{display:block}.xq .track b{color:var(--gold)}
 .xq .track .ln{opacity:0;transition:opacity .4s}.xq .track .ln.on{opacity:1}
 .xq #xrecs{display:none}
+.xq .gout{background:var(--navy);color:#fff;border:2px solid var(--gold);outline:6px solid var(--navy);padding:28px 24px;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center}
+.xq .gout small{font:800 11px "League Spartan",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.xq .gout span{font:800 30px/1.15 "Playfair Display",serif;margin:10px 0;transition:opacity .3s}.xq .gout em{font:600 13px "League Spartan",sans-serif;color:#c9d1e6;font-style:normal}
+#xm,.xf{display:none!important}
 </style>
 <div class="xq">
 <div class="rec" id="xrec"><b>Someone sent you a ChristmasPage ecard!</b> It's below. Make one back in a minute. <a href="#xecard">Open the card</a></div><div class="rec" id="xrecs"><b>A letter to Santa was sent to you!</b> Santa's helpers, please read it below. <a href="#xsanta">Open the letter</a></div>
-<nav class="nav"><a href="#xcrack">Crackers</a><a href="#xtop">Top Ten headers</a><a href="#xmine">My Top Ten</a><a href="#xecard">Elf ecards</a><a href="#xsanta">Letter to Santa</a><a href="#xbox">Suggestion box</a></nav>
+<nav class="nav"><a href="#xcrack">Bust a cracker</a><a href="#xgen">Generate a Christmas header</a><a href="#xtop">Add a Christmas header</a></nav>
 
 <section class="sec" id="xcrack">
 <p class="kick">Bust a cracker every day</p><h2>Christmas crackers</h2>
@@ -103,11 +107,23 @@
 <div class="box" id="xbox2"></div>
 <button class="alt" id="xall">Bust them all</button> <button class="ghost" id="xreset">Start over</button>
 <div class="caught" id="xcaught"></div>
-<p class="foot">Crackers are Kai-C originals, approved by the Nutcracker. Got a better dad joke? <a href="#xbox">Drop it in the suggestion box.</a></p>
+<p class="foot">Crackers are Kai-C originals, approved by the Nutcracker. </p>
+</section>
+
+<section class="sec" id="xgen">
+<p class="kick">Kai-C's header machine</p><h2>Generate a Christmas header</h2>
+<p class="lede">Give Kai-C your street, a favourite feature of your home and a Christmas song. Kai-C turns it into a real estate header at Christmas.</p>
+<div class="two"><div>
+<div class="row2"><div><label class="fl">Your street (no house number)</label><input id="gst" maxlength="30" placeholder="e.g. Robson"></div>
+<div><label class="fl">A feature of your home</label><select id="gft"><option value="">Pick one (optional)</option><option>two-car garage</option><option>gas fireplace</option><option>mountain view</option><option>suite downstairs</option><option>big backyard</option><option>new kitchen</option><option>great room</option><option>walk-in closet</option><option>covered patio</option><option>hot tub</option><option>RV parking</option><option>quiet cul-de-sac</option></select></div></div>
+<label class="fl">Christmas song</label><select id="gsg"><option value="">Surprise me</option></select>
+<button class="alt" type="button" id="ggo">✨ Generate my header</button> <button type="button" class="ghost" id="guse" style="display:none">Add it to the Top Ten contenders →</button>
+</div>
+<div><div class="gout"><small>Fresh off the Nutcracker's scroll</small><span id="gtxt">Your header goes here</span><em id="gsong"></em></div></div></div>
 </section>
 
 <section class="sec" id="xtop">
-<p class="kick">Vote it up, vote it down</p><h2>Top Ten real estate headers at Christmas</h2>
+<p class="kick">Add a Christmas header · vote it up, vote it down</p><h2>Top Ten real estate headers at Christmas</h2>
 <p class="lede">The official list, with an open forum beside it for every contender. Your votes are saved on this device; send them in and Kai-C tallies them for the official list.</p>
 <div class="two">
 <div><h3>The official list</h3><ol class="tt" id="xtt"></ol>
@@ -121,7 +137,7 @@
 <div class="ok"></div></form></div>
 </div></section>
 
-<section class="sec" id="xmine">
+<section class="sec" id="xmine" style="display:none">
 <p class="kick">Your own list</p><h2>Make your own Top Ten card</h2>
 <p class="lede">Write your own ten Christmas real estate headers. Home shopping? Add the link to an active listing you love. Then print it, or save it as a PDF, Nutcracker approved.</p>
 <div class="mylist" id="xml"></div>
@@ -130,7 +146,7 @@
 <p class="foot" style="text-align:left">Your list is saved on this device only. To print as a PDF, pick "Save as PDF" in the print window.</p>
 </section>
 
-<section class="sec" id="xecard">
+<section class="sec" id="xecard" style="display:none">
 <p class="kick">Elf names matched with Christmas songs</p><h2>Make an elf ecard</h2>
 <p class="lede">Pick a song, get your matching elf name, add a cracker and write your own memo. Then send it by email, text or WhatsApp.</p>
 <div class="ec">
@@ -156,7 +172,7 @@
 <div><div class="memo" id="cmemo"></div><a class="clk" id="clk" target="_blank" rel="noopener"></a><div class="from" id="cfrom">ChristmasPage · admiraal.ca</div></div></div></div>
 </div></section>
 
-<section class="sec" id="xsanta">
+<section class="sec" id="xsanta" style="display:none">
 <p class="kick">North Pole Postal Service · sorted by the Nutcracker</p><h2>Write a letter to Santa</h2>
 <p class="lede">Make your Christmas wish list, seal it, and send it to the North Pole. Then send a copy to Santa's helpers at home: a parent, a grandparent or a friend.</p>
 <div class="two">
@@ -175,7 +191,7 @@
 <div class="snd" id="ssnd"></div></div>
 </div></section>
 
-<section class="sec" id="xbox">
+<section class="sec" id="xbox" style="display:none">
 <p class="kick">Suggestion box</p><h2>Better dad jokes for the crackers</h2>
 <p class="lede">The groan-worthier the better. Kai-C reads every one, and the best go into next year's crackers, with your name on it.</p>
 <form class="xf2" data-kind="dadjoke" data-subject="ChristmasPage: dad joke for the crackers">
@@ -225,6 +241,17 @@ fetch(FS,{method:'POST',headers:{'Accept':'application/json','Content-Type':'app
 f.addEventListener('submit',function(e){e.preventDefault();var d={_subject:f.getAttribute('data-subject'),kind:f.getAttribute('data-kind'),page:'ChristmasPage'};[].forEach.call(f.elements,function(x){if(x.name){d[x.name]=(x.type=='checkbox')?(x.checked?'yes':'no'):x.value}});
 ok.textContent='Sending...';fetch(FS,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(r.ok){ok.textContent='Saved! Kai-C checks it before it goes public.';if(ag)ag.style.display='inline-block'}else{ok.textContent='Hmm, that didn\'t send. Try again?'}}).catch(function(){ok.textContent='Hmm, that didn\'t send. Try again?'})});
 if(ag)ag.onclick=function(){var keep=f.querySelector('[name=recommended_by]');var kv=keep?keep.value:'';f.reset();if(keep)keep.value=kv;ok.textContent='';ag.style.display='none';var first=f.querySelector('input:not([type=checkbox])');if(first)first.focus()}});
+/* header generator */
+var GS={"Jingle Bells":["Jingle all the way to {st}","Dashing through the snow to a {ft}","Jingle bells, {st} smells... like a brand-new {ft}"],"Let It Snow":["Let it snow: we've got a {ft}","Let it snow on {st}","Oh the weather outside is frightful, but the {ft} is so delightful"],"Deck the Halls":["Deck the halls, and the {ft} too","Deck the halls of {st}"],"Winter Wonderland":["Walking in a {st} wonderland","Walking in a {ft} wonderland"],"I'll Be Home for Christmas":["I'll be home for Christmas on {st}","I'll be home for Christmas: {ft} included"],"Rockin' Around the Christmas Tree":["Rockin' around the {st} Christmas tree","Rockin' around the {ft}"],"Have Yourself a Merry Little Christmas":["Have yourself a merry little {st}","Have yourself a merry little {ft}"],"It's Beginning to Look a Lot Like Christmas":["It's beginning to look a lot like {st}","It's beginning to look a lot like SOLD on {st}"],"All I Want for Christmas Is You":["All I want for Christmas is a {ft}","All I want for Christmas is {st}"],"Joy to the World":["Joy to {st}","Joy to the {ft}"],"Silent Night":["Silent night, {ft}","Silent night on {st}"],"Here Comes Santa Claus":["Here comes Santa Claus, right down {st}","Here comes Santa Claus, straight to the {ft}"],"The Christmas Song":["Chestnuts roasting by the {ft}","Chestnuts roasting on {st}"],"Frosty the Snowman":["Frosty the snowman loves the {ft}","Frosty moved to {st}"],"O Christmas Tree":["O Christmas tree, O {ft}","O {st}, O {st}, how lovely are your driveways"],"A Holly Jolly Christmas":["Have a holly jolly {ft}","Have a holly jolly Christmas on {st}"],"Up on the Housetop":["Up on the housetop of {st}","Up on the housetop, down to the {ft}"],"Feliz Navidad":["Feliz Navidad, and a {ft}","Feliz Navidad from {st}"],"Santa Baby":["Santa baby, slip a {ft} under the tree","Santa baby, hurry down {st}"],"The Twelve Days of Christmas":["On the twelfth day of Christmas, my true love gave to me: a {ft}","Twelve days of Christmas, zero days on market on {st}"]};
+var GF=['great room','two-car garage','gas fireplace','mountain view','big backyard','new kitchen','covered patio','walk-in closet'];
+Object.keys(GS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;$('gsg').appendChild(o)});
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var lastG='';
+$('ggo').onclick=function(){var st=$('gst').value.trim().replace(/^\d+\s*/,''),ft=$('gft').value,sg=$('gsg').value||pick(Object.keys(GS));
+var t=GS[sg].filter(function(x){return (st||x.indexOf('{st}')<0)});if(!t.length)t=GS[sg].filter(function(x){return x.indexOf('{st}')<0});
+var tries=0,h;do{h=pick(t).split('{st}').join(st?(st.charAt(0).toUpperCase()+st.slice(1)):'').split('{ft}').join(ft||pick(GF));tries++}while(h==lastG&&tries<6);lastG=h;
+var o=$('gtxt');o.style.opacity=0;setTimeout(function(){o.textContent=h;$('gsong').textContent='to the tune of '+sg;o.style.opacity=1},250);$('guse').style.display='inline-block';$('ggo').textContent='✨ Generate another'};
+$('guse').onclick=function(){var f=$('xcontend');f.querySelector('[name=header]').value=lastG;document.getElementById('xtop').scrollIntoView({behavior:'smooth'})};
 /* my top ten */
 var M=ls('xq_mine')||{n:'',r:[]};
 function mrows(){var w=$('xml');w.innerHTML='';for(var i=0;i<10;i++){(function(i){var r=M.r[i]||['',''];var d=document.createElement('div');d.className='mrow';var b=document.createElement('b');b.textContent=i+1;var h=document.createElement('input');h.placeholder=i==0?'Your header, e.g. Let it snow, we have a garage':'Header '+(i+1);h.maxLength=80;h.value=r[0];var l=document.createElement('input');l.className='lk';l.type='url';l.placeholder='Active listing link (optional)';l.value=r[1];
