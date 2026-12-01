@@ -125,6 +125,7 @@
 @keyframes rise{0%{opacity:0;transform:translateY(10px)}15%,85%{opacity:1;transform:none}100%{opacity:0}}
 .reel:nth-child(2){background:var(--c2)}.reel:nth-child(3){background:var(--c4)}.reel:nth-child(4){background:#0c0f24}
 @media(prefers-reduced-motion:reduce){.reel:before,.reel .lg,.reel b{animation:none}}
+.dz .dzs{font:11.5px "JetBrains Mono",monospace;color:#7a8190}
 </style>
 </head>
 <body>
@@ -142,9 +143,9 @@
   <section class="wrap bgrid">
     <form class="panel" data-tab="start here" id="f" novalidate>
       <div class="start">
-        <div class="paths" role="tablist" aria-label="How to start"><button type="button" role="tab" data-path="up" aria-selected="true"><b>Upload your files</b><small>CLaiRE and Fil do the sorting</small></button><button type="button" role="tab" data-path="desc" aria-selected="false"><b>Describe your business</b><small>your preferences guide your AI</small></button></div>
+        <div class="paths" role="tablist" aria-label="How to start"><button type="button" role="tab" data-path="up" aria-selected="true"><b>Drop everything here</b><small>CLaiRE sorts it, you review it</small></button><button type="button" role="tab" data-path="desc" aria-selected="false"><b>Describe your business</b><small>your preferences guide your AI</small></button></div>
         <div id="p-up">
-          <label class="dz big" id="dz"><input type="file" id="files" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.txt,.csv,.xlsx"><b>upload your files here</b><small>logo, menus, price lists, photos, brochures, an old plan · up to 3 MB for now</small></label>
+          <label class="dz big" id="dz"><input type="file" id="files" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.txt,.csv,.xlsx"><b>Drop everything you have about your business here.</b><small>CLaiRE sorts it. You review it and edit it. Your AI assistant keeps making suggestions on the spot.</small><small class="dzs">logo · menus · price lists · photos · brochures · an old plan · up to 3 MB for now</small></label>
           <ul class="fl" id="fl"></ul>
           <p class="tip claire"><b>CLaiRE</b> Drop it all in. I'll sort it: logo, menu, photos, numbers.</p>
         </div>
