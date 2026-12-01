@@ -101,10 +101,27 @@
 .xq .vyr{font:800 13px "League Spartan",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--grn);border-bottom:2px solid var(--gold);padding-bottom:4px;margin:18px 0 10px}
 .xq .varc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:700px){.xq .varc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .xq .vv{text-decoration:none}.xq .vth{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#222 center/cover;border:2px solid #e7dcc3}.xq .vth i{font-style:normal;color:#fff;background:rgba(179,18,46,.9);width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.xq .rdw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;background:#07102e;padding:22px;border:2px solid var(--gold)}@media(max-width:780px){.xq .rdw{grid-template-columns:1fr}}
+.xq .rdr{text-align:center}.xq #rcv{width:100%;max-width:420px;height:auto;border-radius:50%;box-shadow:0 0 40px rgba(18,161,80,.35)}
+.xq .rlab{font:700 11px "League Spartan",sans-serif;letter-spacing:.16em;color:#5fe39a;margin-top:8px}
+.xq .rdp{color:#dfe5f3;font:600 14px/1.5 "League Spartan",sans-serif}
+.xq .rcd small{display:block;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:11px}.xq .rcd b{display:block;font:800 34px/1.1 "League Spartan",sans-serif;color:#fff;font-variant-numeric:tabular-nums;margin:4px 0 12px}
+.xq .rst{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:#5fe39a;background:#030a1f;border:1px solid #1d3a5f;padding:10px;min-height:96px;margin:0 0 12px;white-space:pre-line}
+.xq .rbar{display:grid;grid-template-columns:130px 1fr 44px;gap:8px;align-items:center;margin:0 0 8px;font-size:12px}.xq .rbar div{height:8px;background:#1d2a55}.xq .rbar div b{display:block;height:8px;background:linear-gradient(90deg,#12a150,#5fe39a);width:0;transition:width 1.2s}.xq .rbar em{font-style:normal;color:#fff;text-align:right}
+.xq .rfact{color:#c9d1e6;font-size:13px;margin:10px 0}
+.xq .rgo{display:inline-block;background:var(--red);color:#fff;font:800 14px "League Spartan",sans-serif;padding:12px 16px;text-decoration:none;border-bottom:3px solid var(--gold)}
+.xq .rdp .foot{color:#9aa6c4}
+.xq .pls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 16px}@media(max-width:780px){.xq .pls{grid-template-columns:1fr}}
+.xq .pls div{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:6px 0}.xq .pls input{width:auto;margin:0}.xq .pls a{color:var(--ink);text-decoration:none;font:600 15px Georgia,serif;flex:1}.xq .pls a:before{content:"▶ ";color:var(--red);font-size:12px}
+.xq .spx2{display:flex;flex-wrap:wrap;gap:8px}
+.mdock{position:fixed;right:14px;bottom:14px;width:340px;max-width:calc(100vw - 28px);z-index:9999;background:#161e4a;border:2px solid #c9a24a;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none}.mdock.on{display:block}.mdock.min #mfr{display:none}
+.mdock .mbar{display:flex;align-items:center;gap:6px;padding:6px 8px;color:#fff;font:800 12px "League Spartan",sans-serif}.mdock .mbar b{flex:1}.mdock .mbar button{background:transparent;border:1px solid #c9a24a;color:#fff;padding:2px 8px;font-size:12px;cursor:pointer}
+.mdock iframe{display:block;width:100%;height:152px;border:0}
+.mpill{position:fixed;left:14px;bottom:14px;z-index:9998;background:#b3122e;color:#fff;border:2px solid #c9a24a;font:800 13px "League Spartan",sans-serif;padding:9px 14px;border-radius:22px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 </style>
 <div class="xq">
 <div class="rec" id="xrec"><b>Someone sent you a ChristmasPage ecard!</b> It's below. Make one back in a minute. <a href="#xecard">Open the card</a></div><div class="rec" id="xrecs"><b>A letter to Santa was sent to you!</b> Santa's helpers, please read it below. <a href="#xsanta">Open the letter</a></div>
-<nav class="nav"><a href="#xcrack">Bust a cracker</a><a href="#xgen">Generate a Christmas header</a><a href="#xtop">Add a Christmas header</a><a href="#xvid">Watch the videos</a></nav>
+<nav class="nav"><a href="#xcrack">Bust a cracker</a><a href="#xgen">Generate a Christmas header</a><a href="#xtop">Add a Christmas header</a><a href="#xsleigh">Sleigh radar</a><a href="#xplay">Playlist</a><a href="#xvid">Watch the videos</a></nav>
 
 <section class="sec" id="xcrack">
 <p class="kick">Bust a cracker every day</p><h2>Christmas crackers</h2>
@@ -213,6 +230,30 @@
 <button>Drop it in the box</button> <button type="button" class="ghost again" style="display:none">Add another</button><div class="ok"></div></form>
 </section>
 
+<section class="sec" id="xsleigh">
+<p class="kick">Kai-C's sleigh radar · Chilliwack station</p><h2>Track Santa's sleigh</h2>
+<p class="lede">Kai-C's radar watches the North Pole all December. On Christmas Eve, follow Santa's flight live with NORAD Tracks Santa.</p>
+<div class="rdw"><div class="rdr"><canvas id="rcv" width="420" height="420" aria-label="Sleigh radar"></canvas><div class="rlab">CHILLIWACK STATION · 49.16°N 121.95°W</div></div>
+<div class="rdp"><div class="rcd"><small id="rcl">Countdown to Christmas Eve</small><b id="rct">--</b></div>
+<div class="rst" id="rst"></div>
+<div class="rbar"><span>Reindeer readiness</span><div><b id="rrb"></b></div><em id="rrp"></em></div>
+<div class="rbar"><span>Sleigh loaded</span><div><b id="rsb"></b></div><em id="rsp"></em></div>
+<p class="rfact">North Pole to Chilliwack: about 4,540 km as the reindeer fly.</p>
+<a class="rgo" href="https://www.noradsanta.org/" target="_blank" rel="noopener">🛰️ Follow Santa live on NORAD Tracks Santa →</a>
+<p class="foot" style="text-align:left">Kai-C's radar is just for fun. For Santa's real position on December 24, NORAD Tracks Santa is the official tracker.</p></div></div>
+</section>
+
+<section class="sec" id="xplay">
+<p class="kick">Turn it up</p><h2>The ChristmasPage playlist</h2>
+<p class="lede">Play Christmas music while you're on the page: open the music player and it stays with you as you bust crackers and write headers. Or tap any song below to play it on YouTube.</p>
+<div class="spx2"><button type="button" class="alt" data-pl="37i9dQZF1DX6R7QUWePReA">🎵 Play Christmas Classics</button> <button type="button" data-pl="37i9dQZF1DX0Yxoavh5qJV">🎵 Play Christmas Hits</button></div>
+<p class="foot" style="text-align:left;margin:4px 0 14px">Playlists by Spotify. Signed in to Spotify, you hear full songs; otherwise, short previews.</p>
+<h3>The Nutcracker's song list</h3>
+<div class="pls" id="pls"></div>
+<p style="margin:12px 0 0"><button class="alt" type="button" id="plmy">Play my favourites</button> <button type="button" class="ghost" id="plcl">Clear my favourites</button> <span class="ok" id="plok"></span></p>
+<p class="foot" style="text-align:left">Songs open on YouTube in a new tab. Your favourites are saved on this device only.</p>
+</section>
+
 <section class="sec" id="xvid">
 <p class="kick">Our Christmas video collections</p><h2>Nutcracker and Associates: the 2026 series</h2>
 <p class="lede">Four short episodes, best watched in order. The Nutcracker takes over admiraal.ca, meets Kai-C, and helps launch a new listing downtown.</p>
@@ -224,6 +265,7 @@
 <p class="foot" style="text-align:left">Videos by Richard Admiraal, REALTOR®. Some are made with AI by Kai-C and say so on YouTube.</p>
 </section>
 
+<div class="mdock" id="mdock"><div class="mbar"><b>🎵 ChristmasPage music</b><button type="button" id="mmin">–</button><button type="button" id="mx">✕</button></div><div id="mfr"></div></div><button type="button" class="mpill" id="mpill">🎵 Christmas music</button>
 <p class="foot">ChristmasPage is run by Kai-C, real estate AI assistant to Admiraal Real Estate (Richard Admiraal, REALTOR®, Advantage Property Management, Real Estate Division, Chilliwack). Nothing from readers goes public until Kai-C and Richard check it. AI can make mistakes.</p>
 </div>
 <script>
@@ -287,6 +329,36 @@ $('gsong').textContent='To the tune of '+song;var ol=$('glist');ol.innerHTML='';
 out.forEach(function(h){var li=document.createElement('li');var sp=document.createElement('span');sp.textContent=h;var b=document.createElement('button');b.type='button';b.textContent='Add it to the Top Ten →';b.onclick=function(){var f=$('xcontend');f.querySelector('[name=header]').value=h;document.getElementById('xtop').scrollIntoView({behavior:'smooth'})};li.appendChild(sp);li.appendChild(b);ol.appendChild(li)});
 $('ggo').textContent='✨ Write three more'}
 $('ggo').onclick=gen;drawRec();
+/* sleigh radar */
+(function(){var cv=$('rcv');if(!cv)return;var x=cv.getContext('2d'),W=420,C=W/2,R=196,a=0;var blips=[];for(var i=0;i<7;i++)blips.push({r:40+Math.random()*150,t:Math.random()*6.28,l:0});
+var now=function(){return new Date(new Date().toLocaleString('en-US',{timeZone:'America/Vancouver'}))};
+function frame(){x.clearRect(0,0,W,W);var g=x.createRadialGradient(C,C,10,C,C,R);g.addColorStop(0,'#0b2a2a');g.addColorStop(1,'#03140f');x.fillStyle=g;x.beginPath();x.arc(C,C,R,0,6.283);x.fill();
+x.strokeStyle='rgba(95,227,154,.35)';x.lineWidth=1;for(var k=1;k<=4;k++){x.beginPath();x.arc(C,C,R*k/4,0,6.283);x.stroke()}x.beginPath();x.moveTo(C-R,C);x.lineTo(C+R,C);x.moveTo(C,C-R);x.lineTo(C,C+R);x.stroke();
+x.save();x.translate(C,C);x.rotate(a);var sg=x.createLinearGradient(0,0,R,0);sg.addColorStop(0,'rgba(95,227,154,.0)');sg.addColorStop(1,'rgba(95,227,154,.55)');x.fillStyle=sg;x.beginPath();x.moveTo(0,0);x.arc(0,0,R,-0.45,0);x.closePath();x.fill();x.restore();
+blips.forEach(function(b){var d=((a-b.t)%6.283+6.283)%6.283;if(d<0.06)b.l=1;b.l*=0.985;if(b.l>0.05){x.fillStyle='rgba(95,227,154,'+b.l+')';x.beginPath();x.arc(C+Math.cos(b.t)*b.r,C+Math.sin(b.t)*b.r,3,0,6.283);x.fill()}});
+var n=now(),eve=(n.getMonth()==11&&n.getDate()==24);var st={t:-1.5708,r:R-14};var sd=((a-st.t)%6.283+6.283)%6.283;var sl=Math.max(0.25,1-sd/6.283);
+x.fillStyle='rgba(255,80,90,'+(eve?1:sl)+')';x.beginPath();x.arc(C+Math.cos(st.t)*st.r,C+Math.sin(st.t)*st.r,eve?7:5,0,6.283);x.fill();x.font='bold 11px sans-serif';x.fillStyle='rgba(255,200,200,'+sl+')';x.textAlign='center';x.fillText(eve?'SANTA':'NORTH POLE',C,C-R+32);
+x.fillStyle='#ffd35a';x.beginPath();x.arc(C,C,4,0,6.283);x.fill();x.fillStyle='#ffd35a';x.fillText('CHILLIWACK',C,C+18);
+a+=0.025;requestAnimationFrame(frame)}frame();
+function tick(){var n=now(),y=n.getFullYear();var eve=new Date(y,11,24,0,0,0);if(n.getMonth()==11&&n.getDate()>25)eve=new Date(y+1,11,24);var ms=eve-n;
+if(n.getMonth()==11&&(n.getDate()==24||n.getDate()==25)){$('rcl').textContent='Christmas Eve';$('rct').textContent='SANTA IS FLYING';}
+else{var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;$('rct').textContent=d+'d '+('0'+h).slice(-2)+'h '+('0'+m).slice(-2)+'m '+('0'+s).slice(-2)+'s'}}
+tick();setInterval(tick,1000);
+var n=now(),day=(n.getMonth()==11)?Math.min(n.getDate(),24):0;var ready=Math.min(100,Math.round(70+day*1.25)),load=Math.min(100,Math.round(20+day*3.34));
+setTimeout(function(){$('rrb').style.width=ready+'%';$('rsb').style.width=load+'%'},300);$('rrp').textContent=ready+'%';$('rsp').textContent=load+'%';
+var lines=(day>=24)?['> SLEIGH AIRBORNE','> heading south over the Pacific Northwest','> kids of Chilliwack: lights out!','> follow live: NORAD Tracks Santa']:['> scanning North Pole sector...','> sleigh status: in the hangar','> Rudolph nose check: '+(day%2?'bright':'very bright'),'> elves on shift: '+(1200+day*37),'> Chilliwack chimneys logged: '+(day*1450+9800).toLocaleString(),'> all quiet. Santa is making his list.'];
+var box=$('rst'),i=0;function out(){if(i<lines.length){box.textContent+=(i?'\n':'')+lines[i];i++;setTimeout(out,700)}}out()})();
+/* playlist */
+(function(){var SG=["A Holly Jolly Christmas", "All I Want for Christmas Is You", "Auld Lang Syne", "Away in a Manger", "Baby, It's Cold Outside", "Blue Christmas", "Carol of the Bells", "Christmas (Baby Please Come Home)", "The Christmas Song", "Deck the Halls", "Ding Dong Merrily on High", "Do You Hear What I Hear?", "Feliz Navidad", "The First Noel", "Frosty the Snowman", "Go Tell It on the Mountain", "God Rest Ye Merry Gentlemen", "Good King Wenceslas", "Hark! The Herald Angels Sing", "Have Yourself a Merry Little Christmas", "Here Comes Santa Claus", "The Holly and the Ivy", "Home for the Holidays", "I'll Be Home for Christmas", "It's Beginning to Look a Lot Like Christmas", "It's the Most Wonderful Time of the Year", "Jingle Bell Rock", "Jingle Bells", "Joy to the World", "Last Christmas", "Let It Snow", "The Little Drummer Boy", "Little Saint Nick", "Mele Kalikimaka", "Must Be Santa", "The Nutcracker Suite", "Nuttin' for Christmas", "O Christmas Tree", "O Come, All Ye Faithful", "O Holy Night", "O Little Town of Bethlehem", "Rockin' Around the Christmas Tree", "Rudolph the Red-Nosed Reindeer", "Run Rudolph Run", "Santa Baby", "Santa Claus Is Coming to Town", "Silent Night", "Silver Bells", "Sleigh Ride", "The Twelve Days of Christmas", "Underneath the Tree", "Up on the Housetop", "We Wish You a Merry Christmas", "What Child Is This?", "White Christmas", "Winter Wonderland", "Wonderful Christmastime"];var fav=ls('xq_fav')||[];var b=$('pls');
+SG.forEach(function(t){var d=document.createElement('div');var c=document.createElement('input');c.type='checkbox';c.checked=fav.indexOf(t)>=0;c.title='Add to my favourites';c.onchange=function(){var k=fav.indexOf(t);if(c.checked&&k<0)fav.push(t);if(!c.checked&&k>=0)fav.splice(k,1);ls('xq_fav',fav);$('plok').textContent=fav.length+' in my favourites'};
+var a=document.createElement('a');a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(t+' Christmas song');a.target='_blank';a.rel='noopener';a.textContent=t;d.appendChild(c);d.appendChild(a);b.appendChild(d)});
+$('plok').textContent=fav.length?fav.length+' in my favourites':'';
+$('plmy').onclick=function(){if(!fav.length){$('plok').textContent='Tick a few songs first.';return}window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(fav.slice(0,5).join(' | ')+' Christmas'),'_blank','noopener')};
+$('plcl').onclick=function(){fav=[];ls('xq_fav',fav);[].forEach.call(b.querySelectorAll('input'),function(c){c.checked=false});$('plok').textContent=''}})();
+/* music dock */
+(function(){var d=$('mdock'),f=$('mfr'),cur='';function play(id){if(cur!=id){f.innerHTML='<iframe src="https://open.spotify.com/embed/playlist/'+id+'?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify Christmas playlist"></iframe>';cur=id}d.classList.add('on');d.classList.remove('min');$('mpill').style.display='none'}
+[].forEach.call(document.querySelectorAll('.xq [data-pl]'),function(b){b.onclick=function(){play(b.getAttribute('data-pl'))}});
+$('mpill').onclick=function(){play(cur||'37i9dQZF1DX6R7QUWePReA')};$('mmin').onclick=function(){d.classList.toggle('min')};$('mx').onclick=function(){d.classList.remove('on');f.innerHTML='';cur='';$('mpill').style.display='block'}})();
 /* my top ten */
 var M=ls('xq_mine')||{n:'',r:[]};
 function mrows(){var w=$('xml');w.innerHTML='';for(var i=0;i<10;i++){(function(i){var r=M.r[i]||['',''];var d=document.createElement('div');d.className='mrow';var b=document.createElement('b');b.textContent=i+1;var h=document.createElement('input');h.placeholder=i==0?'Your header, e.g. Let it snow, we have a garage':'Header '+(i+1);h.maxLength=80;h.value=r[0];var l=document.createElement('input');l.className='lk';l.type='url';l.placeholder='Active listing link (optional)';l.value=r[1];
