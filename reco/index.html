@@ -77,6 +77,13 @@
 .rep ul{margin:4px 0;padding-left:20px}.rep li{margin:2px 0}.rep .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px}
 .rep .t{border:1.5px solid #0c0f24;border-radius:12px;padding:10px}.rep .t b{display:block;font:800 14px Inter}.rep .t em{font-style:normal;font:800 18px Inter;color:var(--c1)}.rep .t small{display:block;color:#556;margin-top:4px}
 .rep .t.pick{background:#fff8e1;border-color:#d4af37}.rep .note{font-size:12px;color:#667;margin-top:10px}
+.start{display:grid;gap:12px;padding-bottom:12px;border-bottom:1px dashed #d5d9e4}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:8px}.paths button{display:grid;gap:2px;text-align:left;border:2px solid #0c0f24;border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;color:#0c0f24}.paths button b{font:800 15px Inter}.paths button small{color:#5b6272}.paths button[aria-selected=true]{background:#0c0f24;color:#f6e7b0}.paths button[aria-selected=true] small{color:#c9cfdc}
+.dz.big{padding:28px 18px}.dz.big b{font-size:18px}
+.q1{display:grid;gap:4px;font:600 13px Inter;color:#2b3040}
+.priv{border:1px solid #e1e4ec;border-radius:12px;background:#f7f8fb;padding:8px 12px;font-size:13px}.priv summary{font:800 13px Inter;cursor:pointer;color:#0c0f24}.priv ul{margin:6px 0 2px;padding-left:18px;display:grid;gap:4px}
+.fl li .to{color:#0b6e5a}
+@media(max-width:520px){.paths{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -92,7 +99,27 @@
     <ul class="incl"><li>your reco on profile.recomemo.com</li><li>affiliate program on coupon.recomemo.com</li><li>social media reels</li><li>submitted to Google, SEO ready</li><li>domain services</li><li>hosted website</li></ul>
   </section>
   <section class="wrap bgrid">
-    <form class="panel" data-tab="your reco" id="f" novalidate>
+    <form class="panel" data-tab="start here" id="f" novalidate>
+      <div class="start">
+        <div class="paths" role="tablist" aria-label="How to start"><button type="button" role="tab" data-path="up" aria-selected="true"><b>Upload your files</b><small>CLaiRE and Fil do the sorting</small></button><button type="button" role="tab" data-path="desc" aria-selected="false"><b>Describe your business</b><small>a few quick answers</small></button></div>
+        <div id="p-up">
+          <label class="dz big" id="dz"><input type="file" id="files" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.txt,.csv,.xlsx"><b>upload your files here</b><small>logo, menus, price lists, photos, brochures, an old plan · up to 3 MB for now</small></label>
+          <ul class="fl" id="fl"></ul>
+        </div>
+        <div id="p-desc" hidden>
+          <label class="q1">Type of business<input type="text" id="btype" list="btypes" maxlength="60" placeholder="e.g. bakery, plumber, salon"></label>
+          <datalist id="btypes"><option>bakery or café</option><option>restaurant</option><option>trades: plumbing, electrical, building</option><option>salon or spa</option><option>health and wellness</option><option>retail shop</option><option>professional services</option><option>real estate</option><option>fitness</option><option>photography</option><option>cleaning</option><option>landscaping</option></datalist>
+          <label class="q1">Service areas<input type="text" id="areas" maxlength="120" placeholder="e.g. Chilliwack, Sardis, Abbotsford"></label>
+          <small>Then pick a template look below, and fill in what you can.</small>
+        </div>
+        <details class="priv" open><summary>How CLaiRE and Fil handle your files</summary><ul>
+          <li><b>Only to build yours.</b> Your files are used to make your plan and your site, nothing else. Never sold, never shared with other customers.</li>
+          <li><b>Not for training.</b> We don't use your files to train AI, and our AI provider doesn't train on them either.</li>
+          <li><b>Private until you say so.</b> Nothing goes public until you approve it. Your money sections stay private.</li>
+          <li><b>Kept only as long as needed.</b> Files are deleted after your site launches, or any time you ask.</li>
+          <li><b>Skip the sensitive stuff.</b> No customer lists, banking details or ID numbers needed.</li>
+        </ul></details>
+      </div>
       <div class="step"><h3><i>1</i>Profile logo</h3>
         <div class="logo-drop"><label for="logo" id="lgdrop">upload<br>your logo</label><input type="file" id="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><small>PNG, JPG or SVG. We pick your brand colours from it.</small></div></div>
       <div class="step"><h3><i>2</i>Brand colours</h3>
@@ -117,14 +144,11 @@
           <div class="r1"><span>LinkedIn</span><input type="url" id="m-li" maxlength="300" placeholder="https://linkedin.com/…"></div>
           <div class="r1"><span>more</span><input type="url" id="m-x1" maxlength="300" placeholder="https://"></div>
         </div><small>Fil reads what's public on these to fill your pages.</small></div>
-      <div class="step"><h3><i>6</i>Drop zone</h3>
-        <label class="dz" id="dz"><input type="file" id="files" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.txt,.csv,.xlsx"><b>drop everything you have about your business</b><small>menus, price lists, an old plan, photos, brochures · up to 3 MB for now</small></label>
-        <ul class="fl" id="fl"></ul></div>
-      <div class="step"><h3><i>7</i>Instruct your agent: style of site</h3>
+      <div class="step"><h3><i>6</i>Pick a template look</h3>
         <div class="chips" id="style"><button type="button" data-s="clean">clean</button><button type="button" data-s="bold">bold</button><button type="button" data-s="warm and local">warm and local</button><button type="button" data-s="luxury">luxury</button><button type="button" data-s="playful">playful</button></div>
         <input type="text" id="inst" maxlength="240" placeholder="anything else? e.g. lots of photos, a booking button, keep it short">
         <input type="text" id="svc" maxlength="240" placeholder="your core services, separated by commas"></div>
-      <div class="step"><h3><i>8</i>Put your name on it</h3>
+      <div class="step"><h3><i>7</i>Put your name on it</h3>
         <input type="text" id="who" maxlength="60" placeholder="your name" aria-label="Your name" autocomplete="name">
         <input type="email" id="em" maxlength="254" placeholder="your email" aria-label="Your email" autocomplete="email">
         <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"></div>
@@ -197,17 +221,28 @@
     var b=this; b.disabled=true; m.textContent='Sending…';
     var send=function(files){ return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({form:'Plan to website: start',name:who,email:em,business:nm,tagline:$('tg').value.trim(),colours:C.join(' '),
-        U:L[0].u,link1:L[1].l+' '+L[1].u,link2:L[2].l+' '+L[2].u,link3:L[3].l+' '+L[3].u,must:JSON.stringify(must()),style:STYLE,instructions:$('inst').value.trim(),services:$('svc').value.trim(),_hp:$('hp').value,files:files})}); };
+        U:L[0].u,link1:L[1].l+' '+L[1].u,link2:L[2].l+' '+L[2].u,link3:L[3].l+' '+L[3].u,must:JSON.stringify(must()),style:STYLE,business_type:$('btype').value.trim(),service_areas:$('areas').value.trim(),instructions:$('inst').value.trim(),services:$('svc').value.trim(),_hp:$('hp').value,files:files})}); };
     var go=function(files){ send(files).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw j; }); })
       .then(function(){ m.textContent='Got it. Your reco starts your plan: check your email. Next, our AI asks a few questions.'; b.textContent='Sent ✓'; })
       .catch(function(j){ b.disabled=false; m.textContent=(j&&j.error)||'That didn’t go through. Email info@conceptoasis.com.'; }); };
     var rd=function(f){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res({name:f.name,type:f.type,data:String(r.result).split(',')[1]||''}); }; r.onerror=rej; r.readAsDataURL(f); }); };
-    var all=FILES.slice(); if(logoFile&&/\.(png|jpe?g)$/i.test(logoFile.name)) all.unshift(logoFile);
+    var all=FILES.slice(); if(logoFile&&FILES.indexOf(logoFile)<0&&/\.(png|jpe?g)$/i.test(logoFile.name)) all.unshift(logoFile);
     Promise.all(all.map(rd)).then(go).catch(function(){ go([]); }); };
+  // ── start: upload (CLaiRE and Fil sort it) or describe ──
+  document.querySelector('.paths').onclick=function(e){ var b=e.target.closest('[data-path]'); if(!b) return; var up=b.getAttribute('data-path')==='up'; [].forEach.call(this.children,function(x){ x.setAttribute('aria-selected',x===b); }); $('p-up').hidden=!up; $('p-desc').hidden=up; };
+  // sorting: in this preview by file type and name; at launch CLaiRE reads each file
+  function sortOf(f){ var n=f.name.toLowerCase();
+    if(/^image\//.test(f.type)) return (!logo&&(/logo/.test(n)||!FILES.some(function(x){ return /^image\//.test(x.type); })))?'logo: your brand colours come from it':'photo: for your gallery';
+    if(/menu|price|service|rate/.test(n)) return 'menu or prices: your Services page';
+    if(/plan|business|budget|forecast/.test(n)||/\.(csv|xlsx)$/.test(n)) return 'numbers or plan: Fil’s plan (private)';
+    if(/brochure|about|story|flyer/.test(n)) return 'your story: the About page';
+    return 'document: Fil reads it for your plan'; }
   // ── builder: links, drop zone, style, website preview ──
   var FILES=[], STYLE='clean', MAXB=3*1024*1024;
-  function addFiles(list){ [].forEach.call(list,function(f){ var tot=FILES.reduce(function(a,x){ return a+x.size; },0); if(tot+f.size>MAXB){ $('msg').textContent=f.name+' would go over 3 MB: send it after, or share a link.'; return; } FILES.push(f); }); listFiles(); }
-  function listFiles(){ $('fl').innerHTML=FILES.map(function(f,i){ return '<li>'+esc(f.name)+' · '+Math.round(f.size/1024)+' KB <button type="button" data-rm="'+i+'" aria-label="Remove '+esc(f.name)+'">remove</button></li>'; }).join(''); }
+  function addFiles(list){ [].forEach.call(list,function(f){ var tot=FILES.reduce(function(a,x){ return a+x.size; },0); if(tot+f.size>MAXB){ $('msg').textContent=f.name+' would go over 3 MB: send it after, or share a link.'; return; }
+      f._to=sortOf(f); FILES.push(f);
+      if(/^logo/.test(f._to)&&!logo){ logoFile=f; var r=new FileReader(); r.onload=function(){ logo=r.result; var im=new Image(); im.onload=function(){ pick(im); }; im.src=logo; $('lgdrop').innerHTML='<img src="'+logo+'" alt="Your logo">'; draw(); }; r.readAsDataURL(f); } }); listFiles(); }
+  function listFiles(){ $('fl').innerHTML=FILES.map(function(f,i){ return '<li>'+esc(f.name)+' → <span class="to">'+esc(f._to||'')+'</span> <button type="button" data-rm="'+i+'" aria-label="Remove '+esc(f.name)+'">remove</button></li>'; }).join(''); }
   $('files').addEventListener('change',function(){ addFiles(this.files); this.value=''; });
   $('fl').onclick=function(e){ var b=e.target.closest('[data-rm]'); if(b){ FILES.splice(+b.getAttribute('data-rm'),1); listFiles(); } };
   ['dragenter','dragover'].forEach(function(t){ $('dz').addEventListener(t,function(e){ e.preventDefault(); this.classList.add('over'); }); });
@@ -225,7 +260,7 @@
       Home: hero+'<p contenteditable="true">'+esc(tone[0])+' '+esc(nm)+' '+(svc.length?'offers '+esc(svc.slice(0,3).join(', '))+'.':'is ready to help.')+'</p><p contenteditable="true">'+esc(tone[1])+' Ask us anything, and we’ll get back to you the same day.</p><span class="cta" contenteditable="true">Get in touch</span>',
       About: '<h2 contenteditable="true">About '+esc(nm)+'</h2><p contenteditable="true">'+esc(nm)+' started with a simple idea: '+esc(tg.replace(/\.$/,'').toLowerCase())+'. Today we serve our customers with the same care.</p><h3 contenteditable="true">What people say</h3><p contenteditable="true">'+(M['Google Business page']?'Read our reviews on Google.':'Your reviews go here.')+'</p>',
       Services: '<h2 contenteditable="true">Services</h2>'+(svc.length?'<ul>'+svc.map(function(x){ return '<li contenteditable="true">'+esc(x)+'</li>'; }).join('')+'</ul>':'<p contenteditable="true">List your core services in step 7, or type them here.</p>')+'<p contenteditable="true">Prices and coupons from your recomemo affiliate program show here.</p>',
-      'Find us': '<h2 contenteditable="true">Find us</h2><div class="lk">'+(web?'<a href="'+esc(web)+'" target="_blank" rel="noopener">'+esc(host(web))+'</a>':'')+Object.keys(M).filter(function(k){ return k!=='existing website'; }).map(function(k){ return '<a href="'+esc(M[k])+'" target="_blank" rel="noopener">'+esc(k)+'</a>'; }).join('')+L.slice(1).filter(function(x){ return ok(x.u); }).map(function(x){ return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.l||host(x.u))+'</a>'; }).join('')+'</div><p contenteditable="true">Your reco on recomemo links it all together.</p>',
+      'Find us': '<h2 contenteditable="true">Find us</h2>'+(($('areas').value||'').trim()?'<p contenteditable="true">Serving '+esc($('areas').value.trim())+'.</p>':'')+'<div class="lk">'+(web?'<a href="'+esc(web)+'" target="_blank" rel="noopener">'+esc(host(web))+'</a>':'')+Object.keys(M).filter(function(k){ return k!=='existing website'; }).map(function(k){ return '<a href="'+esc(M[k])+'" target="_blank" rel="noopener">'+esc(k)+'</a>'; }).join('')+L.slice(1).filter(function(x){ return ok(x.u); }).map(function(x){ return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.l||host(x.u))+'</a>'; }).join('')+'</div><p contenteditable="true">Your reco on recomemo links it all together.</p>',
       Contact: '<h2 contenteditable="true">Contact</h2><p contenteditable="true">Send us a note and we’ll reply the same day.</p><p contenteditable="true">[contact form: a co|co form, sent straight to you]</p><p contenteditable="true">'+esc(($('inst').value||'').trim())+'</p>'
     };
     $('pg').innerHTML=Object.keys(PAGES).map(function(k){ return '<button type="button" role="tab" data-p="'+esc(k)+'" aria-selected="'+(k===cur)+'">'+esc(k)+'</button>'; }).join('');
