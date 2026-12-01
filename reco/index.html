@@ -60,7 +60,7 @@
 .dz.over{background-color:#e6fbf3;border-color:#13a77c}
 .fl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font:12.5px "JetBrains Mono",monospace;color:#334}.fl li button{border:0;background:none;color:#a3361b;cursor:pointer;font:inherit}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{font:600 13px Inter;border:1.5px solid #0c0f24;border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer;color:#0c0f24}.chips button[aria-pressed=true]{background:#0c0f24;color:#f6e7b0}
-.vt{display:flex;gap:6px;margin-top:26px}.vt button{font:700 13px Inter;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;background:transparent;color:#c9cfdc;cursor:pointer}.vt button[aria-selected=true]{background:#f6e7b0;color:#0c0f24;border-color:#f6e7b0}
+.vt{display:flex;gap:6px;margin-top:26px;flex-wrap:wrap}.vt button{font:700 13px Inter;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;background:transparent;color:#c9cfdc;cursor:pointer}.vt button[aria-selected=true]{background:#f6e7b0;color:#0c0f24;border-color:#f6e7b0}
 .site{margin-top:14px;background:#fff;color:#14161d;border-radius:14px;overflow:hidden;border:2px solid #0c0f24;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .bar2{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#eceef3;border-bottom:1px solid #d5d9e4}.bar2 span{width:10px;height:10px;border-radius:50%;background:#c9ced6}.bar2 em{font:12px "JetBrains Mono",monospace;font-style:normal;color:#445;margin-left:8px;background:#fff;border-radius:6px;padding:3px 10px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pg{display:flex;gap:2px;flex-wrap:wrap;padding:8px 10px 0;background:var(--c1)}.pg button{font:700 12.5px Inter;border:0;border-radius:8px 8px 0 0;padding:7px 12px;background:transparent;color:#fff;cursor:pointer;opacity:.8}.pg button[aria-selected=true]{background:#fff;color:var(--c1);opacity:1}
@@ -100,6 +100,31 @@
 .tip.claire b{background:linear-gradient(90deg,#1e4fd8,#e8288a)}
 .pv2 .wa{display:inline-block;margin:10px 0 0 8px;background:#25a244;color:#fff;font:700 14px Inter;border-radius:999px;padding:9px 16px}
 .pv2 .frm{border:1.5px dashed var(--c1);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}.pv2 .frm b{color:var(--c1)}
+.out{margin-top:14px}
+.cpn{position:relative;background:#fff;color:#111;border:3px dashed var(--c1);border-radius:18px;padding:18px 20px 16px;display:grid;gap:6px}
+.cpn .sc{position:absolute;top:-14px;left:18px;background:#0c0f24;color:#fff;border-radius:999px;padding:2px 9px;font:700 13px Inter}
+.cpn .top{display:flex;gap:10px;align-items:center}.cpn .top img,.cpn .top .lt{width:44px;height:44px;border-radius:50%;object-fit:contain;border:2px solid var(--c1);background:#fff;display:grid;place-items:center;font:800 18px Inter;color:var(--c1)}
+.cpn .nm{font:800 16px Inter;color:var(--c1)}.cpn .deal{font:800 30px/1.05 Inter;color:var(--c4);text-wrap:balance}.cpn .code{justify-self:start;font:700 16px "JetBrains Mono",monospace;letter-spacing:.12em;border:2px solid #111;border-radius:8px;padding:4px 12px;background:#fff8e1}
+.cpn .fine{font-size:12px;color:#556}.cpn .url{font:12px "JetBrains Mono",monospace;color:#0b6e5a}
+.outnote{font-size:13px;color:#c9cfdc;margin:10px 0 0}.outnote b{color:#f6e7b0}
+.bads{display:grid;gap:22px}.bad{position:relative;background:#fff;color:#111;border:2.5px solid var(--c1);border-radius:0 12px 12px 12px;display:grid;align-items:center;gap:12px;padding:10px 14px;margin-top:24px;overflow:hidden}
+.bad:before{content:"Ad · Sponsor: " attr(data-sp);position:absolute;left:-2.5px;top:-24px;height:24px;padding:4px 12px 0;background:var(--c1);color:#fff;border-radius:8px 8px 0 0;font:700 11px "JetBrains Mono",monospace;white-space:nowrap}
+.bad{overflow:visible}.bad .lg{width:54px;height:54px;border-radius:50%;object-fit:contain;border:2px solid var(--c1);background:#fff;display:grid;place-items:center;font:800 20px Inter;color:var(--c1)}
+.bad .t b{display:block;font:800 17px/1.15 Inter;color:var(--c1)}.bad .t span{font-size:13px;color:#333}.bad .u3{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.bad .u3 i{font:600 11px Inter;font-style:normal;border:1.5px solid #111;border-radius:999px;padding:2px 8px;background:#fff}
+.bad .go{font:700 13px Inter;background:var(--c2);color:#fff;border-radius:999px;padding:8px 14px;white-space:nowrap}
+.bad.leader{grid-template-columns:auto minmax(0,1fr) auto;max-width:728px;min-height:90px}.bad.box{grid-template-columns:1fr;max-width:300px;min-height:250px;justify-items:start;align-content:space-between}.bad.strip{grid-template-columns:auto minmax(0,1fr) auto;max-width:320px;min-height:100px}.bad.strip .u3{display:none}.bad.strip .t b{font-size:14px}
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:700px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.reel{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--c1);color:#fff;display:grid;align-content:end;padding:12px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.reel:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.22) 2px,transparent 2.6px) 0 0/12px 12px;animation:drift 8s linear infinite}
+@keyframes drift{to{background-position:24px 48px}}
+.reel:after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}.reel b,.reel small{z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.reel .n{position:absolute;top:10px;left:10px;font:700 11px "JetBrains Mono",monospace;background:rgba(0,0,0,.35);border-radius:999px;padding:2px 8px}
+.reel .lg{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:44%;aspect-ratio:1;border-radius:50%;background:#fff;object-fit:contain;animation:pop 3s ease-in-out infinite}
+@keyframes pop{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+.reel b{position:relative;font:800 17px/1.15 Inter;text-wrap:balance;animation:rise 3s ease-out infinite}.reel small{position:relative;font-size:12px;opacity:.9;margin-top:4px}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}15%,85%{opacity:1;transform:none}100%{opacity:0}}
+.reel:nth-child(2){background:var(--c2)}.reel:nth-child(3){background:var(--c4)}.reel:nth-child(4){background:#0c0f24}
+@media(prefers-reduced-motion:reduce){.reel:before,.reel .lg,.reel b{animation:none}}
 </style>
 </head>
 <body>
@@ -192,7 +217,8 @@
         <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"></div>
     </form>
     <div class="stick">
-      <div class="vt" role="tablist" aria-label="Preview"><button type="button" role="tab" data-v="reco" aria-selected="true">your reco</button><button type="button" role="tab" data-v="site" aria-selected="false">your website</button><button type="button" role="tab" data-v="rep" aria-selected="false">free report</button></div>
+      <div class="vt" role="tablist" aria-label="Preview"><button type="button" role="tab" data-v="reco" aria-selected="true">your reco</button><button type="button" role="tab" data-v="site" aria-selected="false">your website</button><button type="button" role="tab" data-v="rep" aria-selected="false">free report</button><button type="button" role="tab" data-v="cp" aria-selected="false">coupon</button><button type="button" role="tab" data-v="ads" aria-selected="false">banner ads</button><button type="button" role="tab" data-v="reels" aria-selected="false">4 reels</button></div>
+      <div class="out" id="out-cp" hidden></div><div class="out" id="out-ads" hidden></div><div class="out" id="out-reels" hidden></div>
       <div class="rep" id="rep" hidden></div>
       <div class="site" id="site" hidden>
         <div class="bar2"><span></span><span></span><span></span><em id="s-url">yourbusiness.ca</em></div>
@@ -315,8 +341,20 @@
   function show(k){ cur=k; $('pv2').innerHTML=PAGES[k]+'<div class="stripe"></div>'; [].forEach.call($('pg').children,function(x){ x.setAttribute('aria-selected',x.getAttribute('data-p')===k); }); }
   $('pg').onclick=function(e){ var b=e.target.closest('[data-p]'); if(!b) return; PAGES[cur]=$('pv2').innerHTML.replace(/<div class="stripe"><\/div>$/,''); show(b.getAttribute('data-p')); };
   $('build').onclick=build;
-  function view(v){ $('site').hidden=v!=='site'; $('rep').hidden=v!=='rep'; $('recowrap').hidden=v!=='reco'; [].forEach.call(document.querySelectorAll('.vt button'),function(x){ x.setAttribute('aria-selected',x.getAttribute('data-v')===v); }); }
-  document.querySelector('.vt').onclick=function(e){ var b=e.target.closest('[data-v]'); if(!b) return; var v=b.getAttribute('data-v'); if(v==='site'&&!Object.keys(PAGES).length) build(); else if(v==='rep') report(); else view(v); };
+  function view(v){ $('site').hidden=v!=='site'; $('rep').hidden=v!=='rep'; $('recowrap').hidden=v!=='reco'; ['cp','ads','reels'].forEach(function(k){ $('out-'+k).hidden=v!==k; }); [].forEach.call(document.querySelectorAll('.vt button'),function(x){ x.setAttribute('aria-selected',x.getAttribute('data-v')===v); }); }
+  document.querySelector('.vt').onclick=function(e){ var b=e.target.closest('[data-v]'); if(!b) return; var v=b.getAttribute('data-v'); if(v==='site'&&!Object.keys(PAGES).length) build(); else if(v==='rep') report(); else if(v==='cp'||v==='ads'||v==='reels'){ outputs(); view(v); } else view(v); };
+  // coupon.recomemo.com, banner ads and 4 reels: all made from the reco
+  function outputs(){ var nm=$('nm').value.trim()||'Your business', tg=$('tg').value.trim()||'Say what you do in one line.', sl=slug(nm), L=links(), off=$('l1').value.trim()||'10% off your first order',
+      svc=$('svc').value.split(',').map(function(x){ return x.trim(); }).filter(Boolean), areas=($('areas').value||'').trim(), lg=logo?'<img class="lg" src="'+logo+'" alt="">':'<span class="lg">'+esc(nm.charAt(0))+'</span>',
+      code=(sl.replace(/[^a-z]/g,'').slice(0,6)||'RECO').toUpperCase()+'10';
+    $('out-cp').innerHTML='<div class="cpn"><span class="sc" aria-hidden="true">✂</span><div class="top">'+(logo?'<img src="'+logo+'" alt="">':'<span class="lt">'+esc(nm.charAt(0))+'</span>')+'<span class="nm">'+esc(nm)+'</span></div><div class="deal">'+esc(off)+'</div><span class="code">'+esc(code)+'</span><div class="fine">Show this at '+esc(nm)+' or use the code online. One per customer. The business sets the fine print.</div><div class="url">coupon.recomemo.com/'+esc(sl)+'</div></div>'+
+      '<p class="outnote">Your offer, on <b>coupon.recomemo.com</b>. Every redemption is counted, and your affiliate program pays the people who share it.</p>';
+    var chips=L.slice(1).map(function(x){ return '<i>'+esc(x.l||host(x.u))+'</i>'; }).join('');
+    var ad=function(sz){ return '<div class="bad '+sz+'" data-sp="'+esc(nm)+'">'+lg+'<div class="t"><b>'+esc(sz==='strip'?off:tg)+'</b>'+(sz!=='strip'?'<span>'+esc(off)+'</span>':'')+'<div class="u3"><i>'+esc(host(L[0].u)||'your site')+'</i>'+chips+'</div></div><span class="go">'+(forms().indexOf('order')>=0?'Order now →':'Visit →')+'</span></div>'; };
+    $('out-ads').innerHTML='<div class="bads">'+ad('leader')+'<div style="display:flex;gap:16px;flex-wrap:wrap">'+ad('box')+ad('strip')+'</div></div><p class="outnote">Banner_ama ads in your colours, three sizes, for <b>admiraal.ca and recomemo</b>. Each one is a reco: U + 3, marked as an ad.</p>';
+    var R=[['Meet '+nm,tg],['What we do',svc.length?svc.slice(0,3).join(' · '):'Your services, in three words'],['Your offer',off+' · code '+code],['Find us',(areas?areas+' · ':'')+(host(L[0].u)||'your website')]];
+    $('out-reels').innerHTML='<div class="reels">'+R.map(function(r,i){ return '<div class="reel"><span class="n">reel '+(i+1)+' of 4</span>'+(i===0||i===3?(logo?'<img class="lg" src="'+logo+'" alt="">':''):'')+'<b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></div>'; }).join('')+'</div>'+
+      '<p class="outnote"><b>4 reels, complimentary</b>: your colours, your words, ready for Instagram, TikTok and YouTube Shorts. Want filmed, edited, agency-quality reels? <b>The co|co studio</b> makes them, priced per reel.</p>'; }
   // the free report: plan to website, made from what they gave us
   function report(){ var nm=$('nm').value.trim()||'Your business', tg=$('tg').value.trim(), L=links(), M=must(), svc=$('svc').value.split(',').map(function(x){ return x.trim(); }).filter(Boolean);
     if(!Object.keys(PAGES).length) build();
