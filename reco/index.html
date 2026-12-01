@@ -301,7 +301,7 @@
     if(!/^\S+@\S+\.\S+$/.test(em)){ m.textContent='Add your email so we can send your plan.'; $('em').focus(); return; }
     var b=this; b.disabled=true; m.textContent='Sending…';
     var send=function(files){ return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({form:'Plan to website: start',name:who,email:em,business:nm,tagline:$('tg').value.trim(),colours:C.join(' '),
+      body:JSON.stringify({form:'Plan to website: start'+(FXO?' (File XO agent)':''),name:who,email:em,business:nm,tagline:$('tg').value.trim(),colours:C.join(' '),
         U:L[0].u,link1:L[1].l+' '+L[1].u,link2:L[2].l+' '+L[2].u,link3:L[3].l+' '+L[3].u,must:JSON.stringify(must()),style:STYLE,business_type:$('btype').value.trim(),service_areas:$('areas').value.trim(),customers:$('cust').value.trim(),domain:$('dom').value.trim(),phone:$('ph').value.trim(),business_email:$('bem').value.trim(),forms:forms().join(', '),different:$('diff').value.trim(),associates:assoc().map(function(x){ return x.n+' '+x.u; }).join('; '),instructions:$('inst').value.trim(),services:$('svc').value.trim(),_hp:$('hp').value,files:files})}); };
     var go=function(files){ send(files).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw j; }); })
       .then(function(){ m.textContent='Got it. Your reco starts your plan: check your email. Now Fil’s 12 questions.'; b.textContent='Sent ✓'; fopen(nm,who,em); })
@@ -383,6 +383,12 @@
       '<h3>Your options</h3><div class="tiers"><div class="t"><b>Free</b><em>$0</em><small>this report, your reco, a 30-day website preview</small></div><div class="t"><b>Plan</b><em>C$240</em><small>Fil’s full plan report, yours to keep</small><a class="pay" href="#" data-pay="plan">'+(PAY.plan?'Pay C$240':'Reserve')+'</a></div><div class="t"><b>Launch once</b><em>C$1,490</em><small>site live on your domain, plan included, first year of hosting; then C$240 a year</small><a class="pay" href="#" data-pay="launch">'+(PAY.launch?'Pay C$1,490':'Reserve')+'</a></div><div class="t pick"><b>Monthly</b><em>C$59/mo</em><small>no build fee, 12 months: hosting, care, AI help, plan included</small><a class="pay" href="#" data-pay="monthly">'+(PAY.monthly?'Start C$59/mo':'Reserve')+'</a></div></div>'+
       '<p class="note">Proposed prices, for Richard to set. A plan, not financial or legal advice.</p>';
     view('rep'); }
+  // from File XO: an agent's plan and website. B.C. real estate advertising must name the brokerage.
+  var FXO=/^(file-?xo|agent)$/i.test(new URLSearchParams(location.search).get('from')||'');
+  if(FXO){ document.querySelector('.bhd .kick').textContent='File XO · agent business plan to website';
+    document.querySelector('.bhd h1').textContent='Your agent plan and website, filed with love.';
+    if(!$('btype').value) $('btype').value='Real estate agent (REALTOR®)';
+    var t=document.createElement('p'); t.className='tip fil'; t.innerHTML='<b>Fil</b> In B.C., every page of a real estate ad must name your brokerage. Put it in your tag line or name, e.g. “Sam Lee, Fraser Valley Realty”.'; $('btype').closest('label').insertAdjacentElement('afterend',t); }
   // Fil's 12 questions: one at a time, skippable; answers go to co|co with the plan
   var FQ=[['What do you sell, in one sentence?','Say it the way you’d say it to a neighbour.'],['Who buys it? Describe your best customer.','Age, place, what they care about.'],['What problem do you solve for them?',''],['Who else could they buy from instead?','Name two or three.'],['Why you? What’s different about how you do it?',''],['How do you price it today?','A range is fine.'],['How do customers find you now?','Word of mouth, Google, socials, walk-ins…'],['Roughly what does it cost to run each month?','Private: only you and Fil see this.'],['Who’s on the team? Key people and their roles.',''],['What should the business look like 12 months from now?',''],['What’s the biggest thing in your way?',''],['What would make this plan a win for you?','']];
   var FA=[], fi=0, FWHO={};
