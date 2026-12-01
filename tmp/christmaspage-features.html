@@ -129,7 +129,7 @@
 .xq .ech{border:1px solid #e7dcc3;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:var(--cream)}.xq .ech>label{display:flex;gap:8px;align-items:center;font:800 14px "League Spartan",sans-serif;color:var(--navy);margin:0 0 6px;cursor:pointer}.xq .ech>label input{width:auto;margin:0}
 .xq .es{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.xq .es button{background:#fff;color:var(--bur);border:1px solid #d9ccb0;font-size:12px;padding:6px 9px;letter-spacing:0}.xq .es button.on{background:var(--bur);color:#fff}
 .xq .eln2{font:700 24px/1.2 "Caveat",cursive;color:var(--grn);min-height:28px;margin-top:4px}
-.xq .card .elf{font-size:clamp(26px,3.4vw,36px)}.xq .card .chd{font:800 22px/1.2 "Playfair Display",serif;background:rgba(0,0,0,.25);padding:8px 10px;margin:4px 0}
+.xq .card .elf{font-size:clamp(26px,3.4vw,36px);padding:0 50px}.xq .card .chd{font:800 22px/1.2 "Playfair Display",serif;background:rgba(0,0,0,.25);padding:8px 10px;margin:4px 0}
 </style>
 <div class="xq">
 <div class="rec" id="xrec"><b>Someone sent you a ChristmasPage ecard!</b> It's below. Make one back in a minute. <a href="#xecard">Open the card</a></div><div class="rec" id="xrecs"><b>A letter to Santa was sent to you!</b> Santa's helpers, please read it below. <a href="#xsanta">Open the letter</a></div>
@@ -411,11 +411,11 @@ function hdrs(){var cur=$('ehs').value;var list=[].map.call(document.querySelect
 $('ehs').onfocus=hdrs;$('ehs').onchange=function(){if($('ehs').value)$('xh').checked=true;paint()};
 var bg=0;for(var b=0;b<6;b++){(function(b){var x=document.createElement('button');x.type='button';x.className='bg'+b+(b==0?' on':'');x.title='Background '+(b+1);x.onclick=function(){bg=b;PH='';$('eph').value='';$('eup').value='';[].forEach.call($('esw').children,function(c){c.classList.remove('on')});x.classList.add('on');paint()};$('esw').appendChild(x)})(b)}
 var PH='';
-function show(id,on){$(id).style.display=on?'':'none'}
+function vis(id,on){$(id).style.display=on?'':'none'}
 function paint(){var to=$('eto').value.trim();$('cto').textContent=to?'Merry Christmas, '+to+'!':'Merry Christmas!';
-show('cel',$('xe').checked&&ELFN);$('cel').textContent=ELFN;show('csong',$('xs').checked);$('csong').textContent='humming '+(SONGS[+$('esong').value]||'');
-var h=$('ehs').value;show('chd',$('xh').checked&&h);$('chd').textContent=h;
-show('cck',$('xk').checked);var j=J[+$('eck').value]||J[0];$('ccq').textContent=j[0];$('cca').textContent=j[1];
+vis('cel',$('xe').checked&&ELFN);$('cel').textContent=ELFN;vis('csong',$('xs').checked);$('csong').textContent='humming '+(SONGS[+$('esong').value]||'');
+var h=$('ehs').value;vis('chd',$('xh').checked&&h);$('chd').textContent=h;
+vis('cck',$('xk').checked);var j=J[+$('eck').value]||J[0];$('ccq').textContent=j[0];$('cca').textContent=j[1];
 $('cmemo').textContent=$('ememo').value;var fr=$('efrom').value.trim();$('cfrom').textContent=(fr?'From '+fr+($('xe').checked&&ELFN?' (a.k.a. '+ELFN+')':'')+' · ':'')+'ChristmasPage · admiraal.ca';
 $('cst').textContent=IC[ICN];var ph=PH||$('eph').value.trim();var c=$('ecard');c.className='card bg'+bg+(ph?' ph':'');c.style.backgroundImage=ph?'linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.05) 40%,rgba(0,0,0,.55)),url("'+ph.replace(/["\\]/g,'')+'")':'';
 var ln=$('eln').value.trim();var k=$('clk');if(/^https?:\/\//.test(ln)){k.href=ln;k.textContent='🔗 '+ln.replace(/^https?:\/\/(www\.)?/,'').slice(0,40);k.style.display='inline-block'}else{k.style.display='none'}}
