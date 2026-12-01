@@ -74,6 +74,12 @@
 .ai{font:700 13px Inter;border:0;border-radius:999px;padding:7px 14px;background:linear-gradient(90deg,#1e4fd8,#13b6c6);color:#fff;cursor:pointer}.ai-o button{font:600 12.5px Inter;border:1.5px solid #1e4fd8;border-radius:999px;padding:5px 10px;background:#fff;color:#1e4fd8;cursor:pointer;margin-right:4px}
 .rep{margin-top:14px;background:#fff;color:#14161d;border-radius:0 14px 14px 14px;border:2px solid #0c0f24;padding:20px 22px;position:relative}
 .rep h2{margin:0 0 2px;font:800 22px Inter;color:#0c0f24}.rep .d{font:12px "JetBrains Mono",monospace;color:#667}.rep h3{margin:16px 0 4px;font:800 14px Inter;color:var(--c1);text-transform:uppercase;letter-spacing:.06em}
+.fil12{margin-top:14px;border:1.5px solid #0c0f24;border-radius:16px;padding:14px 16px;background:#fff;display:grid;gap:8px}
+.fil12 .fh{display:flex;justify-content:space-between;gap:10px;font:13px Inter,system-ui,sans-serif}.fil12 .fh span{color:#5b6275}
+.fil12 .fq{margin:0;font:700 17px/1.35 Inter,system-ui,sans-serif;color:#0c0f24}.fil12 .fqh{color:#5b6275;font-size:12.5px}
+.fil12 textarea{width:100%;border:1.5px solid #0c0f24;border-radius:10px;padding:8px 10px;font:15px/1.45 Inter,system-ui,sans-serif;resize:vertical;min-width:0}
+.fil12 .fb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rep .t .pay{margin-top:8px;display:inline-block;border:1.5px solid #0c0f24;border-radius:999px;padding:4px 12px;font:700 12.5px Inter,system-ui,sans-serif;background:#fff;color:#0c0f24;cursor:pointer;text-decoration:none}.rep .t.pick .pay{background:#0c0f24;color:#fff}
 .rep ul{margin:4px 0;padding-left:20px}.rep li{margin:2px 0}.rep .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px}
 .rep .t{border:1.5px solid #0c0f24;border-radius:12px;padding:10px}.rep .t b{display:block;font:800 14px Inter}.rep .t em{font-style:normal;font:800 18px Inter;color:var(--c1)}.rep .t small{display:block;color:#556;margin-top:4px}
 .rep .t.pick{background:#fff8e1;border-color:#d4af37}.rep .note{font-size:12px;color:#667;margin-top:10px}
@@ -237,6 +243,14 @@
       </div>
       </div>
       <div class="acts"><button class="btn btn-line" type="button" id="build">Build my website preview</button><button class="btn btn-dark" type="button" id="send">Send it all to Fil &rarr;</button><a class="btn btn-line" id="save" href="#" target="_blank" rel="noopener">Save to recomemo</a><span class="msg" id="msg" aria-live="polite"></span></div>
+
+      <section class="fil12" id="fil12" hidden aria-label="Fil's 12 questions">
+        <div class="fh"><b>Fil’s 12 questions</b><span id="fq-n">1 of 12</span></div>
+        <p class="fq" id="fq"></p><small class="fqh" id="fqh"></small>
+        <textarea id="fa" maxlength="1200" rows="3" aria-labelledby="fq"></textarea>
+        <div class="fb"><button class="btn btn-line" type="button" id="fback">back</button><button class="btn btn-line" type="button" id="fskip">skip</button><button class="btn btn-dark" type="button" id="fnext">next</button><span class="msg" id="fmsg" aria-live="polite"></span></div>
+        <small class="fqh">Short answers are fine. Skip anything. Money answers stay private to you and Fil.</small>
+      </section>
       <p class="next">Next: <b>Fil's plan</b> (C$240, the report is yours), then <b>make it live</b>: your domain, hosting and care.</p>
     </div>
   </section>
@@ -290,7 +304,7 @@
       body:JSON.stringify({form:'Plan to website: start',name:who,email:em,business:nm,tagline:$('tg').value.trim(),colours:C.join(' '),
         U:L[0].u,link1:L[1].l+' '+L[1].u,link2:L[2].l+' '+L[2].u,link3:L[3].l+' '+L[3].u,must:JSON.stringify(must()),style:STYLE,business_type:$('btype').value.trim(),service_areas:$('areas').value.trim(),customers:$('cust').value.trim(),domain:$('dom').value.trim(),phone:$('ph').value.trim(),business_email:$('bem').value.trim(),forms:forms().join(', '),different:$('diff').value.trim(),associates:assoc().map(function(x){ return x.n+' '+x.u; }).join('; '),instructions:$('inst').value.trim(),services:$('svc').value.trim(),_hp:$('hp').value,files:files})}); };
     var go=function(files){ send(files).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw j; }); })
-      .then(function(){ m.textContent='Got it. Your reco starts your plan: check your email. Next, our AI asks a few questions.'; b.textContent='Sent ✓'; })
+      .then(function(){ m.textContent='Got it. Your reco starts your plan: check your email. Now Fil’s 12 questions.'; b.textContent='Sent ✓'; fopen(nm,who,em); })
       .catch(function(j){ b.disabled=false; m.textContent=(j&&j.error)||'That didn’t go through. Email info@conceptoasis.com.'; }); };
     var rd=function(f){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res({name:f.name,type:f.type,data:String(r.result).split(',')[1]||''}); }; r.onerror=rej; r.readAsDataURL(f); }); };
     var all=FILES.slice(); if(logoFile&&FILES.indexOf(logoFile)<0&&/\.(png|jpe?g)$/i.test(logoFile.name)) all.unshift(logoFile);
@@ -366,9 +380,30 @@
       '<h3>Your website, ready to preview</h3><ul>'+Object.keys(PAGES).map(function(k){ return '<li>'+esc(k)+': filled in and editable</li>'; }).join('')+'</ul><p>Preview address: preview.conceptoasis.com/'+esc(sl)+'</p>'+
       '<h3>To be found</h3><ul><li>'+(M['Google Business page']?'Google Business page linked':'set up your Google Business page (free)')+'</li><li>your reco on profile.recomemo.com, linking it all together</li><li>submitted to Google and Bing once your site is live</li></ul>'+
       '<h3>Fil’s plan (in the full report)</h3><ul><li>customers and market</li><li>offer and pricing</li><li>money: costs, forecast, break-even (private)</li><li>operations and the forms that run them</li><li>marketing: site, spheres, reels, Banner_ama</li><li>risks and your next 90 days</li></ul>'+
-      '<h3>Your options</h3><div class="tiers"><div class="t"><b>Free</b><em>$0</em><small>this report, your reco, a 30-day website preview</small></div><div class="t"><b>Plan</b><em>C$240</em><small>Fil’s full plan report, yours to keep</small></div><div class="t"><b>Launch once</b><em>C$1,490</em><small>site live on your domain, plan included, first year of hosting; then C$240 a year</small></div><div class="t pick"><b>Monthly</b><em>C$59/mo</em><small>no build fee, 12 months: hosting, care, AI help, plan included</small></div></div>'+
+      '<h3>Your options</h3><div class="tiers"><div class="t"><b>Free</b><em>$0</em><small>this report, your reco, a 30-day website preview</small></div><div class="t"><b>Plan</b><em>C$240</em><small>Fil’s full plan report, yours to keep</small><a class="pay" href="#" data-pay="plan">'+(PAY.plan?'Pay C$240':'Reserve')+'</a></div><div class="t"><b>Launch once</b><em>C$1,490</em><small>site live on your domain, plan included, first year of hosting; then C$240 a year</small><a class="pay" href="#" data-pay="launch">'+(PAY.launch?'Pay C$1,490':'Reserve')+'</a></div><div class="t pick"><b>Monthly</b><em>C$59/mo</em><small>no build fee, 12 months: hosting, care, AI help, plan included</small><a class="pay" href="#" data-pay="monthly">'+(PAY.monthly?'Start C$59/mo':'Reserve')+'</a></div></div>'+
       '<p class="note">Proposed prices, for Richard to set. A plan, not financial or legal advice.</p>';
     view('rep'); }
+  // Fil's 12 questions: one at a time, skippable; answers go to co|co with the plan
+  var FQ=[['What do you sell, in one sentence?','Say it the way you’d say it to a neighbour.'],['Who buys it? Describe your best customer.','Age, place, what they care about.'],['What problem do you solve for them?',''],['Who else could they buy from instead?','Name two or three.'],['Why you? What’s different about how you do it?',''],['How do you price it today?','A range is fine.'],['How do customers find you now?','Word of mouth, Google, socials, walk-ins…'],['Roughly what does it cost to run each month?','Private: only you and Fil see this.'],['Who’s on the team? Key people and their roles.',''],['What should the business look like 12 months from now?',''],['What’s the biggest thing in your way?',''],['What would make this plan a win for you?','']];
+  var FA=[], fi=0, FWHO={};
+  function fshow(){ $('fq-n').textContent=(fi+1)+' of '+FQ.length; $('fq').textContent=FQ[fi][0]; $('fqh').textContent=FQ[fi][1]; $('fa').value=FA[fi]||''; $('fback').hidden=fi===0; $('fnext').textContent=fi===FQ.length-1?'send to Fil':'next'; $('fa').focus({preventScroll:true}); }
+  function fstep(d){ FA[fi]=$('fa').value.trim(); if(fi+d>=FQ.length) return fsend(); fi=Math.max(0,fi+d); fshow(); }
+  function fsend(){ var b=$('fnext'), m=$('fmsg'), body={form:'Plan to website: Fil’s 12',name:FWHO.who,email:FWHO.em,business:FWHO.nm};
+    FQ.forEach(function(q,i){ body['q'+(i+1)+' '+q[0]]=FA[i]||'(skipped)'; });
+    b.disabled=true; m.textContent='Sending…';
+    fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+    .then(function(r){ if(!r.ok) throw 0; $('fil12').innerHTML='<div class="fh"><b>Fil has your answers ✓</b></div><p class="fqh" style="margin:0">Fil writes your plan from these and your drop zone. Your free report is ready now: tap <b>Report</b>.</p>'; })
+    .catch(function(){ b.disabled=false; m.textContent='That didn’t go through. Try again, or email info@conceptoasis.com.'; }); }
+  $('fnext').onclick=function(){ fstep(1); }; $('fskip').onclick=function(){ $('fa').value=''; fstep(1); }; $('fback').onclick=function(){ fstep(-1); };
+  function fopen(nm,who,em){ FWHO={nm:nm,who:who,em:em}; $('fil12').hidden=false; fi=0; fshow(); $('fil12').scrollIntoView({behavior:'smooth',block:'center'}); }
+  // paying: Stripe Payment Links, pasted in here once Richard makes them (no keys in this page). Empty: the button reserves instead.
+  var PAY={plan:'',launch:'',monthly:''};
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-pay]'); if(!b) return; e.preventDefault(); var k=b.getAttribute('data-pay'), em=$('em').value.trim(), nm=$('nm').value.trim(), who=$('who').value.trim();
+    if(PAY[k]){ var u=PAY[k]+(PAY[k].indexOf('?')<0?'?':'&')+(/^\S+@\S+\.\S+$/.test(em)?'prefilled_email='+encodeURIComponent(em)+'&':'')+'client_reference_id='+encodeURIComponent((nm||'business').replace(/[^A-Za-z0-9_-]+/g,'-').slice(0,180)); window.open(u,'_blank','noopener'); return; }
+    if(!/^\S+@\S+\.\S+$/.test(em)||!who){ b.textContent='add your name and email first'; return; }
+    b.textContent='Reserving…';
+    fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'Plan to website: reserve '+k,name:who,email:em,business:nm})})
+    .then(function(r){ if(!r.ok) throw 0; b.textContent='Reserved ✓ we’ll email you to pay'; }).catch(function(){ b.textContent='Didn’t go through: try again'; }); });
   // AI help (prototype): quick rewrites here; at launch this button asks Fil
   $('ai').onclick=function(){ $('aio').hidden=!$('aio').hidden; };
   $('aio').onclick=function(e){ var b=e.target.closest('[data-a]'); if(!b) return; var a=b.getAttribute('data-a');
