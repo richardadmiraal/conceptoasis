@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Start with a reco · ConceptOasis</title>
+<meta name="description" content="Start your business plan with a reco: your logo, your brand colours, your name and tag line, and U + 3 links. Our AI builds the rest with you.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.br{--c1:#0d2a5c;--c2:#13b6c6;--c3:#d4af37;--c4:#e8288a}
+.bhd{padding-block:clamp(90px,12vw,120px) 10px}.bhd h1{font-size:clamp(30px,4.4vw,46px);margin:6px 0 8px}.bhd p{margin:0;max-width:62ch;color:var(--char2,#c9cfdc)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start;padding-block:22px 70px}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}}
+.panel{background:#fff;color:#14161d;border-radius:0 16px 16px 16px;border:2px solid #0c0f24;padding:18px 18px 20px;position:relative;margin-top:26px}
+.panel:before{content:attr(data-tab);position:absolute;left:-2px;top:-26px;height:26px;padding:6px 14px 0;background:#0c0f24;color:#f6e7b0;border-radius:9px 9px 0 0;font:700 12px "JetBrains Mono",monospace;letter-spacing:.1em}
+.step{display:grid;gap:8px;padding:12px 0;border-bottom:1px dashed #d5d9e4}.step:last-of-type{border-bottom:0}
+.step h3{margin:0;font:800 15px Inter,sans-serif;color:#0c0f24}.step h3 i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#0c0f24;color:#fff;font-size:12px;margin-right:6px}
+.step small{color:#5b6272}
+.logo-drop{display:flex;gap:12px;align-items:center}
+.logo-drop label{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:2px dashed #0c0f24;cursor:pointer;background:#f5f6f9;overflow:hidden;flex:none;font:600 11px Inter;text-align:center;color:#334}
+.logo-drop label img{width:100%;height:100%;object-fit:contain;background:#fff}
+.logo-drop input{position:absolute;left:-9999px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw label{display:grid;gap:3px;justify-items:center;font:11px "JetBrains Mono",monospace;color:#445}
+.sw input[type=color]{width:46px;height:46px;border:2px solid #0c0f24;border-radius:50%;padding:0;cursor:pointer;background:none}
+.sw input[type=color]::-webkit-color-swatch-wrapper{padding:0}.sw input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+.panel input[type=text],.panel input[type=url],.panel input[type=email]{font:15px Inter,sans-serif;color:#111;background:#fff;border:1px solid #c9cfdf;border-radius:8px;padding:9px 11px;width:100%;min-width:0}
+.panel input:focus{outline:2px solid #d4af37;outline-offset:1px}
+.u3{display:grid;gap:6px}.u3 .r{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.4fr);gap:6px;align-items:center}
+.u3 .r b{display:grid;place-items:center;height:28px;border-radius:7px;color:#fff;background:#0c0f24;font:700 12px "JetBrains Mono",monospace}
+@media(max-width:520px){.u3 .r{grid-template-columns:28px minmax(0,1fr)}.u3 .r input+input{grid-column:2}}
+.hint{font-size:12.5px;color:#5b6272}
+/* the reco */
+.stick{position:sticky;top:84px}
+.reco{position:relative;margin-top:26px;border:3.5px solid #111;border-radius:46px 60px 42px 46px;background:#fff;color:#111;box-shadow:14px 12px 0 var(--c1);padding:22px 22px 18px;overflow:hidden}
+.reco:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--c2) 3px,transparent 3.6px) 0 0/12px 12px;opacity:.55;pointer-events:none}
+.reco .top{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.reco .lg{width:76px;height:76px;border-radius:50%;border:3px solid var(--c1);background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;font:800 26px Inter;color:var(--c1)}
+.reco .lg img{width:100%;height:100%;object-fit:contain}
+.reco .nm{font:800 clamp(22px,3vw,28px)/1.1 Inter,sans-serif;color:var(--c1);text-wrap:balance;margin:0}
+.reco .tg{margin:4px 0 0;font:italic 15px/1.4 Inter,sans-serif;color:#333}
+.reco .go{display:inline-block;margin-top:14px;font:700 14px Inter;color:#fff;background:var(--c1);border-radius:999px;padding:9px 16px;text-decoration:none;word-break:break-all;position:relative;z-index:1}
+.reco .plus{display:grid;gap:7px;margin-top:14px;position:relative;z-index:1}
+.reco .plus a,.reco .plus span{display:flex;gap:8px;align-items:center;border:2px solid #111;border-radius:999px;padding:5px 12px 5px 5px;font:600 13px Inter;color:#111;text-decoration:none;background:#fff;min-width:0}
+.reco .plus i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 11px "JetBrains Mono",monospace;font-style:normal;color:#fff}
+.reco .plus em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reco .plus img{width:34px;height:26px;object-fit:cover;border-radius:6px;flex:none}
+.reco .nc{margin-top:14px;padding-top:10px;border-top:2px dashed #ccc;font:12px "Courier Prime",monospace;color:#444;position:relative;z-index:1}
+.reco .bar{display:flex;height:8px;margin:14px -22px -18px}.reco .bar span{flex:1}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.acts .msg{flex-basis:100%;font-size:14px;color:#f6e7b0;min-height:1.2em}
+.next{margin-top:18px;font-size:14px;color:var(--char2,#c9cfdc)}.next b{color:#f6e7b0}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/img/coco-logo.webp" alt="" width="34" height="34">ConceptOasis</a>
+  <nav><a href="../#offers">Offers</a><a href="../ideas-to-results/">Plan</a><a class="btn btn-dark" href="../start/">Start</a></nav>
+</div></header>
+<main class="br" id="br">
+  <section class="wrap bhd">
+    <span class="kick">Business plan · step one</span>
+    <h1>Start with a reco.</h1>
+    <p>Your logo, your colours, your name and tag line, and U + 3 links that know you. Our AI builds the plan, then the website, with you. Every sign-up comes with a complimentary reco.</p>
+  </section>
+  <section class="wrap bgrid">
+    <form class="panel" data-tab="your reco" id="f" novalidate>
+      <div class="step"><h3><i>1</i>Profile logo</h3>
+        <div class="logo-drop"><label for="logo" id="lgdrop">upload<br>your logo</label><input type="file" id="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><small>PNG, JPG or SVG. We pick your brand colours from it.</small></div></div>
+      <div class="step"><h3><i>2</i>Brand colours</h3>
+        <div class="sw" id="sw"></div><small id="swh">Picked from your logo. Tap one to change it.</small></div>
+      <div class="step"><h3><i>3</i>Name and tag line</h3>
+        <input type="text" id="nm" maxlength="60" placeholder="name of your business" aria-label="Business name" autocomplete="organization">
+        <input type="text" id="tg" maxlength="110" placeholder="tag line: say it in one line" aria-label="Tag line"></div>
+      <div class="step"><h3><i>4</i>U + 3</h3>
+        <div class="u3" id="u3">
+          <div class="r"><b>U</b><input type="text" id="l0" maxlength="40" placeholder="your website" aria-label="U label"><input type="url" id="u0" maxlength="300" placeholder="https://" aria-label="Your website"></div>
+          <div class="r"><b>1</b><input type="text" id="l1" maxlength="40" placeholder="e.g. Google reviews" aria-label="Link 1 name"><input type="url" id="u1" maxlength="300" placeholder="https://" aria-label="Link 1"></div>
+          <div class="r"><b>2</b><input type="text" id="l2" maxlength="40" placeholder="e.g. a recomemo folder" aria-label="Link 2 name"><input type="url" id="u2" maxlength="300" placeholder="https://" aria-label="Link 2"></div>
+          <div class="r"><b>3</b><input type="text" id="l3" maxlength="40" placeholder="e.g. news story about you" aria-label="Link 3 name"><input type="url" id="u3l" maxlength="300" placeholder="https://" aria-label="Link 3"></div>
+        </div><small>Other recomemos, folders of your expertise, and what's already public about your company.</small></div>
+      <div class="step"><h3><i>5</i>Put your name on it</h3>
+        <input type="text" id="who" maxlength="60" placeholder="your name" aria-label="Your name" autocomplete="name">
+        <input type="email" id="em" maxlength="254" placeholder="your email" aria-label="Your email" autocomplete="email">
+        <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"></div>
+    </form>
+    <div class="stick">
+      <div class="reco" id="reco" aria-live="polite">
+        <div class="top"><span class="lg" id="r-lg">?</span><div><p class="nm" id="r-nm">your business</p><p class="tg" id="r-tg">your tag line</p></div></div>
+        <a class="go" id="r-go" href="#" target="_blank" rel="noopener">your-website.com ↗</a>
+        <div class="plus" id="r-plus"></div>
+        <div class="nc">named communication · <span id="r-who">your name</span> · posted by: profile.recomemo.com/<span id="r-sl">you</span></div>
+        <div class="bar"><span style="background:var(--c1)"></span><span style="background:var(--c2)"></span><span style="background:var(--c3)"></span><span style="background:var(--c4)"></span></div>
+      </div>
+      <div class="acts"><button class="btn btn-dark" type="button" id="send">Build my plan from this &rarr;</button><a class="btn btn-line" id="save" href="#" target="_blank" rel="noopener">Save to recomemo</a><span class="msg" id="msg" aria-live="polite"></span></div>
+      <p class="next">Next: <b>the plan</b> (our AI asks, you answer), then <b>the report</b>, then <b>your website</b>, built from this reco.</p>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);}, br=$('br'), C=['#0d2a5c','#13b6c6','#d4af37','#e8288a'], logo=null, logoFile=null;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function host(u){ try{ return new URL(u).host.replace(/^www\./,''); }catch(e){ return ''; } }
+  function ok(u){ return /^https:\/\/[^\s.]+\.[^\s]{2,}$/i.test(u||''); }
+  function slug(s){ return String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'').slice(0,24)||'you'; }
+  function hex(r,g,b){ return '#'+[r,g,b].map(function(x){ return ('0'+Math.round(x).toString(16)).slice(-2); }).join(''); }
+  function rgb(h){ return [1,3,5].map(function(i){ return parseInt(h.substr(i,2),16); }); }
+  function dist(a,b){ return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]); }
+  // pick 4 brand colours from the logo: bucket the pixels, skip near-white, near-black and see-through, keep 4 distinct ones
+  function pick(img){ var c=document.createElement('canvas'), n=72; c.width=c.height=n; var x=c.getContext('2d'); x.drawImage(img,0,0,n,n);
+    var d=x.getImageData(0,0,n,n).data, B={};
+    for(var i=0;i<d.length;i+=4){ var r=d[i],g=d[i+1],b=d[i+2],a=d[i+3]; if(a<140) continue; var mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+      if(mx>238&&mn>225) continue; if(mx<22) continue; var k=(r>>4)+','+(g>>4)+','+(b>>4); B[k]=B[k]||{n:0,r:0,g:0,b:0,s:0}; var o=B[k]; o.n++; o.r+=r; o.g+=g; o.b+=b; o.s+=(mx-mn); }
+    var L=Object.keys(B).map(function(k){ var o=B[k]; return {c:[o.r/o.n,o.g/o.n,o.b/o.n],n:o.n,sat:o.s/o.n}; }).sort(function(a,b){ function sc(o){ var k=0.25+o.sat/70; return o.n*k*k; } return sc(b)-sc(a); });
+    var out=[]; L.forEach(function(o){ if(out.length<4&&out.every(function(p){ return dist(p,o.c)>80; })) out.push(o.c); });
+    if(!out.length) return; while(out.length<4){ var base=out[out.length-1]; out.push(base.map(function(v,j){ return out.length%2? v*0.55 : Math.min(255,v+(255-v)*0.6); })); }
+    C=out.map(function(c){ return hex(c[0],c[1],c[2]); }); swatches(); draw(); $('swh').textContent='Picked from your logo. Tap one to change it.'; }
+  function swatches(){ $('sw').innerHTML=C.map(function(c,i){ return '<label><input type="color" value="'+c+'" data-i="'+i+'" aria-label="Brand colour '+(i+1)+'">'+['main','accent','highlight','pop'][i]+'</label>'; }).join(''); }
+  $('sw').addEventListener('input',function(e){ var i=e.target.getAttribute('data-i'); if(i!=null){ C[+i]=e.target.value; draw(); } });
+  $('logo').addEventListener('change',function(){ var f=this.files[0]; if(!f) return; if(f.size>2*1024*1024){ $('msg').textContent='Logo files up to 2 MB, please.'; return; }
+    logoFile=f; var r=new FileReader(); r.onload=function(){ logo=r.result; var im=new Image(); im.onload=function(){ pick(im); }; im.src=logo; $('lgdrop').innerHTML='<img src="'+logo+'" alt="Your logo">'; draw(); }; r.readAsDataURL(f); });
+  function links(){ return [0,1,2,3].map(function(i){ return {l:$('l'+i).value.trim(),u:$(i===3?'u3l':'u'+i).value.trim()}; }); }
+  // what's already public: show each link's own share picture (via recomemo's preview service, when it's live)
+  var PV={}; function preview(u){ if(!ok(u)||PV[u]!==undefined) return; PV[u]=null; fetch('https://profile.recomemo.com/api/preview?u='+encodeURIComponent(u)).then(function(r){ return r.ok?r.json():null; }).then(function(v){ PV[u]=v&&v.ok?v:false; draw(); }).catch(function(){ PV[u]=false; }); }
+  function draw(){ C.forEach(function(c,i){ br.style.setProperty('--c'+(i+1),c); });
+    var nm=$('nm').value.trim(), tg=$('tg').value.trim(), L=links(), who=$('who').value.trim();
+    $('r-nm').textContent=nm||'your business'; $('r-tg').textContent=tg||'your tag line';
+    $('r-lg').innerHTML=logo?'<img src="'+logo+'" alt="">':esc((nm||'?').charAt(0).toUpperCase());
+    var g=$('r-go'); if(ok(L[0].u)){ g.href=L[0].u; g.textContent=(L[0].l||host(L[0].u))+' ↗'; } else { g.href='#'; g.textContent='your-website.com ↗'; }
+    $('r-plus').innerHTML=L.slice(1).map(function(x,i){ var v=PV[x.u]||{}; preview(x.u); var inner=(v.img?'<img src="'+esc(v.img)+'" alt="" referrerpolicy="no-referrer">':'<i style="background:'+C[i+1]+'">'+(i+1)+'</i>')+'<em>'+esc(x.l||v.title||host(x.u)||('link '+(i+1)))+'</em>';
+      return ok(x.u)?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+inner+'</a>':'<span style="opacity:.45">'+inner+'</span>'; }).join('');
+    $('r-who').textContent=who||'your name'; $('r-sl').textContent=slug(who||nm);
+    var q=new URLSearchParams({link:ok(L[0].u)?L[0].u:'',name:nm||'my business',u:who||nm||'',msg:tg});
+    L.slice(1).forEach(function(x,i){ if(ok(x.u)){ q.set('l'+(i+1),x.l||host(x.u)); q.set('u'+(i+1),x.u); } });
+    $('save').href='https://constructor.recomemo.com/reco?'+q.toString(); }
+  $('f').addEventListener('input',draw);
+  // send it to co|co: the reco starts the plan (forms service; the logo comes along as a file)
+  $('send').onclick=function(){ var m=$('msg'), L=links(), nm=$('nm').value.trim(), who=$('who').value.trim(), em=$('em').value.trim();
+    if(!nm){ m.textContent='Add the name of your business.'; $('nm').focus(); return; } if(!who){ m.textContent='Put your name on it.'; $('who').focus(); return; }
+    if(!/^\S+@\S+\.\S+$/.test(em)){ m.textContent='Add your email so we can send your plan.'; $('em').focus(); return; }
+    var b=this; b.disabled=true; m.textContent='Sending…';
+    var send=function(files){ return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({form:'Business reco: start my plan',name:who,email:em,business:nm,tagline:$('tg').value.trim(),colours:C.join(' '),
+        U:L[0].u,link1:L[1].l+' '+L[1].u,link2:L[2].l+' '+L[2].u,link3:L[3].l+' '+L[3].u,_hp:$('hp').value,files:files})}); };
+    var go=function(files){ send(files).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw j; }); })
+      .then(function(){ m.textContent='Got it. Your reco starts your plan: check your email. Next, our AI asks a few questions.'; b.textContent='Sent ✓'; })
+      .catch(function(j){ b.disabled=false; m.textContent=(j&&j.error)||'That didn’t go through. Email info@conceptoasis.com.'; }); };
+    if(logo&&logoFile&&/\.(png|jpe?g)$/i.test(logoFile.name)) go([{name:logoFile.name,type:logoFile.type,data:logo.split(',')[1]}]); else go([]); };
+  swatches(); draw();
+})();
+</script>
+</body>
+</html>
