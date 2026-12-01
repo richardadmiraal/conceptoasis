@@ -70,4 +70,4 @@
 </div></div>
 </div></section>
 <div id="kc-oh-h2"><h2>Aldergrove open houses, newest first</h2><p>All MLS® listings with a scheduled open house. Listing data courtesy of CADREB and FVREB.</p></div>
-<script>/* hide the old title widget now that the hero carries the heading */[].slice.call(document.querySelectorAll("[id^=rn-]")).forEach(function(e){if(!e.querySelector("#kc-oh")&&e.textContent.replace(/\s+/g," ").trim().indexOf("Aldergrove Open Houses")===0&&e.textContent.length<700)e.style.display="none"});</script>
+<script>/* hide the old title widget now that the hero carries the heading */(function(){var T="Aldergrove Open Houses".toLowerCase();function go(){[].slice.call(document.querySelectorAll("[id^=rn-]")).forEach(function(e){if(e.querySelector("#kc-oh"))return;var h=e.querySelector("h1,h2,h3");if(h&&h.textContent.replace(/\s+/g," ").trim().toLowerCase()===T&&!e.querySelector("form,iframe,.mls-search"))e.style.display="none"})}go();document.addEventListener("DOMContentLoaded",go);window.addEventListener("load",go)})();</script>
