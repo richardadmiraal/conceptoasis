@@ -1,4 +1,4 @@
-<!-- Kai-C: Sardis houses with suites, top block (Dec 1, 2026) -->
+<!-- Kai-C: Sardis houses with suites, top block (list snapshot December 1, 2026) -->
 <style>
 h1.header1{display:none!important}
 .ksx{max-width:1180px;margin:14px auto 10px;padding:0 14px;font:16px/1.55 Georgia,serif;color:#1d1d24}.ksx *{box-sizing:border-box}
@@ -8,23 +8,194 @@ h1.header1{display:none!important}
 .ksx h1{font:800 clamp(30px,4vw,44px)/1.08 "League Spartan",Arial,sans-serif;color:#fff;margin:8px 0 12px}.ksx .nv p{color:#dfe5f3;margin:0 0 14px}
 .ksx .st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}@media(max-width:520px){.ksx .st{grid-template-columns:repeat(2,1fr)}}
 .ksx .st div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px}.ksx .st b{display:block;font:800 22px "League Spartan",sans-serif;color:#fff}.ksx .st small{font:600 11px "League Spartan",sans-serif;color:#c9d1e6;letter-spacing:.04em}
-.ksx .as{font-size:12px;color:#9fb0d8}
-.ksx .pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ksx .pl a{font:800 13px "League Spartan",sans-serif;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:7px 12px}.ksx .pl a.p{background:#d61e6e;border-color:#d61e6e}
+.ksx .as{font-size:12px;color:#9fb0d8;margin:0}
 .ksx .gr{background:#12a150;color:#fff;padding:24px 26px}.ksx .gr h2{font:800 22px/1.2 "League Spartan",sans-serif;color:#fff;margin:0 0 6px}.ksx .gr p{margin:0 0 12px;color:#eafff2;font-size:15px}
 .ksx .gr input,.ksx .gr select{color:#1d1d24;background:#fff;width:100%;font:15px Georgia,serif;padding:10px;border:0;border-radius:6px;margin:0 0 8px}.ksx .gr button{width:100%;font:800 16px "League Spartan",sans-serif;background:#0a1461;color:#fff;border:0;border-radius:6px;padding:12px;cursor:pointer}
 .ksx .gr .ok{min-height:20px;font:700 14px "League Spartan",sans-serif;margin-top:6px}.ksx .gr .cn{display:flex;gap:8px;font-size:12px;color:#eafff2;margin:0 0 10px}.ksx .gr .cn input{width:auto;margin:2px 0 0}
 .ksx .dis{margin:12px 0 0;background:#fff7e6;border:1px solid #f0d9a8;border-left:5px solid #d61e6e;border-radius:8px;padding:12px 14px;font-size:14px;color:#3a2a10}.ksx .dis b{color:#b3122e}
+.ksx .upd{margin:10px 0 0;padding:11px 14px;border-radius:8px;background:#161e4a;color:#dfe5f3;font-size:14px}.ksx .upd b{color:#fff}.ksx .upd a{color:#8ff0b8}
+.ksx .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 12px}.ksx .bar h2{font:800 24px "League Spartan",sans-serif;color:#161e4a;margin:0;width:100%}
+.ksx .fl{display:flex;gap:6px;flex-wrap:wrap}.ksx .fl button{border:1px solid #c9d1e6;background:#fff;border-radius:999px;padding:8px 14px;font:800 13px "League Spartan",sans-serif;color:#0a1461;cursor:pointer}.ksx .fl button.on{background:#0a1461;color:#fff;border-color:#0a1461}
+.ksx .so{font:600 13px "League Spartan",sans-serif;color:#5b6b85}.ksx .so select{margin-left:6px;padding:7px 10px;border-radius:8px;border:1px solid #c9d1e6;color:#1d1d24;background:#fff}
+.ksx .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.ksx .sc{display:flex;flex-direction:column;border:1px solid #e3e6ef;border-radius:12px;overflow:hidden;background:#fff;text-decoration:none!important;color:inherit;transition:transform .2s,box-shadow .2s}.ksx .sc:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(10,20,97,.13)}.ksx .sc.hide{display:none}
+.ksx .si{position:relative;display:block;aspect-ratio:3/2;background:#e3e6ef center/cover no-repeat}.ksx .spk{position:absolute;left:10px;top:10px;background:#12a150;color:#fff;font:800 11px "League Spartan",sans-serif;padding:5px 10px;border-radius:999px}
+.ksx .sbd{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;font-family:"League Spartan",Arial,sans-serif}.ksx .spr{font-size:21px;color:#0a1461}.ksx .sad{font-weight:700;font-size:15px}.ksx .sft{font-size:13px;color:#5b6b85}
+.ksx .srw{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px}.ksx .sb{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px}.ksx .sl{background:#dcfce7;color:#166534}.ksx .su{background:#f1f3f8;color:#5b6b85}.ksx .sps{font-size:12px;color:#5b6b85;font-weight:700;white-space:nowrap}.ksx .sbr{font-size:11px;color:#8a96ad;margin-top:3px}
+.ksx .pk{margin:18px 0 8px;padding:13px 15px;border-radius:10px;background:#eefaf3;border:1px solid #b6e6c9;font-size:14.5px}
 </style>
-<div class="ksx" id="suites-top"><div class="kr"><div class="nv"><i>Admiraal Real Estate · Sardis</i>
+<div class="ksx" id="suites-top"><div class="kr"><div class="nv"><i>K<b class="kaic-ai" style="color:inherit;font-weight:800;display:inline;margin:0;padding:0">ai</b>-C list · Sardis</i>
 <h1>Sardis Houses with Suites for Sale</h1>
-<p>On the Sardis flats, a house with a suite is one of the most asked-for homes: a mortgage helper downstairs, room for parents or grown kids, or a home office with its own door. Below are all the houses for sale in Sardis, newest first. The MLS® search can’t tell which ones have suites, so ask us for today’s list.</p>
-<div class="st"><div><b>39</b><small>houses with 2 kitchens for sale</small></div><div><b>$1,099,900</b><small>middle list price</small></div><div><b>$745K–$1.83M</b><small>list price range</small></div><div><b>3,140</b><small>average sq ft</small></div></div>
-<p class="as">Active listings with two kitchens on the CADREB MLS® System, December 1, 2026. List prices only. Includes 4 homes on Promontory Road.</p>
-<div class="pl"><a href="/sardis">Sardis hub</a><a href="/top-10-chilliwack-multigenerational-homes">Top 10 multigenerational homes</a><a href="/mortgagecalculator">Mortgage calculator</a><a class="p" href="/cmareport">What's my home worth?</a></div></div>
-<div class="gr"><h2>Get today's list of Sardis houses with suites</h2><p>Richard sends you the current list, with photos and the suite details, and can set up email alerts for new ones.</p>
+<p>On the Sardis flats, a house with a suite is one of the most asked-for homes: a mortgage helper downstairs, room for parents or grown kids, or a home office with its own door. Here is every active one, with photos. Tap a home for the full listing.</p>
+<div class="st"><div><b>38</b><small>active houses with 2 kitchens</small></div><div><b>15</b><small>list a legal suite</small></div><div><b>$1,119,900</b><small>median list price</small></div><div><b>$364</b><small>median per sq ft</small></div></div>
+<p class="as">$745K to $1.83M. Active MLS® listings, December 1, 2026: houses with two kitchens, pulled by Richard Admiraal, REALTOR®, and organized by K<b class="kaic-ai" style="color:inherit;font-weight:800;display:inline;margin:0;padding:0">ai</b>-C.</p></div>
+<div class="gr"><h2>Get today's list of Sardis houses with suites</h2><p>Listings change every day. Richard sends you the current list, with photos and the suite details, and can set up email alerts for new ones.</p>
 <form id="sxf" action="https://formspree.io/f/xbggejnn" method="POST"><input type="hidden" name="_subject" value="Sardis houses with suites: list request"><input name="name" placeholder="Your name" required><input name="contact" placeholder="Email or phone" required>
 <select name="looking_for"><option value="">What's the suite for? (optional)</option><option>Mortgage helper (rent it out)</option><option>Parents or grown kids</option><option>Home office or studio</option><option>Not sure yet</option></select>
 <label class="cn"><input type="checkbox" name="consent" value="yes" required> OK for Richard Admiraal, REALTOR®, to contact me about these listings.</label>
 <button>Send me the list</button><div class="ok" id="sxok"></div></form></div></div>
-<p class="dis"><b>Please note:</b> this search includes accommodations that are not authorized. A second kitchen or suite in a listing does not mean it is permitted or registered with the City of Chilliwack. Check permits, the final inspection and zoning before you buy, and ask us for help.</p></div>
-<script>(function(){var f=document.getElementById('sxf');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var ok=document.getElementById('sxok');ok.textContent='Sending...';fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){ok.textContent=r.ok?'Thanks! Richard will send your list shortly.':'Hmm, that did not send. Please call 604-701-2955.';if(r.ok)f.reset()}).catch(function(){ok.textContent='Hmm, that did not send. Please call 604-701-2955.'})})})();</script>
+<p class="dis"><b>Please note:</b> this search includes accommodations that are not authorized. 23 of these 38 homes do not list a legal suite. A second kitchen or suite does not mean it is permitted or registered with the City of Chilliwack. Check permits, the final inspection and zoning before you buy, and ask us how it affects financing, insurance and renting.</p>
+<p class="upd"><b>Last updated December 1, 2026.</b> This list is not automatically updated; some homes may have sold or changed price. Call or text Richard at 604-701-2955, or use the form above for today's list.</p>
+<div class="bar"><h2>All 38 Sardis houses with suites</h2><div class="fl"><button class="on" data-f="all" type="button">All 38</button><button data-f="legal" type="button">Legal suite (15)</button><button data-f="u1m" type="button">Under $1M</button><button data-f="o1m" type="button">$1M and up</button></div>
+<label class="so">Sort <select><option value="price">Price: low to high</option><option value="price-d">Price: high to low</option><option value="psf">Price per sq ft: low to high</option><option value="sq">Size: largest first</option></select></label></div>
+<div class="sg">
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3170736/sardis/sardis-south/46382-stevenson-road" target="_blank" rel="noopener" data-price="745000" data-psf="315" data-legal="0" data-sq="2365">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263192363_1.jpg')"></span><span class="sbd"><b class="spr">$745,000</b><span class="sad">46382 Stevenson Road</span>
+<span class="sft">6 bed · 3 bath · 2,365 sq ft · built 1952</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$315/sq ft</span></span>
+<span class="sbr">Listed by LPT Realty ULC · R3170736</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3095126/sardis/sardis-south/6611-reid-road" target="_blank" rel="noopener" data-price="874900" data-psf="297" data-legal="0" data-sq="2947">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263116753_1.jpg')"><span class="spk">K<b class="kaic-ai" style="color:inherit;font-weight:800;display:inline;margin:0;padding:0">ai</b>-C value pick</span></span><span class="sbd"><b class="spr">$874,900</b><span class="sad">6611 Reid Road</span>
+<span class="sft">4 bed · 4 bath · 2,947 sq ft · built 1976</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$297/sq ft</span></span>
+<span class="sbr">Listed by Pathway Executives Realty Inc (Yale Rd) · R3095126</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3177387/sardis/sardis-west-vedder/1-7276-evans-road" target="_blank" rel="noopener" data-price="887000" data-psf="365" data-legal="0" data-sq="2430">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263199014_1.jpg')"></span><span class="sbd"><b class="spr">$887,000</b><span class="sad">1-7276 Evans Road</span>
+<span class="sft">5 bed · 3 bath · 2,430 sq ft · built 1999</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$365/sq ft</span></span>
+<span class="sbr">Listed by Nationwide Realty Corp. · R3177387</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3177362/sardis/sardis-east-vedder/3-45766-britton-avenue" target="_blank" rel="noopener" data-price="899000" data-psf="338" data-legal="0" data-sq="2660">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263198989_1.jpg')"></span><span class="sbd"><b class="spr">$899,000</b><span class="sad">3-45766 Britton Avenue</span>
+<span class="sft">4 bed · 3 bath · 2,660 sq ft · built 2014</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$338/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty · R3177362</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3183394/sardis/vedder-crossing/45719-keith-wilson-road" target="_blank" rel="noopener" data-price="899000" data-psf="347" data-legal="0" data-sq="2590">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263205021_1.jpg')"></span><span class="sbd"><b class="spr">$899,000</b><span class="sad">45719 Keith Wilson Road</span>
+<span class="sft">5 bed · 3 bath · 2,590 sq ft · built 1990</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$347/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Bozz Realty · R3183394</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3178469/sardis/vedder-crossing/5711-winchester-place" target="_blank" rel="noopener" data-price="899999" data-psf="437" data-legal="0" data-sq="2059">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263200096_1.jpg')"></span><span class="sbd"><b class="spr">$899,999</b><span class="sad">5711 Winchester Place</span>
+<span class="sft">5 bed · 3 bath · 2,059 sq ft · built 1996</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$437/sq ft</span></span>
+<span class="sbr">Listed by Pathway Executives Realty Inc. · R3178469</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3166830/sardis/sardis-west-vedder/7407-crestwood-drive" target="_blank" rel="noopener" data-price="949000" data-psf="405" data-legal="0" data-sq="2344">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263188457_1.jpg')"></span><span class="sbd"><b class="spr">$949,000</b><span class="sad">7407 Crestwood Drive</span>
+<span class="sft">5 bed · 2 bath · 2,344 sq ft · built 1964</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$405/sq ft</span></span>
+<span class="sbr">Listed by Sutton Group-West Coast Realty · R3166830</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3154141/sardis/sardis-south/14-6110-miller-drive" target="_blank" rel="noopener" data-price="949900" data-psf="300" data-legal="0" data-sq="3166">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263175768_1.jpg')"></span><span class="sbd"><b class="spr">$949,900</b><span class="sad">14-6110 Miller Drive</span>
+<span class="sft">4 bed · 4 bath · 3,166 sq ft · built 2010</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$300/sq ft</span></span>
+<span class="sbr">Listed by Royal Lepage Wheeler Cheam · R3154141</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3153089/sardis/sardis-south/18-5415-peach-road" target="_blank" rel="noopener" data-price="974999" data-psf="469" data-legal="0" data-sq="2078">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263174716_1.jpg')"></span><span class="sbd"><b class="spr">$974,999</b><span class="sad">18-5415 Peach Road</span>
+<span class="sft">5 bed · 3 bath · 2,078 sq ft · built 1998</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$469/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Coastal Realty Ltd. · R3153089</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3142163/sardis/sardis-south/173-46211-promontory-road" target="_blank" rel="noopener" data-price="999000" data-psf="383" data-legal="1" data-sq="2609">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263163790_1.jpg')"></span><span class="sbd"><b class="spr">$999,000</b><span class="sad">173-46211 Promontory Road</span>
+<span class="sft">6 bed · 3 bath · 2,609 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$383/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3142163</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3179425/sardis/sardis-south/45707-safflower-crescent" target="_blank" rel="noopener" data-price="999900" data-psf="327" data-legal="0" data-sq="3054">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263201052_1.jpg')"></span><span class="sbd"><b class="spr">$999,900</b><span class="sad">45707 Safflower Crescent</span>
+<span class="sft">6 bed · 4 bath · 3,054 sq ft · built 2007</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$327/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3179425</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3159965/sardis/garrison-crossing/3-45219-nicomen-crescent" target="_blank" rel="noopener" data-price="1024000" data-psf="428" data-legal="0" data-sq="2392">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263181592_1.jpg')"></span><span class="sbd"><b class="spr">$1,024,000</b><span class="sad">3-45219 Nicomen Crescent</span>
+<span class="sft">5 bed · 3 bath · 2,392 sq ft · built 2008</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$428/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3159965</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3183476/sardis/sardis-south/6556-lavender-place" target="_blank" rel="noopener" data-price="1049900" data-psf="308" data-legal="0" data-sq="3407">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263205103_1.jpg')"></span><span class="sbd"><b class="spr">$1,049,900</b><span class="sad">6556 Lavender Place</span>
+<span class="sft">6 bed · 5 bath · 3,407 sq ft · built 2010</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$308/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty · R3183476</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3185006/sardis/sardis-south/6419-fern-street" target="_blank" rel="noopener" data-price="1049900" data-psf="398" data-legal="0" data-sq="2640">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263206633_1.jpg')"></span><span class="sbd"><b class="spr">$1,049,900</b><span class="sad">6419 Fern Street</span>
+<span class="sft">5 bed · 3 bath · 2,640 sq ft · built 2026</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$398/sq ft</span></span>
+<span class="sbr">Listed by Royal Lepage Wheeler Cheam · R3185006</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3165307/sardis/sardis-east-vedder/6970-centennial-drive" target="_blank" rel="noopener" data-price="1059900" data-psf="526" data-legal="0" data-sq="2014">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263186934_1.jpg')"></span><span class="sbd"><b class="spr">$1,059,900</b><span class="sad">6970 Centennial Drive</span>
+<span class="sft">4 bed · 2 bath · 2,014 sq ft · built 1969</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$526/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty · R3165307</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3169007/sardis/sardis-west-vedder/7186-elwood-drive" target="_blank" rel="noopener" data-price="1079999" data-psf="300" data-legal="0" data-sq="3604">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263190634_1.jpg')"><span class="spk">K<b class="kaic-ai" style="color:inherit;font-weight:800;display:inline;margin:0;padding:0">ai</b>-C value pick</span></span><span class="sbd"><b class="spr">$1,079,999</b><span class="sad">7186 Elwood Drive</span>
+<span class="sft">6 bed · 6 bath · 3,604 sq ft · built 2012</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$300/sq ft</span></span>
+<span class="sbr">Listed by Sutton Group-West Coast Realty (Abbotsford) · R3169007</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3179411/sardis/sardis-south/8-45141-watson-road" target="_blank" rel="noopener" data-price="1094900" data-psf="362" data-legal="1" data-sq="3021">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263201038_1.jpg')"></span><span class="sbd"><b class="spr">$1,094,900</b><span class="sad">8-45141 Watson Road</span>
+<span class="sft">6 bed · 5 bath · 3,021 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$362/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Coastal Realty Ltd. · R3179411</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3148365/sardis/sardis-west-vedder/7601-sapphire-drive" target="_blank" rel="noopener" data-price="1099900" data-psf="288" data-legal="0" data-sq="3818">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263169992_1.jpg')"><span class="spk">K<b class="kaic-ai" style="color:inherit;font-weight:800;display:inline;margin:0;padding:0">ai</b>-C value pick</span></span><span class="sbd"><b class="spr">$1,099,900</b><span class="sad">7601 Sapphire Drive</span>
+<span class="sft">5 bed · 4 bath · 3,818 sq ft · built 1991</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$288/sq ft</span></span>
+<span class="sbr">Listed by Royal LePage - Wolstencroft · R3148365</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3177941/sardis/garrison-crossing/5801-shawnigan-drive" target="_blank" rel="noopener" data-price="1099900" data-psf="385" data-legal="0" data-sq="2860">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263199568_1.jpg')"></span><span class="sbd"><b class="spr">$1,099,900</b><span class="sad">5801 Shawnigan Drive</span>
+<span class="sft">6 bed · 4 bath · 2,860 sq ft · built 2006</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$385/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3177941</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3172949/sardis/sardis-south/6567-fern-street" target="_blank" rel="noopener" data-price="1139900" data-psf="319" data-legal="0" data-sq="3570">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263194576_1.jpg')"></span><span class="sbd"><b class="spr">$1,139,900</b><span class="sad">6567 Fern Street</span>
+<span class="sft">6 bed · 4 bath · 3,570 sq ft · built 2018</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$319/sq ft</span></span>
+<span class="sbr">Listed by Royal Lepage Wheeler Cheam · R3172949</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3135411/sardis/sardis-south/2-45141-watson-road" target="_blank" rel="noopener" data-price="1174999" data-psf="401" data-legal="1" data-sq="2932">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263157038_1.jpg')"></span><span class="sbd"><b class="spr">$1,174,999</b><span class="sad">2-45141 Watson Road</span>
+<span class="sft">7 bed · 5 bath · 2,932 sq ft · built 2025</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$401/sq ft</span></span>
+<span class="sbr">Listed by Sutton Group-West Coast Realty (Abbotsford) · R3135411</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3186259/sardis/sardis-south/44714-vandell-drive" target="_blank" rel="noopener" data-price="1179900" data-psf="418" data-legal="1" data-sq="2821">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263207886_1.jpg')"></span><span class="sbd"><b class="spr">$1,179,900</b><span class="sad">44714 Vandell Drive</span>
+<span class="sft">4 bed · 4 bath · 2,821 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$418/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty · R3186259</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3168814/sardis/sardis-south/6405-silverthorne-road" target="_blank" rel="noopener" data-price="1199000" data-psf="333" data-legal="1" data-sq="3600">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263190441_1.jpg')"></span><span class="sbd"><b class="spr">$1,199,000</b><span class="sad">6405 Silverthorne Road</span>
+<span class="sft">6 bed · 4 bath · 3,600 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$333/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty Inc. · R3168814</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3144034/sardis/sardis-south/73-46211-promontory-road" target="_blank" rel="noopener" data-price="1199900" data-psf="397" data-legal="1" data-sq="3025">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263165661_1.jpg')"></span><span class="sbd"><b class="spr">$1,199,900</b><span class="sad">73-46211 Promontory Road</span>
+<span class="sft">5 bed · 5 bath · 3,025 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$397/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3144034</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3160551/sardis/sardis-west-vedder/7033-eden-drive" target="_blank" rel="noopener" data-price="1199900" data-psf="413" data-legal="1" data-sq="2905">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263182178_1.jpg')"></span><span class="sbd"><b class="spr">$1,199,900</b><span class="sad">7033 Eden Drive</span>
+<span class="sft">6 bed · 4 bath · 2,905 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$413/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty · R3160551</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3176501/sardis/sardis-west-vedder/7131-elwood-drive" target="_blank" rel="noopener" data-price="1220000" data-psf="357" data-legal="1" data-sq="3417">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263198128_1.jpg')"></span><span class="sbd"><b class="spr">$1,220,000</b><span class="sad">7131 Elwood Drive</span>
+<span class="sft">6 bed · 6 bath · 3,417 sq ft · built 2025</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$357/sq ft</span></span>
+<span class="sbr">Listed by Planet Group Realty Inc. · R3176501</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3159592/sardis/sardis-south/44557-bayshore-avenue" target="_blank" rel="noopener" data-price="1274900" data-psf="391" data-legal="0" data-sq="3263">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263181219_1.jpg')"></span><span class="sbd"><b class="spr">$1,274,900</b><span class="sad">44557 Bayshore Avenue</span>
+<span class="sft">5 bed · 4 bath · 3,263 sq ft · built 2005</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$391/sq ft</span></span>
+<span class="sbr">Listed by Royal Lepage Wheeler Cheam · R3159592</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3174166/sardis/sardis-south/44449-elsie-place" target="_blank" rel="noopener" data-price="1275000" data-psf="359" data-legal="0" data-sq="3550">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263195793_1.jpg')"></span><span class="sbd"><b class="spr">$1,275,000</b><span class="sad">44449 Elsie Place</span>
+<span class="sft">5 bed · 4 bath · 3,550 sq ft · built 1999</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$359/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3174166</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3174926/sardis/sardis-south/6042-arlington-drive" target="_blank" rel="noopener" data-price="1290000" data-psf="356" data-legal="1" data-sq="3628">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263196553_1.jpg')"></span><span class="sbd"><b class="spr">$1,290,000</b><span class="sad">6042 Arlington Drive</span>
+<span class="sft">6 bed · 5 bath · 3,628 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$356/sq ft</span></span>
+<span class="sbr">Listed by eXp Realty of Canada Inc. · R3174926</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3181310/sardis/sardis-south/6048-arlington-drive" target="_blank" rel="noopener" data-price="1290000" data-psf="356" data-legal="1" data-sq="3628">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263202937_1.jpg')"></span><span class="sbd"><b class="spr">$1,290,000</b><span class="sad">6048 Arlington Drive</span>
+<span class="sft">6 bed · 5 bath · 3,628 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$356/sq ft</span></span>
+<span class="sbr">Listed by eXp Realty of Canada Inc. · R3181310</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3167640/sardis/garrison-crossing/5782-garrison-boulevard" target="_blank" rel="noopener" data-price="1299900" data-psf="380" data-legal="1" data-sq="3424">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263189267_1.jpg')"></span><span class="sbd"><b class="spr">$1,299,900</b><span class="sad">5782 Garrison Boulevard</span>
+<span class="sft">4 bed · 5 bath · 3,424 sq ft · built 2005</span><span class="srw"><span class="sb sl">Legal + unauthorized</span><span class="sps">$380/sq ft</span></span>
+<span class="sbr">Listed by eXp Realty · R3167640</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3185600/sardis/sardis-south/74-46211-promontory-road" target="_blank" rel="noopener" data-price="1299900" data-psf="399" data-legal="1" data-sq="3258">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263207227_1.jpg')"></span><span class="sbd"><b class="spr">$1,299,900</b><span class="sad">74-46211 Promontory Road</span>
+<span class="sft">6 bed · 4 bath · 3,258 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$399/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3185600</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3142526/sardis/sardis-south/90-46211-promontory-road" target="_blank" rel="noopener" data-price="1374900" data-psf="353" data-legal="1" data-sq="3896">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263164153_1.jpg')"></span><span class="sbd"><b class="spr">$1,374,900</b><span class="sad">90-46211 Promontory Road</span>
+<span class="sft">6 bed · 5 bath · 3,896 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$353/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3142526</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3180003/sardis/sardis-east-vedder/45977-lake-drive" target="_blank" rel="noopener" data-price="1374900" data-psf="346" data-legal="1" data-sq="3972">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263201630_1.jpg')"></span><span class="sbd"><b class="spr">$1,374,900</b><span class="sad">45977 Lake Drive</span>
+<span class="sft">6 bed · 4 bath · 3,972 sq ft · built 2020</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$346/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty Inc. · R3180003</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3117161/sardis/sardis-south/45122-watson-road" target="_blank" rel="noopener" data-price="1450000" data-psf="344" data-legal="1" data-sq="4219">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263138788_1.jpg')"></span><span class="sbd"><b class="spr">$1,450,000</b><span class="sad">45122 Watson Road</span>
+<span class="sft">7 bed · 6 bath · 4,219 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$344/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Elevate Realty · R3117161</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3162046/sardis/sardis-south/44522-mclaren-drive" target="_blank" rel="noopener" data-price="1497000" data-psf="449" data-legal="0" data-sq="3333">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263183673_1.jpg')"></span><span class="sbd"><b class="spr">$1,497,000</b><span class="sad">44522 McLaren Drive</span>
+<span class="sft">5 bed · 4 bath · 3,333 sq ft · built 2005</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$449/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty (Agassiz) · R3162046</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3186608/sardis/sardis-south/44434-elsie-place" target="_blank" rel="noopener" data-price="1549700" data-psf="390" data-legal="0" data-sq="3975">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263208235_1.jpg')"></span><span class="sbd"><b class="spr">$1,549,700</b><span class="sad">44434 Elsie Place</span>
+<span class="sft">5 bed · 4 bath · 3,975 sq ft · built 1997</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$390/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3186608</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3181723/sardis/sardis-south/44414-mclaren-drive" target="_blank" rel="noopener" data-price="1829900" data-psf="376" data-legal="0" data-sq="4870">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263203350_1.jpg')"></span><span class="sbd"><b class="spr">$1,829,900</b><span class="sad">44414 McLaren Drive</span>
+<span class="sft">5 bed · 5 bath · 4,870 sq ft · built 2007</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$376/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3181723</span></span></a>
+</div>
+<p class="pk"><b>K<b class="kaic-ai" style="color:#161e4a;font-weight:800;display:inline;margin:0;padding:0">ai</b>-C value picks (lowest list price per sq ft):</b> 7601 Sapphire Drive ($288/sq ft) · 6611 Reid Road ($297/sq ft) · 7186 Elwood Drive ($300/sq ft). Price per square foot is one measure of value; condition, lot and location matter too. Ask Richard for the human take.</p>
+</div>
+<script>(function(){var r=document.getElementById('suites-top');if(!r)return;var g=r.querySelector('.sg'),f='all';
+function ap(){r.querySelectorAll('.sc').forEach(function(c){var p=+c.dataset.price,ok=f=='all'||(f=='legal'&&c.dataset.legal=='1')||(f=='u1m'&&p<1000000)||(f=='o1m'&&p>=1000000);c.classList.toggle('hide',!ok)})}
+r.querySelectorAll('.fl button').forEach(function(b){b.addEventListener('click',function(){r.querySelectorAll('.fl button').forEach(function(x){x.classList.toggle('on',x===b)});f=b.dataset.f;ap()})});
+r.querySelector('.so select').addEventListener('change',function(e){var v=e.target.value,cs=[].slice.call(g.children);cs.sort(function(a,b){return v=='price'?a.dataset.price-b.dataset.price:v=='price-d'?b.dataset.price-a.dataset.price:v=='sq'?b.dataset.sq-a.dataset.sq:a.dataset.psf-b.dataset.psf});cs.forEach(function(c){g.appendChild(c)})});
+var fm=document.getElementById('sxf');if(fm)fm.addEventListener('submit',function(e){e.preventDefault();var ok=document.getElementById('sxok');ok.textContent='Sending...';fetch(fm.action,{method:'POST',body:new FormData(fm),headers:{'Accept':'application/json'}}).then(function(x){ok.textContent=x.ok?'Thanks! Richard will send your list shortly.':'Hmm, that did not send. Please call 604-701-2955.';if(x.ok)fm.reset()}).catch(function(){ok.textContent='Hmm, that did not send. Please call 604-701-2955.'})})})();</script>
