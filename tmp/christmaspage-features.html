@@ -266,7 +266,7 @@ Object.keys(GS).forEach(function(k){var o=document.createElement('option');o.val
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 var lastG='';
 $('ggo').onclick=function(){var st=$('gst').value.trim().replace(/^\d+\s*/,''),ft=$('gft').value,sg=$('gsg').value||pick(Object.keys(GS));
-var t=GS[sg].filter(function(x){return (st||x.indexOf('{st}')<0)});if(!t.length)t=GS[sg].filter(function(x){return x.indexOf('{st}')<0});
+if(st&&!$('gsg').value){var ks=Object.keys(GS).filter(function(k){return GS[k].some(function(x){return x.indexOf('{st}')>=0})});sg=pick(ks)}var t=GS[sg].filter(function(x){return st?x.indexOf('{st}')>=0:x.indexOf('{st}')<0});if(!t.length)t=GS[sg];if(!t.length)t=GS[sg].filter(function(x){return x.indexOf('{st}')<0});
 var tries=0,h;do{h=pick(t).split('{st}').join(st?(st.charAt(0).toUpperCase()+st.slice(1)):'').split('{ft}').join(ft||pick(GF));tries++}while(h==lastG&&tries<6);lastG=h;
 var o=$('gtxt');o.style.opacity=0;setTimeout(function(){o.textContent=h;$('gsong').textContent='to the tune of '+sg;o.style.opacity=1},250);$('guse').style.display='inline-block';$('ggo').textContent='✨ Generate another'};
 $('guse').onclick=function(){var f=$('xcontend');f.querySelector('[name=header]').value=lastG;document.getElementById('xtop').scrollIntoView({behavior:'smooth'})};
