@@ -1,0 +1,453 @@
+<!-- Kai-C: Chilliwack houses with suites, top block (list snapshot December 1, 2026) -->
+<style>
+h1.header1{display:none!important}
+.ksx{max-width:1180px;margin:14px auto 10px;padding:0 14px;font:16px/1.55 Georgia,serif;color:#1d1d24}.ksx *{box-sizing:border-box}
+.ksx .kr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-radius:12px;overflow:hidden;box-shadow:0 10px 28px rgba(10,20,97,.16)}@media(max-width:820px){.ksx .kr{grid-template-columns:1fr}}
+.ksx .nv{background:linear-gradient(135deg,#161e4a,#0a1461);color:#fff;padding:26px 28px}
+.ksx .nv i{display:block;font:800 11px "League Spartan",sans-serif;letter-spacing:.18em;text-transform:uppercase;font-style:normal;color:#9fb0d8}
+.ksx h1{font:800 clamp(30px,4vw,44px)/1.08 "League Spartan",Arial,sans-serif;color:#fff;margin:8px 0 12px}.ksx .nv p{color:#dfe5f3;margin:0 0 14px}
+.ksx .st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}@media(max-width:520px){.ksx .st{grid-template-columns:repeat(2,1fr)}}
+.ksx .st div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px}.ksx .st b{display:block;font:800 22px "League Spartan",sans-serif;color:#fff}.ksx .st small{font:600 11px "League Spartan",sans-serif;color:#c9d1e6;letter-spacing:.04em}
+.ksx .as{font-size:12px;color:#9fb0d8;margin:0}
+.ksx .gr{background:#12a150;color:#fff;padding:24px 26px}.ksx .gr h2{font:800 22px/1.2 "League Spartan",sans-serif;color:#fff;margin:0 0 6px}.ksx .gr p{margin:0 0 12px;color:#eafff2;font-size:15px}
+.ksx .gr input,.ksx .gr select{color:#1d1d24;background:#fff;width:100%;font:15px Georgia,serif;padding:10px;border:0;border-radius:6px;margin:0 0 8px}.ksx .gr button{width:100%;font:800 16px "League Spartan",sans-serif;background:#0a1461;color:#fff;border:0;border-radius:6px;padding:12px;cursor:pointer}
+.ksx .gr .ok{min-height:20px;font:700 14px "League Spartan",sans-serif;margin-top:6px}.ksx .gr .cn{display:flex;gap:8px;font-size:12px;color:#eafff2;margin:0 0 10px}.ksx .gr .cn input{width:auto;margin:2px 0 0}
+.ksx .dis{margin:12px 0 0;background:#fff7e6;border:1px solid #f0d9a8;border-left:5px solid #d61e6e;border-radius:8px;padding:12px 14px;font-size:14px;color:#3a2a10}.ksx .dis b{color:#b3122e}
+.ksx .upd{margin:10px 0 0;padding:11px 14px;border-radius:8px;background:#161e4a;color:#dfe5f3;font-size:14px}.ksx .upd b{color:#fff}.ksx .upd a{color:#8ff0b8}
+.ksx .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 12px}.ksx .bar h2{font:800 24px "League Spartan",sans-serif;color:#161e4a;margin:0;width:100%}
+.ksx .fl{display:flex;gap:6px;flex-wrap:wrap}.ksx .fl button{border:1px solid #c9d1e6;background:#fff;border-radius:999px;padding:8px 14px;font:800 13px "League Spartan",sans-serif;color:#0a1461;cursor:pointer}.ksx .fl button.on{background:#0a1461;color:#fff;border-color:#0a1461}
+.ksx .so{font:600 13px "League Spartan",sans-serif;color:#5b6b85}.ksx .so select{margin-left:6px;padding:7px 10px;border-radius:8px;border:1px solid #c9d1e6;color:#1d1d24;background:#fff}
+.ksx .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.ksx .sc{display:flex;flex-direction:column;border:1px solid #e3e6ef;border-radius:12px;overflow:hidden;background:#fff;text-decoration:none!important;color:inherit;transition:transform .2s,box-shadow .2s}.ksx .sc:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(10,20,97,.13)}.ksx .sc.hide{display:none}
+.ksx .si{position:relative;display:block;aspect-ratio:3/2;background:#e3e6ef center/cover no-repeat}.ksx .spk{position:absolute;left:10px;top:10px;background:#12a150;color:#fff;font:800 11px "League Spartan",sans-serif;padding:5px 10px;border-radius:999px}
+.ksx .sbd{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;font-family:"League Spartan",Arial,sans-serif}.ksx .spr{font-size:21px;color:#0a1461}.ksx .sad{font-weight:700;font-size:15px}.ksx .sft{font-size:13px;color:#5b6b85}
+.ksx .srw{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px}.ksx .sb{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px}.ksx .sl{background:#dcfce7;color:#166534}.ksx .su{background:#f1f3f8;color:#5b6b85}.ksx .sps{font-size:12px;color:#5b6b85;font-weight:700;white-space:nowrap}.ksx .sbr{font-size:11px;color:#8a96ad;margin-top:3px}
+.ksx .pk{margin:18px 0 8px;padding:13px 15px;border-radius:10px;background:#eefaf3;border:1px solid #b6e6c9;font-size:14.5px}
+</style>
+<div class="ksx" id="suites-top"><div class="kr"><div class="nv"><i>K<b class="kaic-ai" style="color:inherit;font-weight:800;display:inline;margin:0;padding:0">ai</b>-C list · Chilliwack</i>
+<h1>Chilliwack Houses with Suites for Sale</h1>
+<p>Across Chilliwack, from downtown and Fairfield Island to Chilliwack Mountain, Eastern Hillsides and Rosedale, a house with a suite can carry part of the mortgage or keep family close. Here is every active one outside Sardis and Promontory, with photos. Tap a home for the full listing.</p>
+<div class="st"><div><b>101</b><small>active houses with 2 kitchens</small></div><div><b>21</b><small>list a legal suite</small></div><div><b>$1,049,500</b><small>median list price</small></div><div><b>$349</b><small>median per sq ft</small></div></div>
+<p class="as">$600K to $5.50M. Active MLS® listings, December 1, 2026: houses with two kitchens, pulled by Richard Admiraal, REALTOR®, and organized by K<b class="kaic-ai" style="color:inherit;font-weight:800;display:inline;margin:0;padding:0">ai</b>-C.</p></div>
+<div class="gr"><h2>Get today's list of Chilliwack houses with suites</h2><p>Listings change every day. Richard sends you the current list, with photos and the suite details, and can set up email alerts for new ones.</p>
+<form id="sxf" action="https://formspree.io/f/xbggejnn" method="POST"><input type="hidden" name="_subject" value="Chilliwack houses with suites: list request"><input name="name" placeholder="Your name" required><input name="contact" placeholder="Email or phone" required>
+<select name="looking_for"><option value="">What's the suite for? (optional)</option><option>Mortgage helper (rent it out)</option><option>Parents or grown kids</option><option>Home office or studio</option><option>Not sure yet</option></select>
+<label class="cn"><input type="checkbox" name="consent" value="yes" required> OK for Richard Admiraal, REALTOR®, to contact me about these listings.</label>
+<button>Send me the list</button><div class="ok" id="sxok"></div></form></div></div>
+<p class="dis"><b>Please note:</b> this search includes accommodations that are not authorized. 80 of these 101 homes do not list a legal suite. A second kitchen or suite does not mean it is permitted or registered with the City of Chilliwack. Check permits, the final inspection and zoning before you buy, and ask us how it affects financing, insurance and renting.</p>
+<p class="upd"><b>Last updated December 1, 2026.</b> This list is not automatically updated; some homes may have sold or changed price. Call or text Richard at 604-701-2955, or use the form above for today's list.</p>
+<div class="bar"><h2>All 101 Chilliwack houses with suites</h2><div class="fl"><button class="on" data-f="all" type="button">All 101</button><button data-f="legal" type="button">Legal suite (21)</button><button data-f="u1m" type="button">Under $1M</button><button data-f="o1m" type="button">$1M and up</button></div>
+<label class="so">Sort <select><option value="price">Price: low to high</option><option value="price-d">Price: high to low</option><option value="psf">Price per sq ft: low to high</option><option value="sq">Size: largest first</option></select></label></div>
+<div class="sg">
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3147917" target="_blank" rel="noopener" data-price="599999" data-psf="224" data-legal="0" data-sq="2678">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263169544_1.jpg')"><span class="spk">K<b class="kaic-ai" style="color:inherit;font-weight:800;display:inline;margin:0;padding:0">ai</b>-C value pick</span></span><span class="sbd"><b class="spr">$599,999</b><span class="sad">9521 Robson Street</span>
+<span class="sft">6 bed · 3 bath · 2,678 sq ft · built 1972</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$224/sq ft</span></span>
+<span class="sbr">Listed by eXp Realty of Canada Inc. · R3147917</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3166550" target="_blank" rel="noopener" data-price="680000" data-psf="270" data-legal="0" data-sq="2520">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263188177_1.jpg')"></span><span class="sbd"><b class="spr">$680,000</b><span class="sad">45656 Wellington Avenue</span>
+<span class="sft">5 bed · 3 bath · 2,520 sq ft · built 1954</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$270/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX City Realty · R3166550</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3170453" target="_blank" rel="noopener" data-price="724900" data-psf="307" data-legal="0" data-sq="2363">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263192080_1.jpg')"></span><span class="sbd"><b class="spr">$724,900</b><span class="sad">10151 Wedgewood Drive</span>
+<span class="sft">3 bed · 2 bath · 2,363 sq ft · built 1971</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$307/sq ft</span></span>
+<span class="sbr">Listed by Advantage Property Management · R3170453</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3161663" target="_blank" rel="noopener" data-price="744000" data-psf="362" data-legal="0" data-sq="2056">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263183290_1.jpg')"></span><span class="sbd"><b class="spr">$744,000</b><span class="sad">46512 Brice Road</span>
+<span class="sft">4 bed · 2 bath · 2,056 sq ft · built 1970</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$362/sq ft</span></span>
+<span class="sbr">Listed by Real Broker B.C. Ltd. · R3161663</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3172711" target="_blank" rel="noopener" data-price="749900" data-psf="342" data-legal="0" data-sq="2194">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263194338_1.jpg')"></span><span class="sbd"><b class="spr">$749,900</b><span class="sad">9570A Hazel Street</span>
+<span class="sft">5 bed · 2 bath · 2,194 sq ft · built 2002</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$342/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty · R3172711</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3136626" target="_blank" rel="noopener" data-price="758000" data-psf="342" data-legal="0" data-sq="2219">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263158253_1.jpg')"></span><span class="sbd"><b class="spr">$758,000</b><span class="sad">9734 Windsor Street</span>
+<span class="sft">5 bed · 2 bath · 2,219 sq ft · built 1956</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$342/sq ft</span></span>
+<span class="sbr">Listed by Interlink Realty · R3136626</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3180923" target="_blank" rel="noopener" data-price="775000" data-psf="369" data-legal="0" data-sq="2102">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263202550_1.jpg')"></span><span class="sbd"><b class="spr">$775,000</b><span class="sad">8740 Bellevue Drive</span>
+<span class="sft">4 bed · 2 bath · 2,102 sq ft · built 1973</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$369/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Coastal Realty Ltd. · R3180923</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3128481" target="_blank" rel="noopener" data-price="779888" data-psf="445" data-legal="0" data-sq="1752">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263150108_1.jpg')"></span><span class="sbd"><b class="spr">$779,888</b><span class="sad">9433 Menzies Street</span>
+<span class="sft">3 bed · 2 bath · 1,752 sq ft · built 1953</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$445/sq ft</span></span>
+<span class="sbr">Listed by Sutton Premier Realty · R3128481</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3176359" target="_blank" rel="noopener" data-price="779900" data-psf="344" data-legal="0" data-sq="2270">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263197986_1.jpg')"></span><span class="sbd"><b class="spr">$779,900</b><span class="sad">9123 Armitage Street</span>
+<span class="sft">5 bed · 2 bath · 2,270 sq ft · built 1975</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$344/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty Inc. · R3176359</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3139576" target="_blank" rel="noopener" data-price="788000" data-psf="300" data-legal="0" data-sq="2624">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263161203_1.jpg')"></span><span class="sbd"><b class="spr">$788,000</b><span class="sad">10193 Williams Road</span>
+<span class="sft">5 bed · 4 bath · 2,624 sq ft · built 1959</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$300/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX LIFESTYLES REALTY · R3139576</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3162957" target="_blank" rel="noopener" data-price="799000" data-psf="265" data-legal="0" data-sq="3015">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263184584_1.jpg')"></span><span class="sbd"><b class="spr">$799,000</b><span class="sad">9335 Woodbine Street</span>
+<span class="sft">6 bed · 2 bath · 3,015 sq ft</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$265/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd. · R3162957</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3161621" target="_blank" rel="noopener" data-price="799000" data-psf="358" data-legal="0" data-sq="2233">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263183248_1.jpg')"></span><span class="sbd"><b class="spr">$799,000</b><span class="sad">46573 Elgin Drive</span>
+<span class="sft">5 bed · 3 bath · 2,233 sq ft · built 1978</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$358/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Coastal Realty Ltd. · R3161621</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3126645" target="_blank" rel="noopener" data-price="799900" data-psf="390" data-legal="0" data-sq="2053">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263148272_1.jpg')"></span><span class="sbd"><b class="spr">$799,900</b><span class="sad">8708 Cornwall Crescent</span>
+<span class="sft">4 bed · 2 bath · 2,053 sq ft · built 1979</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$390/sq ft</span></span>
+<span class="sbr">Listed by Advantage Property Management · R3126645</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3172713" target="_blank" rel="noopener" data-price="799900" data-psf="444" data-legal="0" data-sq="1800">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263194340_1.jpg')"></span><span class="sbd"><b class="spr">$799,900</b><span class="sad">45870 Henley Avenue</span>
+<span class="sft">6 bed · 3 bath · 1,800 sq ft · built 1950</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$444/sq ft</span></span>
+<span class="sbr">Listed by Sutton Premier Realty · R3172713</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3150040" target="_blank" rel="noopener" data-price="799900" data-psf="427" data-legal="0" data-sq="1875">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263171667_1.jpg')"></span><span class="sbd"><b class="spr">$799,900</b><span class="sad">46359 Chilliwack Central Road</span>
+<span class="sft">4 bed · 2 bath · 1,875 sq ft · built 1972</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$427/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty Inc. · R3150040</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3173554" target="_blank" rel="noopener" data-price="799900" data-psf="314" data-legal="0" data-sq="2550">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263195181_1.jpg')"></span><span class="sbd"><b class="spr">$799,900</b><span class="sad">46705 Emerald Drive</span>
+<span class="sft">5 bed · 3 bath · 2,550 sq ft · built 1970</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$314/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3173554</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3137383" target="_blank" rel="noopener" data-price="799968" data-psf="282" data-legal="0" data-sq="2835">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263159010_1.jpg')"></span><span class="sbd"><b class="spr">$799,968</b><span class="sad">46242 Margaret Avenue</span>
+<span class="sft">4 bed · 2 bath · 2,835 sq ft · built 1932</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$282/sq ft</span></span>
+<span class="sbr">Listed by Royal Lepage Wheeler Cheam · R3137383</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3181605" target="_blank" rel="noopener" data-price="815000" data-psf="408" data-legal="0" data-sq="1997">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263203232_1.jpg')"></span><span class="sbd"><b class="spr">$815,000</b><span class="sad">46654 Balsam Avenue</span>
+<span class="sft">3 bed · 2 bath · 1,997 sq ft · built 1975</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$408/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Truepeak Realty · R3181605</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3149728" target="_blank" rel="noopener" data-price="820000" data-psf="409" data-legal="0" data-sq="2003">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263171355_1.jpg')"></span><span class="sbd"><b class="spr">$820,000</b><span class="sad">9835 Angus Drive</span>
+<span class="sft">5 bed · 2 bath · 2,003 sq ft · built 1967</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$409/sq ft</span></span>
+<span class="sbr">Listed by LPT Realty ULC · R3149728</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3137411" target="_blank" rel="noopener" data-price="830000" data-psf="1009" data-legal="0" data-sq="823">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263159038_1.jpg')"></span><span class="sbd"><b class="spr">$830,000</b><span class="sad">8585 Broadway Street</span>
+<span class="sft">3 bed · 2 bath · 823 sq ft · built 1958</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$1009/sq ft</span></span>
+<span class="sbr">Listed by eXp Realty of Canada Inc. · R3137411</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3165757" target="_blank" rel="noopener" data-price="838000" data-psf="565" data-legal="0" data-sq="1484">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263187384_1.jpg')"></span><span class="sbd"><b class="spr">$838,000</b><span class="sad">9287-9287 Armitage Street</span>
+<span class="sft">4 bed · 2 bath · 1,484 sq ft · built 1957</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$565/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX City Realty · R3165757</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3175258" target="_blank" rel="noopener" data-price="839900" data-psf="322" data-legal="0" data-sq="2609">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263196885_1.jpg')"></span><span class="sbd"><b class="spr">$839,900</b><span class="sad">46307 Riverside Drive</span>
+<span class="sft">5 bed · 3 bath · 2,609 sq ft · built 1946</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$322/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty · R3175258</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3187254" target="_blank" rel="noopener" data-price="849900" data-psf="326" data-legal="0" data-sq="2608">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263208881_1.jpg')"></span><span class="sbd"><b class="spr">$849,900</b><span class="sad">9966 Merritt Drive</span>
+<span class="sft">6 bed · 3 bath · 2,608 sq ft · built 1978</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$326/sq ft</span></span>
+<span class="sbr">Listed by Sutton Group-West Coast Realty (Abbotsford) · R3187254</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3182961" target="_blank" rel="noopener" data-price="875000" data-psf="256" data-legal="0" data-sq="3418">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263204588_1.jpg')"><span class="spk">K<b class="kaic-ai" style="color:inherit;font-weight:800;display:inline;margin:0;padding:0">ai</b>-C value pick</span></span><span class="sbd"><b class="spr">$875,000</b><span class="sad">51144 Farmers Way</span>
+<span class="sft">6 bed · 5 bath · 3,418 sq ft · built 2021</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$256/sq ft</span></span>
+<span class="sbr">Listed by Oakwyn Realty Ltd. · R3182961</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3169557" target="_blank" rel="noopener" data-price="878800" data-psf="365" data-legal="0" data-sq="2406">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263191184_1.jpg')"></span><span class="sbd"><b class="spr">$878,800</b><span class="sad">46050 Camrose Avenue</span>
+<span class="sft">6 bed · 3 bath · 2,406 sq ft · built 1969</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$365/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Coastal Realty Ltd. · R3169557</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3153279" target="_blank" rel="noopener" data-price="879000" data-psf="362" data-legal="0" data-sq="2426">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263174906_1.jpg')"></span><span class="sbd"><b class="spr">$879,000</b><span class="sad">10111 Shamrock Drive</span>
+<span class="sft">5 bed · 2 bath · 2,426 sq ft · built 1973</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$362/sq ft</span></span>
+<span class="sbr">Listed by LPT Realty ULC · R3153279</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3108654" target="_blank" rel="noopener" data-price="879900" data-psf="479" data-legal="0" data-sq="1838">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263130281_1.jpg')"></span><span class="sbd"><b class="spr">$879,900</b><span class="sad">8687 Elm Drive</span>
+<span class="sft">4 bed · 2 bath · 1,838 sq ft · built 1954</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$479/sq ft</span></span>
+<span class="sbr">Listed by Real Broker · R3108654</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3144621" target="_blank" rel="noopener" data-price="879900" data-psf="379" data-legal="0" data-sq="2320">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263166248_1.jpg')"></span><span class="sbd"><b class="spr">$879,900</b><span class="sad">10096 Bonavista Street</span>
+<span class="sft">4 bed · 2 bath · 2,320 sq ft · built 1971</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$379/sq ft</span></span>
+<span class="sbr">Listed by RA Realty Alliance Inc. · R3144621</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3164569" target="_blank" rel="noopener" data-price="879900" data-psf="283" data-legal="0" data-sq="3110">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263186196_1.jpg')"></span><span class="sbd"><b class="spr">$879,900</b><span class="sad">45675 Marshall Avenue</span>
+<span class="sft">7 bed · 3 bath · 3,110 sq ft · built 1975</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$283/sq ft</span></span>
+<span class="sbr">Listed by Royal Lepage Wheeler Cheam · R3164569</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3167480" target="_blank" rel="noopener" data-price="885000" data-psf="383" data-legal="0" data-sq="2308">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263189107_1.jpg')"></span><span class="sbd"><b class="spr">$885,000</b><span class="sad">B 9279 Carleton Street</span>
+<span class="sft">5 bed · 3 bath · 2,308 sq ft · built 2015</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$383/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty Inc. (Vedder North) · R3167480</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3152688" target="_blank" rel="noopener" data-price="890000" data-psf="386" data-legal="0" data-sq="2308">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263174315_1.jpg')"></span><span class="sbd"><b class="spr">$890,000</b><span class="sad">46446 Angela Avenue</span>
+<span class="sft">5 bed · 3 bath · 2,308 sq ft · built 1979</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$386/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Coastal Realty Ltd. · R3152688</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3175335" target="_blank" rel="noopener" data-price="899000" data-psf="340" data-legal="0" data-sq="2646">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263196962_1.jpg')"></span><span class="sbd"><b class="spr">$899,000</b><span class="sad">46181 Second Avenue</span>
+<span class="sft">5 bed · 4 bath · 2,646 sq ft · built 2019</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$340/sq ft</span></span>
+<span class="sbr">Listed by Real Broker BC Ltd · R3175335</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3181276" target="_blank" rel="noopener" data-price="899900" data-psf="355" data-legal="1" data-sq="2535">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263202903_1.jpg')"></span><span class="sbd"><b class="spr">$899,900</b><span class="sad">47395 Yale Road</span>
+<span class="sft">6 bed · 3 bath · 2,535 sq ft · built 2020</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$355/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3181276</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3155153" target="_blank" rel="noopener" data-price="919000" data-psf="383" data-legal="0" data-sq="2400">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263176780_1.jpg')"></span><span class="sbd"><b class="spr">$919,000</b><span class="sad">10510 Conrad Street</span>
+<span class="sft">6 bed · 3 bath · 2,400 sq ft · built 1981</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$383/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Coastal Realty Ltd. · R3155153</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3146812" target="_blank" rel="noopener" data-price="949000" data-psf="335" data-legal="0" data-sq="2836">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263168439_1.jpg')"></span><span class="sbd"><b class="spr">$949,000</b><span class="sad">8530 Forest Gate Drive</span>
+<span class="sft">6 bed · 5 bath · 2,836 sq ft · built 2018</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$335/sq ft</span></span>
+<span class="sbr">Listed by Nationwide Realty Corp. · R3146812</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3152741" target="_blank" rel="noopener" data-price="968900" data-psf="307" data-legal="0" data-sq="3158">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263174368_1.jpg')"></span><span class="sbd"><b class="spr">$968,900</b><span class="sad">46198 First Avenue</span>
+<span class="sft">5 bed · 3 bath · 3,158 sq ft · built 1927</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$307/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Coastal Realty Ltd. · R3152741</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3162989" target="_blank" rel="noopener" data-price="979900" data-psf="303" data-legal="0" data-sq="3230">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263184616_1.jpg')"></span><span class="sbd"><b class="spr">$979,900</b><span class="sad">10005 Kenswood Drive</span>
+<span class="sft">5 bed · 3 bath · 3,230 sq ft · built 1964</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$303/sq ft</span></span>
+<span class="sbr">Listed by eXp Realty · R3162989</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3158435" target="_blank" rel="noopener" data-price="985000" data-psf="298" data-legal="0" data-sq="3309">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263180062_1.jpg')"></span><span class="sbd"><b class="spr">$985,000</b><span class="sad">45582 Meadowbrook Drive</span>
+<span class="sft">5 bed · 4 bath · 3,309 sq ft · built 2018</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$298/sq ft</span></span>
+<span class="sbr">Listed by SRS Hall of Fame Realty · R3158435</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3172193" target="_blank" rel="noopener" data-price="988000" data-psf="328" data-legal="0" data-sq="3015">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263193820_1.jpg')"></span><span class="sbd"><b class="spr">$988,000</b><span class="sad">45594 Meadowbrook Drive</span>
+<span class="sft">5 bed · 4 bath · 3,015 sq ft · built 2019</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$328/sq ft</span></span>
+<span class="sbr">Listed by Momentum Realty Inc. · R3172193</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3152808" target="_blank" rel="noopener" data-price="990000" data-psf="287" data-legal="0" data-sq="3451">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263174435_1.jpg')"></span><span class="sbd"><b class="spr">$990,000</b><span class="sad">46323 Magnolia Avenue</span>
+<span class="sft">5 bed · 3 bath · 3,451 sq ft · built 1970</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$287/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3152808</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3155384" target="_blank" rel="noopener" data-price="995000" data-psf="418" data-legal="0" data-sq="2379">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263177011_1.jpg')"></span><span class="sbd"><b class="spr">$995,000</b><span class="sad">46339 Maple Avenue</span>
+<span class="sft">6 bed · 4 bath · 2,379 sq ft · built 2025</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$418/sq ft</span></span>
+<span class="sbr">Listed by YPA Your Property Agent · R3155384</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3148101" target="_blank" rel="noopener" data-price="999000" data-psf="455" data-legal="0" data-sq="2198">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263169728_1.jpg')"></span><span class="sbd"><b class="spr">$999,000</b><span class="sad">46521 Elliott Avenue</span>
+<span class="sft">4 bed · 3 bath · 2,198 sq ft · built 1975</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$455/sq ft</span></span>
+<span class="sbr">Listed by LPT Realty ULC · R3148101</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3142279" target="_blank" rel="noopener" data-price="999900" data-psf="291" data-legal="0" data-sq="3441">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263163906_1.jpg')"></span><span class="sbd"><b class="spr">$999,900</b><span class="sad">8742 Broadway Street</span>
+<span class="sft">5 bed · 3 bath · 3,441 sq ft · built 1980</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$291/sq ft</span></span>
+<span class="sbr">Listed by Real Broker B.C. Ltd. · R3142279</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3173879" target="_blank" rel="noopener" data-price="999900" data-psf="407" data-legal="0" data-sq="2459">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263195506_1.jpg')"></span><span class="sbd"><b class="spr">$999,900</b><span class="sad">9660 Menzies Street</span>
+<span class="sft">5 bed · 3 bath · 2,459 sq ft · built 2026</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$407/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty · R3173879</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3171300" target="_blank" rel="noopener" data-price="999900" data-psf="349" data-legal="0" data-sq="2861">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263192927_1.jpg')"></span><span class="sbd"><b class="spr">$999,900</b><span class="sad">8726 Chilliwack Mountain Road</span>
+<span class="sft">6 bed · 4 bath · 2,861 sq ft · built 1979</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$349/sq ft</span></span>
+<span class="sbr">Listed by eXp Realty of Canada Inc. · R3171300</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3164173" target="_blank" rel="noopener" data-price="999999" data-psf="312" data-legal="0" data-sq="3202">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263185800_1.jpg')"></span><span class="sbd"><b class="spr">$999,999</b><span class="sad">8405 Midtown Way</span>
+<span class="sft">6 bed · 4 bath · 3,202 sq ft · built 2017</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$312/sq ft</span></span>
+<span class="sbr">Listed by Grand Central Realty · R3164173</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3159766" target="_blank" rel="noopener" data-price="1025000" data-psf="442" data-legal="1" data-sq="2317">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263181393_1.jpg')"></span><span class="sbd"><b class="spr">$1,025,000</b><span class="sad">44738 Willowstream Road</span>
+<span class="sft">4 bed · 3 bath · 2,317 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$442/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd. · R3159766</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3184678" target="_blank" rel="noopener" data-price="1029000" data-psf="312" data-legal="0" data-sq="3293">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263206305_1.jpg')"></span><span class="sbd"><b class="spr">$1,029,000</b><span class="sad">9725 Juniper Street</span>
+<span class="sft">6 bed · 5 bath · 3,293 sq ft · built 1960</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$312/sq ft</span></span>
+<span class="sbr">Listed by Sutton Group-West Coast Realty · R3184678</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3187159" target="_blank" rel="noopener" data-price="1039900" data-psf="290" data-legal="1" data-sq="3580">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263208786_1.jpg')"></span><span class="sbd"><b class="spr">$1,039,900</b><span class="sad">13-43925 Chilliwack Mountain Road</span>
+<span class="sft">6 bed · 5 bath · 3,580 sq ft · built 2021</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$290/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Bob Plowright Realty · R3187159</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3100104" target="_blank" rel="noopener" data-price="1049000" data-psf="388" data-legal="0" data-sq="2701">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263121731_1.jpg')"></span><span class="sbd"><b class="spr">$1,049,000</b><span class="sad">9262 Sitka Place</span>
+<span class="sft">5 bed · 3 bath · 2,701 sq ft · built 2021</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$388/sq ft</span></span>
+<span class="sbr">Listed by Planet Group Realty Inc. · R3100104</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3000848" target="_blank" rel="noopener" data-price="1049500" data-psf="430" data-legal="0" data-sq="2440">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263022475_1.jpg')"></span><span class="sbd"><b class="spr">$1,049,500</b><span class="sad">9500 Coote Street</span>
+<span class="sft">5 bed · 2 bath · 2,440 sq ft · built 1954</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$430/sq ft</span></span>
+<span class="sbr">Listed by Coldwell Banker Universe Realty · R3000848</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3174009" target="_blank" rel="noopener" data-price="1069900" data-psf="339" data-legal="0" data-sq="3152">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263195636_1.jpg')"></span><span class="sbd"><b class="spr">$1,069,900</b><span class="sad">15-8295 Nixon Road</span>
+<span class="sft">6 bed · 3 bath · 3,152 sq ft · built 2019</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$339/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3174009</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3157633" target="_blank" rel="noopener" data-price="1074900" data-psf="340" data-legal="0" data-sq="3166">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263179260_1.jpg')"></span><span class="sbd"><b class="spr">$1,074,900</b><span class="sad">43726 Alameda Drive</span>
+<span class="sft">5 bed · 4 bath · 3,166 sq ft · built 2007</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$340/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty Inc. (Vedder North) · R3157633</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3151326" target="_blank" rel="noopener" data-price="1075000" data-psf="345" data-legal="0" data-sq="3114">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263172953_1.jpg')"></span><span class="sbd"><b class="spr">$1,075,000</b><span class="sad">47360 Mountain Park Drive</span>
+<span class="sft">4 bed · 3 bath · 3,114 sq ft · built 1993</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$345/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty · R3151326</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3170480" target="_blank" rel="noopener" data-price="1099000" data-psf="310" data-legal="1" data-sq="3544">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263192107_1.jpg')"></span><span class="sbd"><b class="spr">$1,099,000</b><span class="sad">51067 Coleraine Avenue</span>
+<span class="sft">7 bed · 4 bath · 3,544 sq ft · built 2021</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$310/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Sabre Realty Group · R3170480</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3185229" target="_blank" rel="noopener" data-price="1099000" data-psf="321" data-legal="0" data-sq="3424">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263206856_1.jpg')"></span><span class="sbd"><b class="spr">$1,099,000</b><span class="sad">46758 Fraser Avenue</span>
+<span class="sft">6 bed · 4 bath · 3,424 sq ft · built 2026</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$321/sq ft</span></span>
+<span class="sbr">Listed by Planet Group Realty Inc. · R3185229</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3183666" target="_blank" rel="noopener" data-price="1099999" data-psf="304" data-legal="1" data-sq="3615">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263205293_1.jpg')"></span><span class="sbd"><b class="spr">$1,099,999</b><span class="sad">1-7138 Marble Hill Road</span>
+<span class="sft">6 bed · 4 bath · 3,615 sq ft · built 2025</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$304/sq ft</span></span>
+<span class="sbr">Listed by eXp Realty · R3183666</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3148261" target="_blank" rel="noopener" data-price="1099999" data-psf="373" data-legal="0" data-sq="2950">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263169888_1.jpg')"></span><span class="sbd"><b class="spr">$1,099,999</b><span class="sad">45780 Berkeley Avenue</span>
+<span class="sft">7 bed · 5 bath · 2,950 sq ft · built 1955</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$373/sq ft</span></span>
+<span class="sbr">Listed by LPT Realty ULC · R3148261</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3161083" target="_blank" rel="noopener" data-price="1100000" data-psf="358" data-legal="0" data-sq="3069">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263182710_1.jpg')"></span><span class="sbd"><b class="spr">$1,100,000</b><span class="sad">45558 Meadowbrook Drive</span>
+<span class="sft">6 bed · 4 bath · 3,069 sq ft · built 2018</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$358/sq ft</span></span>
+<span class="sbr">Listed by eXp Realty · R3161083</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3129097" target="_blank" rel="noopener" data-price="1139888" data-psf="270" data-legal="0" data-sq="4226">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263150724_1.jpg')"></span><span class="sbd"><b class="spr">$1,139,888</b><span class="sad">8204 Harvest Place</span>
+<span class="sft">6 bed · 5 bath · 4,226 sq ft · built 2021</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$270/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Performance Realty · R3129097</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3164904" target="_blank" rel="noopener" data-price="1149900" data-psf="295" data-legal="0" data-sq="3904">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263186531_1.jpg')"></span><span class="sbd"><b class="spr">$1,149,900</b><span class="sad">7250 Marble Hill Road</span>
+<span class="sft">5 bed · 4 bath · 3,904 sq ft · built 2010</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$295/sq ft</span></span>
+<span class="sbr">Listed by Team 3000 Realty Ltd. · R3164904</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3124325" target="_blank" rel="noopener" data-price="1150000" data-psf="418" data-legal="1" data-sq="2748">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263145952_1.jpg')"></span><span class="sbd"><b class="spr">$1,150,000</b><span class="sad">44744 Willowstream Road</span>
+<span class="sft">5 bed · 4 bath · 2,748 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$418/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd. · R3124325</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3162699" target="_blank" rel="noopener" data-price="1199000" data-psf="319" data-legal="0" data-sq="3760">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263184326_1.jpg')"></span><span class="sbd"><b class="spr">$1,199,000</b><span class="sad">8494 Forest Gate Drive</span>
+<span class="sft">5 bed · 6 bath · 3,760 sq ft · built 2017</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$319/sq ft</span></span>
+<span class="sbr">Listed by Sutton Group-West Coast Realty (Abbotsford) · R3162699</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3140138" target="_blank" rel="noopener" data-price="1199000" data-psf="345" data-legal="0" data-sq="3475">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263161765_1.jpg')"></span><span class="sbd"><b class="spr">$1,199,000</b><span class="sad">8235 Harvest Place</span>
+<span class="sft">6 bed · 6 bath · 3,475 sq ft · built 2021</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$345/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Elevate Realty · R3140138</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3185023" target="_blank" rel="noopener" data-price="1249900" data-psf="347" data-legal="1" data-sq="3607">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263206650_1.jpg')"></span><span class="sbd"><b class="spr">$1,249,900</b><span class="sad">47264 Swallow Place</span>
+<span class="sft">6 bed · 4 bath · 3,607 sq ft · built 2021</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$347/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty Inc. · R3185023</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3182868" target="_blank" rel="noopener" data-price="1265000" data-psf="234" data-legal="0" data-sq="5414">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263204495_1.jpg')"><span class="spk">K<b class="kaic-ai" style="color:inherit;font-weight:800;display:inline;margin:0;padding:0">ai</b>-C value pick</span></span><span class="sbd"><b class="spr">$1,265,000</b><span class="sad">10132 Kenswood Drive</span>
+<span class="sft">6 bed · 5 bath · 5,414 sq ft · built 2004</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$234/sq ft</span></span>
+<span class="sbr">Listed by eXp Realty of Canada Inc. · R3182868</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3166663" target="_blank" rel="noopener" data-price="1269900" data-psf="374" data-legal="0" data-sq="3396">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263188290_1.jpg')"></span><span class="sbd"><b class="spr">$1,269,900</b><span class="sad">50473 Kingston Drive</span>
+<span class="sft">7 bed · 4 bath · 3,396 sq ft · built 2013</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$374/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty Inc. (Vedder North) · R3166663</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3128060" target="_blank" rel="noopener" data-price="1298000" data-psf="367" data-legal="0" data-sq="3539">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263149687_1.jpg')"></span><span class="sbd"><b class="spr">$1,298,000</b><span class="sad">7341 Marble Hill Road</span>
+<span class="sft">6 bed · 3 bath · 3,539 sq ft · built 1993</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$367/sq ft</span></span>
+<span class="sbr">Listed by Royal Pacific Realty Corp. · R3128060</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3148568" target="_blank" rel="noopener" data-price="1299000" data-psf="409" data-legal="1" data-sq="3179">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263170195_1.jpg')"></span><span class="sbd"><b class="spr">$1,299,000</b><span class="sad">15-43450 Alameda Drive</span>
+<span class="sft">6 bed · 6 bath · 3,179 sq ft · built 2027</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$409/sq ft</span></span>
+<span class="sbr">Listed by Sutton Sarbat Realty · R3148568</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3143522" target="_blank" rel="noopener" data-price="1299900" data-psf="411" data-legal="1" data-sq="3161">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263165149_1.jpg')"></span><span class="sbd"><b class="spr">$1,299,900</b><span class="sad">47380 Chartwell Drive</span>
+<span class="sft">5 bed · 3 bath · 3,161 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$411/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3143522</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3105887" target="_blank" rel="noopener" data-price="1299900" data-psf="323" data-legal="1" data-sq="4028">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263127514_1.jpg')"></span><span class="sbd"><b class="spr">$1,299,900</b><span class="sad">9-7138 Marble Hill Road</span>
+<span class="sft">6 bed · 4 bath · 4,028 sq ft · built 2025</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$323/sq ft</span></span>
+<span class="sbr">Listed by eXp Realty · R3105887</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3157251" target="_blank" rel="noopener" data-price="1299900" data-psf="330" data-legal="0" data-sq="3936">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263178878_1.jpg')"></span><span class="sbd"><b class="spr">$1,299,900</b><span class="sad">9710 Hemlock Street</span>
+<span class="sft">7 bed · 5 bath · 3,936 sq ft · built 2020</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$330/sq ft</span></span>
+<span class="sbr">Listed by Pathway Executives Realty Inc. · R3157251</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3157617" target="_blank" rel="noopener" data-price="1349000" data-psf="324" data-legal="1" data-sq="4162">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263179244_1.jpg')"></span><span class="sbd"><b class="spr">$1,349,000</b><span class="sad">24-8295 Nixon Road</span>
+<span class="sft">6 bed · 5 bath · 4,162 sq ft · built 2020</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$324/sq ft</span></span>
+<span class="sbr">Listed by Real Broker · R3157617</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3110449" target="_blank" rel="noopener" data-price="1350000" data-psf="562" data-legal="0" data-sq="2400">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263132076_1.jpg')"></span><span class="sbd"><b class="spr">$1,350,000</b><span class="sad">10715 Tower Road</span>
+<span class="sft">4 bed · 2 bath · 2,400 sq ft · built 1961</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$562/sq ft</span></span>
+<span class="sbr">Listed by eXp Realty of Canada Inc. · R3110449</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3171720" target="_blank" rel="noopener" data-price="1350000" data-psf="322" data-legal="1" data-sq="4192">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263193347_1.jpg')"></span><span class="sbd"><b class="spr">$1,350,000</b><span class="sad">8447 Forest Gate Drive</span>
+<span class="sft">7 bed · 5 bath · 4,192 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$322/sq ft</span></span>
+<span class="sbr">Listed by Macdonald Realty Westmar · R3171720</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3176757" target="_blank" rel="noopener" data-price="1358000" data-psf="366" data-legal="1" data-sq="3710">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263198384_1.jpg')"></span><span class="sbd"><b class="spr">$1,358,000</b><span class="sad">8523 Nixon Road</span>
+<span class="sft">5 bed · 4 bath · 3,710 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$366/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3176757</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3108939" target="_blank" rel="noopener" data-price="1370000" data-psf="331" data-legal="0" data-sq="4138">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263130566_1.jpg')"></span><span class="sbd"><b class="spr">$1,370,000</b><span class="sad">51150 Farmers Way</span>
+<span class="sft">8 bed · 5 bath · 4,138 sq ft · built 2020</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$331/sq ft</span></span>
+<span class="sbr">Listed by Macdonald Realty Westmar · R3108939</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3115520" target="_blank" rel="noopener" data-price="1399988" data-psf="332" data-legal="0" data-sq="4221">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263137147_1.jpg')"></span><span class="sbd"><b class="spr">$1,399,988</b><span class="sad">8182 Bounty Place</span>
+<span class="sft">8 bed · 7 bath · 4,221 sq ft · built 2021</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$332/sq ft</span></span>
+<span class="sbr">Listed by Planet Group Realty Inc. · R3115520</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3137342" target="_blank" rel="noopener" data-price="1449900" data-psf="431" data-legal="1" data-sq="3363">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263158969_1.jpg')"></span><span class="sbd"><b class="spr">$1,449,900</b><span class="sad">47375 Chartwell Drive</span>
+<span class="sft">5 bed · 4 bath · 3,363 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$431/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3137342</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3182872" target="_blank" rel="noopener" data-price="1450000" data-psf="301" data-legal="0" data-sq="4822">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263204499_1.jpg')"></span><span class="sbd"><b class="spr">$1,450,000</b><span class="sad">7268 Marble Hill Road</span>
+<span class="sft">6 bed · 6 bath · 4,822 sq ft · built 2009</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$301/sq ft</span></span>
+<span class="sbr">Listed by Royal LePage Little Oak Realty · R3182872</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3149317" target="_blank" rel="noopener" data-price="1489000" data-psf="362" data-legal="1" data-sq="4110">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263170944_1.jpg')"></span><span class="sbd"><b class="spr">$1,489,000</b><span class="sad">8462 Lily Place</span>
+<span class="sft">6 bed · 6 bath · 4,110 sq ft · built 2022</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$362/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Coastal Realty Ltd. · R3149317</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3166802" target="_blank" rel="noopener" data-price="1499900" data-psf="374" data-legal="0" data-sq="4006">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263188429_1.jpg')"></span><span class="sbd"><b class="spr">$1,499,900</b><span class="sad">6981 Marble Hill Road</span>
+<span class="sft">5 bed · 4 bath · 4,006 sq ft · built 2009</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$374/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty Inc. · R3166802</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3143433" target="_blank" rel="noopener" data-price="1499900" data-psf="405" data-legal="1" data-sq="3704">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263165060_1.jpg')"></span><span class="sbd"><b class="spr">$1,499,900</b><span class="sad">47371 Chartwell Drive</span>
+<span class="sft">6 bed · 5 bath · 3,704 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$405/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd · R3143433</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3172324" target="_blank" rel="noopener" data-price="1530000" data-psf="328" data-legal="0" data-sq="4669">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263193951_1.jpg')"></span><span class="sbd"><b class="spr">$1,530,000</b><span class="sad">8497 Bradshaw Place</span>
+<span class="sft">6 bed · 5 bath · 4,669 sq ft · built 2009</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$328/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty · R3172324</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3130607" target="_blank" rel="noopener" data-price="1559000" data-psf="394" data-legal="0" data-sq="3956">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263152234_1.jpg')"></span><span class="sbd"><b class="spr">$1,559,000</b><span class="sad">8379 Chelmsford Place</span>
+<span class="sft">5 bed · 3 bath · 3,956 sq ft · built 1997</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$394/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX City Realty · R3130607</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3152732" target="_blank" rel="noopener" data-price="1579999" data-psf="359" data-legal="1" data-sq="4405">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263174359_1.jpg')"></span><span class="sbd"><b class="spr">$1,579,999</b><span class="sad">51199 Charlotte Place</span>
+<span class="sft">8 bed · 6 bath · 4,405 sq ft · built 2024</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$359/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty Ltd. · R3152732</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3154976" target="_blank" rel="noopener" data-price="1590000" data-psf="324" data-legal="0" data-sq="4904">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263176603_1.jpg')"></span><span class="sbd"><b class="spr">$1,590,000</b><span class="sad">8570 Primrose Drive</span>
+<span class="sft">4 bed · 4 bath · 4,904 sq ft · built 1992</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$324/sq ft</span></span>
+<span class="sbr">Listed by Real Broker BC Ltd · R3154976</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3173464" target="_blank" rel="noopener" data-price="1599000" data-psf="426" data-legal="1" data-sq="3756">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263195091_1.jpg')"></span><span class="sbd"><b class="spr">$1,599,000</b><span class="sad">51045 Boulder Drive</span>
+<span class="sft">5 bed · 4 bath · 3,756 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$426/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd. · R3173464</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3105817" target="_blank" rel="noopener" data-price="1599000" data-psf="374" data-legal="1" data-sq="4278">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263127444_1.jpg')"></span><span class="sbd"><b class="spr">$1,599,000</b><span class="sad">51102 Farmers Way</span>
+<span class="sft">7 bed · 6 bath · 4,278 sq ft · built 2025</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$374/sq ft</span></span>
+<span class="sbr">Listed by SRS Panorama Realty · R3105817</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3182645" target="_blank" rel="noopener" data-price="1649999" data-psf="331" data-legal="1" data-sq="4985">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263204272_1.jpg')"></span><span class="sbd"><b class="spr">$1,649,999</b><span class="sad">50544 Kingston Drive</span>
+<span class="sft">7 bed · 6 bath · 4,985 sq ft · built 2026</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$331/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty Ltd. · R3182645</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3130214" target="_blank" rel="noopener" data-price="1799000" data-psf="300" data-legal="0" data-sq="6003">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263151841_1.jpg')"></span><span class="sbd"><b class="spr">$1,799,000</b><span class="sad">7244 Marble Hill Road</span>
+<span class="sft">5 bed · 4 bath · 6,003 sq ft · built 2007</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$300/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty Inc. · R3130214</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3111362" target="_blank" rel="noopener" data-price="1799900" data-psf="357" data-legal="0" data-sq="5035">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263132989_1.jpg')"></span><span class="sbd"><b class="spr">$1,799,900</b><span class="sad">43590 Chilliwack Mountain Road</span>
+<span class="sft">6 bed · 4 bath · 5,035 sq ft · built 1965</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$357/sq ft</span></span>
+<span class="sbr">Listed by Pathway Executives Realty Inc. · R3111362</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3093728" target="_blank" rel="noopener" data-price="1849000" data-psf="367" data-legal="1" data-sq="5034">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263115355_1.jpg')"></span><span class="sbd"><b class="spr">$1,849,000</b><span class="sad">8167 Bounty Place</span>
+<span class="sft">9 bed · 7 bath · 5,034 sq ft · built 2025</span><span class="srw"><span class="sb sl">Legal suite (per listing)</span><span class="sps">$367/sq ft</span></span>
+<span class="sbr">Listed by LPT Realty ULC · R3093728</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3152943" target="_blank" rel="noopener" data-price="1888000" data-psf="615" data-legal="0" data-sq="3072">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263174570_1.jpg')"></span><span class="sbd"><b class="spr">$1,888,000</b><span class="sad">47005 Yale Road</span>
+<span class="sft">5 bed · 3 bath · 3,072 sq ft · built 1985</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$615/sq ft</span></span>
+<span class="sbr">Listed by Advantage Property Management · R3152943</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3186141" target="_blank" rel="noopener" data-price="1899000" data-psf="287" data-legal="0" data-sq="6612">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263207768_1.jpg')"></span><span class="sbd"><b class="spr">$1,899,000</b><span class="sad">43619 Bracken Drive</span>
+<span class="sft">9 bed · 6 bath · 6,612 sq ft · built 1994</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$287/sq ft</span></span>
+<span class="sbr">Listed by Homelife Advantage Realty Ltd. · R3186141</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3183335" target="_blank" rel="noopener" data-price="1999900" data-psf="695" data-legal="0" data-sq="2877">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263204962_1.jpg')"></span><span class="sbd"><b class="spr">$1,999,900</b><span class="sad">11070 McSween Road</span>
+<span class="sft">9 bed · 6 bath · 2,877 sq ft · built 1992</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$695/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty Inc. (Vedder North) · R3183335</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3156801" target="_blank" rel="noopener" data-price="1999999" data-psf="619" data-legal="0" data-sq="3229">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263178428_1.jpg')"></span><span class="sbd"><b class="spr">$1,999,999</b><span class="sad">51860 Hack-brown Road</span>
+<span class="sft">5 bed · 5 bath · 3,229 sq ft · built 1972</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$619/sq ft</span></span>
+<span class="sbr">Listed by Century 21 Creekside Realty · R3156801</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3161419" target="_blank" rel="noopener" data-price="2197000" data-psf="628" data-legal="0" data-sq="3496">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263183046_1.jpg')"></span><span class="sbd"><b class="spr">$2,197,000</b><span class="sad">43251 Salmonberry Drive</span>
+<span class="sft">6 bed · 5 bath · 3,496 sq ft · built 2004</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$628/sq ft</span></span>
+<span class="sbr">Listed by Real Broker BC Ltd · R3161419</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3180690" target="_blank" rel="noopener" data-price="2390000" data-psf="379" data-legal="0" data-sq="6307">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263202317_1.jpg')"></span><span class="sbd"><b class="spr">$2,390,000</b><span class="sad">7775 Nixon Road</span>
+<span class="sft">6 bed · 5 bath · 6,307 sq ft · built 2010</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$379/sq ft</span></span>
+<span class="sbr">Listed by One Percent Realty Ltd. · R3180690</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3137542" target="_blank" rel="noopener" data-price="3099000" data-psf="907" data-legal="0" data-sq="3417">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263159169_1.jpg')"></span><span class="sbd"><b class="spr">$3,099,000</b><span class="sad">49517 Prairie Central Road</span>
+<span class="sft">6 bed · 3 bath · 3,417 sq ft · built 2010</span><span class="srw"><span class="sb su">2 kitchens; suite not stated</span><span class="sps">$907/sq ft</span></span>
+<span class="sbr">Listed by B.C. Farm and Ranch Realty Corp. · R3137542</span></span></a>
+<a class="sc" href="https://www.admiraal.ca/listings/mls/R3155849" target="_blank" rel="noopener" data-price="5498888" data-psf="329" data-legal="0" data-sq="16714">
+<span class="si" style="background-image:url('https://i.realtyninja.com/1_263177476_1.jpg')"></span><span class="sbd"><b class="spr">$5,498,888</b><span class="sad">8703 Upper Prairie Road</span>
+<span class="sft">8 bed · 11 bath · 16,714 sq ft · built 1997</span><span class="srw"><span class="sb su">Unauthorized suite</span><span class="sps">$329/sq ft</span></span>
+<span class="sbr">Listed by RE/MAX Nyda Realty Inc. (Vedder North) · R3155849</span></span></a>
+</div>
+<p class="pk"><b>K<b class="kaic-ai" style="color:#161e4a;font-weight:800;display:inline;margin:0;padding:0">ai</b>-C value picks (lowest list price per sq ft):</b> 9521 Robson Street ($224/sq ft) · 10132 Kenswood Drive ($234/sq ft) · 51144 Farmers Way ($256/sq ft). Price per square foot is one measure of value; condition, lot and location matter too. Ask Richard for the human take.</p>
+</div>
+<script>(function(){var r=document.getElementById('suites-top');if(!r)return;var g=r.querySelector('.sg'),f='all';
+function ap(){r.querySelectorAll('.sc').forEach(function(c){var p=+c.dataset.price,ok=f=='all'||(f=='legal'&&c.dataset.legal=='1')||(f=='u1m'&&p<1000000)||(f=='o1m'&&p>=1000000);c.classList.toggle('hide',!ok)})}
+r.querySelectorAll('.fl button').forEach(function(b){b.addEventListener('click',function(){r.querySelectorAll('.fl button').forEach(function(x){x.classList.toggle('on',x===b)});f=b.dataset.f;ap()})});
+r.querySelector('.so select').addEventListener('change',function(e){var v=e.target.value,cs=[].slice.call(g.children);cs.sort(function(a,b){return v=='price'?a.dataset.price-b.dataset.price:v=='price-d'?b.dataset.price-a.dataset.price:v=='sq'?b.dataset.sq-a.dataset.sq:a.dataset.psf-b.dataset.psf});cs.forEach(function(c){g.appendChild(c)})});
+var fm=document.getElementById('sxf');if(fm)fm.addEventListener('submit',function(e){e.preventDefault();var ok=document.getElementById('sxok');ok.textContent='Sending...';fetch(fm.action,{method:'POST',body:new FormData(fm),headers:{'Accept':'application/json'}}).then(function(x){ok.textContent=x.ok?'Thanks! Richard will send your list shortly.':'Hmm, that did not send. Please call 604-701-2955.';if(x.ok)fm.reset()}).catch(function(){ok.textContent='Hmm, that did not send. Please call 604-701-2955.'})})})();</script>
