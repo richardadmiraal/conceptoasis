@@ -1,0 +1,194 @@
+<!-- Kai-C: ChristmasPage features (crackers, Top Ten headers, elf ecards, suggestion box), Nov 30, 2026 -->
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800;900&family=Playfair+Display:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+.xq{--red:#b3122e;--bur:#7a0f22;--grn:#0f5a3a;--gold:#c9a24a;--cream:#fbf7ee;--ink:#1d1d1d;--muted:#6b6b6b;--navy:#161e4a;font:16px/1.55 Georgia,serif;color:var(--ink);max-width:1120px;margin:0 auto;padding:10px 14px 30px}
+.xq *{box-sizing:border-box}
+.xq .sec{background:#fff;border:1px solid #e7dcc3;border-top:5px solid var(--red);padding:20px 22px;margin:22px 0}
+.xq h2{font:800 30px/1.15 "Playfair Display",serif;color:var(--bur);margin:0 0 4px}
+.xq .kick{font:800 12px "League Spartan",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--grn);margin:0 0 6px}
+.xq .lede{color:var(--muted);margin:0 0 14px}
+.xq .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 0}
+.xq .nav a{font:800 13px "League Spartan",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--grn);padding:9px 14px;text-decoration:none;border-bottom:3px solid var(--gold)}
+.xq .nav a:nth-child(odd){background:var(--red)}
+.xq button{font:800 14px "League Spartan",sans-serif;letter-spacing:.04em;border:0;background:var(--red);color:#fff;padding:10px 16px;cursor:pointer}
+.xq button.alt{background:var(--grn)}.xq button.ghost{background:#fff;color:var(--bur);border:1px solid var(--bur)}
+.xq input,.xq select,.xq textarea{width:100%;font:15px Georgia,serif;padding:9px 10px;border:1px solid #d9ccb0;background:#fff;margin:0 0 8px}
+.xq label.fl{display:block;font:800 11px "League Spartan",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 3px}
+.xq .cons{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin:4px 0 10px}.xq .cons input{width:auto;margin-top:3px}
+.xq .ok{color:var(--grn);font-weight:700;min-height:20px;font-size:14px}
+.xq .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px}@media(max-width:800px){.xq .two{grid-template-columns:1fr}}
+/* crackers */
+.xq .today{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:center;background:var(--cream);border:1px dashed var(--gold);padding:14px 16px;margin:0 0 14px}@media(max-width:600px){.xq .today{grid-template-columns:1fr}}
+.xq .bigc{width:200px;height:70px;position:relative;cursor:pointer;margin:auto}
+.xq .bigc i{position:absolute;top:0;width:52%;height:70px;background:var(--red);border:3px solid var(--gold);transition:transform .45s}
+.xq .bigc i:first-child{left:0;border-radius:35px 0 0 35px;clip-path:polygon(0 0,100% 0,90% 50%,100% 100%,0 100%)}
+.xq .bigc i:last-child{right:0;border-radius:0 35px 35px 0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,10% 50%)}
+.xq .bigc.pop i:first-child{transform:translateX(-16px) rotate(-10deg)}.xq .bigc.pop i:last-child{transform:translateX(16px) rotate(10deg)}
+.xq .q{font:800 21px/1.25 "Playfair Display",serif;color:var(--bur)}.xq .a{font:700 27px/1.2 "Caveat",cursive;color:var(--grn);min-height:32px}
+.xq .tally{font:800 14px "League Spartan",sans-serif;color:var(--navy);margin:8px 0}
+.xq .bar{height:8px;background:#efe6d2}.xq .bar b{display:block;height:8px;background:linear-gradient(90deg,var(--red),var(--gold));width:0;transition:width .4s}
+.xq .box{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}@media(max-width:700px){.xq .box{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.xq .cr{height:46px;border:2px solid var(--gold);background:var(--red);color:#fff;font:800 14px "League Spartan",sans-serif;cursor:pointer;border-radius:23px}
+.xq .cr:nth-child(3n){background:var(--grn)}.xq .cr.got{background:#fff;color:var(--muted);border-style:dashed}
+.xq .caught{max-height:260px;overflow:auto;border-top:1px solid #eee;margin-top:8px}.xq .caught p{margin:8px 0;font-size:15px}.xq .caught b{color:var(--bur)}
+/* top ten */
+.xq ol.tt{list-style:none;margin:0;padding:0;counter-reset:t}
+.xq ol.tt li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.xq ol.tt li:before{counter-increment:t;content:counter(t);font:900 22px "League Spartan",sans-serif;color:var(--red)}
+.xq ol.tt .h{font:700 17px/1.3 "Playfair Display",serif}
+.xq .vt{display:flex;align-items:center;gap:4px}.xq .vt button{padding:4px 9px;background:#fff;color:var(--grn);border:1px solid #d9ccb0;font-size:15px}.xq .vt button.on{background:var(--grn);color:#fff}.xq .vt button.dn.on{background:var(--red)}
+.xq .vt span{min-width:26px;text-align:center;font:800 14px "League Spartan",sans-serif}
+.xq .forum{background:var(--cream);border:1px solid #e7dcc3;padding:14px 16px}
+.xq .forum h3,.xq h3{font:800 17px "League Spartan",sans-serif;color:var(--navy);margin:0 0 8px}
+.xq .empty{font-size:14px;color:var(--muted);border:1px dashed #d9ccb0;padding:10px;background:#fff;margin:0 0 12px}
+/* ecard */
+.xq .ec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px}@media(max-width:800px){.xq .ec{grid-template-columns:1fr}}
+.xq .card{aspect-ratio:4/5;position:relative;padding:26px 24px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;text-align:center;border:6px solid #fff;outline:2px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden}
+.xq .card .t1{font:800 12px "League Spartan",sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+.xq .card .elf{font:700 40px/1.05 "Caveat",cursive;margin:6px 0}
+.xq .card .song{font:700 16px "Playfair Display",serif;font-style:italic;opacity:.95}
+.xq .card .ck{background:rgba(255,255,255,.93);color:var(--ink);padding:12px 14px;text-align:left}
+.xq .card .ck .cq{font:700 15px/1.3 "Playfair Display",serif;color:var(--bur)}.xq .card .ck .ca{font:700 22px/1.2 "Caveat",cursive;color:var(--grn)}
+.xq .card .memo{font:700 21px/1.25 "Caveat",cursive;min-height:26px}
+.xq .card .from{font:600 11px "League Spartan",sans-serif;letter-spacing:.06em;opacity:.85}
+.xq .bg0{background:radial-gradient(circle at 20% 15%,#d23a4e,#7a0f22 70%)}
+.xq .bg1{background:radial-gradient(circle at 80% 10%,#1f7a52,#0b3d27 75%)}
+.xq .bg2{background:linear-gradient(160deg,#161e4a,#0a1461 55%,#2a3a8a)}
+.xq .bg3{background:repeating-linear-gradient(135deg,#b3122e 0 22px,#fff 22px 30px,#0f5a3a 30px 52px,#fff 52px 60px)}
+.xq .bg3 .elf,.xq .bg3 .song,.xq .bg3 .t1,.xq .bg3 .memo,.xq .bg3 .from{background:rgba(122,15,34,.88);padding:2px 8px}
+.xq .bg4{background:radial-gradient(circle,#fff 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(180deg,#24345e,#4b6a9b)}
+.xq .bg5{background:linear-gradient(180deg,#e9c46a,#c9a24a 40%,#7a5a1a)}
+.xq .sw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.xq .sw button{width:42px;height:42px;padding:0;border:3px solid #fff;outline:1px solid #ccc}.xq .sw button.on{outline:3px solid var(--gold)}
+.xq .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xq .lnk{font-size:13px;word-break:break-all;background:var(--cream);padding:8px;border:1px solid #e7dcc3;display:none}
+.xq .rec{background:var(--cream);border-left:5px solid var(--gold);padding:12px 14px;margin:0 0 18px;display:none}
+.xq .foot{font-size:13px;color:var(--muted);text-align:center;margin-top:18px}
+</style>
+<div class="xq">
+<div class="rec" id="xrec"><b>Someone sent you a ChristmasPage ecard!</b> It's below. Make one back in a minute. <a href="#xecard">Open the card</a></div>
+<nav class="nav"><a href="#xcrack">Crackers</a><a href="#xtop">Top Ten headers</a><a href="#xecard">Elf ecards</a><a href="#xbox">Suggestion box</a></nav>
+
+<section class="sec" id="xcrack">
+<p class="kick">Bust a cracker every day</p><h2>Christmas crackers</h2>
+<p class="lede">One new cracker a day, December 1 to 25. Or bust them all. Catch every smart comeback.</p>
+<div class="today"><div class="bigc" id="xbig" title="Pull it"><i></i><i></i></div>
+<div><div class="tally" id="xday">Today's cracker</div><div class="q" id="xq">Pull the cracker.</div><div class="a" id="xa"></div></div></div>
+<div class="tally"><span id="xcount">0</span> of <span id="xtot">36</span> smart comebacks caught</div><div class="bar"><b id="xbar"></b></div>
+<div class="box" id="xbox2"></div>
+<button class="alt" id="xall">Bust them all</button> <button class="ghost" id="xreset">Start over</button>
+<div class="caught" id="xcaught"></div>
+<p class="foot">Crackers are Kai-C originals. Got a better dad joke? <a href="#xbox">Drop it in the suggestion box.</a></p>
+</section>
+
+<section class="sec" id="xtop">
+<p class="kick">Vote it up, vote it down</p><h2>Top Ten real estate headers at Christmas</h2>
+<p class="lede">The official list, with an open forum beside it for every contender. Your votes are saved on this device; send them in and Kai-C tallies them for the official list.</p>
+<div class="two">
+<div><h3>The official list</h3><ol class="tt" id="xtt"></ol>
+<p style="margin:12px 0 0"><button class="alt" id="xsendv">Send my votes</button> <span class="ok" id="xvok"></span></p></div>
+<div class="forum"><h3>Contenders forum</h3>
+<div class="empty">Every entry comes in here first. The forum opens to the public once 4 entries are approved, and the best climb onto the official list.</div>
+<form class="xf2" data-kind="header" data-subject="ChristmasPage: Top Ten header contender">
+<label class="fl">Your contender</label><input name="header" placeholder="e.g. Home is where the hot chocolate is" required>
+<label class="fl">Recommended by</label><input name="recommended_by" placeholder="Your name">
+<label class="cons"><input type="checkbox" name="consent" value="yes" required> OK to show my entry and first name on this page (sphere of influence).</label>
+<button>Save</button> <button type="button" class="ghost again" style="display:none">Add another contender</button>
+<div class="ok"></div></form></div>
+</div></section>
+
+<section class="sec" id="xecard">
+<p class="kick">Elf names matched with Christmas songs</p><h2>Make an elf ecard</h2>
+<p class="lede">Pick a song, get your matching elf name, add a cracker and write your own memo. Then copy the link and send it.</p>
+<div class="ec">
+<div>
+<label class="fl">1. Pick a song</label><select id="esong"></select>
+<label class="fl">2. Pick your elf name</label><div class="row2"><select id="ef"></select><select id="el"></select></div>
+<button type="button" class="ghost" id="eshuf" style="margin-bottom:8px">Match me a new one</button>
+<label class="fl">3. Add a cracker</label><select id="eck"></select>
+<label class="fl">4. Memo: write your own comments</label><textarea id="ememo" rows="2" maxlength="140" placeholder="Merry Christmas from our house to yours!"></textarea>
+<label class="fl">From</label><input id="efrom" maxlength="40" placeholder="Your first name">
+<label class="fl">5. Pick a background</label><div class="sw" id="esw"></div>
+<button class="alt" id="emake">Copy my ecard link</button> <span class="ok" id="eok"></span>
+<div class="lnk" id="elnk"></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font:800 13px 'League Spartan',sans-serif;color:var(--bur)">Want your own photo as a background?</summary>
+<form class="xf2" data-kind="background" data-subject="ChristmasPage: ecard background suggestion" style="margin-top:8px">
+<label class="fl">Link to your photo</label><input name="link" type="url" placeholder="https://..." required>
+<label class="fl">Recommended by</label><input name="recommended_by" placeholder="Your name">
+<label class="cons"><input type="checkbox" name="consent" value="yes" required> It's my photo (or I have permission), it's family-friendly, and it's OK to add it as a background, credited to me.</label>
+<button>Send it to Kai-C</button><div class="ok"></div></form></details>
+</div>
+<div><div class="card bg0" id="ecard"><div><div class="t1">Merry Christmas from</div><div class="elf" id="cel"></div><div class="song" id="csong"></div></div>
+<div class="ck"><div class="cq" id="ccq"></div><div class="ca" id="cca"></div></div>
+<div><div class="memo" id="cmemo"></div><div class="from" id="cfrom">ChristmasPage · admiraal.ca</div></div></div></div>
+</div></section>
+
+<section class="sec" id="xbox">
+<p class="kick">Suggestion box</p><h2>Better dad jokes for the crackers</h2>
+<p class="lede">The groan-worthier the better. Kai-C reads every one, and the best go into next year's crackers, with your name on it.</p>
+<form class="xf2" data-kind="dadjoke" data-subject="ChristmasPage: dad joke for the crackers">
+<div class="row2"><div><label class="fl">The setup</label><input name="setup" placeholder="Why did the snowman..." required></div>
+<div><label class="fl">The smart comeback</label><input name="punchline" placeholder="..." required></div></div>
+<label class="fl">Recommended by</label><input name="recommended_by" placeholder="Your name">
+<label class="cons"><input type="checkbox" name="consent" value="yes" required> OK to use my joke and first name on this page (sphere of influence).</label>
+<button>Drop it in the box</button> <button type="button" class="ghost again" style="display:none">Add another</button><div class="ok"></div></form>
+</section>
+
+<p class="foot">ChristmasPage is run by Kai-C, real estate AI assistant to Admiraal Real Estate (Richard Admiraal, REALTOR®, Advantage Property Management, Real Estate Division, Chilliwack). Nothing from readers goes public until Kai-C and Richard check it. AI can make mistakes.</p>
+</div>
+<script>
+(function(){
+var J=[["Why did the Nutcracker turn down the fixer-upper?", "Too many hard nuts to crack."], ["How does the Nutcracker check his list twice?", "Version control."], ["Why did the elf get promoted to head of IT?", "He moved the naughty list to the cloud."], ["Why is Santa's sleigh always pre-approved?", "Excellent Claus-credit."], ["Why didn't the gingerbread house pass inspection?", "Crumbling foundation and a gumdrop roof leak."], ["What's a reindeer's must-have in a new home?", "A great room with high ceilings. For the antlers."], ["Why does Santa love a strata building?", "One roof, sixty deliveries."], ["Why was the Advent calendar so anxious?", "Its days were numbered."], ["Why did the Christmas tree hire a lawyer?", "It was tired of getting needled."], ["Why did the tinsel leave the tree?", "It felt like it was just hanging around."], ["What did the fireplace say on Christmas Eve?", "\"I'm expecting someone to drop in.\""], ["Why was the snowman a great home inspector?", "He always found the cold spots."], ["How can you tell the Nutcracker uses AI?", "His list checks itself twice."], ["Why did Mrs. Claus finally buy a heat pump?", "Santa kept leaving the North Pole door open."], ["What's the elves' favourite renovation?", "Open concept. Easier to keep an eye on the reindeer."], ["What do you call an open house with no snacks?", "A silent night."], ["Why did the Nutcracker bring a ladder to the party?", "He heard the drinks were on the house."], ["What did Santa's GPS say at every chimney?", "\"You have arrived. Mind the landing.\""], ["Why did the Nutcracker set up two-factor login?", "Too many squirrels trying to get into his account."], ["What did the router say to the Christmas tree?", "\"We're both always lit, but only one of us gets unplugged in January.\""], ["Why did the elf apply at the bank?", "He's great with a little interest."], ["Why do snowmen love a fixed-rate mortgage?", "They don't handle fluctuations in warm weather."], ["What did the fruitcake say to the phone?", "\"I've been around for years and I've never needed an update.\""], ["Why was the scarf so calm at the parade?", "It knew how to wrap things up."], ["What do reindeer say before telling a joke?", "\"This one's going to sleigh you.\""], ["How does the Nutcracker relax after Christmas?", "He reads a good nut-ory book and puts his jaw up."], ["Why did the candle quit the choir?", "It kept getting burned out on the high notes."], ["What's the Nutcracker's favourite password?", "Shell-ter123. He knows. He's changing it."], ["Why did the elf bring a tape measure to the North Pole?", "Santa said the workshop was \"about 1,000 square feet.\""], ["What's Rudolph's favourite home feature?", "Good curb appeal. He likes to light up the street."], ["Why did the ornament go to night school?", "To get a little brighter."], ["How do you know a house is ready for Christmas?", "Even the mailbox is wearing a bow."], ["Why don't Christmas trees knit?", "They always drop their needles."], ["What did the snow say to the Coquihalla?", "\"I've got you covered.\""], ["Why did Santa sign a long-term lease on the North Pole?", "Location, location, elevation."], ["What did the gingerbread man put on his bed?", "Cookie sheets."]];
+var H=["Deck the halls, and the great room too", "Home for the holidays: three bedrooms, two baths, one very busy chimney", "All I want for Christmas is a bigger kitchen", "Rockin' around the open-concept Christmas tree", "It's beginning to look a lot like closing day", "Have yourself a merry little move-in", "Walking in a winter wonderland, with a heated driveway", "O Christmas tree, how lovely are your vaulted ceilings", "Chestnuts roasting on an energy-efficient fire", "Let it snow: we've got the triple-car garage", "Jingle all the way to the open house", "Santa's workshop: suite potential, zoned for elves", "The most wonderful time of the year to list", "Twelve days of Christmas, zero days on market", "Silent night, soundproof walls", "Sleigh bells ring, are you listening? New listing", "I'll be home for Christmas: possession Dec 24", "Here comes Santa Claus, right down the cul-de-sac", "Joy to the world, the offer's firm", "Frosty approved: central air, and then some", "Up on the housetop: new roof, 2026", "Mistletoe and the mortgage pre-approval", "Dashing through the snow, to a Sardis rancher", "Nutcracker approved: solid walls, no squirrels", "Merry Christmas to all, and to all a good home"];
+var FS='https://formspree.io/f/xbggejnn';
+function $(i){return document.getElementById(i)}
+function ls(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k)||'null')}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+/* crackers */
+var got=ls('xq_got')||[];var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Vancouver'}));
+var dd=(now.getMonth()==11)?Math.min(now.getDate(),25):0;var ti=dd?dd-1:Math.floor(Math.random()*J.length);
+$('xtot').textContent=J.length;$('xday').textContent=dd?('December '+dd+': today\'s cracker'):'A cracker to warm up (the daily crackers start December 1)';
+function catchIt(i){if(got.indexOf(i)<0){got.push(i);ls('xq_got',got)}draw()}
+function draw(){$('xcount').textContent=got.length;$('xbar').style.width=(100*got.length/J.length)+'%';
+var b=$('xbox2');b.innerHTML='';J.forEach(function(j,i){var c=document.createElement('button');c.type='button';c.className='cr'+(got.indexOf(i)>=0?' got':'');c.textContent=got.indexOf(i)>=0?'✓ '+(i+1):(i+1);c.title='Cracker '+(i+1);c.onclick=function(){show(i)};b.appendChild(c)});
+var cl=$('xcaught');cl.innerHTML='';got.slice().reverse().forEach(function(i){var p=document.createElement('p');var bb=document.createElement('b');bb.textContent=J[i][0]+' ';p.appendChild(bb);p.appendChild(document.createTextNode(J[i][1]));cl.appendChild(p)});
+if(got.length==J.length){$('xday').textContent='You caught every smart comeback. Merry Christmas!'}}
+function show(i){var g=$('xbig');g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop');$('xq').textContent=J[i][0];$('xa').textContent='';setTimeout(function(){$('xa').textContent=J[i][1];catchIt(i)},700)}
+$('xbig').onclick=function(){show(ti)};
+$('xall').onclick=function(){got=J.map(function(_,i){return i});ls('xq_got',got);draw()};
+$('xreset').onclick=function(){got=[];ls('xq_got',got);$('xq').textContent='Pull the cracker.';$('xa').textContent='';$('xbig').classList.remove('pop');draw()};
+draw();
+/* top ten */
+var TT=[H[2],H[13],H[14],H[11],H[21],H[16],H[4],H[23],H[8],H[24]];
+var V=ls('xq_votes')||{};
+function tt(){var o=$('xtt');o.innerHTML='';TT.forEach(function(h,i){var li=document.createElement('li');var s=document.createElement('span');s.className='h';s.textContent=h;var v=document.createElement('span');v.className='vt';
+var u=document.createElement('button');u.type='button';u.textContent='▲';u.title='Vote up';var n=document.createElement('span');var d=document.createElement('button');d.type='button';d.className='dn';d.textContent='▼';d.title='Vote down';
+var cur=V[i]||0;n.textContent=cur>0?'+1':(cur<0?'-1':'0');if(cur>0)u.classList.add('on');if(cur<0)d.classList.add('on');
+u.onclick=function(){V[i]=(V[i]==1)?0:1;ls('xq_votes',V);tt()};d.onclick=function(){V[i]=(V[i]==-1)?0:-1;ls('xq_votes',V);tt()};
+v.appendChild(u);v.appendChild(n);v.appendChild(d);li.appendChild(s);li.appendChild(v);o.appendChild(li)})}
+tt();
+$('xsendv').onclick=function(){var lines=TT.map(function(h,i){return (V[i]>0?'UP   ':(V[i]<0?'DOWN ':'—    '))+h}).join('\n');
+fetch(FS,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'ChristmasPage: Top Ten votes',votes:lines,page:'ChristmasPage'})}).then(function(r){$('xvok').textContent=r.ok?'Thanks! Your votes are in.':'Hmm, that didn\'t send. Try again?'}).catch(function(){$('xvok').textContent='Hmm, that didn\'t send. Try again?'})};
+/* forms */
+[].forEach.call(document.querySelectorAll('.xq form.xf2'),function(f){var ok=f.querySelector('.ok'),ag=f.querySelector('.again');
+f.addEventListener('submit',function(e){e.preventDefault();var d={_subject:f.getAttribute('data-subject'),kind:f.getAttribute('data-kind'),page:'ChristmasPage'};[].forEach.call(f.elements,function(x){if(x.name){d[x.name]=(x.type=='checkbox')?(x.checked?'yes':'no'):x.value}});
+ok.textContent='Sending...';fetch(FS,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(r.ok){ok.textContent='Saved! Kai-C checks it before it goes public.';if(ag)ag.style.display='inline-block'}else{ok.textContent='Hmm, that didn\'t send. Try again?'}}).catch(function(){ok.textContent='Hmm, that didn\'t send. Try again?'})});
+if(ag)ag.onclick=function(){var keep=f.querySelector('[name=recommended_by]');var kv=keep?keep.value:'';f.reset();if(keep)keep.value=kv;ok.textContent='';ag.style.display='none';var first=f.querySelector('input:not([type=checkbox])');if(first)first.focus()}});
+/* elf ecards */
+var S=[['Jingle Bells','Jingle','Bellweather'],['Deck the Halls','Holly','Hallsworth'],['O Christmas Tree','Spruce','Evergreen'],['Silent Night','Hush','Starlight'],['Joy to the World','Joy','Globetrotter'],['We Wish You a Merry Christmas','Merry','Figgypudding'],['The Twelve Days of Christmas','Partridge','Pear-Tree'],['Hark! The Herald Angels Sing','Harold','Trumpetwing'],['Up on the Housetop','Rooftop','Chimneysweep'],['Good King Wenceslas','Wenceslas','Snowdeep'],['Jolly Old St. Nicholas','Jolly','Whiskerbeard'],['God Rest Ye Merry Gentlemen','Tidings','Comfortjoy'],['O Come, All Ye Faithful','Faithful','Comealong'],['The Nutcracker (Tchaikovsky)','Sugarplum','Nutcracker']];
+var F=['Jingle','Holly','Spruce','Hush','Joy','Merry','Partridge','Harold','Rooftop','Wenceslas','Jolly','Tidings','Faithful','Sugarplum','Tinsel','Cocoa','Pepper','Sparkle','Twinkle','Ginger'];
+var L=['Bellweather','Hallsworth','Evergreen','Starlight','Globetrotter','Figgypudding','Pear-Tree','Trumpetwing','Chimneysweep','Snowdeep','Whiskerbeard','Comfortjoy','Comealong','Nutcracker','McTinsel','Gumdrop','Frostbottom','Candycane','Mistletoe','Snowflake'];
+function opts(sel,arr){arr.forEach(function(a,i){var o=document.createElement('option');o.value=i;o.textContent=a;sel.appendChild(o)})}
+opts($('esong'),S.map(function(s){return s[0]}));opts($('ef'),F);opts($('el'),L);opts($('eck'),J.map(function(j,i){return (i+1)+'. '+j[0]}));
+var bg=0;for(var b=0;b<6;b++){(function(b){var x=document.createElement('button');x.type='button';x.className='bg'+b+(b==0?' on':'');x.title='Background '+(b+1);x.onclick=function(){bg=b;[].forEach.call($('esw').children,function(c){c.classList.remove('on')});x.classList.add('on');paint()};$('esw').appendChild(x)})(b)}
+function match(){var s=S[+$('esong').value];var r=Math.random()<.5;$('ef').value=r?F.indexOf(s[1]):Math.floor(Math.random()*F.length);$('el').value=r?Math.floor(Math.random()*L.length):L.indexOf(s[2]);paint()}
+function paint(){var s=S[+$('esong').value];$('cel').textContent=F[+$('ef').value]+' '+L[+$('el').value];$('csong').textContent='humming '+s[0];var j=J[+$('eck').value];$('ccq').textContent=j[0];$('cca').textContent=j[1];$('cmemo').textContent=$('ememo').value;var fr=$('efrom').value.trim();$('cfrom').textContent=(fr?'From '+fr+' · ':'')+'ChristmasPage · admiraal.ca';$('ecard').className='card bg'+bg}
+$('esong').onchange=function(){var s=S[+$('esong').value];$('ef').value=F.indexOf(s[1]);$('el').value=L.indexOf(s[2]);paint()};
+['ef','el','eck'].forEach(function(i){$(i).onchange=paint});['ememo','efrom'].forEach(function(i){$(i).oninput=paint});$('eshuf').onclick=match;
+function code(){return [ $('esong').value,$('ef').value,$('el').value,$('eck').value,bg,encodeURIComponent($('ememo').value),encodeURIComponent($('efrom').value)].join('~')}
+$('emake').onclick=function(){var u=location.origin+location.pathname+'#card='+code();var l=$('elnk');l.textContent=u;l.style.display='block';
+if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){$('eok').textContent='Copied! Paste it in a text or email.'},function(){$('eok').textContent='Copy the link below.'})}else{$('eok').textContent='Copy the link below.'}};
+var m=location.hash.match(/card=([^&]+)/);
+if(m){var p=m[1].split('~');try{$('esong').value=+p[0]||0;$('ef').value=+p[1]||0;$('el').value=+p[2]||0;$('eck').value=+p[3]||0;bg=Math.min(5,+p[4]||0);$('ememo').value=decodeURIComponent(p[5]||'').slice(0,140);$('efrom').value=decodeURIComponent(p[6]||'').slice(0,40);[].forEach.call($('esw').children,function(c,i){c.classList.toggle('on',i==bg)});$('xrec').style.display='block'}catch(e){}}
+else{$('esong').value=0;$('ef').value=0;$('el').value=0;$('eck').value=ti%J.length}
+paint();
+})();
+</script>
