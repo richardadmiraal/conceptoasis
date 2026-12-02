@@ -79,7 +79,7 @@
 .fil12 .fq{margin:0;font:700 17px/1.35 Inter,system-ui,sans-serif;color:#0c0f24}.fil12 .fqh{color:#5b6275;font-size:12.5px}
 .fil12 textarea{width:100%;border:1.5px solid #0c0f24;border-radius:10px;padding:8px 10px;font:15px/1.45 Inter,system-ui,sans-serif;resize:vertical;min-width:0}
 .fil12 .fb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.rep .t .pay{margin-top:8px;display:inline-block;border:1.5px solid #0c0f24;border-radius:999px;padding:4px 12px;font:700 12.5px Inter,system-ui,sans-serif;background:#fff;color:#0c0f24;cursor:pointer;text-decoration:none}.rep .t.pick .pay{background:#0c0f24;color:#fff}
+.rep .t .pay{margin-top:8px;display:inline-block;border:1.5px solid #0c0f24;border-radius:999px;padding:4px 12px;font:700 12.5px Inter,system-ui,sans-serif;background:#fff;color:#0c0f24;cursor:pointer;text-decoration:none}.rep .t.pick .pay{background:#0c0f24;color:#fff}.rep .t.co{background:#0c0f24;color:#fff;border-color:#d4af37}.rep .t.co em{color:#d4af37}.rep .t.co small{color:#cfd3dd}.rep .t.co .pay{background:#d4af37;color:#0c0f24;border-color:#d4af37}
 .rep ul{margin:4px 0;padding-left:20px}.rep li{margin:2px 0}.rep .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px}
 .rep .t{border:1.5px solid #0c0f24;border-radius:12px;padding:10px}.rep .t b{display:block;font:800 14px Inter}.rep .t em{font-style:normal;font:800 18px Inter;color:var(--c1)}.rep .t small{display:block;color:#556;margin-top:4px}
 .rep .t.pick{background:#fff8e1;border-color:#d4af37}.rep .note{font-size:12px;color:#667;margin-top:10px}
@@ -301,15 +301,24 @@
     if(!nm){ m.textContent='Add the name of your business.'; $('nm').focus(); return; } if(!who){ m.textContent='Put your name on it.'; $('who').focus(); return; }
     if(!/^\S+@\S+\.\S+$/.test(em)){ m.textContent='Add your email so we can send your plan.'; $('em').focus(); return; }
     var b=this; b.disabled=true; m.textContent='Sending…';
-    var send=function(files){ return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    var XO=null, send=function(files){ return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({form:'Plan to website: start'+(FXO?' (File XO agent)':MW?' (from memo_wire)':''),name:who,email:em,business:nm,tagline:$('tg').value.trim(),colours:C.join(' '),
-        U:L[0].u,link1:L[1].l+' '+L[1].u,link2:L[2].l+' '+L[2].u,link3:L[3].l+' '+L[3].u,must:JSON.stringify(must()),style:STYLE,business_type:$('btype').value.trim(),service_areas:$('areas').value.trim(),customers:$('cust').value.trim(),domain:$('dom').value.trim(),phone:$('ph').value.trim(),business_email:$('bem').value.trim(),forms:forms().join(', '),different:$('diff').value.trim(),associates:assoc().map(function(x){ return x.n+' '+x.u; }).join('; '),instructions:$('inst').value.trim(),services:$('svc').value.trim(),_hp:$('hp').value,files:files})}); };
+        U:L[0].u,link1:L[1].l+' '+L[1].u,link2:L[2].l+' '+L[2].u,link3:L[3].l+' '+L[3].u,must:JSON.stringify(must()),style:STYLE,business_type:$('btype').value.trim(),service_areas:$('areas').value.trim(),customers:$('cust').value.trim(),domain:$('dom').value.trim(),phone:$('ph').value.trim(),business_email:$('bem').value.trim(),forms:forms().join(', '),different:$('diff').value.trim(),associates:assoc().map(function(x){ return x.n+' '+x.u; }).join('; '),instructions:$('inst').value.trim(),services:$('svc').value.trim(),_hp:$('hp').value,files:files,file_xo:XO?XO.url:'',file_names:XO?XO.names.join(', '):''})}); };
     var go=function(files){ send(files).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw j; }); })
-      .then(function(){ m.textContent='Got it. Your reco starts your plan: check your email. Now Fil’s 12 questions.'; b.textContent='Sent ✓'; fopen(nm,who,em); })
+      .then(function(){ m.innerHTML='Got it. Your reco starts your plan: check your email.'+(XO&&XO.names.length?' CLaiRE has your '+XO.names.length+' file'+(XO.names.length>1?'s':'')+': <a href="'+XO.url+'" target="_blank" rel="noopener">see how she sorted them</a> (keep this link).':'')+' Now Fil’s 12 questions.'; b.textContent='Sent ✓'; fopen(nm,who,em); })
       .catch(function(j){ b.disabled=false; m.textContent=(j&&j.error)||'That didn’t go through. Email info@conceptoasis.com.'; }); };
     var rd=function(f){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res({name:f.name,type:f.type,data:String(r.result).split(',')[1]||''}); }; r.onerror=rej; r.readAsDataURL(f); }); };
     var all=FILES.slice(); if(logoFile&&FILES.indexOf(logoFile)<0&&/\.(png|jpe?g)$/i.test(logoFile.name)) all.unshift(logoFile);
-    Promise.all(all.map(rd)).then(go).catch(function(){ go([]); }); };
+    // files go to File XO's drop zone (CLaiRE sorts them, private link, deleted in 30 days); if it can't be reached, they ride along in the email as before
+    if(!all.length) return go([]);
+    var XB='https://file-xo.com/send';
+    fetch(XB+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:who,email:em,business:nm,source:'conceptoasis.com'+(FXO?' (agent)':MW?' (memo_wire)':'')})})
+    .then(function(r){ return r.json().then(function(j){ if(!r.ok||!j.token) throw j; return j; }); })
+    .then(function(j){ XO={url:j.url,names:[]}; var i=0;
+      return new Promise(function(done){ (function next(){ if(i>=all.length) return done(); m.textContent='Sending your files to CLaiRE: '+(i+1)+' of '+all.length+'…';
+        var fd=new FormData(); fd.append('file',all[i]); fetch(XB+'/'+j.token+'/file',{method:'POST',body:fd}).then(function(r){ if(r.ok) XO.names.push(all[i].name); }).catch(function(){}).then(function(){ i++; next(); }); })(); }); })
+    .then(function(){ m.textContent='Sending…'; go([]); })
+    .catch(function(){ XO=null; Promise.all(all.map(rd)).then(go).catch(function(){ go([]); }); }); };
   // domain suggestions from the name (availability is checked at launch)
   function dsug(){ var nm=$('nm').value.trim(), clean=function(x){ return String(x||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,''); }, base=clean(nm).replace(/(ltd|inc)$/,''), a=clean(($('areas').value||'').split(',')[0]), W=nm.split(/\s+/).filter(Boolean), short=W.length>1?W.slice(0,-1).map(function(w){ return clean(w).charAt(0); }).join('')+clean(W[W.length-1]):'';
     var L=base?[base+'.ca',base+'.com',(short?short+'.ca':''),(a?base+a+'.ca':'')].filter(function(x,i,arr){ return x&&arr.indexOf(x)===i; }):[];
@@ -381,7 +390,7 @@
       '<h3>Your website, ready to preview</h3><ul>'+Object.keys(PAGES).map(function(k){ return '<li>'+esc(k)+': filled in and editable</li>'; }).join('')+'</ul><p>Preview address: preview.conceptoasis.com/'+esc(sl)+'</p>'+
       '<h3>To be found</h3><ul><li>'+(M['Google Business page']?'Google Business page linked':'set up your Google Business page (free)')+'</li><li>your reco on profile.recomemo.com, linking it all together</li><li>submitted to Google and Bing once your site is live</li></ul>'+
       '<h3>Fil’s plan (in the full report)</h3><ul><li>customers and market</li><li>offer and pricing</li><li>money: costs, forecast, break-even (private)</li><li>operations and the forms that run them</li><li>marketing: site, spheres, reels, Banner_ama</li><li>risks and your next 90 days</li></ul>'+
-      '<h3>Your options</h3><div class="tiers"><div class="t"><b>Free</b><em>$0</em><small>this report, your reco, a 30-day website preview</small></div><div class="t"><b>Plan</b><em>C$240</em><small>Fil’s full plan report, yours to keep</small><a class="pay" href="#" data-pay="plan">'+(PAY.plan?'Pay C$240':'Reserve')+'</a></div><div class="t"><b>Launch once</b><em>C$1,490</em><small>site live on your domain, plan included, first year of hosting; then C$240 a year</small><a class="pay" href="#" data-pay="launch">'+(PAY.launch?'Pay C$1,490':'Reserve')+'</a></div><div class="t pick"><b>Monthly</b><em>C$59/mo</em><small>no build fee, 12 months: hosting, care, AI help, plan included</small><a class="pay" href="#" data-pay="monthly">'+(PAY.monthly?'Start C$59/mo':'Reserve')+'</a></div></div>'+
+      '<h3>Your options</h3><div class="tiers"><div class="t"><b>Free</b><em>$0</em><small>this report, your reco, a 30-day website preview</small></div><div class="t"><b>Plan</b><em>C$240</em><small>Fil’s full plan report, yours to keep</small><a class="pay" href="#" data-pay="plan">'+(PAY.plan?'Pay C$240':'Reserve')+'</a></div><div class="t"><b>Launch once</b><em>C$1,490</em><small>site live on your domain, plan included, first year of hosting; then C$240 a year</small><a class="pay" href="#" data-pay="launch">'+(PAY.launch?'Pay C$1,490':'Reserve')+'</a></div><div class="t pick"><b>Monthly</b><em>C$59/mo</em><small>no build fee, 12 months: hosting, care, AI help, plan included</small><a class="pay" href="#" data-pay="monthly">'+(PAY.monthly?'Start C$59/mo':'Reserve')+'</a></div><div class="t co"><b>Direct consulting</b><em>C$750/hr</em><small>with co|co itself: strategy, a launch plan, done with you. Strategy day C$6,000. By application, proposed prices.</small><a class="pay" href="#" data-pay="consult">Apply</a></div></div>'+
       '<p class="note">Proposed prices, for Richard to set. A plan, not financial or legal advice.</p>';
     view('rep'); }
   // from File XO: an agent's plan and website. B.C. real estate advertising must name the brokerage.
@@ -407,13 +416,13 @@
   $('fnext').onclick=function(){ fstep(1); }; $('fskip').onclick=function(){ $('fa').value=''; fstep(1); }; $('fback').onclick=function(){ fstep(-1); };
   function fopen(nm,who,em){ FWHO={nm:nm,who:who,em:em}; $('fil12').hidden=false; fi=0; fshow(); $('fil12').scrollIntoView({behavior:'smooth',block:'center'}); }
   // paying: Stripe Payment Links, pasted in here once Richard makes them (no keys in this page). Empty: the button reserves instead.
-  var PAY={plan:'',launch:'',monthly:''};
+  var PAY={plan:'',launch:'',monthly:'',consult:''};
   document.addEventListener('click',function(e){ var b=e.target.closest('[data-pay]'); if(!b) return; e.preventDefault(); var k=b.getAttribute('data-pay'), em=$('em').value.trim(), nm=$('nm').value.trim(), who=$('who').value.trim();
     if(PAY[k]){ var u=PAY[k]+(PAY[k].indexOf('?')<0?'?':'&')+(/^\S+@\S+\.\S+$/.test(em)?'prefilled_email='+encodeURIComponent(em)+'&':'')+'client_reference_id='+encodeURIComponent((nm||'business').replace(/[^A-Za-z0-9_-]+/g,'-').slice(0,180)); window.open(u,'_blank','noopener'); return; }
     if(!/^\S+@\S+\.\S+$/.test(em)||!who){ b.textContent='add your name and email first'; return; }
-    b.textContent='Reserving…';
+    b.textContent=k==='consult'?'Sending…':'Reserving…';
     fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'Plan to website: reserve '+k,name:who,email:em,business:nm})})
-    .then(function(r){ if(!r.ok) throw 0; b.textContent='Reserved ✓ we’ll email you to pay'; }).catch(function(){ b.textContent='Didn’t go through: try again'; }); });
+    .then(function(r){ if(!r.ok) throw 0; b.textContent=k==='consult'?'Applied ✓ we’ll be in touch':'Reserved ✓ we’ll email you to pay'; }).catch(function(){ b.textContent='Didn’t go through: try again'; }); });
   // AI help (prototype): quick rewrites here; at launch this button asks Fil
   $('ai').onclick=function(){ $('aio').hidden=!$('aio').hidden; };
   $('aio').onclick=function(e){ var b=e.target.closest('[data-a]'); if(!b) return; var a=b.getAttribute('data-a');
