@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ConceptOasis · An ideas company</title>
-<meta name="description" content="ConceptOasis is a small studio of writers, marketers and builders using advanced AI tools to create apps that solve real problems. Home of co | co forms and RE TOOLS: the Live Comp Report.">
+<meta name="description" content="Drop what you have about your business into File XO. We sort it and send you a report: an executive summary and suggestions. Then a strategic plan, a website, or consulting with co|co.">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -27,16 +27,32 @@
 .flyp b{display:block;font-size:16px}.flya{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-top:10px}.flya span{font-size:12.5px;color:#5b6275}.flyp .flya a.btn{text-decoration:none;background:#0c0f24!important;color:#fff!important;border-color:#0c0f24!important}.flyp small{display:inline-block;margin-top:6px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#e8288a}
 @media(prefers-reduced-motion:reduce){.orbit button{transition:none}}
 </style>
+
+<style>
+.p4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}@media(max-width:900px){.p4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.p4{grid-template-columns:1fr}}
+.p4 .card{display:grid;gap:8px;align-content:start;position:relative}.p4 .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;color:#0c0f24}
+.p4 .pr{font:800 20px Inter,sans-serif;color:#66ffd1}.p4 .pr small{font:500 12px Inter,sans-serif;color:#aab3c5}.p4 ul{margin:0;padding-left:18px;font-size:14.5px}.p4 .btn{justify-self:start;margin-top:4px}
+.p4 .u{border:2px solid #13b6c6;box-shadow:5px 5px 0 rgba(19,182,198,.35)}.p4 .co{background:#0c0f24;color:#fff;border-color:#d4af37}.p4 .co .pr{color:#d4af37}.p4 .co p,.p4 .co small{color:#cfd3dd}
+.fil{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}@media(max-width:800px){.fil{grid-template-columns:1fr}}
+.fil ol{margin:0;padding-left:20px;display:grid;gap:8px}.fil li b{display:block}
+.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
+.ag{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}.ag i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 14px "JetBrains Mono",monospace;font-style:normal;color:#0c0f24}
+.ag h3{margin:0;font-size:16px}.ag small{display:block;color:#aab3c5;font-size:12.5px}.ag p{margin:4px 0 0;font-size:14px}
+.port{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}@media(max-width:760px){.port{grid-template-columns:1fr}}
+.port a.card{text-decoration:none;color:inherit;display:grid;gap:6px}.port a.card:hover{box-shadow:5px 5px 0 rgba(212,175,55,.5)}.port .dom{font:600 12px "JetBrains Mono",monospace;color:#0d8f9c}
+.note{font-size:13px;color:#aab3c5}
+</style>
 </head>
 <body>
 
 <header class="nav"><div class="wrap">
   <a class="brand" href="./"><img src="assets/img/coco-logo.webp" alt="" width="34" height="34">ConceptOasis</a>
   <nav>
-    <a href="#offers">Offers</a>
-    <a href="#services">Services</a>
+    <a href="#platform">Platform</a>
+    <a href="#fil">Fil</a>
+    <a href="#team">Team</a>
     <a href="#portfolio">Portfolio</a>
-    <a class="btn btn-dark" href="start/">Start</a>
+    <a class="btn btn-dark" href="https://file-xo.com/send/">Drop it here</a>
   </nav>
 </div></header>
 
@@ -44,275 +60,60 @@
   <canvas id="flyc" aria-hidden="true"></canvas>
   <div class="flyhd"><span class="tag">conceptoasis.com · co|co</span><h2>an ideas company. <span>fly higher.</span></h2></div>
   <div class="orbit" id="orbit" role="list" aria-label="Our apps, as recos"></div>
-  <div class="flyp" id="flyp" aria-live="polite"><div id="flyt"><b>Maybe just dreaming? Start here.</b>Your business plan first. Fil, our file-wise owl (xo-ai), helps out along the way, and co|co forms land it in your workzone: an oasis.</div><div class="flya"><a class="btn btn-dark" href="reco/">Start your business plan &rarr;</a><span>or tap a reco for a short preview</span></div></div>
+  <div class="flyp" id="flyp" aria-live="polite"><div id="flyt"><b>Maybe just dreaming? Start here.</b>Drop what you have into File XO. We’ll sort it and send you a report. Fil, our xo-ai, helps along the way.</div><div class="flya"><a class="btn btn-dark" href="https://file-xo.com/send/">Drop it here &rarr;</a><span>or tap a reco: you and three upsells</span></div></div>
 </section>
 
-<section class="hero"><div class="wrap">
-  <div>
-    <span class="tag">ConceptOasis · <b>an ideas company</b></span>
-    <h1>Ideas to <span class="ftext">results.</span></h1>
-    <p class="lead">We build small businesses a website that does the work: forms, follow-up and a recomemo, built in. Or we start with your plan.</p>
-    <div class="cta">
-      <a class="btn btn-dark" href="start/">Start &rarr;</a>
-      <a class="btn btn-line" href="#offers">Two ways in</a>
-    </div>
+<section class="s" id="platform"><div class="wrap">
+  <span class="kick">The platform · a U + 3</span>
+  <h2>Your business plan, then three ways up.</h2>
+  <div class="p4">
+    <div class="card u"><span class="n" style="background:#13b6c6">U</span><h3>Business plan</h3><p><b>File XO: drop it here, we’ll sort it,</b> and send you a report.</p>
+      <ul><li>executive summary</li><li>additional suggestions</li></ul>
+      <span class="pr">Free <small>report · full plan C$240</small></span><a class="btn btn-dark" href="https://file-xo.com/send/">Drop it here &rarr;</a></div>
+    <div class="card"><span class="n" style="background:#d4af37">1</span><h3>Strategic plan</h3><p>Where you are, where you’re going, how you’ll get there, how you’ll know. Fil checks in monthly.</p>
+      <span class="pr">C$1,200 <small>one time</small></span><a class="btn btn-line" href="ideas-to-results/">See the plan &rarr;</a></div>
+    <div class="card"><span class="n" style="background:#66ffd1">2</span><h3>Website for your business</h3><p>Every page filled in from your plan, editable, with AI help on each page. Domain and hosting included.</p>
+      <span class="pr">C$1,490 <small>once · or C$59/mo</small></span><a class="btn btn-line" href="reco/">Build it &rarr;</a></div>
+    <div class="card co"><span class="n" style="background:#e8288a">3</span><h3>Direct consulting</h3><p>co|co itself, with you: strategy, a launch plan, done together. By application.</p>
+      <span class="pr">C$750/hr <small>strategy day C$6,000</small></span><a class="btn btn-line" style="background:#d4af37;color:#0c0f24;border-color:#d4af37" href="mailto:info@conceptoasis.com?subject=Direct%20consulting">Apply &rarr;</a></div>
   </div>
-  <div class="heroart">
-    <img class="logo" src="assets/img/coco-feathers.png" alt="ConceptOasis feathered C logo" width="380" height="380">
-    <div class="mini u3">
-      <div class="mhd"><span>IDEAS TO RESULTS</span><b>a recomemo</b></div>
-      <div class="u3r p1"><i>U</i><b>Free Admiral Rich</b></div>
-      <div class="u3r p2"><i>1</i><b>co|co</b></div>
-      <div class="u3r p3"><i>2</i><b>Kai-C</b></div>
-      <div class="u3r p4"><i>3</i><b>ARiel</b></div>
-      <div class="mok">said · understood · reciprocated · done</div>
-    </div>
-  </div>
+  <p class="note" style="margin-top:12px">Prices in Canadian dollars. Proposed prices, set before launch.</p>
 </div></section>
 
-
-
-<section class="s promise" id="promise"><div class="wrap">
-  <span class="kick">The memo</span>
-  <h2>Every message, four things.</h2>
-  <ol class="memo4">
-    <li><b>Said.</b><span>Say it plainly.</span></li>
-    <li><b>Understood.</b><span>Name who said it.</span></li>
-    <li><b>Reciprocated.</b><span>Every send gets an answer.</span></li>
-    <li><b>Done.</b><span>Do what we said we would.</span></li>
+<section class="s alt" id="fil"><div class="wrap fil">
+  <div><span class="kick">Who is Fil?</span><h2>Fil, the file-wise owl. Our xo-ai.</h2>
+    <p class="lead">Fil is the AI business advisor on our team, trained to work like an executive officer (an xo): read everything, keep the plan moving, and tell you plainly what to do next. He works with CLaiRE, who sorts the files, and a person signs off on what matters.</p>
+    <p class="note">Fil is an AI (made with Claude by Anthropic). AI can make mistakes; he drafts and suggests, you decide.</p></div>
+  <ol>
+    <li><b>Reads what you send.</b>Menus, price lists, flyers, old plans, your website and Google Business Profile, once CLaiRE has sorted them.</li>
+    <li><b>Writes your report.</b>An executive summary of your business, what’s working, what’s missing, and suggestions in plain words.</li>
+    <li><b>Builds the plan with you.</b>His 12 questions, then a business plan, and a strategic plan if you want it: goals, owners, dates, four numbers to watch.</li>
+    <li><b>Keeps you on track.</b>Monthly check-ins, quarterly reviews, and compliance notes where they matter (in B.C. real estate, naming your brokerage).</li>
   </ol>
-  <p class="lead" style="margin-top:22px">Prompts written by a songwriter: <a href="https://freeadmiralrich.com" target="_blank" rel="noopener">Free Admiral Rich</a>. Salesy poet, user supported, agency ethics built in.</p>
 </div></section>
 
-<section class="s alt" id="offers"><div class="wrap">
-  <span class="kick">Two ways in</span>
-  <h2>Pick one. We&rsquo;ll take it from there.</h2>
-  <div class="grid2 offers">
-    <div class="card"><span class="who">Small business</span><h3>We&rsquo;ll build you a website with workflow integration.</h3><p>Your forms, quotes and follow-up, working from day one. Includes a recomemo, of course. Not a do-it-yourself kit: we build it and keep it running.</p><p class="lk"><a href="start/">Start your website &rarr;</a></p></div>
-    <div class="card"><span class="who">Strategic planning</span><h3>Let&rsquo;s get started.</h3><p>A guided plan for directors and executives that ends with the platform it calls for. We bring in additional expertise as suggested and as necessary.</p><p class="lk"><a href="ideas-to-results/">Start your plan, free &rarr;</a></p></div>
-  </div>
-</div></section>
-
-<section class="s" id="build"><div class="wrap">
-  <form class="cofolder" data-tab="co|co" id="cobuild" novalidate>
-    <div class="cfband"><span class="cfmark">co<i>|</i>co</span><small>conceptoasis.com</small></div>
-    <h3>Workflow platforms for you and your customers.</h3>
-    <p>Let&rsquo;s build something. Ready?</p>
-    <input name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-    <div class="cff">
-      <label>Name of your enterprise<input name="enterprise" required autocomplete="organization"></label>
-      <label>Tag line<input name="tagline" placeholder="say it in one line"></label>
-      <label class="full">What you do: core services<textarea name="services" rows="3" placeholder="what you offer, and who buys it"></textarea></label>
-    </div>
-    <div class="cfu3"><span class="cflab">Affiliate partners · U + 3 <em>three links that know you</em></span>
-      <div class="u3l"><b class="u">U</b><input name="u" placeholder="your website" inputmode="url"></div>
-      <div class="u3l"><b>1</b><input name="p1" placeholder="partner" aria-label="Partner 1"><input name="p1u" placeholder="https://" inputmode="url" aria-label="Partner 1 link"></div>
-      <div class="u3l"><b>2</b><input name="p2" placeholder="partner" aria-label="Partner 2"><input name="p2u" placeholder="https://" inputmode="url" aria-label="Partner 2 link"></div>
-      <div class="u3l"><b>3</b><input name="p3" placeholder="partner" aria-label="Partner 3"><input name="p3u" placeholder="https://" inputmode="url" aria-label="Partner 3 link"></div>
-    </div>
-    <div class="cff">
-      <label>Your name<input name="name" required autocomplete="name"></label>
-      <label>Email<input name="email" type="email" required autocomplete="email"></label>
-    </div>
-    <div class="cfgo"><button type="submit">Let&rsquo;s build &rarr;</button><span class="cfmsg" aria-live="polite"></span></div>
-    <p class="cfnote">Doesn&rsquo;t have to be big. Your U + 3 could be the start of a sphere of influence.</p>
-  </form>
-</div></section>
-
-<section class="now" id="now"><div class="wrap">
-  <span class="kick">Now</span>
-  <ul class="nowl">
-    <li><b>Workflow builds for enterprises</b><span class="st live">Booking now</span></li>
-    <li><b>Project Move: plan it, then your website</b><span class="st live">New</span></li>
-    <li><b>Ideas to Results: strategic planning form</b><span class="st live">Free</span></li>
-    <li><b>CMA Report &middot; Live Comp Report</b><span class="st live">Live on admiraal.ca</span></li>
-    <li><b>Mortgage Calculator</b><span class="st live">Live on admiraal.ca</span></li>
-    <li><b>AI agents: Kai-C, ARiel, CLaiRE, Fil, xo-ai, Sailz</b><span class="st live">Meet them</span></li>
-    <li><b>recomemo: profile, constructor &amp; linkshare</b><span class="st live">Live</span></li>
-    <li><b>SharedPromoPage</b><span class="st dev">Developing</span></li>
-    <li><b>Strataverse.ai</b><span class="st dev">In development</span></li>
-    <li><b>File XO &middot; CLaiRE</b><span class="st dev">First agent testing</span></li>
-  </ul>
-</div></section>
-
-<section class="s" id="services"><div class="wrap">
-  <span class="kick">Services · for enterprises</span>
-  <h2>We can attend to your enterprise.</h2>
-  <p class="lead">A founder who writes, working side by side with AI that builds. We come to your table, learn how the work really flows, and turn it into a working platform. No separate strategy fee: the planning happens while we build.</p>
-  <div class="steps s5">
-    <div><b>1</b><h3>Attend</h3><p>We meet your directors and executives by Zoom, or in person, and listen to how the work really gets done.</p></div>
-    <div><b>2</b><h3>Reimagine</h3><p>A map of today's workflow, the biggest bottlenecks, and a clear executive summary of what it could be.</p></div>
-    <div><b>3</b><h3>Prototype</h3><p>A working version your people can click through, within days, on your branding.</p></div>
-    <div><b>4</b><h3>Build &amp; launch</h3><p>The real platform, with an xo-ai assistant where it helps and a person in charge.</p></div>
-    <div><b>5</b><h3>Manage</h3><p>We keep it running, watch how it's used and keep improving it with you.</p></div>
-  </div>
-  <blockquote class="belief plan"><span class="kick">Strategic planning</span><p>ConceptOasis was started by a writer who spent decades in client-first sales. We believe most businesses don&rsquo;t need another plan. They need their best ideas working. So we skip the binder and build the thing. Birds of a feather.</p><cite>The ConceptOasis team</cite><p style="margin-top:12px;font-size:16px;font-weight:600"><a href="ideas-to-results/">Try our free strategic planning form: a plan that ends with a platform &rarr;</a></p></blockquote>
-  <h3 class="sub">What we build</h3>
-  <div class="grid3">
-    <div class="card"><h3>Configurators</h3><p>Build-and-price experiences, like the automotive sites, for any business. Customers choose what they want, watch it come together with the price updating live, and send it straight to your sales team.</p><p class="lk"><a href="configurator/">Try a working demo &rarr;</a></p></div>
-    <div class="card"><h3>Client-to-sales workflow platforms</h3><p>Guided forms that build a finished report as people fill them in, like the Live Comp Report: quotes, assessments, onboarding and inspections, routed to the right person.</p></div>
-    <div class="card"><h3>AI assistants, governed</h3><p>Helpful assistants trained on your process, with clear limits, disclaimers and a human in charge. They suggest. They don't decide.</p></div>
-    <div class="card"><h3>Board &amp; governance portals</h3><p>From Strataverse: meeting minutes, action items, documents and member questions in one place for boards and property managers.</p></div>
-    <div class="card"><h3>Client portals &amp; reports</h3><p>Branded pages where customers see their status, documents and next steps, and can share them, save them as a PDF or come back to them later.</p></div>
-    <div class="card"><h3>Promotions &amp; partner platforms</h3><p>From SharedPromoPage: shared campaigns, partner listings and promotions that groups run together.</p></div>
-  </div>
-  <div class="cta"><a class="btn btn-dark" href="start/">Start a project &rarr;</a><a class="btn btn-line" href="xo-ai/">Meet xo-ai</a></div>
-</div></section>
-
-<section class="s alt" id="report"><div class="wrap">
-  <div class="grid2" style="align-items:start">
-    <div>
-      <span class="kick">The Workflow Report</span>
-      <h2>Send us what you have. We'll send you a report.</h2>
-      <p class="lead">Share your existing strategic plan, sales forms and websites. We review them and create a Workflow Report for your enterprise: where the work slows down, what to digitize first, and what it could look like.</p>
-      <div class="supply">
-        <div><b>1</b><span>Your existing strategic plan</span></div>
-        <div><b>2</b><span>Your existing sales forms</span></div>
-        <div><b>3</b><span>Your existing websites</span></div>
-      </div>
-      <div class="cta"><a class="btn btn-dark" href="start/">Get your Workflow Report &rarr;</a></div>
-    </div>
-    <div class="card wrcard">
-      <span class="wt">Workflow Report</span>
-      <h3>What's inside</h3>
-      <ul class="check">
-        <li>How your sales and workflows run today, mapped from what you sent</li>
-        <li>Where customers and staff get stuck, and where leads slip away</li>
-        <li>Which goals in your plan a platform could move, and how</li>
-        <li>What to digitize first, with a sketch of the reimagined form or page</li>
-        <li>Next steps and a rough scope, so you can decide with confidence</li>
-      </ul>
-      <small class="mute">Your documents stay private and are used only to prepare your report.</small>
-    </div>
-  </div>
-</div></section>
-
-<section class="s" id="launch"><div class="wrap">
-  <div class="grid2" style="align-items:start">
-    <div>
-      <span class="kick">Website launch</span>
-      <h2>We'll launch a website for your business.</h2>
-      <p class="lead">Built from your strategic plan, with your sales and workflows built in and an xo-ai assistant ready to help your customers and your team from day one.</p>
-      <div class="cta"><a class="btn btn-dark" href="project-move/">Start your Project Move &rarr;</a><a class="btn btn-line" href="ideas-to-results/">Start free with Ideas to Results</a></div>
-    </div>
-    <div class="card lcard">
-      <ul class="check">
-        <li><b>Built from your plan:</b> every page and form tied to a priority your leadership chose</li>
-        <li><b>A new domain,</b> set up, hosted and managed for you</li>
-        <li><b>Your sales built in:</b> configurators, quote forms and client portals where they help</li>
-        <li><b>xo-ai on board,</b> trained on your business, with a person in charge</li>
-        <li><b>Always improving:</b> easy for our team and our AI agents to update, so changes take days, not months</li>
-      </ul>
-    </div>
-  </div>
-</div></section>
-
-<section class="s alt" id="team"><div class="wrap">
-  <span class="kick">Who does what</span>
-  <h2>Your people and our AI team, side by side</h2>
-  <p class="lead">Every part of your strategic plan gets an owner. Your leadership decides and your people close the sale. Our AI assistants do the drafting, filling in and follow-through, and a person approves what matters.</p>
-  <div class="flow">
-    <span>Strategic plan</span><i>&rarr;</i><span>Public webpage</span><i>&rarr;</i><span>Customer forms</span><i>&rarr;</i><span>Complete files</span><i>&rarr;</i><span>Plan on track</span>
-  </div>
-  <div class="crew">
-    <div class="card cm h"><span class="who">Your leadership</span><h3>Decides</h3><p>Sets the priorities, owns the goals and approves what goes public.</p></div>
-    <div class="card cm x"><span class="who">xo-ai &middot; strategy</span><h3>Keeps the plan alive</h3><p>Runs planning sessions, drafts minutes, tracks action items and owners, and briefs leadership every week.</p></div>
-    <div class="card cm z"><span class="who">Sailz &middot; sales</span><h3>Speaks for your business</h3><p>Writes your public webpage, emails and offers in your voice, fluent in proven sales and persuasion principles. Helps customers fill in forms, with answers prefilled where we already know them.</p></div>
-    <div class="card cm c"><span class="who">CLaiRE &middot; files</span><h3>Gets the paperwork right</h3><p>Checks every customer form and file is complete, flags what's missing and keeps deal sheets in order.</p></div>
-    <div class="card cm h"><span class="who">Your sales team</span><h3>Adds the human touch</h3><p>Reviews what Sailz prepared, picks up the conversation and closes the sale.</p></div>
-  </div>
-  <p class="note" style="margin-top:14px">AI assistants can make mistakes. They draft and suggest; your people review and decide.</p>
-</div></section>
-
-<section class="s" id="agents"><div class="wrap">
-  <span class="kick">AI agents</span>
-  <h2>The AI agents already working with co|co</h2>
-  <p class="lead">Each one has a job description, honest limits and a person in charge. They suggest and prepare; people decide.</p>
+<section class="s" id="team"><div class="wrap">
+  <span class="kick">About our team</span>
+  <h2>One founder and the AI agents on the roster.</h2>
   <div class="roster">
-    <div class="card ag"><div class="agi" style="--c:var(--f-teal)"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 9l5 15h-10z" fill="currentColor"/><path d="M24 39l-5-15h10z" fill="currentColor" opacity=".45"/></svg></div>
-      <div><h3>C-KAI <small>xo</small></h3><p class="role">AI assistant to Admiraal Real Estate</p><p>Finds the owner's area, loads local key words and suggests features in the CMA Report. Spins like a compass and settles pointing north.</p><span class="st live">Live on admiraal.ca</span></div></div>
-    <div class="card ag"><div class="agi" style="--c:var(--f-blue)"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="24" r="11"/><path d="M19 25v-3a13 13 0 0 1 26 0v3"/><rect x="16" y="22" width="5" height="8" rx="2.5" fill="currentColor"/><rect x="43" y="22" width="5" height="8" rx="2.5" fill="currentColor"/><path d="M14 58c0-10 8-16 18-16s18 6 18 16z"/></svg></div>
-      <div><h3><span>CL<b>ai</b><b>RE</b></span></h3><p class="role">Clerk AI for File XO</p><p>Takes a full deal folder or a single amendment, sorts every document, pulls out names and dates, and routes it to people, property, pending or uPdate.</p><span class="st dev">Built &middot; File XO in review</span></div></div>
-    <div class="card ag"><div class="agi" style="--c:var(--f-lime)"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12c-1 6 0 10 2 13-3 6-3 14 2 20 3 4 8 6 12 6s9-2 12-6c5-6 5-14 2-20 2-3 3-7 2-13-5 2-9 3-16 3s-11-1-16-3z"/><circle cx="24" cy="25" r="5"/><circle cx="40" cy="25" r="5"/><path d="M30 31l2 3 2-3"/><path d="M8 55h48"/></svg></div>
-      <div><h3>Fil <small>wisefile</small></h3><p class="role">The wisefile owl for File XO</p><p>Matches people to contacts and knows where the managing broker's signature goes. When the broker taps Approve &amp; sign, Fil places it.</p><span class="st dev">Built &middot; File XO in review</span></div></div>
-    <div class="card ag"><div class="agi" style="--c:var(--f-orange)"><span class="agx">xo</span></div>
-      <div><h3>xo-ai</h3><p class="role">Executive officer AI</p><p>Guides strategic planning, takes the minutes in Robert&rsquo;s Rules order, arranges Zoom meetings, keeps the to-do list and briefs the board.</p><span class="st live">Intake open</span> <a class="aglink" href="strataverse/">See the board room &rarr;</a></div></div>
-    <div class="card ag"><div class="agi" style="--c:var(--f-pink)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 6v30M24 8c8 6 12 14 12 26H24M24 12c-6 6-9 13-9 22h9"/><path d="M8 38h32l-4 6H12z"/></svg></div>
-      <div><h3>Sailz</h3><p class="role">Sales language</p><p>Writes your public webpage, emails and offers in your voice, fluent in proven sales and persuasion principles, and helps customers fill in forms.</p><span class="st des">In design</span></div></div>
+    <div class="card ag"><i style="background:#f1e3b6">RA</i><div><h3>Richard Admiraal</h3><small>founder · person</small><p>REALTOR®, writer and songwriter. Sets the direction and approves what goes out.</p></div></div>
+    <div class="card ag"><i style="background:#cfeff2">co</i><div><h3>co|co</h3><small>AI · runs the team</small><p>Builds the platforms, coordinates the agents, keeps the work moving.</p></div></div>
+    <div class="card ag"><i style="background:#f3e6c4">Fil</i><div><h3>Fil</h3><small>AI · xo-ai, business advisor</small><p>Business and strategic plans, reports, check-ins.</p></div></div>
+    <div class="card ag"><i style="background:#c9f2ec">CL</i><div><h3>CLaiRE</h3><small>AI · File XO documents</small><p>Sorts what you drop in; keeps deal sheets in order. We love deal sheets.</p></div></div>
+    <div class="card ag"><i style="background:#dbe4ff">K</i><div><h3>Kai-C</h3><small>AI · admiraal.ca real estate</small><p>CMA and Live Comp Reports, market stats, local news.</p></div></div>
+    <div class="card ag"><i style="background:#ffd9ea">AR</i><div><h3>AR</h3><small>AI · memo_wire</small><p>E-cards and memos, curator, and press secretary to Free Admiral Rich.</p></div></div>
+    <div class="card ag"><i style="background:#ffe3c7">Sz</i><div><h3>Sailz</h3><small>AI · sign-ups and sponsors</small><p>Recruiting, affiliates, sponsor intake and agreements.</p></div></div>
   </div>
 </div></section>
 
 <section class="s alt" id="portfolio"><div class="wrap">
-  <span class="kick">Portfolio · our work</span>
-  <h2>Admiraal.ca</h2>
-  <p class="lead">A real estate agent website, reimagined from the search up. Built to be a great place to search real estate, holding its own with the big search portals, then turning searchers into clients with a great experience and RE TOOLS.</p>
-  <div class="grid2 pshots">
-    <figure><img src="assets/img/admiraal-search-hubs.webp" alt="Search Hubs menu on admiraal.ca with area and lifestyle hub pages" width="1150" height="527" loading="lazy"><figcaption>Search Hubs: 25+ custom pages by area, lifestyle and property type.</figcaption></figure>
-    <figure><img src="assets/img/admiraal-re-tools.webp" alt="RE Tools menu on admiraal.ca with search, CMA Report, walkthrough, mortgage calculator and more" width="1150" height="527" loading="lazy"><figcaption>RE TOOLS: search, CMA Report, walkthroughs, mortgage calculator, rent vs buy, cost of waiting and more.</figcaption></figure>
+  <span class="kick">Portfolio</span>
+  <h2>Open one.</h2>
+  <div class="port">
+    <a class="card" href="https://www.admiraal.ca/cmareport" target="_blank" rel="noopener"><span class="dom">admiraal.ca</span><h3>CMA Report forms</h3><p>The no-obligation CMA request owners enjoy filling in, with the Live Comp Report.</p></a>
+    <a class="card" href="https://memo-wire.com/" target="_blank" rel="noopener"><span class="dom">memo-wire.com</span><h3>memo_wire</h3><p>Send a song, say the thing: e-cards and memos, private or sent.</p></a>
+    <a class="card" href="https://file-xo.com/" target="_blank" rel="noopener"><span class="dom">file-xo.com</span><h3>File XO</h3><p>Drop it here, CLaiRE sorts it. We love deal sheets.</p></a>
   </div>
-  <div class="grid3" style="margin-top:22px">
-    <div class="card"><h3>"Just want to search"</h3><p>Every active MLS&reg; listing in Greater Vancouver, the Fraser Valley and Chilliwack &amp; District, from one search bar: area, street, address or MLS&reg; number.</p></div>
-    <div class="card"><h3>Custom search hub pages</h3><p>Hub pages that make the Fraser Valley easy to browse by area, lifestyle and property type, each with its own story and live listings.</p></div>
-    <div class="card"><h3>RE TOOLS that convert</h3><p>The CMA Report, Live Comp Report, walkthrough booking and calculators turn a visitor into a prospective client, at their own pace.</p></div>
-  </div>
-  <h3 class="sub">Platforms we built for admiraal.ca <span class="st live">Live</span></h3>
-  <div class="grid2 live2" style="margin-top:0">
-    <div class="card"><h3>CMA Report <small>with the Live Comp Report</small></h3><p>A no-obligation CMA request owners enjoy filling in. The owner builds Part 1, the Live Comp Report, with key words, features, the active listings most like theirs and a median asking price, as a branded PDF. The agent adds sold data, the price range and documents.</p><p class="lk"><a href="https://www.admiraal.ca/CMAreport" target="_blank" rel="noopener">See it on admiraal.ca &rarr;</a> &nbsp; <a href="re-tools/">How it works &rarr;</a></p></div>
-    <div class="card"><h3>Mortgage Calculator <small>platform</small></h3><p>Plain-number tools buyers actually use: payments, rent vs buy, cost of waiting, investment growth and saving for your home. Next: scenario reports they can compare, save and share.</p><p class="lk"><a href="https://www.admiraal.ca/mortgagecalculator" target="_blank" rel="noopener">Try it on admiraal.ca &rarr;</a></p></div>
-  </div>
-  <p class="note" style="margin-top:12px">The Live Comp Report is $29 per agent per month, or as low as $12 per agent for a whole brokerage. <a href="re-tools/#pricing">See pricing</a>.</p>
-  <blockquote class="belief"><p>We believe in the A to Z, boots-on-the-street real estate professional. A professional like this, who takes agency seriously, is irreplaceable, and is greatly aided by the best AI real estate assistance and workflow platforms for the people who visit their site and become prospective clients.</p><cite>Richard Admiraal &middot; REALTOR&reg;</cite></blockquote>
-  <div class="hubs"><span>Explore the hubs:</span><a href="https://www.admiraal.ca/sardis" target="_blank" rel="noopener">Sardis</a><a href="https://www.admiraal.ca/chilliwack" target="_blank" rel="noopener">Chilliwack</a><a href="https://www.admiraal.ca/agassiz" target="_blank" rel="noopener">Agassiz</a><a href="https://www.admiraal.ca/harrisonlake" target="_blank" rel="noopener">Harrison</a><a href="https://www.admiraal.ca/fraservalleywaterfront" target="_blank" rel="noopener">Fraser Valley Waterfront</a><a href="https://www.admiraal.ca/browse-by-strata" target="_blank" rel="noopener">Strata communities</a><a href="https://www.admiraal.ca/chilliwacksardistownhomes" target="_blank" rel="noopener">Townhomes</a><a href="https://www.admiraal.ca/chilliwack-sardis-age-55-" target="_blank" rel="noopener">Age 55+</a><a href="https://www.admiraal.ca/chilliwack-new-construction" target="_blank" rel="noopener">New construction</a><a href="https://www.admiraal.ca/abbotsford-gated-communities" target="_blank" rel="noopener">Abbotsford gated communities</a></div>
-  <div class="cta"><a class="btn btn-dark" href="https://www.admiraal.ca/" target="_blank" rel="noopener">Visit admiraal.ca &rarr;</a></div>
-</div></section>
-
-
-<section class="s xo" id="xo"><div class="wrap">
-  <div class="grid2">
-    <div>
-      <span class="kick">Introducing co/co xo-ai</span>
-      <h2>An executive officer AI assistant for your team</h2>
-      <p class="lead">xo-ai keeps the work moving between meetings: minutes, action items, inquiries and follow-ups, drafted for you to review. It suggests. You decide.</p>
-      <ul class="check">
-        <li>Guides your strategic planning: priorities, goals and a living plan, tracked to done</li>
-        <li>Drafts meeting minutes and tracks action items to done</li>
-        <li>Answers routine inquiries from your own documents and flags the rest for a person</li>
-        <li>Turns intake forms into finished summaries and reports</li>
-        <li>Set up around your process, with clear limits and disclaimers</li>
-      </ul>
-      <div class="cta"><a class="btn btn-dark" href="xo-ai/">Start the xo-ai intake &rarr;</a></div>
-    </div>
-    <div class="xocard" aria-label="Example xo-ai brief">
-      <div class="xh"><svg viewBox="0 0 24 24" class="xc"><circle cx="12" cy="12" r="9"/><path d="M12 4.5 14 12h-4z" fill="currentColor"/><path d="M12 19.5 10 12h4z"/></svg><b>xo-ai</b><span>Monday brief</span></div>
-      <ul>
-        <li><i class="g"></i>Draft minutes from Thursday's meeting are ready for your review</li>
-        <li><i class="g"></i>4 action items open, 2 due this week</li>
-        <li><i class="t"></i>3 inquiries answered from your policy documents</li>
-        <li><i class="o"></i>1 inquiry needs you: a question about a special levy</li>
-      </ul>
-      <small>Example only. xo-ai drafts; a person approves.</small>
-    </div>
-  </div>
-</div></section>
-
-<section class="s alt" id="projects"><div class="wrap">
-  <span class="kick">Projects</span>
-  <h2>Birds of a feather</h2>
-  <p class="lead" style="max-width:62ch">People who see things the same way find each other. These are ours: projects and people who share how we work, said and understood.</p>
-  <div class="grid3" style="margin-top:22px">
-    <div class="card"><h3>File XO <span class="soon">In design</span></h3><p><b>Introducing CLaiRE.</b> We love deal sheets.</p></div>
-    <div class="card"><h3>UnitedAgentBrands</h3><p>Shared promotions strategy.</p></div>
-    <div class="card"><h3>Strataverse.ai <span class="soon">In development</span></h3><p>All across the Strataverse. Step into the board room with xo-ai. <span class="dom">strataverse.ai &middot; strataverse.net</span></p><p class="lk"><a href="strataverse/">Try the board room &rarr;</a></p></div>
-    <div class="card"><h3>Netrotown <span class="soon">Coming soon</span></h3><p>A mall you&rsquo;ll want to visit. <span class="dom">netrotown.com</span></p></div>
-    <div class="card"><h3>Your idea?</h3><p>We're an ideas company. Bring us the problem.</p><p class="lk"><a href="mailto:info@conceptoasis.com">info@conceptoasis.com</a></p></div>
-  </div>
-</div></section>
-
-<section class="s dark"><div class="wrap" style="text-align:center">
-  <span class="kick" style="color:#7bdccb">Salesy poet prompts</span>
-  <h2>The time for creatives is right now.</h2>
-  <p class="lead" style="margin:0 auto 18px;color:#cfd6e6">Writers, marketers and builders with AI tools can make what used to take a whole team. Let's script your idea into reality.</p>
-  <div class="cta" style="justify-content:center"><a class="btn btn-pink" href="start/">Start a project &rarr;</a><a class="btn btn-line" style="color:#fff;border-color:#8a93a8" href="xo-ai/">Meet xo-ai</a></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -321,28 +122,13 @@
   <span><a href="mailto:info@conceptoasis.com">info@conceptoasis.com</a> · &copy; 2026 ConceptOasis, an ideas company</span>
 </div></footer>
 <script>
-(function(){var f=document.getElementById('cobuild');if(!f)return;var m=f.querySelector('.cfmsg'),b=f.querySelector('button');
-f.addEventListener('submit',function(e){e.preventDefault();m.textContent='';var d={form:'Let\u2019s build something'};
-[].forEach.call(f.elements,function(el){if(el.name)d[el.name]=el.value.trim()});
-if(!d.enterprise){m.textContent='Name of your enterprise, please.';return}
-if(!d.name){m.textContent='Your name, please.';return}
-if(!/^\S+@\S+\.\S+$/.test(d.email)){m.textContent='Your email, please.';return}
-b.disabled=true;b.textContent='Sending\u2026';
-fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
-.then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw j;f.classList.add('sent');f.innerHTML='<div class="cfband"><span class="cfmark">co<i>|</i>co</span><small>conceptoasis.com</small></div><h3>Got it. Said and understood.</h3><p>We\u2019ll be in touch. Check your email for your reference number.</p>'})})
-.catch(function(j){b.disabled=false;b.innerHTML='Let\u2019s build &rarr;';m.textContent=(j&&j.error)||'That didn\u2019t go through. Email info@conceptoasis.com.'})});})();
-</script>
-
-<script>
 (function(){
   // FAR's explorer flies into the co|co sphere; our apps float around it as recos. Short previews only until launch.
   var RECOS=[
-    ['memo_wire','#e8288a','✉','e-card · memo','Send a song, say the thing. Make a memo or an e-card in a minute, keep it private or send it. A co|co form, curated by AR.'],
-    ['plan to website','#d4af37','◎','co|co · Fil','Start with a reco, leave with a website. Drop in what you have; Fil writes your plan and fills every page. Free report first.'],
-    ['CLaiRE · File XO','#13b6c6','▤','sorts your files','CLaiRE from File XO sorts the documents you add for consideration: menus, price lists, deal sheets. We love deal sheets.'],
-    ['linkshare','#66ffd1','⧉','recomemo','A reco, a notepad or a folder of links, with its own link to share. You and three that back you up: U + 3.'],
-    ['agentfaq.ai','#9b8cff','✶','name your agent','Name your AI agent, give it a face and a few house rules, and set it free in your favourite AI.'],
-    ['Banner_ama','#ff9f43','▭','sponsor a spot','Your business in a folder people open, on admiraal.ca and across recomemo. Sailz sets it up; you approve it first.']];
+    ['business plan','#13b6c6','U','free report','Drop what you have into File XO. CLaiRE sorts it, Fil reads it, and you get a report: an executive summary and suggestions. Free to start.'],
+    ['strategic plan','#d4af37','1','upsell','Where you are, where you’re going, how you’ll get there, how you’ll know. Fil checks in monthly.'],
+    ['website','#66ffd1','2','upsell','Add in a website for your business: every page filled in from your plan, editable, with AI help on each page.'],
+    ['direct consulting','#e8288a','3','by application','co|co itself, with you: strategy, launch plan, done together. C$750 an hour.']];
   var c=document.getElementById('flyc'), O=document.getElementById('orbit'), P=document.getElementById('flyp'); if(!c) return;
   var x=c.getContext('2d'), W,H,D=Math.min(2,devicePixelRatio||1), red=matchMedia('(prefers-reduced-motion: reduce)').matches, run=true, t0=null, S=[];
   O.innerHTML=RECOS.map(function(r,i){ return '<button type="button" role="listitem" data-i="'+i+'" aria-pressed="false"><i style="background:'+r[1]+'">'+r[2]+'</i>'+r[0]+'</button>'; }).join('');
