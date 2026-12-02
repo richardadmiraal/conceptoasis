@@ -204,16 +204,17 @@
           <div class="inv"><button type="button" class="btn btn-line" id="invite">copy an invite for them</button><small id="invs">They build their own reco, and you start more notepads together. You send the invite, so nobody gets mail they didn't ask for.</small></div>
           <p class="g12">Next: <b>join a group of 12</b> on sharedpromopage, businesses promoting together. Coming next.</p>
         </div></div>
-      <div class="step"><h3><i>7</i>Must-have links</h3>
+      <div class="step"><h3><i>7</i>Add in links</h3>
         <div class="u3 ml">
-          <div class="r1"><span>existing website</span><input type="url" id="m-web" maxlength="300" placeholder="https://"></div>
-          <div class="r1"><span>Google Business page</span><input type="url" id="m-gbp" maxlength="300" placeholder="https://g.page/…"></div>
+          <div class="r1"><span>your current business website</span><input type="url" id="m-web" maxlength="300" placeholder="https://"></div>
+          <div class="r1"><span>current: Google Business Profile</span><input type="url" id="m-gbp" maxlength="300" placeholder="https://g.page/…"></div>
           <div class="r1"><span>Instagram</span><input type="url" id="m-ig" maxlength="300" placeholder="https://instagram.com/…"></div>
           <div class="r1"><span>Facebook</span><input type="url" id="m-fb" maxlength="300" placeholder="https://facebook.com/…"></div>
           <div class="r1"><span>TikTok or YouTube</span><input type="url" id="m-tt" maxlength="300" placeholder="https://"></div>
           <div class="r1"><span>LinkedIn</span><input type="url" id="m-li" maxlength="300" placeholder="https://linkedin.com/…"></div>
-          <div class="r1"><span>more</span><input type="url" id="m-x1" maxlength="300" placeholder="https://"></div>
-        </div><p class="tip fil"><b>Fil</b> I read what's public on these to fill your pages. Your Google Business page matters most.</p></div>
+          <div class="r1"><span>additional links</span><input type="url" id="m-x1" maxlength="300" placeholder="https://"></div>
+          <div class="r1"><span>additional links</span><input type="url" id="m-x2" maxlength="300" placeholder="https://" aria-label="additional link 2"></div>
+        </div><p class="tip fil"><b>Fil</b> I read what's public on these to fill your pages. Your Google Business Profile matters most.</p></div>
       <div class="step"><h3><i>8</i>Pick a template look</h3>
         <div class="chips" id="style"><button type="button" data-s="clean">clean</button><button type="button" data-s="bold">bold</button><button type="button" data-s="warm and local">warm and local</button><button type="button" data-s="luxury">luxury</button><button type="button" data-s="playful">playful</button></div>
         <input type="text" id="inst" maxlength="240" placeholder="anything else? e.g. lots of photos, a booking button, keep it short">
@@ -301,7 +302,7 @@
     if(!/^\S+@\S+\.\S+$/.test(em)){ m.textContent='Add your email so we can send your plan.'; $('em').focus(); return; }
     var b=this; b.disabled=true; m.textContent='Sending…';
     var send=function(files){ return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({form:'Plan to website: start'+(FXO?' (File XO agent)':''),name:who,email:em,business:nm,tagline:$('tg').value.trim(),colours:C.join(' '),
+      body:JSON.stringify({form:'Plan to website: start'+(FXO?' (File XO agent)':MW?' (from memo_wire)':''),name:who,email:em,business:nm,tagline:$('tg').value.trim(),colours:C.join(' '),
         U:L[0].u,link1:L[1].l+' '+L[1].u,link2:L[2].l+' '+L[2].u,link3:L[3].l+' '+L[3].u,must:JSON.stringify(must()),style:STYLE,business_type:$('btype').value.trim(),service_areas:$('areas').value.trim(),customers:$('cust').value.trim(),domain:$('dom').value.trim(),phone:$('ph').value.trim(),business_email:$('bem').value.trim(),forms:forms().join(', '),different:$('diff').value.trim(),associates:assoc().map(function(x){ return x.n+' '+x.u; }).join('; '),instructions:$('inst').value.trim(),services:$('svc').value.trim(),_hp:$('hp').value,files:files})}); };
     var go=function(files){ send(files).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw j; }); })
       .then(function(){ m.textContent='Got it. Your reco starts your plan: check your email. Now Fil’s 12 questions.'; b.textContent='Sent ✓'; fopen(nm,who,em); })
@@ -337,7 +338,7 @@
   ['dragleave','drop'].forEach(function(t){ $('dz').addEventListener(t,function(e){ e.preventDefault(); this.classList.remove('over'); if(t==='drop'&&e.dataTransfer) addFiles(e.dataTransfer.files); }); });
   $('style').onclick=function(e){ var b=e.target.closest('[data-s]'); if(!b) return; STYLE=b.getAttribute('data-s'); [].forEach.call(this.children,function(x){ x.setAttribute('aria-pressed',x===b); }); if(!$('site').hidden) build(); };
   $('style').children[0].setAttribute('aria-pressed','true');
-  function must(){ var o={}; [['web','existing website'],['gbp','Google Business page'],['ig','Instagram'],['fb','Facebook'],['tt','TikTok / YouTube'],['li','LinkedIn'],['x1','more']].forEach(function(k){ var v=$('m-'+k[0]).value.trim(); if(ok(v)) o[k[1]]=v; }); return o; }
+  function must(){ var o={}; [['web','current business website'],['gbp','Google Business Profile'],['ig','Instagram'],['fb','Facebook'],['tt','TikTok / YouTube'],['li','LinkedIn'],['x1','additional link'],['x2','additional link 2']].forEach(function(k){ var v=$('m-'+k[0]).value.trim(); if(ok(v)) o[k[1]]=v; }); return o; }
   // the website, page by page: filled in from the reco, the links and the style; every text editable
   var PAGES={}, cur='Home';
   function build(){ var F=forms(), ph=$('ph').value.trim(), bem=$('bem').value.trim(), nm=$('nm').value.trim()||'Your business', tg=$('tg').value.trim()||'Say what you do in one line.', L=links(), M=must(),
@@ -384,7 +385,10 @@
       '<p class="note">Proposed prices, for Richard to set. A plan, not financial or legal advice.</p>';
     view('rep'); }
   // from File XO: an agent's plan and website. B.C. real estate advertising must name the brokerage.
-  var FXO=/^(file-?xo|agent)$/i.test(new URLSearchParams(location.search).get('from')||'');
+  var FROM=(new URLSearchParams(location.search).get('from')||'').toLowerCase(), FXO=/^(file-?xo|agent)$/.test(FROM), MW=/^memo[-_]?wire$/.test(FROM);
+  if(MW){ document.querySelector('.bhd .kick').textContent='From memo_wire · memo to website';
+    document.querySelector('.bhd h1').textContent='You made a memo. Now make your website.';
+    var t2=document.createElement('p'); t2.className='tip'; t2.innerHTML='<b>CLaiRE</b> from File XO sorts anything you drop in: menus, flyers, price lists, photos. Fil turns it into your plan and every page.'; document.querySelector('.bhd p').insertAdjacentElement('afterend',t2); }
   if(FXO){ document.querySelector('.bhd .kick').textContent='File XO · agent business plan to website';
     document.querySelector('.bhd h1').textContent='Your agent plan and website, filed with love.';
     if(!$('btype').value) $('btype').value='Real estate agent (REALTOR®)';
