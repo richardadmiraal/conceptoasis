@@ -7,28 +7,46 @@
 <meta name="description" content="Drop what you have about your business into File XO. We sort it and send you a report: an executive summary and suggestions. Then a strategic plan, a website, or consulting with co|co.">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <meta property="og:title" content="ConceptOasis · An ideas company">
 <meta property="og:description" content="Workflow forms by co | co. Home of RE TOOLS and the Live Comp Report.">
 <meta property="og:image" content="assets/img/coco-logo.png">
 
-<style>
-.fly{scroll-margin-top:64px;position:relative;background:#03060f;color:#eaf6ff;overflow:hidden;min-height:clamp(520px,82vh,760px);display:grid;grid-template-rows:auto 1fr auto}
-#flyc{position:absolute;inset:0;width:100%;height:100%;display:block}
-.flyhd{position:relative;z-index:2;text-align:center;padding:34px 16px 0}.flyhd .tag{background:rgba(255,255,255,.08);color:#9fe9ee;border-color:rgba(159,233,238,.35)}
-.flyhd h2{margin:10px 0 0;font:700 clamp(26px,5vw,44px)/1.1 "Inter Tight",Inter,sans-serif;color:#fff;text-wrap:balance}.flyhd h2 span{color:#d4af37}
-.orbit{position:relative;z-index:3}
-.orbit button{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;gap:8px;align-items:center;border:1.5px solid rgba(234,246,255,.85);border-radius:999px;background:rgba(6,12,28,.82);color:#fff;padding:6px 12px 6px 7px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;opacity:0;transition:opacity .8s,background .2s;backdrop-filter:blur(3px)}
-.orbit.on button{opacity:1}.orbit button:hover,.orbit button[aria-pressed=true]{background:#fff;color:#0c0f24}
-.orbit button i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#0c0f24;flex:none}
-.orbit button:focus-visible{outline:3px solid #13b6c6;outline-offset:3px}
-.flyp{position:relative;z-index:4;margin:0 auto 26px;width:min(560px,calc(100% - 32px));background:rgba(255,255,255,.95);color:#0c0f24;border-radius:18px;padding:14px 18px;font-size:14.5px;line-height:1.5;box-shadow:0 10px 40px rgba(0,0,0,.4)}
-.flyp b{display:block;font-size:16px}.flya{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-top:10px}.flya span{font-size:12.5px;color:#5b6275}.flyp .flya a.btn{text-decoration:none;background:#0c0f24!important;color:#fff!important;border-color:#0c0f24!important}.flyp small{display:inline-block;margin-top:6px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#e8288a}
-@media(prefers-reduced-motion:reduce){.orbit button{transition:none}}
-</style>
+
 
 <style>
+h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-spacing:.01em!important;font-weight:600}
+h2{font-size:clamp(22px,3vw,32px)!important}
+.hq{position:relative;overflow:hidden;background:#02040b;padding-block:40px 56px}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hqw{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:34px;align-items:center}
+@media(max-width:860px){.hqw{grid-template-columns:1fr}}
+.hk{font-size:11.5px!important;letter-spacing:.16em!important;text-transform:uppercase;color:#66ffd1;font-weight:500}
+.hqt h1{margin:12px 0 10px;color:#fff;font-size:clamp(30px,4.6vw,52px)!important;line-height:1.08}.hqt p{color:#cfe6ff;font-size:18px;margin:0}.hqt b{color:#d4af37}
+.fold{position:relative;margin-top:26px;background:#fff;color:#111;border:2.5px solid #111;border-radius:0 26px 26px 26px;box-shadow:10px 10px 0 rgba(102,255,209,.35)}
+.ftab{position:absolute;left:-2.5px;top:-30px;height:30px;padding:0 18px;display:flex;align-items:center;background:#fff;border:2.5px solid #111;border-bottom:0;border-radius:14px 14px 0 0;font:600 12px "JetBrains Mono",monospace;color:#111}
+.fin{padding:18px 18px 14px;display:grid;gap:10px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.r2{grid-template-columns:1fr}}
+.pill{display:flex;align-items:center;gap:10px;border:2px solid #111;border-radius:999px;padding:4px 6px 4px 14px;min-width:0;background:#fff}
+.pill span{font:600 11.5px "JetBrains Mono",monospace;color:#555;white-space:nowrap}.pill input,.pill textarea{flex:1;min-width:0;border:0;outline:0;font:15px Inter,sans-serif;color:#111;background:transparent;padding:6px 4px}
+.pill.tall{border-radius:20px;align-items:flex-start;flex-direction:column;gap:2px;padding:8px 14px}.pill.tall textarea{width:100%;resize:vertical;padding:2px 0}
+.pill:focus-within{box-shadow:0 0 0 3px #66ffd1}
+.fold .u3l{display:grid!important;grid-template-columns:1fr!important;gap:6px}.fold .u3l>*{grid-column:1/-1}.u3l .mono{font:600 11.5px "JetBrains Mono",monospace;color:#555}
+.fold .lk{display:grid!important;grid-template-columns:24px minmax(0,.9fr) minmax(0,1.2fr)!important;gap:8px;align-items:center;margin:0}
+.lk b{width:24px;height:24px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font:700 11px "JetBrains Mono",monospace}
+.lk span{font-size:13px;color:#333}.lk input{border:2px solid #40d3e0;border-radius:10px;padding:7px 10px;font:14px Inter,sans-serif;min-width:0;color:#111;background:#fff}.lk input:focus{outline:3px solid #111}
+@media(max-width:520px){.fold .lk{grid-template-columns:24px minmax(0,1fr)!important}.fold .lk input{grid-column:1/-1}}
+.dz{position:relative;display:grid;gap:2px;justify-items:center;text-align:center;border:2px dashed #111;border-radius:18px;padding:16px;cursor:pointer;background:#fafafa}.dz.over{background:#effcfd;border-color:#0d8f9c}
+.dz input{position:absolute;left:-9999px}.dz b{font:700 15px Inter,sans-serif}.dz small{color:#666;font-size:12px}
+.fl{list-style:none;margin:0;padding:0;display:grid;gap:4px}.fl li{display:flex;gap:8px;border:1.5px solid #111;border-radius:8px;padding:3px 8px;font-size:13px;min-width:0}.fl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl button{border:0;background:none;cursor:pointer;font-size:16px;color:#111}
+.hp{position:absolute;left:-9999px}
+.fa{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.go{font:700 15px Inter,sans-serif;border:2px solid #111;border-radius:999px;padding:10px 20px;background:#111;color:#fff!important;cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 #66ffd1}.go:disabled{opacity:.6}
+.msg{font-weight:600;color:#0b6e5a;font-size:14px}.pv{margin:0;font-size:12px;color:#555}.pv .mono{font-family:"JetBrains Mono",monospace;color:#111}
+.done{display:grid;gap:6px}.done .mono{font:600 11.5px "JetBrains Mono",monospace;color:#0b6e5a}.done h3{margin:0;font:600 24px Orbitron,Inter,sans-serif;color:#111}.done p{margin:0;color:#222}.done a{color:#0b6e5a}
+
+.ab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}@media(max-width:800px){.ab{grid-template-columns:1fr}}
+.far{margin:0;border-left:3px solid #d4af37;padding:6px 0 6px 20px}.far p{margin:0;font:500 clamp(20px,2.6vw,28px)/1.35 Orbitron,Inter,sans-serif;color:#fff}.far cite{display:block;margin-top:10px;font:500 12px "JetBrains Mono",monospace;font-style:normal;color:#d4af37}
 .p4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}@media(max-width:900px){.p4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.p4{grid-template-columns:1fr}}
 .p4 .card{display:grid;gap:8px;align-content:start;position:relative}.p4 .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;color:#0c0f24}
 .p4 .pr{font:800 20px Inter,sans-serif;color:#66ffd1}.p4 .pr small{font:500 12px Inter,sans-serif;color:#aab3c5}.p4 ul{margin:0;padding-left:18px;font-size:14.5px}.p4 .btn{justify-self:start;margin-top:4px}
@@ -50,17 +68,38 @@
   <nav>
     <a href="#platform">Platform</a>
     <a href="#fil">Fil</a>
+    <a href="#about">About</a>
     <a href="#team">Team</a>
     <a href="#portfolio">Portfolio</a>
-    <a class="btn btn-dark" href="https://file-xo.com/send/">Drop it here</a>
+    <a class="btn btn-dark" href="#start">Start here</a>
   </nav>
 </div></header>
 
-<section class="fly" id="fly" aria-label="Fly higher: our recos">
-  <canvas id="flyc" aria-hidden="true"></canvas>
-  <div class="flyhd"><span class="tag">conceptoasis.com · co|co</span><h2>an ideas company. <span>fly higher.</span></h2></div>
-  <div class="orbit" id="orbit" role="list" aria-label="Our apps, as recos"></div>
-  <div class="flyp" id="flyp" aria-live="polite"><div id="flyt"><b>Maybe just dreaming? Start here.</b>Drop what you have into File XO. We’ll sort it and send you a report. Fil, our xo-ai, helps along the way.</div><div class="flya"><a class="btn btn-dark" href="https://file-xo.com/send/">Drop it here &rarr;</a><span>or tap a reco: you and three upsells</span></div></div>
+<section class="hq" id="start" aria-label="co|co form: business plan to website">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hqw">
+    <div class="hqt"><span class="hk">co|co form · business plan to website</span>
+      <h1>What can we do for you?</h1>
+      <p>We can try starting here. <b>Fil can help.</b></p></div>
+    <form class="fold" id="cf" novalidate>
+      <div class="ftab">co|co form</div>
+      <div class="fin">
+        <div class="r2"><label class="pill"><span>name</span><input id="cn" maxlength="80" autocomplete="name"></label><label class="pill"><span>email</span><input id="ce" type="email" maxlength="120" autocomplete="email" required></label></div>
+        <label class="pill"><span>business</span><input id="cb" maxlength="100" autocomplete="organization" placeholder="name of your business"></label>
+        <label class="pill tall"><span>what can we do for you?</span><textarea id="cw" maxlength="1500" rows="3" placeholder="a business plan, a website, both, or just an idea you’re dreaming about"></textarea></label>
+        <div class="u3l"><span class="mono">add in links</span>
+          <label class="lk"><b>U</b><span>your current business website</span><input id="l0" type="url" maxlength="300" placeholder="https://"></label>
+          <label class="lk"><b>1</b><span>current: Google Business Profile</span><input id="l1" type="url" maxlength="300" placeholder="https://"></label>
+          <label class="lk"><b>2</b><span>additional link</span><input id="l2" type="url" maxlength="300" placeholder="https://"></label>
+          <label class="lk"><b>3</b><span>additional link</span><input id="l3" type="url" maxlength="300" placeholder="https://"></label></div>
+        <label class="dz" id="cdz"><input type="file" id="cfiles" multiple accept=".pdf,.doc,.docx,.txt,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.webp,.heic,.pptx"><b>File XO: drop it here, we’ll sort it.</b><small>menus, price lists, flyers, photos, an old plan · up to 20 files, 4 MB each</small></label>
+        <ul class="fl" id="cfl"></ul>
+        <input class="hp" id="chp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fa"><button type="submit" class="go" id="cgo">Send it to Fil</button><span class="msg" id="cmsg" aria-live="polite"></span></div>
+        <p class="pv">We send you a report: an executive summary and suggestions. Your files are private, used only for yours, never for training, and deleted in 30 days. <span class="mono">a co|co form</span></p>
+      </div>
+    </form>
+  </div>
 </section>
 
 <section class="s" id="platform"><div class="wrap">
@@ -69,7 +108,7 @@
   <div class="p4">
     <div class="card u"><span class="n" style="background:#13b6c6">U</span><h3>Business plan</h3><p><b>File XO: drop it here, we’ll sort it,</b> and send you a report.</p>
       <ul><li>executive summary</li><li>additional suggestions</li></ul>
-      <span class="pr">Free <small>report · full plan C$240</small></span><a class="btn btn-dark" href="https://file-xo.com/send/">Drop it here &rarr;</a></div>
+      <span class="pr">Free <small>report · full plan C$240</small></span><a class="btn btn-dark" href="#start">Start here &rarr;</a></div>
     <div class="card"><span class="n" style="background:#d4af37">1</span><h3>Strategic plan</h3><p>Where you are, where you’re going, how you’ll get there, how you’ll know. Fil checks in monthly.</p>
       <span class="pr">C$1,200 <small>one time</small></span><a class="btn btn-line" href="ideas-to-results/">See the plan &rarr;</a></div>
     <div class="card"><span class="n" style="background:#66ffd1">2</span><h3>Website for your business</h3><p>Every page filled in from your plan, editable, with AI help on each page. Domain and hosting included.</p>
@@ -90,6 +129,13 @@
     <li><b>Builds the plan with you.</b>His 12 questions, then a business plan, and a strategic plan if you want it: goals, owners, dates, four numbers to watch.</li>
     <li><b>Keeps you on track.</b>Monthly check-ins, quarterly reviews, and compliance notes where they matter (in B.C. real estate, naming your brokerage).</li>
   </ol>
+</div></section>
+
+<section class="s" id="about"><div class="wrap ab">
+  <div><span class="kick">About ConceptOasis</span><h2>Birds of a feather.</h2>
+    <p class="lead">An old saying: people who are alike find each other and stay together. ConceptOasis is where ours gather: a founder, an AI team, and the businesses who work the way we do. Said and understood, and done.</p>
+    <p class="note">“fly higher” comes from the same songbook: <i>this time we’ll try harder, this time, we’ll fly higher.</i> (Fly Higher, Free Admiral Rich)</p></div>
+  <blockquote class="far"><p>Birds of a feather<br>enjoying the same weather<br>the same shelter</p><cite>Exploring the Love, Free Admiral Rich · Many Sparrows EP</cite></blockquote>
 </div></section>
 
 <section class="s" id="team"><div class="wrap">
@@ -123,63 +169,46 @@
 </div></footer>
 <script>
 (function(){
-  // FAR's explorer flies into the co|co sphere; our apps float around it as recos. Short previews only until launch.
-  var RECOS=[
-    ['business plan','#13b6c6','U','free report','Drop what you have into File XO. CLaiRE sorts it, Fil reads it, and you get a report: an executive summary and suggestions. Free to start.'],
-    ['strategic plan','#d4af37','1','upsell','Where you are, where you’re going, how you’ll get there, how you’ll know. Fil checks in monthly.'],
-    ['website','#66ffd1','2','upsell','Add in a website for your business: every page filled in from your plan, editable, with AI help on each page.'],
-    ['direct consulting','#e8288a','3','by application','co|co itself, with you: strategy, launch plan, done together. C$750 an hour.']];
-  var c=document.getElementById('flyc'), O=document.getElementById('orbit'), P=document.getElementById('flyp'); if(!c) return;
-  var x=c.getContext('2d'), W,H,D=Math.min(2,devicePixelRatio||1), red=matchMedia('(prefers-reduced-motion: reduce)').matches, run=true, t0=null, S=[];
-  O.innerHTML=RECOS.map(function(r,i){ return '<button type="button" role="listitem" data-i="'+i+'" aria-pressed="false"><i style="background:'+r[1]+'">'+r[2]+'</i>'+r[0]+'</button>'; }).join('');
-  var B=[].slice.call(O.children);
-  O.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var r=RECOS[+b.dataset.i]; B.forEach(function(x){ x.setAttribute('aria-pressed',x===b); });
-    document.getElementById('flyt').innerHTML='<b>'+r[0]+'</b>'+r[4]+'<br><small>preview · '+r[3]+' · opens at launch</small>'; };
-  function R(i){ var v=Math.sin(i*127.1+311.7)*43758.5453; return v-Math.floor(v); }
-  for(var i=0;i<200;i++) S.push({x:R(i),y:R(i*3.1),s:.3+R(i*7.7)*.9,c:R(i*2.2)});
-  function size(){ W=c.clientWidth; H=c.clientHeight; c.width=W*D; c.height=H*D; x.setTransform(D,0,0,D,0,0); }
-  var CY='111,227,224';
-  function craft(px,py,s,ang,t,pw){ x.save(); x.translate(px,py); x.rotate(ang); x.scale(s,s);
-    x.globalCompositeOperation='lighter'; for(var k=0;k<14;k++){ var d=30+k*13,a=pw*.45*(1-k/14),j=Math.sin(t*9+k*1.3)*(2+k*.5); x.fillStyle='rgba('+CY+','+a+')'; x.beginPath(); x.arc(-d,j,5.5*(1-k/20),0,7); x.fill(); }
-    x.globalCompositeOperation='source-over'; x.strokeStyle='rgba('+CY+',.9)'; x.fillStyle='#0a0e1a'; x.lineWidth=1.6; x.lineJoin='round';
-    [-1,1].forEach(function(sd){ x.beginPath(); x.rect(-16,sd*16,32,sd*46); x.fill(); x.stroke(); x.beginPath(); for(var k=1;k<4;k++){ x.moveTo(-16+k*8,sd*16); x.lineTo(-16+k*8,sd*62); } x.moveTo(-16,sd*39); x.lineTo(16,sd*39); x.stroke(); });
-    x.beginPath(); x.moveTo(-24,-13); x.lineTo(18,-13); x.lineTo(32,0); x.lineTo(18,13); x.lineTo(-24,13); x.closePath(); x.fill(); x.stroke();
-    x.globalCompositeOperation='lighter'; var g=x.createRadialGradient(20,0,0,20,0,26); g.addColorStop(0,'rgba('+CY+',1)'); g.addColorStop(1,'rgba('+CY+',0)'); x.fillStyle=g; x.beginPath(); x.arc(20,0,26,0,7); x.fill(); x.restore(); }
-  function ease(u){ return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; }
-  function frame(ms){ if(t0===null) t0=ms; var t=(ms-t0)/1000, hb=document.querySelector('.flyhd').getBoundingClientRect().bottom-c.getBoundingClientRect().top, pt=P.offsetTop, cx=W/2, cy=(hb+pt)/2, ry=Math.max(60,(pt-hb)/2-26), R0=Math.min(W*.17,ry*.6,150);
-    x.fillStyle='#03060f'; x.fillRect(0,0,W,H);
-    for(var i=0;i<S.length;i++){ var s=S[i], sx=((s.x-t*.006*s.s)%1+1)%1*W, sy=s.y*H; x.fillStyle='rgba('+(s.c>.9?'244,184,74':s.c<.15?'111,227,224':'236,244,255')+','+(.25+.5*s.s)+')'; x.fillRect(sx,sy,s.s*1.6,s.s*1.6); }
-    var cyc=red?99:t%14, arrive=Math.min(1,cyc/3.2), glow=red?1:Math.min(1,Math.max(0,(cyc-2.8)/1.2)); arrive=Math.min(1,cyc/3.6);
-    // the sphere: gold and teal rings, a soft core
-    var g=x.createRadialGradient(cx,cy,R0*.1,cx,cy,R0*1.9); g.addColorStop(0,'rgba(212,175,55,'+(.18+.22*glow)+')'); g.addColorStop(.55,'rgba(19,182,198,'+(.08+.1*glow)+')'); g.addColorStop(1,'rgba(3,6,15,0)'); x.fillStyle=g; x.beginPath(); x.arc(cx,cy,R0*1.9,0,7); x.fill();
-    x.lineWidth=1.2; for(var k=0;k<5;k++){ x.strokeStyle='rgba('+(k%2?'212,175,55':'111,227,224')+','+(.25+.25*glow)+')'; x.beginPath(); x.ellipse(cx,cy,R0,R0*Math.abs(Math.cos(t*.25+k*.63)),k*.63+t*.05,0,7); x.stroke(); }
-    x.strokeStyle='rgba(234,246,255,'+(.5+.3*glow)+')'; x.lineWidth=1.6; x.beginPath(); x.arc(cx,cy,R0,0,7); x.stroke();
-    // oasis inside the sphere: water, sand, two palms
-    x.save(); x.beginPath(); x.arc(cx,cy,R0-2,0,7); x.clip();
-    var sd=x.createLinearGradient(0,cy+R0*.15,0,cy+R0); sd.addColorStop(0,'rgba(212,175,55,'+(.35+.3*glow)+')'); sd.addColorStop(1,'rgba(120,86,20,'+(.5+.3*glow)+')');
-    x.fillStyle=sd; x.beginPath(); x.moveTo(cx-R0,cy+R0*.32); x.quadraticCurveTo(cx-R0*.3,cy+R0*.12,cx,cy+R0*.3); x.quadraticCurveTo(cx+R0*.4,cy+R0*.46,cx+R0,cy+R0*.22); x.lineTo(cx+R0,cy+R0); x.lineTo(cx-R0,cy+R0); x.fill();
-    var wg=x.createRadialGradient(cx,cy+R0*.5,2,cx,cy+R0*.5,R0*.5); wg.addColorStop(0,'rgba(102,255,209,'+(.7+.3*glow)+')'); wg.addColorStop(1,'rgba(19,182,198,.15)');
-    x.fillStyle=wg; x.beginPath(); x.ellipse(cx,cy+R0*.52,R0*.48,R0*.13,0,0,7); x.fill();
-    x.strokeStyle='rgba(255,255,255,'+(.3+.3*Math.abs(Math.sin(t*1.2)))+')'; x.lineWidth=1; x.beginPath(); x.ellipse(cx-R0*.08,cy+R0*.5,R0*.22,R0*.04,0,0,3.14); x.stroke();
-    function palm(px,py,h,lean){ x.strokeStyle='rgba(10,20,30,.9)'; x.lineWidth=Math.max(2,R0*.04); x.lineCap='round'; x.beginPath(); x.moveTo(px,py); x.quadraticCurveTo(px+lean*.5,py-h*.6,px+lean,py-h); x.stroke();
-      x.fillStyle='rgba(10,20,30,.92)'; for(var k=0;k<6;k++){ var a=-Math.PI/2+(k-2.5)*.55+Math.sin(t*.9+k)*.05; x.beginPath(); x.moveTo(px+lean,py-h); x.quadraticCurveTo(px+lean+Math.cos(a)*h*.35,py-h+Math.sin(a)*h*.18-h*.08,px+lean+Math.cos(a)*h*.55,py-h+Math.sin(a)*h*.3+h*.12); x.quadraticCurveTo(px+lean+Math.cos(a)*h*.3,py-h+Math.sin(a)*h*.1,px+lean,py-h); x.fill(); } }
-    palm(cx-R0*.42,cy+R0*.42,R0*.62,-R0*.08); palm(cx+R0*.5,cy+R0*.36,R0*.5,R0*.1);
-    x.restore();
-    // the landing strip: lights leading in from the lower left
-    var lx0=cx-R0*3.2, ly0=cy+R0*1.05, lx1=cx-R0*.95, ly1=cy+R0*.42;
-    for(var k=0;k<12;k++){ var u=k/11, lx=lx0+(lx1-lx0)*u, ly=ly0+(ly1-ly0)*u, on=(Math.floor(t*6)%12)===k; x.fillStyle=on?'rgba(102,255,209,1)':'rgba(212,175,55,'+(.35+.4*u)+')'; x.beginPath(); x.arc(lx,ly,on?3:2,0,7); x.fill(); }
-    // two lovebird explorers fly in side by side, down the strip, into the oasis
-    if(!red&&arrive<1){ var u=ease(arrive), sx0=-120, sy0=ly0+H*.08, px=sx0+(cx-sx0)*u, py=sy0+(cy+R0*.3-sy0)*u-Math.sin(u*Math.PI)*H*.06, sc=Math.max(.04,(Math.min(1,W/1100)*.62)*(1-u*.93)), ang=Math.atan2(cy-sy0,cx-sx0)*(1-u)*.6;
-      craft(px,py,sc,ang,t,1-u*.6); craft(px-95*sc,py+62*sc+5*Math.sin(t*2),sc*.9,ang,t,1-u*.6);
-      if(u>.55){ x.fillStyle='rgba(255,61,154,'+(1-u)*1.6+')'; x.font=(12+10*(1-u))+'px Inter,sans-serif'; x.fillText('♥',px-50*sc,py-30*sc-(u-.55)*40); } }
-    // recos float in an orbit once the explorer lands
-    O.classList.toggle('on',glow>.5);
-    var rx=Math.min(W*.42,R0*2.6);
-    B.forEach(function(b,i){ var a=i/B.length*6.283+(red?0:t*.08); var hw=b.offsetWidth/2+8; b.style.left=Math.max(hw,Math.min(W-hw,cx+Math.cos(a)*rx))+'px'; b.style.top=(cy-H*.0+Math.sin(a)*ry-O.offsetTop)+'px'; b.style.zIndex=Math.sin(a)>0?2:1; });
-    if(run&&!red) requestAnimationFrame(frame); }
-  size(); addEventListener('resize',function(){ size(); if(red) requestAnimationFrame(frame); });
-  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ var was=run; run=e[0].isIntersecting; if(run&&!was&&!red) requestAnimationFrame(frame); }).observe(c);
-  requestAnimationFrame(frame);
+  // the outer space behind conceptoasis.com: stars drift, two lovebird explorers cross now and then
+  var c=document.getElementById('sky'); if(c){ var x=c.getContext('2d'),W,H,D=Math.min(2,devicePixelRatio||1),S=[],red=matchMedia('(prefers-reduced-motion: reduce)').matches,run=true,CY='111,227,224';
+    function R(i){ var v=Math.sin(i*127.1+311.7)*43758.5453; return v-Math.floor(v); } for(var i=0;i<260;i++) S.push({x:R(i),y:R(i*3.1),s:.3+R(i*7.7)*.9,c:R(i*2.2)});
+    function size(){ W=c.clientWidth; H=c.clientHeight; c.width=W*D; c.height=H*D; x.setTransform(D,0,0,D,0,0); }
+    function craft(px,py,s,t,pw){ x.save(); x.translate(px,py); x.rotate(-.06); x.scale(s,s); x.globalCompositeOperation='lighter'; for(var k=0;k<14;k++){ var d=30+k*13,a=pw*.45*(1-k/14),j=Math.sin(t*9+k*1.3)*(2+k*.5); x.fillStyle='rgba('+CY+','+a+')'; x.beginPath(); x.arc(-d,j,5.5*(1-k/20),0,7); x.fill(); }
+      x.globalCompositeOperation='source-over'; x.strokeStyle='rgba('+CY+',.9)'; x.fillStyle='#0a0e1a'; x.lineWidth=1.6; x.lineJoin='round';
+      [-1,1].forEach(function(sd){ x.beginPath(); x.rect(-16,sd*16,32,sd*46); x.fill(); x.stroke(); x.beginPath(); for(var k=1;k<4;k++){ x.moveTo(-16+k*8,sd*16); x.lineTo(-16+k*8,sd*62); } x.moveTo(-16,sd*39); x.lineTo(16,sd*39); x.stroke(); });
+      x.beginPath(); x.moveTo(-24,-13); x.lineTo(18,-13); x.lineTo(32,0); x.lineTo(18,13); x.lineTo(-24,13); x.closePath(); x.fill(); x.stroke();
+      x.globalCompositeOperation='lighter'; var g=x.createRadialGradient(20,0,0,20,0,26); g.addColorStop(0,'rgba('+CY+',1)'); g.addColorStop(1,'rgba('+CY+',0)'); x.fillStyle=g; x.beginPath(); x.arc(20,0,26,0,7); x.fill(); x.restore(); }
+    function frame(ms){ var t=ms/1000; var g=x.createRadialGradient(W*.7,H*.3,10,W*.7,H*.3,Math.max(W,H)); g.addColorStop(0,'#0b1838'); g.addColorStop(1,'#02040b'); x.fillStyle=g; x.fillRect(0,0,W,H);
+      for(var i=0;i<S.length;i++){ var s=S[i], sx=((s.x-t*.004*s.s)%1+1)%1*W, sy=s.y*H; x.fillStyle='rgba('+(s.c>.9?'244,184,74':s.c<.15?'111,227,224':'236,244,255')+','+(.2+.55*s.s)+')'; x.fillRect(sx,sy,s.s*1.6,s.s*1.6); }
+      if(!red){ var es=Math.max(.32,Math.min(.55,W/1900)), span=W+500*es, ep=((t*38)%(span*1.6))-260*es, ey=H*.2+12*Math.sin(t*.5); if(ep<span){ craft(ep,ey,es,t,1); craft(ep-95*es,ey+62*es+5*Math.sin(t*.9),es*.9,t,1); } }
+      if(run&&!red) requestAnimationFrame(frame); }
+    size(); addEventListener('resize',function(){ size(); if(red) requestAnimationFrame(frame); });
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){ var was=run; run=e[0].isIntersecting; if(run&&!was&&!red) requestAnimationFrame(frame); }).observe(c);
+    requestAnimationFrame(frame); }
+  // the co|co form: files go to File XO (CLaiRE sorts, private link), the rest reaches co|co by email
+  var $=function(i){ return document.getElementById(i); }, F=[], XB='https://file-xo.com/send';
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function ok(u){ return /^https:\/\/[^\s.]+\.[^\s]{2,}$/i.test(u||''); }
+  function draw(){ $('cfl').innerHTML=F.map(function(f,i){ return '<li><span>'+esc(f.name)+'</span><button type="button" data-i="'+i+'" aria-label="remove '+esc(f.name)+'">×</button></li>'; }).join(''); }
+  function add(l){ [].forEach.call(l,function(f){ if(F.length<20) F.push(f); }); draw(); }
+  $('cfiles').onchange=function(){ add(this.files); this.value=''; };
+  $('cfl').onclick=function(e){ var b=e.target.closest('[data-i]'); if(b){ F.splice(+b.dataset.i,1); draw(); } };
+  ['dragenter','dragover'].forEach(function(t){ $('cdz').addEventListener(t,function(e){ e.preventDefault(); this.classList.add('over'); }); });
+  ['dragleave','drop'].forEach(function(t){ $('cdz').addEventListener(t,function(e){ e.preventDefault(); this.classList.remove('over'); if(t==='drop') add(e.dataTransfer.files); }); });
+  $('cf').onsubmit=function(e){ e.preventDefault(); var m=$('cmsg'), em=$('ce').value.trim(), b=$('cgo');
+    if(!/^\S+@\S+\.\S+$/.test(em)){ m.textContent='Add your email so Fil can send your report.'; $('ce').focus(); return; }
+    if(!$('cw').value.trim()&&!F.length&&!ok($('l0').value.trim())){ m.textContent='Tell us a little, add a link, or drop a file.'; $('cw').focus(); return; }
+    b.disabled=true; m.textContent='Sending…'; var XO=null;
+    function mail(){ var links={}; [['l0','current business website'],['l1','Google Business Profile'],['l2','additional link'],['l3','additional link 2']].forEach(function(k){ var v=$(k[0]).value.trim(); if(ok(v)) links[k[1]]=v; });
+      return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'co|co form: business plan to website',name:$('cn').value.trim(),email:em,business:$('cb').value.trim(),what:$('cw').value.trim(),links:JSON.stringify(links),file_xo:XO?XO.url:'',file_names:XO?XO.names.join(', '):'',_hp:$('chp').value})})
+      .then(function(r){ if(!r.ok) throw 0; $('cf').querySelector('.fin').innerHTML='<div class="done"><span class="mono">sent · said and understood</span><h3>Fil has it.</h3><p>We’ll send your report to <b>'+esc(em)+'</b>: an executive summary and suggestions.'+(XO&&XO.names.length?' CLaiRE sorted your '+XO.names.length+' file'+(XO.names.length>1?'s':'')+': <a href="'+esc(XO.url)+'" target="_blank" rel="noopener">see how</a> (keep this link).':'')+'</p><p><a class="go" href="#platform">See what comes next &darr;</a></p></div>'; })
+      .catch(function(){ b.disabled=false; m.textContent='That didn’t go through. Email info@conceptoasis.com.'; }); }
+    if(!F.length) return mail();
+    fetch(XB+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('cn').value.trim(),email:em,business:$('cb').value.trim(),source:'conceptoasis.com'})})
+    .then(function(r){ return r.json().then(function(j){ if(!r.ok||!j.token) throw j; return j; }); })
+    .then(function(j){ XO={url:j.url,names:[]}; var i=0; return new Promise(function(done){ (function next(){ if(i>=F.length) return done(); m.textContent='CLaiRE is sorting: '+(i+1)+' of '+F.length+'…'; var fd=new FormData(); fd.append('file',F[i]);
+      fetch(XB+'/'+j.token+'/file',{method:'POST',body:fd}).then(function(r){ if(r.ok) XO.names.push(F[i].name); }).catch(function(){}).then(function(){ i++; next(); }); })(); }); })
+    .then(mail).catch(function(){ XO=null; m.textContent='Files couldn’t go in right now; sending the rest.'; mail(); }); };
 })();
 </script>
 </body>
