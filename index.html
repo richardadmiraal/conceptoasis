@@ -24,7 +24,7 @@
 .orbit button i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#0c0f24;flex:none}
 .orbit button:focus-visible{outline:3px solid #13b6c6;outline-offset:3px}
 .flyp{position:relative;z-index:4;margin:0 auto 26px;width:min(560px,calc(100% - 32px));background:rgba(255,255,255,.95);color:#0c0f24;border-radius:18px;padding:14px 18px;font-size:14.5px;line-height:1.5;box-shadow:0 10px 40px rgba(0,0,0,.4)}
-.flyp b{display:block;font-size:16px}.flyp small{display:inline-block;margin-top:6px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#e8288a}
+.flyp b{display:block;font-size:16px}.flya{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-top:10px}.flya span{font-size:12.5px;color:#5b6275}.flya .btn{text-decoration:none;background:#0c0f24;color:#fff;border-color:#0c0f24}.flyp small{display:inline-block;margin-top:6px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#e8288a}
 @media(prefers-reduced-motion:reduce){.orbit button{transition:none}}
 </style>
 </head>
@@ -39,6 +39,13 @@
     <a class="btn btn-dark" href="start/">Start</a>
   </nav>
 </div></header>
+
+<section class="fly" id="fly" aria-label="Fly higher: our recos">
+  <canvas id="flyc" aria-hidden="true"></canvas>
+  <div class="flyhd"><span class="tag">conceptoasis.com · co|co</span><h2>an ideas company. <span>fly higher.</span></h2></div>
+  <div class="orbit" id="orbit" role="list" aria-label="Our apps, as recos"></div>
+  <div class="flyp" id="flyp" aria-live="polite"><div id="flyt"><b>Maybe just dreaming? Start here.</b>Your business plan first. Fil, our file-wise owl (xo-ai), helps out along the way, and co|co forms land it in your workzone: an oasis.</div><div class="flya"><a class="btn btn-dark" href="reco/">Start your business plan &rarr;</a><span>or tap a reco for a short preview</span></div></div>
+</section>
 
 <section class="hero"><div class="wrap">
   <div>
@@ -64,12 +71,6 @@
 </div></section>
 
 
-<section class="fly" id="fly" aria-label="Fly higher: our recos">
-  <canvas id="flyc" aria-hidden="true"></canvas>
-  <div class="flyhd"><span class="tag">conceptoasis.com</span><h2>an ideas company. <span>fly higher.</span></h2></div>
-  <div class="orbit" id="orbit" role="list" aria-label="Our apps, as recos"></div>
-  <div class="flyp" id="flyp" aria-live="polite"><b>Tap a reco</b> for a short preview. Everything here opens fully at launch.</div>
-</section>
 
 <section class="s promise" id="promise"><div class="wrap">
   <span class="kick">The memo</span>
@@ -347,7 +348,7 @@ fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-T
   O.innerHTML=RECOS.map(function(r,i){ return '<button type="button" role="listitem" data-i="'+i+'" aria-pressed="false"><i style="background:'+r[1]+'">'+r[2]+'</i>'+r[0]+'</button>'; }).join('');
   var B=[].slice.call(O.children);
   O.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var r=RECOS[+b.dataset.i]; B.forEach(function(x){ x.setAttribute('aria-pressed',x===b); });
-    P.innerHTML='<b>'+r[0]+'</b>'+r[4]+'<br><small>preview · '+r[3]+' · opens at launch</small>'; };
+    document.getElementById('flyt').innerHTML='<b>'+r[0]+'</b>'+r[4]+'<br><small>preview · '+r[3]+' · opens at launch</small>'; };
   function R(i){ var v=Math.sin(i*127.1+311.7)*43758.5453; return v-Math.floor(v); }
   for(var i=0;i<200;i++) S.push({x:R(i),y:R(i*3.1),s:.3+R(i*7.7)*.9,c:R(i*2.2)});
   function size(){ W=c.clientWidth; H=c.clientHeight; c.width=W*D; c.height=H*D; x.setTransform(D,0,0,D,0,0); }
@@ -362,14 +363,29 @@ fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-T
   function frame(ms){ if(t0===null) t0=ms; var t=(ms-t0)/1000, hb=document.querySelector('.flyhd').getBoundingClientRect().bottom-c.getBoundingClientRect().top, pt=P.offsetTop, cx=W/2, cy=(hb+pt)/2, ry=Math.max(60,(pt-hb)/2-26), R0=Math.min(W*.17,ry*.6,150);
     x.fillStyle='#03060f'; x.fillRect(0,0,W,H);
     for(var i=0;i<S.length;i++){ var s=S[i], sx=((s.x-t*.006*s.s)%1+1)%1*W, sy=s.y*H; x.fillStyle='rgba('+(s.c>.9?'244,184,74':s.c<.15?'111,227,224':'236,244,255')+','+(.25+.5*s.s)+')'; x.fillRect(sx,sy,s.s*1.6,s.s*1.6); }
-    var cyc=red?99:t%14, arrive=Math.min(1,cyc/3.2), glow=red?1:Math.min(1,Math.max(0,(cyc-2.6)/1.2));
+    var cyc=red?99:t%14, arrive=Math.min(1,cyc/3.2), glow=red?1:Math.min(1,Math.max(0,(cyc-2.8)/1.2)); arrive=Math.min(1,cyc/3.6);
     // the sphere: gold and teal rings, a soft core
     var g=x.createRadialGradient(cx,cy,R0*.1,cx,cy,R0*1.9); g.addColorStop(0,'rgba(212,175,55,'+(.18+.22*glow)+')'); g.addColorStop(.55,'rgba(19,182,198,'+(.08+.1*glow)+')'); g.addColorStop(1,'rgba(3,6,15,0)'); x.fillStyle=g; x.beginPath(); x.arc(cx,cy,R0*1.9,0,7); x.fill();
     x.lineWidth=1.2; for(var k=0;k<5;k++){ x.strokeStyle='rgba('+(k%2?'212,175,55':'111,227,224')+','+(.25+.25*glow)+')'; x.beginPath(); x.ellipse(cx,cy,R0,R0*Math.abs(Math.cos(t*.25+k*.63)),k*.63+t*.05,0,7); x.stroke(); }
     x.strokeStyle='rgba(234,246,255,'+(.5+.3*glow)+')'; x.lineWidth=1.6; x.beginPath(); x.arc(cx,cy,R0,0,7); x.stroke();
-    // the explorer flies in from the left and into the sphere
-    if(!red&&arrive<1){ var u=ease(arrive), sx0=-80, sy0=H*.85, px=sx0+(cx-sx0)*u, py=sy0+(cy-sy0)*u-Math.sin(u*Math.PI)*H*.12, sc=Math.max(.05,(Math.min(1,W/1100)*.7)*(1-u*.92));
-      craft(px,py,sc,Math.atan2(cy-sy0,cx-sx0)*(1-u)-.15*Math.sin(u*Math.PI),t,1-u*.6); }
+    // oasis inside the sphere: water, sand, two palms
+    x.save(); x.beginPath(); x.arc(cx,cy,R0-2,0,7); x.clip();
+    var sd=x.createLinearGradient(0,cy+R0*.15,0,cy+R0); sd.addColorStop(0,'rgba(212,175,55,'+(.35+.3*glow)+')'); sd.addColorStop(1,'rgba(120,86,20,'+(.5+.3*glow)+')');
+    x.fillStyle=sd; x.beginPath(); x.moveTo(cx-R0,cy+R0*.32); x.quadraticCurveTo(cx-R0*.3,cy+R0*.12,cx,cy+R0*.3); x.quadraticCurveTo(cx+R0*.4,cy+R0*.46,cx+R0,cy+R0*.22); x.lineTo(cx+R0,cy+R0); x.lineTo(cx-R0,cy+R0); x.fill();
+    var wg=x.createRadialGradient(cx,cy+R0*.5,2,cx,cy+R0*.5,R0*.5); wg.addColorStop(0,'rgba(102,255,209,'+(.7+.3*glow)+')'); wg.addColorStop(1,'rgba(19,182,198,.15)');
+    x.fillStyle=wg; x.beginPath(); x.ellipse(cx,cy+R0*.52,R0*.48,R0*.13,0,0,7); x.fill();
+    x.strokeStyle='rgba(255,255,255,'+(.3+.3*Math.abs(Math.sin(t*1.2)))+')'; x.lineWidth=1; x.beginPath(); x.ellipse(cx-R0*.08,cy+R0*.5,R0*.22,R0*.04,0,0,3.14); x.stroke();
+    function palm(px,py,h,lean){ x.strokeStyle='rgba(10,20,30,.9)'; x.lineWidth=Math.max(2,R0*.04); x.lineCap='round'; x.beginPath(); x.moveTo(px,py); x.quadraticCurveTo(px+lean*.5,py-h*.6,px+lean,py-h); x.stroke();
+      x.fillStyle='rgba(10,20,30,.92)'; for(var k=0;k<6;k++){ var a=-Math.PI/2+(k-2.5)*.55+Math.sin(t*.9+k)*.05; x.beginPath(); x.moveTo(px+lean,py-h); x.quadraticCurveTo(px+lean+Math.cos(a)*h*.35,py-h+Math.sin(a)*h*.18-h*.08,px+lean+Math.cos(a)*h*.55,py-h+Math.sin(a)*h*.3+h*.12); x.quadraticCurveTo(px+lean+Math.cos(a)*h*.3,py-h+Math.sin(a)*h*.1,px+lean,py-h); x.fill(); } }
+    palm(cx-R0*.42,cy+R0*.42,R0*.62,-R0*.08); palm(cx+R0*.5,cy+R0*.36,R0*.5,R0*.1);
+    x.restore();
+    // the landing strip: lights leading in from the lower left
+    var lx0=cx-R0*3.2, ly0=cy+R0*1.05, lx1=cx-R0*.95, ly1=cy+R0*.42;
+    for(var k=0;k<12;k++){ var u=k/11, lx=lx0+(lx1-lx0)*u, ly=ly0+(ly1-ly0)*u, on=(Math.floor(t*6)%12)===k; x.fillStyle=on?'rgba(102,255,209,1)':'rgba(212,175,55,'+(.35+.4*u)+')'; x.beginPath(); x.arc(lx,ly,on?3:2,0,7); x.fill(); }
+    // two lovebird explorers fly in side by side, down the strip, into the oasis
+    if(!red&&arrive<1){ var u=ease(arrive), sx0=-120, sy0=ly0+H*.08, px=sx0+(cx-sx0)*u, py=sy0+(cy+R0*.3-sy0)*u-Math.sin(u*Math.PI)*H*.06, sc=Math.max(.04,(Math.min(1,W/1100)*.62)*(1-u*.93)), ang=Math.atan2(cy-sy0,cx-sx0)*(1-u)*.6;
+      craft(px,py,sc,ang,t,1-u*.6); craft(px-95*sc,py+62*sc+5*Math.sin(t*2),sc*.9,ang,t,1-u*.6);
+      if(u>.55){ x.fillStyle='rgba(255,61,154,'+(1-u)*1.6+')'; x.font=(12+10*(1-u))+'px Inter,sans-serif'; x.fillText('♥',px-50*sc,py-30*sc-(u-.55)*40); } }
     // recos float in an orbit once the explorer lands
     O.classList.toggle('on',glow>.5);
     var rx=Math.min(W*.42,R0*2.6);
