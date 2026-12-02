@@ -1,0 +1,62 @@
+<!-- Kai-C: Search Hubs banner (from hubs/search-hubs-code.html) --><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<section class="sh">
+  <div class="sh-in">
+    <h2>Search Hubs</h2>
+    <p class="sh-sub">For when you just want to search real estate. Check for new listings, check the weather too.</p>
+    <label class="sh-find"><span aria-hidden="true">🔍</span><input type="search" placeholder="Find an area: Sardis, Cultus Lake, Hope..." aria-label="Find an area"></label>
+    <div class="sh-recent" hidden><small>Your recent searches</small><div class="sh-pills"></div></div>
+    <div class="sh-groups"></div>
+    <p class="sh-none" hidden>No hub by that name yet. <a href="https://wa.me/16047012955" target="_blank" rel="noopener">Ask Richard on WhatsApp →</a></p>
+    <p class="sh-fine">Listings on each hub come from MLS® data. Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>. Richard Admiraal, REALTOR®, Advantage Property Management, Real Estate Division. Not meant to solicit existing agency relationships.</p>
+  </div>
+</section>
+<style>
+.sh{font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:0 6px;margin:12px auto}
+.sh *{box-sizing:border-box}.sh [hidden]{display:none!important}
+.sh-in{max-width:1150px;margin:0 auto;border-radius:24px;padding:28px 26px 18px;background:linear-gradient(150deg,#14b05a,#12a150 45%,#0b7f3f);color:#fff;position:relative;overflow:hidden}
+.sh-in:before{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.sh h2{margin:0 0 4px;font:700 34px/1.1 Unbounded,"Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:#fff}
+.sh-sub{margin:0 0 16px;font-size:15px;color:#e3f7ea}
+.sh-find{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:4px 6px 4px 16px;max-width:520px;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.sh-find input{flex:1;border:0;outline:0;font:500 15px Inter,sans-serif;color:#161e4a;padding:10px 6px;background:transparent;min-width:0}
+.sh-recent,.sh-g{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:12px 14px 14px;margin-bottom:12px}
+.sh-recent{background:rgba(22,30,74,.35)}
+.sh-recent>small,.sh-gh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;font:700 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#d8f5e3}
+.sh-gh b{font:700 15px Unbounded,sans-serif;letter-spacing:0;text-transform:none;color:#fff}
+.sh-w{font:600 12.5px Inter,sans-serif;letter-spacing:0;text-transform:none;color:#fff;background:rgba(0,0,0,.15);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.sh-pills{display:flex;flex-wrap:wrap;gap:7px}
+.sh-pills a{display:inline-block;padding:8px 14px;border-radius:999px;background:#fff;color:#0b6b36!important;text-decoration:none!important;font-size:14px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.1);transition:transform .15s,background .15s,color .15s}
+.sh-pills a:hover{transform:translateY(-2px);background:#161e4a;color:#fff!important}
+.sh-pills a.sh-ask{background:rgba(255,255,255,.18);color:#fff!important;box-shadow:none;font-weight:500}
+.sh-pills a.sh-ask:after{content:" \2192";opacity:.7}
+.sh-pills a.sh-ask:hover{background:#fff;color:#161e4a!important}
+.sh-none{font-size:14px}.sh-none a,.sh-fine a{color:#fff!important;font-weight:700}
+.sh-fine{margin:8px 2px 0;font-size:11px;line-height:1.5;color:#c9ecd6}
+@media(max-width:600px){.sh-in{padding:20px 14px 14px;border-radius:20px}.sh h2{font-size:26px}.sh-pills a{font-size:13.5px;padding:8px 12px}}
+</style>
+<script>
+(function(){ var el=document.querySelector('.sh:not([data-ok])'); if(!el) return; el.setAttribute('data-ok','1');
+  var G=[["Chilliwack & District", 49.1579, -121.9515, [["Chilliwack", "chilliwack"], ["Chilliwack Proper", "chilliwack-proper"], ["Downtown Chilliwack (District 1881)", "district-1881-downtown-chilliwack"], ["Chilliwack East", "chilliwack-east"], ["Eastern Hillsides", "chilliwack-eastern-hillsides"], ["Chilliwack Mountain", "chilliwack-mountain"], ["Little Mountain", "chilliwack-little-mountain"], ["Fairfield Island", "fairfield-island"], ["Lower Landing", "chilliwack-lower-landing"], ["Sardis", "sardis"], ["Sardis South", "sardissouth"], ["Promontory", "promontory"], ["Garrison Crossing", "garrisoncrossing"], ["Greendale", "greendale"], ["Ryder Lake", "ryder-lake"], ["Chilliwack River Valley", "chilliwackrivervalley"], ["Rosedale / Popkum", "rosedalepopkum"], ["Cultus Lake", "cultus-lake"], ["Yarrow / Majuba Hill", "yarrow-majubahill"], ["Towns & rural areas", "chilliwacktownsandruralareas"], ["Agassiz", "agassiz"], ["Harrison", "harrisonlake"], ["Harrison waterfront", "harrison-waterfront"], ["Mt Woodside / Harrison Highlands", "mount-woodside-harrison-highlands"], ["Hemlock", "hemlock"], ["Columbia Valley", "columbiavalley"]]], ["Hope & Fraser Canyon", 49.3858, -121.4419, [["Hope", "hope-bc-real-estate"], ["Hope waterfront", "hope-waterfront"], ["Kawkawa Lake", "kawkawa-lake"], ["Sunshine Valley", "sunshinevalley"], ["Laidlaw", "laidlaw"], ["Fraser Canyon", "fraser-canyon-real-estate"]]], ["Fraser Valley", 49.0504, -122.3045, [["Abbotsford East", "abbotsford-east"], ["Central Abbotsford", "central-abbotsford"], ["Abbotsford West", "abbotsford-west"], ["Sumas Prairie", "sumas-prairie-farms"], ["Bradner", "bradner"], ["Aldergrove", "aldergrove-real-estate"], ["Langley", "newest-listing-in-langley"], ["Fraser Valley waterfront", "fraservalleywaterfront"], ["Mission", ""]]], ["GVRD", 49.2488, -122.9805, [["North Vancouver", "northvan"], ["Maple Ridge", ""], ["Pitt Meadows", ""], ["Surrey", ""], ["White Rock", ""], ["Burnaby", ""], ["Coquitlam", ""], ["Port Coquitlam", ""], ["Port Moody", ""], ["New Westminster", ""], ["Richmond", ""], ["Delta", ""], ["Vancouver", ""], ["West Vancouver", ""]]]], HOME='https://www.admiraal.ca/', KEY='adm-hubs-recent';
+  function q(s){return el.querySelector(s);}
+  function pill(n,slug){ var a=document.createElement('a'); a.textContent=n; a.setAttribute('data-n',n.toLowerCase());
+    if(slug){ a.href=HOME+slug; a.addEventListener('click',function(){ remember(n,slug); }); }
+    else { a.className='sh-ask'; a.href='https://wa.me/16047012955?text='+encodeURIComponent('Hi Richard, I\u2019m searching for real estate in '+n+'. Can you send me listings?'); a.target='_blank'; a.rel='noopener'; a.title='No hub yet: ask Richard'; }
+    return a; }
+  var gw=q('.sh-groups');
+  G.forEach(function(g,i){ var d=document.createElement('div'); d.className='sh-g';
+    var h=document.createElement('div'); h.className='sh-gh'; var b=document.createElement('b'); b.textContent=g[0]; var w=document.createElement('span'); w.className='sh-w'; w.hidden=true; h.appendChild(b); h.appendChild(w);
+    var p=document.createElement('div'); p.className='sh-pills'; g[3].forEach(function(x){ p.appendChild(pill(x[0],x[1])); });
+    d.appendChild(h); d.appendChild(p); gw.appendChild(d); });
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+  function remember(n,slug){ try{ var r=load().filter(function(x){return x[1]!==slug;}); r.unshift([n,slug]); localStorage.setItem(KEY,JSON.stringify(r.slice(0,6))); }catch(e){} }
+  var r=load(); if(r.length){ var rp=q('.sh-recent .sh-pills'); r.forEach(function(x){ rp.appendChild(pill(x[0],x[1])); }); q('.sh-recent').hidden=false; }
+  q('.sh-find input').addEventListener('input',function(){ var v=this.value.trim().toLowerCase(), any=false;
+    [].forEach.call(el.querySelectorAll('.sh-g'),function(g){ var vis=0; [].forEach.call(g.querySelectorAll('.sh-pills a'),function(a){ var m=!v||a.getAttribute('data-n').indexOf(v)>=0; a.hidden=!m; if(m) vis++; }); g.hidden=!vis; if(vis) any=true; });
+    q('.sh-recent').hidden=!!v||!r.length; q('.sh-none').hidden=any; });
+  function icon(c){ if(c===0) return '\u2600\ufe0f'; if(c<=2) return '\u26c5'; if(c===3) return '\u2601\ufe0f'; if(c===45||c===48) return '\ud83c\udf2b\ufe0f'; if((c>=51&&c<=67)||(c>=80&&c<=82)) return '\ud83c\udf27\ufe0f'; if((c>=71&&c<=77)||c===85||c===86) return '\u2744\ufe0f'; if(c>=95) return '\u26c8\ufe0f'; return '\ud83c\udf24\ufe0f'; }
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+G.map(function(g){return g[1];}).join(',')+'&longitude='+G.map(function(g){return g[2];}).join(',')+'&current=temperature_2m,weather_code&timezone=America%2FVancouver')
+    .then(function(x){ if(!x.ok) throw 0; return x.json(); }).then(function(d){ var arr=Array.isArray(d)?d:[d];
+      [].forEach.call(el.querySelectorAll('.sh-w'),function(w,i){ var c=arr[i]&&arr[i].current; if(!c) return; w.textContent=icon(c.weather_code)+' '+Math.round(c.temperature_2m)+'\u00b0C now'; w.hidden=false; }); }).catch(function(){});
+})();
+</script>
+<!-- /Kai-C: Search Hubs banner -->
