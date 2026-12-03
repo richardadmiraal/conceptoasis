@@ -10,6 +10,7 @@
 h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-spacing:.01em!important;font-weight:600}
 .tr{padding-block:44px 64px}.hk{font-size:11.5px!important;letter-spacing:.16em!important;text-transform:uppercase;color:#66ffd1}
 .tr h1{margin:12px 0 8px;font-size:clamp(30px,5vw,54px)!important}.tr .lead{max-width:64ch}
+.roster2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}.tag2{font:600 11px "JetBrains Mono",monospace;color:#7d8aa5;text-transform:uppercase;letter-spacing:.12em}.st2{border:1.5px solid rgba(234,246,255,.35);border-radius:999px;padding:4px 12px;font:13px Inter,sans-serif;color:#cfe6ff}.st2 b{color:#fff;margin-right:4px}.st2.on{border-color:#d4af37;color:#d4af37}.st2.on::before{content:"● ";animation:blink 1.4s steps(1) infinite}.st2.xo{background:#66ffd1;color:#0c0f24;border-color:#66ffd1}.st2.xo b{color:#0c0f24}
 .lanes{display:grid;gap:22px;margin-top:26px}
 .lane::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(102,255,209,.05) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,rgba(102,255,209,.05) 1px,transparent 1px) 0 0/28px 100%}
 .lane::after{content:"";position:absolute;left:0;right:0;height:60px;top:-60px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(102,255,209,.08),transparent);animation:scan 5s linear infinite}@keyframes scan{to{top:100%}}
@@ -67,6 +68,9 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
   <span class="hk">co|co · AIs in training</span>
   <h1>Train your AI.</h1>
   <p class="lead">Here’s what training looks like for Fil and Sailz: recos, folders and notepads come in, and they sort each one into a sphere. When they get it wrong, they learn a lesson. Take a turn and teach them yourself.</p>
+  <div class="roster2" aria-label="The team"><span class="tag2">the team</span>
+    <span class="st2"><b>CLaiRE</b> fully trained · File XO</span><span class="st2"><b>AR</b> trained · memo_wire</span><span class="st2"><b>Kai-C</b> trained · admiraal.ca</span>
+    <span class="st2 on"><b>Fil</b> in training</span><span class="st2 on"><b>Sailz</b> in training</span><span class="st2 xo"><b>co|co</b> xo · running the build</span></div>
   <div class="lanes">
     <section class="lane" id="fil" aria-label="Fil in training"><div class="lhd"><div class="who"><img class="av" src="../assets/img/fil.svg" alt="" width="52" height="52"><div><b>Fil · xo-ai</b><small>building an executive officer · sorting a business’s files into its plan</small></div></div><div class="meter"><span>sorted right</span><div class="bar"><span></span></div><span class="pct">60%</span></div></div>
       <div class="hud"><span>run <b class="run">0001</b></span><span>epoch <b class="ep">1</b></span><span>lessons <b class="ls">0</b></span><span class="eth">ethics: on</span><span class="build">assembling</span><span class="mods"></span></div><div class="belt"></div><div class="sph"></div><div class="log" aria-live="polite"></div>
