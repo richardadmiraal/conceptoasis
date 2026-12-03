@@ -24,8 +24,10 @@ h2{font-size:clamp(22px,3vw,32px)!important}
 @media(max-width:860px){.hqw{grid-template-columns:1fr}}
 .hk{font-size:11.5px!important;letter-spacing:.16em!important;text-transform:uppercase;color:#66ffd1;font-weight:500}
 .hqt h1{margin:12px 0 10px;color:#fff;font-size:clamp(30px,4.6vw,52px)!important;line-height:1.08}.hqt p{color:#cfe6ff;font-size:18px;margin:0}.hqt b{color:#d4af37}
-.fold{position:relative;margin-top:26px;background:#fff;color:#111;border:2.5px solid #111;border-radius:0 26px 26px 26px;box-shadow:10px 10px 0 rgba(102,255,209,.35)}
-.ftab{position:absolute;left:-2.5px;top:-30px;height:30px;padding:0 18px;display:flex;align-items:center;background:#fff;border:2.5px solid #111;border-bottom:0;border-radius:14px 14px 0 0;font:600 12px "JetBrains Mono",monospace;color:#111}
+.fold{position:relative;margin-top:96px;background:#fff;color:#111;border:2.5px solid #111;border-radius:0 26px 26px 26px;box-shadow:10px 10px 0 rgba(102,255,209,.35)}
+.ftab{text-decoration:none;position:absolute;left:-2.5px;top:-30px;height:30px;padding:0 18px;display:flex;align-items:center;background:#fff;border:2.5px solid #111;border-bottom:0;border-radius:14px 14px 0 0;font:600 12px "JetBrains Mono",monospace;color:#111}
+.fhd h2{margin:0;font-size:clamp(19px,2.2vw,24px)!important;color:#111;letter-spacing:.02em!important}.fhd p{margin:2px 0 4px;font:500 12.5px "JetBrains Mono",monospace;color:#555}.fhd .cl{color:#0d8f9c}.fhd .cl b{color:#e8288a}
+@media(max-width:860px){.fold{margin-top:70px}}
 .fin{padding:18px 18px 14px;display:grid;gap:10px}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.r2{grid-template-columns:1fr}}
 .pill{display:flex;align-items:center;gap:10px;border:2px solid #111;border-radius:999px;padding:4px 6px 4px 14px;min-width:0;background:#fff}
@@ -56,7 +58,7 @@ h2{font-size:clamp(22px,3vw,32px)!important}
 .roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
 .ag{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}.ag i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 14px "JetBrains Mono",monospace;font-style:normal;color:#0c0f24}
 .ag h3{margin:0;font-size:16px}.ag small{display:block;color:#aab3c5;font-size:12.5px}.ag p{margin:4px 0 0;font-size:14px}
-.port{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}@media(max-width:760px){.port{grid-template-columns:1fr}}
+.port .wide{grid-column:1/-1}.port{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}@media(max-width:900px){.port{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.port{grid-template-columns:1fr}}
 .port a.card{text-decoration:none;color:inherit;display:grid;gap:6px}.port a.card:hover{box-shadow:5px 5px 0 rgba(212,175,55,.5)}.port .dom{font:600 12px "JetBrains Mono",monospace;color:#0d8f9c}
 .note{font-size:13px;color:#aab3c5}
 </style>
@@ -82,8 +84,9 @@ h2{font-size:clamp(22px,3vw,32px)!important}
       <h1>What can we do for you?</h1>
       <p>We can try starting here. <b>Fil can help.</b></p></div>
     <form class="fold" id="cf" novalidate>
-      <div class="ftab">co|co form</div>
+      <a class="ftab" href="./" title="ConceptOasis: co|co forms">co|co form</a>
       <div class="fin">
+        <div class="fhd"><h2>co|co business planner</h2><p><span class="cl">CL<b>ai</b>RE works here</span> · equipped with the File XO drop zone</p></div>
         <div class="r2"><label class="pill"><span>name</span><input id="cn" maxlength="80" autocomplete="name"></label><label class="pill"><span>email</span><input id="ce" type="email" maxlength="120" autocomplete="email" required></label></div>
         <label class="pill"><span>business</span><input id="cb" maxlength="100" autocomplete="organization" placeholder="name of your business"></label>
         <label class="pill tall"><span>what can we do for you?</span><textarea id="cw" maxlength="1500" rows="3" placeholder="a business plan, a website, both, or just an idea you’re dreaming about"></textarea></label>
@@ -159,6 +162,8 @@ h2{font-size:clamp(22px,3vw,32px)!important}
     <a class="card" href="https://www.admiraal.ca/cmareport" target="_blank" rel="noopener"><span class="dom">admiraal.ca</span><h3>CMA Report forms</h3><p>The no-obligation CMA request owners enjoy filling in, with the Live Comp Report.</p></a>
     <a class="card" href="https://memo-wire.com/" target="_blank" rel="noopener"><span class="dom">memo-wire.com</span><h3>memo_wire</h3><p>Send a song, say the thing: e-cards and memos, private or sent.</p></a>
     <a class="card" href="https://file-xo.com/" target="_blank" rel="noopener"><span class="dom">file-xo.com</span><h3>File XO</h3><p>Drop it here, CLaiRE sorts it. We love deal sheets.</p></a>
+    <a class="card" href="#start"><span class="dom">conceptoasis.com</span><h3>co|co forms</h3><p>Forms people enjoy filling in, like the business planner up top. Every form lands said and understood.</p></a>
+    <div class="card wide"><span class="dom">ongoing · fun</span><h3>Training Fil, training Sailz</h3><p>Fil learns business planning from every report; Sailz learns sign-ups and sponsors. Our AI team gets better each week.</p></div>
   </div>
 </div></section>
 
