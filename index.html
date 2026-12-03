@@ -56,6 +56,12 @@ h2{font-size:clamp(22px,3vw,32px)!important}
 .opts label{position:relative;display:grid;gap:2px;border:2px solid #111;border-radius:16px;padding:10px 12px;cursor:pointer;background:#fff;color:#111}
 .opts input{position:absolute;opacity:0}.opts label:has(input:checked){background:#effcfd;box-shadow:4px 4px 0 #111}.opts label:has(input:focus-visible){outline:3px solid #13b6c6}
 .opts b{font-size:15px}.opts em{font-style:normal;font:800 18px Inter,sans-serif;color:#0d2a5c}.opts small{color:#555;font-size:12.5px}
+@media(max-width:720px){header.nav nav a:not(.btn){display:none}}
+.kn{position:relative;overflow:hidden;background:#02040b;min-height:clamp(600px,82vh,760px);display:flex;align-items:flex-end}
+#knc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.knw{position:relative;z-index:1;display:flex;flex-direction:column;padding-block:40px 44px;pointer-events:none}.knw a{pointer-events:auto}
+.knw h2{color:#fff;margin:8px 0 8px;max-width:16ch}.knw .lead{max-width:44ch!important}
+.knl{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.knl{max-width:100%}.knb{min-width:0;max-width:100%;display:flex;gap:10px;align-items:center;border:1.5px solid rgba(234,246,255,.35);border-radius:999px;padding:5px 14px 5px 5px;background:rgba(6,10,24,.75);color:#cfe6ff;text-decoration:none;font-size:14px}.knb b{color:#fff;margin-right:4px}.knb img{width:40px;height:40px;border-radius:50%;background:#fff}
 .p4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}@media(max-width:900px){.p4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.p4{grid-template-columns:1fr}}
 .p4 .card{display:grid;gap:8px;align-content:start;position:relative}.p4 .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;color:#0c0f24}
 .p4 .pr{font:800 20px Inter,sans-serif;color:#66ffd1}.p4 .pr small{font:500 12px Inter,sans-serif;color:#aab3c5}.p4 ul{margin:0;padding-left:18px;font-size:14.5px}.p4 .btn{justify-self:start;margin-top:4px}
@@ -77,6 +83,7 @@ h2{font-size:clamp(22px,3vw,32px)!important}
   <nav>
     <a href="#platform">Platform</a>
     <a href="#fil">Fil</a>
+    <a href="#training">Training</a>
     <a href="#about">About</a>
     <a href="#team">Team</a>
     <a href="#portfolio">Portfolio</a>
@@ -167,6 +174,17 @@ h2{font-size:clamp(22px,3vw,32px)!important}
     <li><b>Keeps you on track.</b>Monthly check-ins, quarterly reviews, and compliance notes where they matter (in B.C. real estate, naming your brokerage).</li>
   </ol>
 </div></section>
+
+<section class="kn" id="training" aria-label="AIs in training">
+  <canvas id="knc" aria-hidden="true"></canvas>
+  <div class="wrap knw">
+    <span class="kick" style="color:#66ffd1">AIs in training · live</span>
+    <h2>Recos flow in. Knowledge spheres grow.</h2>
+    <p class="lead" style="color:#cfe6ff;max-width:60ch">Every reco, folder and notepad Fil and Sailz sort becomes part of what they know. Ethics and agency at the core, the golden rule around it.</p>
+    <div class="knl"><a class="knb" href="training/"><img src="assets/img/fil.svg" alt="" width="40" height="40"><span><b>Fil</b> building an executive officer</span></a><a class="knb" href="training/"><img src="assets/img/sailz.svg" alt="" width="40" height="40" style="border-radius:9px"><span><b>Sailz</b> building a super smart Sailz dept</span></a></div>
+    <a class="btn btn-dark" href="training/" style="margin-top:14px;align-self:start">Watch them train &rarr;</a>
+  </div>
+</section>
 
 <section class="s" id="about"><div class="wrap ab">
   <div><span class="kick">About ConceptOasis</span><h2>Birds of a feather.</h2>
@@ -267,6 +285,44 @@ h2{font-size:clamp(22px,3vw,32px)!important}
     fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'co|co order: '+k,name:$('on').value.trim(),email:em,business:$('ob').value.trim(),_hp:$('ohp').value})})
     .then(function(r){ if(!r.ok) throw 0; m.textContent=k==='consult'?'Applied ✓ We’ll be in touch.':'Reserved ✓ We’ll email you to pay.'; })
     .catch(function(){ $('ogo').disabled=false; m.textContent='That didn’t go through. Email info@conceptoasis.com.'; }); };
+})();
+</script>
+<script>
+(function(){
+  // recos entering Fil's and Sailz's knowledge spheres: chips fly in, sphere rings spin, lessons light up
+  var c=document.getElementById('knc'); if(!c) return; var x=c.getContext('2d'), W,H,D=Math.min(2,devicePixelRatio||1), red=matchMedia('(prefers-reduced-motion: reduce)').matches, run=true;
+  var SP=[{n:'Fil',k:['plan','numbers','brand','compliance','governance','mortgages','ethics','agency'],c:'212,175,55'},{n:'Sailz',k:['sign-ups','sponsors','affiliates','follow-up','dc','golden rule','ethics','agency'],c:'102,255,209'}];
+  var WORDS=[['reco','Sardis has no early bakery',0],['folder','FINTRAC forms',0],['notepad','3 goals for spring',0],['reco','pre-approval letter',0],['folder','board minutes',0],['file','Q3 sales',0],['reco','bakery wants a box ad',1],['notepad','call back Friday',1],['file','Booking.com program',1],['reco','realtor asks about File XO',1],['notepad','remember: Priya, florist',1],['folder','sponsor agreement',1]];
+  var CH=[], LES=[], st=[], n=0, last=0;
+  function R(i){ var v=Math.sin(i*127.1+311.7)*43758.5453; return v-Math.floor(v); } for(var i=0;i<220;i++) st.push([R(i),R(i*3.1),.3+R(i*7.7)*.9]);
+  function size(){ W=c.clientWidth; H=c.clientHeight; c.width=W*D; c.height=H*D; x.setTransform(D,0,0,D,0,0); }
+  function centers(){ var narrow=W<760, r=Math.min(W*(narrow?.17:.1),H*.15,120); return narrow?[{x:W*.28,y:H*.2,r:r},{x:W*.72,y:H*.25,r:r}]:[{x:W*.64,y:H*.3,r:r},{x:W*.86,y:H*.42,r:r}]; }
+  function chip(t,ms){ var w=WORDS[n++%WORDS.length], C=centers()[w[2]]; CH.push({t0:ms,w:w,sx:-160,sy:H*(.15+R(n)*.6),tx:C.x,ty:C.y,s:w[2]}); }
+  function rr(x0,y0,w,h,r){ x.beginPath(); x.moveTo(x0+r,y0); x.arcTo(x0+w,y0,x0+w,y0+h,r); x.arcTo(x0+w,y0+h,x0,y0+h,r); x.arcTo(x0,y0+h,x0,y0,r); x.arcTo(x0,y0,x0+w,y0,r); x.closePath(); }
+  function frame(ms){ var t=ms/1000, C=centers();
+    var g=x.createRadialGradient(W*.7,H*.35,10,W*.7,H*.35,Math.max(W,H)); g.addColorStop(0,'#0b1838'); g.addColorStop(1,'#02040b'); x.fillStyle=g; x.fillRect(0,0,W,H);
+    st.forEach(function(s){ x.fillStyle='rgba(236,244,255,'+(.2+.5*s[2])+')'; x.fillRect(((s[0]-t*.003*s[2])%1+1)%1*W,s[1]*H,s[2]*1.5,s[2]*1.5); });
+    // grid floor
+    x.strokeStyle='rgba(102,255,209,.06)'; x.lineWidth=1; for(var gx=0;gx<W;gx+=40){ x.beginPath(); x.moveTo(gx,H*.62); x.lineTo(gx+(gx-W/2)*.6,H); x.stroke(); } for(var gy=H*.62;gy<H;gy+=22){ x.beginPath(); x.moveTo(0,gy); x.lineTo(W,gy); x.stroke(); }
+    // knowledge spheres
+    SP.forEach(function(sp,i){ var p=C[i], k=sp.k, gl=x.createRadialGradient(p.x,p.y,p.r*.1,p.x,p.y,p.r*1.8); gl.addColorStop(0,'rgba('+sp.c+',.28)'); gl.addColorStop(1,'rgba(2,4,11,0)'); x.fillStyle=gl; x.beginPath(); x.arc(p.x,p.y,p.r*1.8,0,7); x.fill();
+      x.lineWidth=1.2; for(var j=0;j<4;j++){ x.strokeStyle='rgba('+sp.c+','+(.35-j*.06)+')'; x.beginPath(); x.ellipse(p.x,p.y,p.r,p.r*Math.abs(Math.cos(t*.3+j*.8+i)),j*.8+t*.06*(i?-1:1),0,7); x.stroke(); }
+      x.strokeStyle='rgba(234,246,255,.6)'; x.setLineDash([4,6]); x.lineDashOffset=-t*20; x.beginPath(); x.arc(p.x,p.y,p.r+8,0,7); x.stroke(); x.setLineDash([]);
+      x.font='600 '+(W<760?9:11)+'px "JetBrains Mono",monospace'; x.textAlign='center'; k.forEach(function(w,q){ var a=q/k.length*6.283+t*.15*(i?-1:1), on=(Math.floor(t*1.5)+q)%k.length===0; x.fillStyle=on?'rgba(255,255,255,.95)':'rgba('+sp.c+',.55)'; x.fillText(w,p.x+Math.cos(a)*(p.r+(W<760?20:34)),p.y+Math.sin(a)*(p.r*.55+18)); });
+      x.font='600 15px Orbitron,Inter,sans-serif'; x.fillStyle='#fff'; x.fillText(sp.n,p.x,p.y+5); });
+    // chips flying in along a curve
+    if(!red&&ms-last>1400){ chip(t,ms); last=ms; }
+    for(var q=CH.length-1;q>=0;q--){ var ch=CH[q], u=Math.min(1,(ms-ch.t0)/2200), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2, px=ch.sx+(ch.tx-ch.sx)*e, py=ch.sy+(ch.ty-ch.sy)*e-Math.sin(e*Math.PI)*60, sc=1-e*.75;
+      x.save(); x.translate(px,py); x.scale(sc,sc); x.globalAlpha=u>.9?(1-u)*10:1; x.font='600 12px Inter,sans-serif'; var tw=x.measureText(ch.w[1]).width+34;
+      x.strokeStyle='rgba(102,255,209,.5)'; x.beginPath(); x.moveTo(-tw/2-60,0); x.lineTo(-tw/2,0); x.stroke();
+      rr(-tw/2,-12,tw,24,ch.w[0]==='folder'?4:12); x.fillStyle=ch.w[0]==='notepad'?'#fffbe6':'#fff'; x.fill(); x.strokeStyle='#111'; x.lineWidth=1.5; x.stroke();
+      x.fillStyle=ch.w[0]==='folder'?'#111':ch.w[0]==='reco'?'#66ffd1':ch.w[0]==='notepad'?'#ffe066':'#ccc'; x.fillRect(-tw/2+8,-5,12,10); x.fillStyle='#111'; x.textAlign='left'; x.fillText(ch.w[1],-tw/2+26,4); x.restore();
+      if(u>=1){ CH.splice(q,1); var p=C[ch.s]; LES.push({x:p.x,y:p.y,r:p.r,l:1,c:SP[ch.s].c}); } }
+    for(var q=LES.length-1;q>=0;q--){ var L=LES[q]; L.l-=.02; if(L.l<=0){ LES.splice(q,1); continue; } x.strokeStyle='rgba('+L.c+','+L.l+')'; x.lineWidth=2; x.beginPath(); x.arc(L.x,L.y,L.r*(1.6-L.l*.6),0,7); x.stroke(); }
+    x.globalAlpha=1; if(run&&!red) requestAnimationFrame(frame); }
+  size(); addEventListener('resize',function(){ size(); if(red) requestAnimationFrame(frame); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ var was=run; run=e[0].isIntersecting; if(run&&!was&&!red) requestAnimationFrame(frame); }).observe(c);
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
