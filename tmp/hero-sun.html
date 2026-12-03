@@ -1,0 +1,13 @@
+<!-- Kai-C: 312 hero sun (golden sweep that brings the colour back into the black and white header) -->
+<style>
+.rb-hero .rb-hin,.rb-hero .rb-blogo{position:relative;z-index:3}
+.rb-hero .rb-blogo{position:absolute}
+.kx-sun,.kx-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1}
+.kx-sun{background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(105deg,transparent 30%,#000 45%,#000 55%,transparent 70%);mask-image:linear-gradient(105deg,transparent 30%,#000 45%,#000 55%,transparent 70%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:kxsweep 8s ease-in-out infinite}
+.kx-glow{z-index:2;mix-blend-mode:screen;background:linear-gradient(105deg,transparent 42%,rgba(255,190,70,.0) 44%,rgba(255,205,90,.55) 50%,rgba(255,190,70,0) 56%,transparent 58%);background-repeat:no-repeat;animation:kxglow 8s ease-in-out infinite}
+@keyframes kxsweep{0%{-webkit-mask-position:100% 0;mask-position:100% 0;opacity:0}8%{opacity:1}78%{-webkit-mask-position:0% 0;mask-position:0% 0;opacity:1}100%{-webkit-mask-position:0% 0;mask-position:0% 0;opacity:0}}
+@keyframes kxglow{0%{background-size:400% 100%;background-position:100% 0;opacity:0}8%{opacity:1}78%{background-size:220% 100%;background-position:0% 0;opacity:.9}100%{background-size:220% 100%;background-position:0% 0;opacity:0}}
+@media (prefers-reduced-motion:reduce){.kx-sun,.kx-glow{animation:none;opacity:0}}
+</style>
+<script>(function(){function go(){var h=document.querySelector('.rb-hero');if(!h||h.querySelector('.kx-sun'))return;var bg=getComputedStyle(h).backgroundImage||'';var m=bg.match(/url\([^)]*\)/);if(!m)return;var s=document.createElement('div');s.className='kx-sun';s.style.backgroundImage=m[0];s.style.backgroundPosition=getComputedStyle(h).backgroundPosition.split(',').pop();var g=document.createElement('div');g.className='kx-glow';h.insertBefore(g,h.firstChild);h.insertBefore(s,h.firstChild)}if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go)})();</script>
+<!-- /Kai-C: 312 hero sun -->
