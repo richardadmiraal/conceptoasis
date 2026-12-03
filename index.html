@@ -24,9 +24,9 @@ h2{font-size:clamp(22px,3vw,32px)!important}
 @media(max-width:860px){.hqw{grid-template-columns:1fr}}
 .hk{font-size:11.5px!important;letter-spacing:.16em!important;text-transform:uppercase;color:#66ffd1;font-weight:500}
 .hqt h1{margin:12px 0 10px;color:#fff;font-size:clamp(30px,4.6vw,52px)!important;line-height:1.08}.hqt p{color:#cfe6ff;font-size:18px;margin:0}.hqt b{color:#d4af37}
-.fold{position:relative;margin-top:96px;background:#fff;color:#111;border:2.5px solid #111;border-radius:0 26px 26px 26px;box-shadow:10px 10px 0 rgba(102,255,209,.35)}
-.ftab{text-decoration:none;position:absolute;left:-2.5px;top:-30px;height:30px;padding:0 18px;display:flex;align-items:center;background:#fff;border:2.5px solid #111;border-bottom:0;border-radius:14px 14px 0 0;font:600 12px "JetBrains Mono",monospace;color:#111}
-.fhd h2{margin:0;font-size:clamp(19px,2.2vw,24px)!important;color:#111;letter-spacing:.02em!important}.fhd p{margin:2px 0 4px;font:500 12.5px "JetBrains Mono",monospace;color:#555}.fhd .cl{color:#0d8f9c}.fhd .cl b{color:#e8288a}
+.fold{position:relative;margin-top:96px;background:#fff;color:#111;border:2.5px solid #111;border-radius:26px 0 26px 26px;box-shadow:10px 10px 0 rgba(102,255,209,.35)}
+.ftab{text-decoration:none;position:absolute;right:-2.5px;top:-30px;height:30px;padding:0 18px;display:flex;align-items:center;background:#fff;border:2.5px solid #111;border-bottom:0;border-radius:14px 14px 0 0;font:600 12px "JetBrains Mono",monospace;color:#111}
+.fhd a{color:#0d8f9c}.fhd h2{margin:0;font-size:clamp(19px,2.2vw,24px)!important;color:#111;letter-spacing:.02em!important}.fhd p{margin:2px 0 4px;font:500 12.5px "JetBrains Mono",monospace;color:#555}.fhd .cl{color:#0d8f9c}.fhd .cl b{color:#e8288a}
 @media(max-width:860px){.fold{margin-top:70px}}
 .fin{padding:18px 18px 14px;display:grid;gap:10px}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.r2{grid-template-columns:1fr}}
@@ -39,8 +39,8 @@ h2{font-size:clamp(22px,3vw,32px)!important}
 .lk b{width:24px;height:24px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font:700 11px "JetBrains Mono",monospace}
 .lk span{font-size:13px;color:#333}.lk input{border:2px solid #40d3e0;border-radius:10px;padding:7px 10px;font:14px Inter,sans-serif;min-width:0;color:#111;background:#fff}.lk input:focus{outline:3px solid #111}
 @media(max-width:520px){.fold .lk{grid-template-columns:24px minmax(0,1fr)!important}.fold .lk input{grid-column:1/-1}}
-.dz{position:relative;display:grid;gap:2px;justify-items:center;text-align:center;border:2px dashed #111;border-radius:18px;padding:16px;cursor:pointer;background:#fafafa}.dz.over{background:#effcfd;border-color:#0d8f9c}
-.dz input{position:absolute;left:-9999px}.dz b{font:700 15px Inter,sans-serif}.dz small{color:#666;font-size:12px}
+.dz{position:relative;display:grid;gap:4px;justify-items:center;text-align:center;border:2.5px dashed #111;border-radius:22px;padding:24px 16px;cursor:pointer;background:linear-gradient(180deg,#f3fffb,#fff);min-height:150px;align-content:center}.dz svg{width:64px;height:48px}.dz:hover{background:#effcfd}.dz.over{background:#effcfd;border-color:#0d8f9c}
+.dz input{position:absolute;left:-9999px}.dz b{font:700 19px Inter,sans-serif}.dz small{color:#666;font-size:12px}
 .fl{list-style:none;margin:0;padding:0;display:grid;gap:4px}.fl li{display:flex;gap:8px;border:1.5px solid #111;border-radius:8px;padding:3px 8px;font-size:13px;min-width:0}.fl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl button{border:0;background:none;cursor:pointer;font-size:16px;color:#111}
 .hp{position:absolute;left:-9999px}
 .fa{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.go{font:700 15px Inter,sans-serif;border:2px solid #111;border-radius:999px;padding:10px 20px;background:#111;color:#fff!important;cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 #66ffd1}.go:disabled{opacity:.6}
@@ -49,6 +49,13 @@ h2{font-size:clamp(22px,3vw,32px)!important}
 
 .ab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}@media(max-width:800px){.ab{grid-template-columns:1fr}}
 .far{margin:0;border-left:3px solid #d4af37;padding:6px 0 6px 20px}.far p{margin:0;font:500 clamp(20px,2.6vw,28px)/1.35 Orbitron,Inter,sans-serif;color:#fff}.far cite{display:block;margin-top:10px;font:500 12px "JetBrains Mono",monospace;font-style:normal;color:#d4af37}
+.spv{margin-top:18px;border:1.5px solid rgba(212,175,55,.6);border-radius:18px;padding:12px 16px}.spv summary{cursor:pointer;font-weight:700;color:#d4af37}
+.spg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}@media(max-width:900px){.spg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.spg{grid-template-columns:1fr}}
+.spg ul{margin:6px 0 0;padding-left:18px;font-size:14px}.spg .dom{font:600 11.5px "JetBrains Mono",monospace;color:#66ffd1}
+.ord{max-width:820px;margin-top:56px}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.opts label{position:relative;display:grid;gap:2px;border:2px solid #111;border-radius:16px;padding:10px 12px;cursor:pointer;background:#fff;color:#111}
+.opts input{position:absolute;opacity:0}.opts label:has(input:checked){background:#effcfd;box-shadow:4px 4px 0 #111}.opts label:has(input:focus-visible){outline:3px solid #13b6c6}
+.opts b{font-size:15px}.opts em{font-style:normal;font:800 18px Inter,sans-serif;color:#0d2a5c}.opts small{color:#555;font-size:12.5px}
 .p4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}@media(max-width:900px){.p4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.p4{grid-template-columns:1fr}}
 .p4 .card{display:grid;gap:8px;align-content:start;position:relative}.p4 .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;color:#0c0f24}
 .p4 .pr{font:800 20px Inter,sans-serif;color:#66ffd1}.p4 .pr small{font:500 12px Inter,sans-serif;color:#aab3c5}.p4 ul{margin:0;padding-left:18px;font-size:14.5px}.p4 .btn{justify-self:start;margin-top:4px}
@@ -73,6 +80,7 @@ h2{font-size:clamp(22px,3vw,32px)!important}
     <a href="#about">About</a>
     <a href="#team">Team</a>
     <a href="#portfolio">Portfolio</a>
+    <a href="#order">Order</a>
     <a class="btn btn-dark" href="#start">Start here</a>
   </nav>
 </div></header>
@@ -84,9 +92,11 @@ h2{font-size:clamp(22px,3vw,32px)!important}
       <h1>What can we do for you?</h1>
       <p>We can try starting here. <b>Fil can help.</b></p></div>
     <form class="fold" id="cf" novalidate>
-      <a class="ftab" href="./" title="ConceptOasis: co|co forms">co|co form</a>
+      <a class="ftab" href="./" title="ConceptOasis: co|co forms">co|co business planner</a>
       <div class="fin">
-        <div class="fhd"><h2>co|co business planner</h2><p><span class="cl">CL<b>ai</b>RE works here</span> · equipped with the File XO drop zone</p></div>
+        <div class="fhd"><p><span class="cl">CL<b>ai</b>RE works here</span> · equipped with the File XO drop zone · <a href="training/">AIs in training</a></p></div>
+        <label class="dz" id="cdz"><input type="file" id="cfiles" multiple accept=".pdf,.doc,.docx,.txt,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.webp,.heic,.pptx"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M3 8h20l5 6h33v31H3z" fill="#111"/><path d="M3 18h58" stroke="#fff" stroke-width="2"/><path d="M32 40V24m-7 7 7-7 7 7" stroke="#66ffd1" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Drop it here. CLaiRE will sort it.</b><small>menus, price lists, flyers, photos, an old plan · up to 20 files, 4 MB each</small></label>
+        <ul class="fl" id="cfl"></ul>
         <div class="r2"><label class="pill"><span>name</span><input id="cn" maxlength="80" autocomplete="name"></label><label class="pill"><span>email</span><input id="ce" type="email" maxlength="120" autocomplete="email" required></label></div>
         <label class="pill"><span>business</span><input id="cb" maxlength="100" autocomplete="organization" placeholder="name of your business"></label>
         <label class="pill tall"><span>what can we do for you?</span><textarea id="cw" maxlength="1500" rows="3" placeholder="a business plan, a website, both, or just an idea you’re dreaming about"></textarea></label>
@@ -95,10 +105,8 @@ h2{font-size:clamp(22px,3vw,32px)!important}
           <label class="lk"><b>1</b><span>current: Google Business Profile</span><input id="l1" type="url" maxlength="300" placeholder="https://"></label>
           <label class="lk"><b>2</b><span>additional link</span><input id="l2" type="url" maxlength="300" placeholder="https://"></label>
           <label class="lk"><b>3</b><span>additional link</span><input id="l3" type="url" maxlength="300" placeholder="https://"></label></div>
-        <label class="dz" id="cdz"><input type="file" id="cfiles" multiple accept=".pdf,.doc,.docx,.txt,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.webp,.heic,.pptx"><b>File XO: drop it here, we’ll sort it.</b><small>menus, price lists, flyers, photos, an old plan · up to 20 files, 4 MB each</small></label>
-        <ul class="fl" id="cfl"></ul>
         <input class="hp" id="chp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="fa"><button type="submit" class="go" id="cgo">Send it to Fil</button><span class="msg" id="cmsg" aria-live="polite"></span></div>
+        <div class="fa"><button type="submit" class="go" id="cgo">Send it to CLaiRE to sort</button><span class="msg" id="cmsg" aria-live="polite"></span></div>
         <p class="pv">We send you a report: an executive summary and suggestions. Your files are private, used only for yours, never for training, and deleted in 30 days. <span class="mono">a co|co form</span></p>
       </div>
     </form>
@@ -113,13 +121,39 @@ h2{font-size:clamp(22px,3vw,32px)!important}
       <ul><li>executive summary</li><li>additional suggestions</li></ul>
       <span class="pr">Free <small>report · full plan C$240</small></span><a class="btn btn-dark" href="#start">Start here &rarr;</a></div>
     <div class="card"><span class="n" style="background:#d4af37">1</span><h3>Strategic plan</h3><p>Where you are, where you’re going, how you’ll get there, how you’ll know. Fil checks in monthly.</p>
-      <span class="pr">C$1,200 <small>one time</small></span><a class="btn btn-line" href="ideas-to-results/">See the plan &rarr;</a></div>
+      <span class="pr">C$1,200 <small>one time</small></span><a class="btn btn-line" href="#platform" onclick="var d=document.querySelector('.spv');d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},30);return false;">Preview it &rarr;</a></div>
     <div class="card"><span class="n" style="background:#66ffd1">2</span><h3>Website for your business</h3><p>Every page filled in from your plan, editable, with AI help on each page. Domain and hosting included.</p>
       <span class="pr">C$1,490 <small>once · or C$59/mo</small></span><a class="btn btn-line" href="reco/">Build it &rarr;</a></div>
     <div class="card co"><span class="n" style="background:#e8288a">3</span><h3>Direct consulting</h3><p>co|co itself, with you: strategy, a launch plan, done together. By application.</p>
       <span class="pr">C$750/hr <small>strategy day C$6,000</small></span><a class="btn btn-line" style="background:#d4af37;color:#0c0f24;border-color:#d4af37" href="mailto:info@conceptoasis.com?subject=Direct%20consulting">Apply &rarr;</a></div>
   </div>
   <p class="note" style="margin-top:12px">Prices in Canadian dollars. Proposed prices, set before launch.</p>
+  <details class="spv"><summary>Preview the strategic plan · a sample CLaiRE sorted</summary>
+    <div class="spg"><p class="note" style="grid-column:1/-1;margin:0">Sample for an imagined business, Fraser Valley Bakery. Yours is built from what you send.</p>
+      <div class="card"><span class="dom">1 · where you are</span><h3>Scorecard</h3><ul><li>Strengths: loyal regulars, rye nobody else makes</li><li>Gaps: no online orders, Google profile half done</li><li>Chance: Sardis has no bakery open before 7</li><li>Watch: rent review in March</li></ul></div>
+      <div class="card"><span class="dom">2 · where you’re going</span><h3>Vision and 3 goals</h3><ul><li>The morning bakery of Chilliwack</li><li>Goal 1: online pre-orders by spring</li><li>Goal 2: open 6:30 am, six days</li><li>Goal 3: a second spot in Sardis within 18 months</li></ul></div>
+      <div class="card"><span class="dom">3 · how you’ll get there</span><h3>Initiatives</h3><ul><li>Pre-order page · owner Sam · Feb 1 · C$1,490</li><li>Google profile and photos · owner Fil · this week</li><li>Early shift hire · owner Sam · March</li></ul></div>
+      <div class="card"><span class="dom">4 · how you’ll know</span><h3>Four numbers</h3><ul><li>Weekly pre-orders</li><li>Average ticket</li><li>Google reviews</li><li>Sales before 8 am</li></ul><p class="note" style="margin:6px 0 0">Fil checks in monthly.</p></div>
+    </div></details>
+</div></section>
+
+<section class="s alt" id="order"><div class="wrap">
+  <span class="kick">co|co order form</span>
+  <h2>What we’re paid for.</h2>
+  <form class="fold ord" id="of" novalidate><a class="ftab" href="./">co|co order form</a><div class="fin">
+    <div class="opts" role="radiogroup" aria-label="Pick one">
+      <label><input type="radio" name="o" value="plan" checked><b>Business plan</b><em>C$240</em><small>Fil’s full plan report, from your free report</small></label>
+      <label><input type="radio" name="o" value="strategic"><b>Strategic plan</b><em>C$1,200</em><small>four parts, monthly check-ins with Fil</small></label>
+      <label><input type="radio" name="o" value="launch"><b>Website, once</b><em>C$1,490</em><small>live on your domain, first year of hosting</small></label>
+      <label><input type="radio" name="o" value="monthly"><b>Website, monthly</b><em>C$59/mo</em><small>no build fee, 12 months</small></label>
+      <label><input type="radio" name="o" value="consult"><b>Direct consulting</b><em>C$750/hr</em><small>by application · strategy day C$6,000</small></label>
+    </div>
+    <div class="r2"><label class="pill"><span>name</span><input id="on" maxlength="80" autocomplete="name"></label><label class="pill"><span>email</span><input id="oe" type="email" maxlength="120" autocomplete="email"></label></div>
+    <label class="pill"><span>business</span><input id="ob" maxlength="100" autocomplete="organization"></label>
+    <input class="hp" id="ohp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="fa"><button type="submit" class="go" id="ogo">Reserve</button><span class="msg" id="omsg" aria-live="polite"></span></div>
+    <p class="pv">Secure payment by Stripe once it’s connected; until then we reserve your spot and email you to pay. Proposed prices.</p>
+  </div></form>
 </div></section>
 
 <section class="s alt" id="fil"><div class="wrap fil">
@@ -163,7 +197,7 @@ h2{font-size:clamp(22px,3vw,32px)!important}
     <a class="card" href="https://memo-wire.com/" target="_blank" rel="noopener"><span class="dom">memo-wire.com</span><h3>memo_wire</h3><p>Send a song, say the thing: e-cards and memos, private or sent.</p></a>
     <a class="card" href="https://file-xo.com/" target="_blank" rel="noopener"><span class="dom">file-xo.com</span><h3>File XO</h3><p>Drop it here, CLaiRE sorts it. We love deal sheets.</p></a>
     <a class="card" href="#start"><span class="dom">conceptoasis.com</span><h3>co|co forms</h3><p>Forms people enjoy filling in, like the business planner up top. Every form lands said and understood.</p></a>
-    <div class="card wide"><span class="dom">ongoing · fun</span><h3>Training Fil, training Sailz</h3><p>Fil learns business planning from every report; Sailz learns sign-ups and sponsors. Our AI team gets better each week.</p></div>
+    <a class="card wide" href="training/"><span class="dom">ongoing · fun · AIs in training</span><h3>Training Fil, training Sailz</h3><p>Fil learns business planning from every report; Sailz learns sign-ups and sponsors. Our AI team gets better each week. Send them a lesson.</p></a>
   </div>
 </div></section>
 
@@ -206,14 +240,31 @@ h2{font-size:clamp(22px,3vw,32px)!important}
     b.disabled=true; m.textContent='Sending…'; var XO=null;
     function mail(){ var links={}; [['l0','current business website'],['l1','Google Business Profile'],['l2','additional link'],['l3','additional link 2']].forEach(function(k){ var v=$(k[0]).value.trim(); if(ok(v)) links[k[1]]=v; });
       return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'co|co form: business plan to website',name:$('cn').value.trim(),email:em,business:$('cb').value.trim(),what:$('cw').value.trim(),links:JSON.stringify(links),file_xo:XO?XO.url:'',file_names:XO?XO.names.join(', '):'',_hp:$('chp').value})})
-      .then(function(r){ if(!r.ok) throw 0; $('cf').querySelector('.fin').innerHTML='<div class="done"><span class="mono">sent · said and understood</span><h3>Fil has it.</h3><p>We’ll send your report to <b>'+esc(em)+'</b>: an executive summary and suggestions.'+(XO&&XO.names.length?' CLaiRE sorted your '+XO.names.length+' file'+(XO.names.length>1?'s':'')+': <a href="'+esc(XO.url)+'" target="_blank" rel="noopener">see how</a> (keep this link).':'')+'</p><p><a class="go" href="#platform">See what comes next &darr;</a></p></div>'; })
+      .then(function(r){ if(!r.ok) throw 0; $('cf').querySelector('.fin').innerHTML='<div class="done"><span class="mono">sent · said and understood</span><h3>CLaiRE has it.</h3><p>She’s sorting it now; Fil writes your report and we send it to <b>'+esc(em)+'</b>: an executive summary and suggestions.'+(XO&&XO.names.length?' CLaiRE sorted your '+XO.names.length+' file'+(XO.names.length>1?'s':'')+': <a href="'+esc(XO.url)+'" target="_blank" rel="noopener">see how</a> (keep this link).':'')+'</p><p><a class="go" href="#platform">See what comes next &darr;</a></p></div>'; })
       .catch(function(){ b.disabled=false; m.textContent='That didn’t go through. Email info@conceptoasis.com.'; }); }
     if(!F.length) return mail();
     fetch(XB+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('cn').value.trim(),email:em,business:$('cb').value.trim(),source:'conceptoasis.com'})})
     .then(function(r){ return r.json().then(function(j){ if(!r.ok||!j.token) throw j; return j; }); })
-    .then(function(j){ XO={url:j.url,names:[]}; var i=0; return new Promise(function(done){ (function next(){ if(i>=F.length) return done(); m.textContent='CLaiRE is sorting: '+(i+1)+' of '+F.length+'…'; var fd=new FormData(); fd.append('file',F[i]);
+    .then(function(j){ XO={url:j.url,names:[]}; var i=0; return new Promise(function(done){ (function next(){ if(i>=F.length) return done(); m.textContent='Sending to CLaiRE: '+(i+1)+' of '+F.length+'…'; var fd=new FormData(); fd.append('file',F[i]);
       fetch(XB+'/'+j.token+'/file',{method:'POST',body:fd}).then(function(r){ if(r.ok) XO.names.push(F[i].name); }).catch(function(){}).then(function(){ i++; next(); }); })(); }); })
     .then(mail).catch(function(){ XO=null; m.textContent='Files couldn’t go in right now; sending the rest.'; mail(); }); };
+})();
+</script>
+<script>
+(function(){
+  // co|co order form: Stripe Payment Links go in PAY (no keys here); empty means reserve by email
+  var PAY={plan:'',strategic:'',launch:'',monthly:'',consult:''}, f=document.getElementById('of'); if(!f) return;
+  var $=function(i){ return document.getElementById(i); };
+  function pick(){ return f.querySelector('input[name=o]:checked').value; }
+  function label(){ var k=pick(); $('ogo').textContent=k==='consult'?'Apply':PAY[k]?'Pay with Stripe':'Reserve'; }
+  f.addEventListener('change',label); label();
+  f.onsubmit=function(e){ e.preventDefault(); var k=pick(), em=$('oe').value.trim(), m=$('omsg');
+    if(!/^\S+@\S+\.\S+$/.test(em)){ m.textContent='Add your email.'; $('oe').focus(); return; }
+    if(PAY[k]){ location.href=PAY[k]+(PAY[k].indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(em); return; }
+    $('ogo').disabled=true; m.textContent='Sending…';
+    fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'co|co order: '+k,name:$('on').value.trim(),email:em,business:$('ob').value.trim(),_hp:$('ohp').value})})
+    .then(function(r){ if(!r.ok) throw 0; m.textContent=k==='consult'?'Applied ✓ We’ll be in touch.':'Reserved ✓ We’ll email you to pay.'; })
+    .catch(function(){ $('ogo').disabled=false; m.textContent='That didn’t go through. Email info@conceptoasis.com.'; }); };
 })();
 </script>
 </body>
