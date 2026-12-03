@@ -45,6 +45,8 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
 .b2{font:600 13px Inter,sans-serif;border:1.5px solid rgba(234,246,255,.6);border-radius:999px;padding:7px 14px;background:transparent;color:#fff;cursor:pointer}.b2:hover{background:#fff;color:#0c0f24}.b2.on{background:#d4af37;color:#0c0f24;border-color:#d4af37}
 .yt{min-height:1.4em;font:600 13px Inter,sans-serif;color:#d4af37;margin-top:8px}
 .note{font-size:13px;color:#aab3c5}
+.sty{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:13px Inter,sans-serif;color:#333}.sty span{font:600 11.5px "JetBrains Mono",monospace;color:#555}.sty label{position:relative;border:1.5px solid #111;border-radius:999px;padding:4px 10px;cursor:pointer;color:#111}.sty input{position:absolute;opacity:0}.sty label:has(input:checked){background:#111;color:#fff}.sty label:has(input:focus-visible){outline:3px solid #13b6c6}
+.rl{border-top:1.5px dashed #ccc;padding-top:8px}.rl summary{cursor:pointer;font-weight:700;color:#111}.rl ul{margin:6px 0 0;padding-left:18px;color:#222;font-size:14px}.rl i{font-style:normal;font:600 11px "JetBrains Mono",monospace;color:#0d8f9c;margin-left:6px}
 .ask{margin-top:34px;background:#fff;color:#111;border:2.5px solid #111;border-radius:26px;padding:18px;display:grid;gap:10px;max-width:720px}.ask h2{margin:0;color:#111;font-size:20px!important}.ask p{margin:0;color:#444;font-size:14px}
 .ar{display:flex;gap:8px}.ar input{flex:1;min-width:0;border:2px solid #111!important;border-radius:999px;padding:10px 14px;font:15px Inter,sans-serif;color:#111!important;background:#fff!important}
 .aa{min-height:3em;font:500 16px/1.5 Inter,sans-serif;color:#111;border-left:3px solid #d4af37;padding:4px 0 4px 12px}.aa b{display:block;font:600 11.5px "JetBrains Mono",monospace;color:#0d8f9c}
@@ -74,10 +76,19 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
   </div>
   <p class="note" style="margin-top:12px">A playful picture of how training works, not a live feed of anyone’s files. Real lessons go in only after a person reviews them.</p>
 
-  <section class="ask" aria-label="Ask Sailz"><h2>Ask Sailz</h2><p>Sales questions get a witty, honest reply. <b class="tq">Trained on <span id="tqn">0</span> questions so far</b>, on the way to 1,001.</p>
+  <section class="ask" aria-label="Ask Sailz"><h2>Ask Sailz</h2><p>Sales questions get an honest reply in the style you pick. <b class="tq">Trained on <span id="tqn">0</span> questions so far</b>, on the way to 1,001.</p>
+    <div class="sty" role="radiogroup" aria-label="Style of reply"><span>pick style of reply:</span>
+      <label><input type="radio" name="sty" value="0" checked>witty</label><label><input type="radio" name="sty" value="1">hemingwayish</label><label><input type="radio" name="sty" value="2">collecting 4 yes’s</label><label><input type="radio" name="sty" value="3">how would you ask</label><label><input type="radio" name="sty" value="4">close the deal</label></div>
     <div class="ar"><input id="aq" maxlength="160" placeholder="e.g. it’s too expensive" aria-label="Your question"><button class="go" type="button" id="ab">Ask</button></div>
     <div class="aa" id="aa" aria-live="polite"></div>
     <div class="chips"><button type="button">it’s too expensive</button><button type="button">I need to think about it</button><button type="button">why should I trust you?</button><button type="button">we already have a website</button></div>
+    <details class="rl"><summary>Sailz’s reading list · suggested</summary><ul>
+      <li><b>How to Win Friends and Influence People</b>, Dale Carnegie <i>read · version dc</i></li>
+      <li><b>Influence</b>, Robert Cialdini <i>reading</i></li>
+      <li><b>SPIN Selling</b>, Neil Rackham <i>next</i></li>
+      <li><b>To Sell Is Human</b>, Daniel Pink <i>next</i></li>
+      <li><b>Never Split the Difference</b>, Chris Voss <i>next</i></li></ul>
+      <p class="note" style="color:#555;margin:6px 0 0">Lessons are written in our own words, never copied from the books. Suggest a book or a link below.</p></details>
     <p class="note" style="color:#555;margin:0">Sample replies written by co|co in Sailz’s voice. A person checks anything sent to a real customer.</p></section>
   <form class="teach" id="tf" novalidate><h2>Send a lesson</h2><p>We start with our own lessons. Yours are welcome too: we read every one before it goes into training.</p>
     <div class="r3"><select id="tw" aria-label="Who is it for"><option>Fil</option><option>Sailz</option><option>Both</option></select><input id="tn" maxlength="60" placeholder="your name (optional)" aria-label="Your name" autocomplete="name"><input id="te" type="email" maxlength="120" placeholder="email (optional)" aria-label="Email" autocomplete="email"></div>
@@ -164,21 +175,26 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
 })();
 </script><script>
 (function(){
-  // Ask Sailz: a few of the 1,001, matched by what the question is about
-  var R=[[/expensive|price|cost|afford|cheap/i,'Fair question. Cheap is easy to find; worth it is rarer. Tell me what a new customer is worth to you, and we’ll see if this pays for itself.','the price question'],
-    [/think about|later|not now|sleep on/i,'Please do. Good decisions like a little air. Can I send you a one-page summary so you’re thinking about the right things?','thinking it over'],
-    [/trust|scam|legit|real/i,'You shouldn’t, yet. Start with the free report, see if it’s any good, then decide. Trust is earned one memo at a time.','trust'],
-    [/already have|website|got one/i,'Great, keep it. Drop the link in and Fil will tell you what it’s doing well and what it could do better. No rebuild unless it earns one.','already have one'],
-    [/competitor|other|cheaper elsewhere|someone else/i,'They might be great. Ask them for a sample report; we’ll gladly show you ours. Then pick the one that sounds like you.','the competition'],
-    [/time|busy|no time/i,'That’s exactly why CLaiRE sorts it for you. Drop it here; it takes two minutes, and the report does the reading.','no time'],
-    [/ai|robot|human/i,'AI does the drafting and sorting; a person signs off on what matters. You get speed without losing the human.','AI or person'],
-    [/guarantee|refund|risk/i,'Start free. If the report doesn’t help, you’ve lost two minutes and we’ve learned something. That’s the whole risk.','risk'],
-    [/hello|hi|hey/i,'Hi there! What’s your business, and what would make this week a good one for it?','hello']];
-  var D=['Still learning that one. Honest answer: I’d rather ask than guess. Send it below as a lesson and I’ll have a reply next time.','something new'];
+  // Ask Sailz: each question has a reply in five styles: witty, hemingwayish, collecting 4 yes's, how would you ask, close the deal
+  var R=[
+   [/expensive|price|cost|afford|cheap/i,'the price question',['Cheap is easy to find. Worth it is rarer. What’s a new customer worth to you?','Fair. Start free. Pay when it pays.','Want more customers? Yes. Would a clear plan help? Yes. Is a free report fair? Yes. Shall we start there? Yes.','Ask: “Compared to what?” Then listen.','Start with the free report today; if it earns its keep, the plan is C$240. Shall I set it up?']],
+   [/think about|later|not now|sleep on/i,'thinking it over',['Please do. Good decisions like a little air. Want a one-pager to think with?','Think. I’ll be here.','Is the idea right? Is the timing close? Would a summary help? Can I check in Friday?','Ask: “What would you want to be sure of?”','Let’s pencil in Friday. If it’s a no then, no hard feelings.']],
+   [/trust|scam|legit|real/i,'trust',['You shouldn’t, yet. Start free, judge the report, then decide. Trust is earned one memo at a time.','Don’t trust. Test.','Fair to be careful? Yes. Free to try? Yes. Your files private? Yes. Try it? Yes.','Ask: “What would earn it?”','Drop one file, see the report, decide. Two minutes. Ready?']],
+   [/already have|website|got one/i,'already have one',['Great, keep it. Fil will tell you what it does well and what it could do better.','Keep it. Let’s make it work harder.','Is it bringing customers? Could it bring more? Want a free check? Shall I run it?','Ask: “What would you change if it were free?”','Send the link; you’ll have Fil’s notes by tomorrow. Go?']],
+   [/competitor|other|elsewhere|someone else/i,'the competition',['They might be great. Ask for their sample report; we’ll show ours.','Compare. Then choose.','Want the best fit? Care about samples? Like plain answers? Shall I send ours?','Ask: “What do you like about them?”','Here’s our sample. If it beats theirs, let’s start Monday.']],
+   [/time|busy/i,'no time',['That’s why CLaiRE sorts it. Drop it here; the report does the reading.','Two minutes. That’s it.','Busy? Yes. Want it handled? Yes. Two minutes OK? Yes. Drop it now? Yes.','Ask: “What would you do with the time back?”','Drop the files now; I’ll handle the rest. Deal?']],
+   [/\bai\b|robot|human/i,'AI or person',['AI drafts and sorts; a person signs off. Speed, minus the robot.','AI drafts. People decide.','Want it fast? Want it right? Want a person to check? That’s how we work. Start?','Ask: “Where would you want a person in the loop?”','You approve every page before it goes live. Shall we begin?']],
+   [/guarantee|refund|risk/i,'risk',['Start free. Worst case: two minutes, and we learned something.','Free first. No risk.','Free to start? Yes. Cancel any time? Yes. You approve first? Yes. Fair? Yes.','Ask: “What would make this a safe yes?”','Free report first, then decide. Can I start yours now?']],
+   [/hello|\bhi\b|hey/i,'hello',['Hi! What’s your business, and what would make this week a good one?','Hi. What do you sell?','Running a business? Want more customers? Like a plan? Shall we talk?','Ask: “What brought you here today?”','Hi! Let’s get your free report going. What’s your business called?']]];
+  var D=['something new',['Still learning that one. I’d rather ask than guess. Send it below as a lesson.','Still learning. Teach me.','Still learning this one. Will you send it as a lesson? Then I’ll have a yes-worthy reply.','Ask: “Can you tell me more?”','Still learning that one; let’s get you to a person. Send it below.']];
   var tq=document.getElementById('tqn'); if(tq) tq.textContent=R.length;
-  function ask(q){ q=String(q||'').trim(); if(!q) return; var h=R.filter(function(r){ return r[0].test(q); })[0]||[null].concat(D); var a=document.getElementById('aa'); a.innerHTML='<b>Sailz · on '+h[2]+'</b>'; a.appendChild(document.createTextNode(h[1])); }
+  function sty(){ var r=document.querySelector('input[name=sty]:checked'); return r?+r.value:0; }
+  var last='';
+  function ask(q){ q=String(q||'').trim(); if(!q) return; last=q; var h=R.filter(function(r){ return r[0].test(q); })[0], t=h?h[1]:D[0], rs=h?h[2]:D[1], k=sty(), names=['witty','hemingwayish','collecting 4 yes’s','how would you ask','close the deal'];
+    var a=document.getElementById('aa'); a.innerHTML='<b>Sailz · '+names[k]+' · on '+t+'</b>'; a.appendChild(document.createTextNode(rs[k])); }
   document.getElementById('ab').onclick=function(){ ask(document.getElementById('aq').value); };
   document.getElementById('aq').onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); ask(this.value); } };
+  [].forEach.call(document.querySelectorAll('input[name=sty]'),function(r){ r.onchange=function(){ if(last) ask(last); }; });
   [].forEach.call(document.querySelectorAll('.chips button'),function(b){ b.onclick=function(){ document.getElementById('aq').value=b.textContent; ask(b.textContent); }; });
 })();
 </script>
