@@ -16,6 +16,14 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
 .hud{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font:500 11px "JetBrains Mono",monospace;color:#7d8aa5}.hud b{color:#66ffd1;font-weight:600}.hud .eth{color:#0c0f24;background:#66ffd1;border-radius:4px;padding:0 6px}
 .trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.trace path{fill:none;stroke:#66ffd1;stroke-width:1.6;stroke-dasharray:4 6;filter:drop-shadow(0 0 4px #66ffd1);animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-20}}.trace path.bad{stroke:#e8288a;filter:drop-shadow(0 0 4px #e8288a)}
 @media(prefers-reduced-motion:reduce){.lane::after,.trace path{animation:none}}
+.mach{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.lane>.lhd,.lane>.hud,.lane>.belt,.lane>.sph,.lane>.log,.lane>.ctl,.lane>.yt{position:relative;z-index:1}
+.sp::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px dashed rgba(102,255,209,.45);animation:spin 14s linear infinite}
+.sp::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid transparent;border-top-color:rgba(212,175,55,.7);border-right-color:rgba(212,175,55,.25);animation:spin 3.5s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.who i{position:relative}.who i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed #66ffd1;animation:spin 6s linear infinite}
+.build{font:600 11px "JetBrains Mono",monospace;color:#d4af37}.build::after{content:"▮";animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.sp::before,.sp::after,.who i::after,.build::after{animation:none}}
 .lane{position:relative;border:1.5px solid rgba(234,246,255,.25);border-radius:24px;padding:16px 16px 18px;background:radial-gradient(120% 140% at 10% 0%,#0d1838 0%,#060a18 60%);overflow:hidden}
 .lhd{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
 .who{display:flex;gap:10px;align-items:center}.who i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;font-style:normal;color:#0c0f24}
@@ -31,12 +39,16 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
 .it{position:absolute;left:0;top:0;display:flex;gap:6px;align-items:center;white-space:nowrap;border:1.5px solid #111;border-radius:999px;background:#fff;color:#111;padding:4px 10px 4px 6px;font:600 12.5px Inter,sans-serif;transition:transform 1.1s cubic-bezier(.5,0,.3,1),opacity .4s;z-index:3;box-shadow:3px 3px 0 rgba(102,255,209,.5)}
 .it svg{width:18px;height:16px;flex:none}.it.fold{border-radius:4px 10px 10px 10px}.it.npad{border-radius:8px;background:#fffbe6}
 .think{position:absolute;z-index:4;font:600 11px "JetBrains Mono",monospace;color:#d4af37;transition:opacity .3s}
-.log{margin-top:16px;display:grid;gap:4px;min-height:84px;font:500 12.5px "JetBrains Mono",monospace;color:#cfe6ff}.log div{opacity:.95;margin:0;padding:0;line-height:1.45;min-height:0}.log div:nth-child(n+2){opacity:.6}.log div:nth-child(n+3){opacity:.35}
+.log{margin-top:16px;display:grid;gap:4px;min-height:84px;font:500 12.5px "JetBrains Mono",monospace;color:#cfe6ff}.log{gap:2px!important}.log div{opacity:.95;margin:0!important;padding:0!important;line-height:1.45;min-height:0}.log div:nth-child(n+2){opacity:.6}.log div:nth-child(n+3){opacity:.35}
 .log .yes{color:#66ffd1}.log .lrn{color:#d4af37}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .b2{font:600 13px Inter,sans-serif;border:1.5px solid rgba(234,246,255,.6);border-radius:999px;padding:7px 14px;background:transparent;color:#fff;cursor:pointer}.b2:hover{background:#fff;color:#0c0f24}.b2.on{background:#d4af37;color:#0c0f24;border-color:#d4af37}
 .yt{min-height:1.4em;font:600 13px Inter,sans-serif;color:#d4af37;margin-top:8px}
 .note{font-size:13px;color:#aab3c5}
+.ask{margin-top:34px;background:#fff;color:#111;border:2.5px solid #111;border-radius:26px;padding:18px;display:grid;gap:10px;max-width:720px}.ask h2{margin:0;color:#111;font-size:20px!important}.ask p{margin:0;color:#444;font-size:14px}
+.ar{display:flex;gap:8px}.ar input{flex:1;min-width:0;border:2px solid #111!important;border-radius:999px;padding:10px 14px;font:15px Inter,sans-serif;color:#111!important;background:#fff!important}
+.aa{min-height:3em;font:500 16px/1.5 Inter,sans-serif;color:#111;border-left:3px solid #d4af37;padding:4px 0 4px 12px}.aa b{display:block;font:600 11.5px "JetBrains Mono",monospace;color:#0d8f9c}
+.tq{color:#0d8f9c}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1.5px solid #111;border-radius:999px;background:#effcfd;padding:4px 10px;font:13px Inter,sans-serif;cursor:pointer;color:#111}
 .teach{margin-top:34px;background:#fff;color:#111;border:2.5px solid #111;border-radius:26px;padding:18px;display:grid;gap:10px;max-width:720px}
 .teach h2{margin:0;color:#111;font-size:20px!important}.teach p{margin:0;color:#444;font-size:14px}
 .teach textarea,.teach input,.teach select{border:2px solid #111!important;border-radius:16px;padding:10px 12px;font:15px Inter,sans-serif;color:#111!important;background:#fff!important;min-width:0;width:100%}.teach textarea{resize:vertical}
@@ -54,17 +66,23 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
   <p class="lead">Here’s what training looks like for Fil and Sailz: recos, folders and notepads come in, and they sort each one into a sphere. When they get it wrong, they learn a lesson. Take a turn and teach them yourself.</p>
   <div class="lanes">
     <section class="lane" id="fil" aria-label="Fil in training"><div class="lhd"><div class="who"><i style="background:#f3e6c4">Fil</i><div><b>Fil · xo-ai</b><small>sorting a business’s files into its plan</small></div></div><div class="meter"><span>sorted right</span><div class="bar"><span></span></div><span class="pct">60%</span></div></div>
-      <div class="hud"><span>run <b class="run">0001</b></span><span>epoch <b class="ep">1</b></span><span>lessons <b class="ls">0</b></span><span class="eth">ethics: on</span><span class="mods"></span></div><div class="belt"></div><div class="sph"></div><div class="log" aria-live="polite"></div>
+      <div class="hud"><span>run <b class="run">0001</b></span><span>epoch <b class="ep">1</b></span><span>lessons <b class="ls">0</b></span><span class="eth">ethics: on</span><span class="build">assembling</span><span class="mods"></span></div><div class="belt"></div><div class="sph"></div><div class="log" aria-live="polite"></div>
       <div class="ctl"><button class="b2 turn" type="button">Your turn: teach Fil</button><button class="b2 pause" type="button">Pause</button></div><div class="yt"></div></section>
     <section class="lane" id="sailz" aria-label="Sailz in training"><div class="lhd"><div class="who"><i style="background:#ffe3c7">Sz</i><div><b>Sailz · version dc</b><small>sorting sign-ups, sponsors and follow-ups</small></div></div><div class="meter"><span>sorted right</span><div class="bar"><span></span></div><span class="pct">60%</span></div></div>
-      <div class="hud"><span>run <b class="run">0001</b></span><span>epoch <b class="ep">1</b></span><span>lessons <b class="ls">0</b></span><span class="eth">ethics: on</span><span class="mods"></span></div><div class="belt"></div><div class="sph"></div><div class="log" aria-live="polite"></div>
+      <div class="hud"><span>run <b class="run">0001</b></span><span>epoch <b class="ep">1</b></span><span>lessons <b class="ls">0</b></span><span class="eth">ethics: on</span><span class="build">assembling</span><span class="mods"></span></div><div class="belt"></div><div class="sph"></div><div class="log" aria-live="polite"></div>
       <div class="ctl"><button class="b2 turn" type="button">Your turn: teach Sailz</button><button class="b2 pause" type="button">Pause</button></div><div class="yt"></div></section>
   </div>
   <p class="note" style="margin-top:12px">A playful picture of how training works, not a live feed of anyone’s files. Real lessons go in only after a person reviews them.</p>
 
+  <section class="ask" aria-label="Ask Sailz"><h2>Ask Sailz</h2><p>Sales questions get a witty, honest reply. <b class="tq">Trained on <span id="tqn">0</span> questions so far</b>, on the way to 1,001.</p>
+    <div class="ar"><input id="aq" maxlength="160" placeholder="e.g. it’s too expensive" aria-label="Your question"><button class="go" type="button" id="ab">Ask</button></div>
+    <div class="aa" id="aa" aria-live="polite"></div>
+    <div class="chips"><button type="button">it’s too expensive</button><button type="button">I need to think about it</button><button type="button">why should I trust you?</button><button type="button">we already have a website</button></div>
+    <p class="note" style="color:#555;margin:0">Sample replies written by co|co in Sailz’s voice. A person checks anything sent to a real customer.</p></section>
   <form class="teach" id="tf" novalidate><h2>Send a lesson</h2><p>We start with our own lessons. Yours are welcome too: we read every one before it goes into training.</p>
     <div class="r3"><select id="tw" aria-label="Who is it for"><option>Fil</option><option>Sailz</option><option>Both</option></select><input id="tn" maxlength="60" placeholder="your name (optional)" aria-label="Your name" autocomplete="name"><input id="te" type="email" maxlength="120" placeholder="email (optional)" aria-label="Email" autocomplete="email"></div>
     <textarea id="tl" maxlength="800" rows="3" aria-label="Your lesson" placeholder="one lesson, in your words"></textarea>
+    <input id="tu" type="url" maxlength="300" placeholder="or send a link for consideration: https://" aria-label="A link for consideration">
     <input class="hp" id="th" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div><button class="go" type="submit" id="tb">Send the lesson</button> <span class="msg" id="tm" aria-live="polite"></span></div></form>
   <p class="links"><a href="fil/">What Fil is learning &rarr;</a><a href="sailz/">What Sailz is learning &rarr;</a></p>
@@ -88,6 +106,23 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
     var right=6, seen=10, n=0, paused=false, turn=false, busy=false, timer=null, lessons=0;
     el.querySelector('.mods').textContent=id==='fil'?'modules: robert’s rules · xo-ai file · agency':'modules: dc · agency · ethics';
     el.querySelector('.run').textContent=String(40+Math.floor(Math.random()*900)).padStart(4,'0');
+    // the machine: circuit traces with data packets, two slow gears, sparks on every right answer
+    var cv=document.createElement('canvas'); cv.className='mach'; cv.setAttribute('aria-hidden','true'); el.insertBefore(cv,el.firstChild);
+    var cx=cv.getContext('2d'), CW=0, CH=0, DPR=Math.min(2,devicePixelRatio||1), TR=[], PK=[], SPK=[];
+    function rnd(i){ var v=Math.sin(i*91.7+id.length*13.3)*43758.5; return v-Math.floor(v); }
+    function build(){ CW=el.clientWidth; CH=el.clientHeight; cv.width=CW*DPR; cv.height=CH*DPR; cx.setTransform(DPR,0,0,DPR,0,0); TR=[];
+      for(var i=0;i<14;i++){ var x=rnd(i)*CW, y=rnd(i+40)*CH, pts=[[x,y]]; for(var k=0;k<4;k++){ if(k%2===0) x=Math.max(0,Math.min(CW,x+(rnd(i*7+k)-.5)*CW*.5)); else y=Math.max(0,Math.min(CH,y+(rnd(i*5+k)-.5)*CH*.6)); pts.push([x,y]); } TR.push(pts); }
+      PK=TR.map(function(t,i){ return {t:i, u:rnd(i+99), v:.0015+rnd(i+7)*.003}; }); }
+    function along(pts,u){ var L=[],tot=0; for(var i=1;i<pts.length;i++){ var d=Math.abs(pts[i][0]-pts[i-1][0])+Math.abs(pts[i][1]-pts[i-1][1]); L.push(d); tot+=d; } var w=u*tot; for(var i=1;i<pts.length;i++){ if(w<=L[i-1]){ var f=L[i-1]?w/L[i-1]:0; return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f, pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f]; } w-=L[i-1]; } return pts[pts.length-1]; }
+    function gear(x,y,r,teeth,a,col){ cx.save(); cx.translate(x,y); cx.rotate(a); cx.strokeStyle=col; cx.lineWidth=1.4; cx.beginPath(); for(var i=0;i<teeth*2;i++){ var ang=i/(teeth*2)*Math.PI*2, rr=i%2?r:r*1.14; cx.lineTo(Math.cos(ang)*rr,Math.sin(ang)*rr); } cx.closePath(); cx.stroke(); cx.beginPath(); cx.arc(0,0,r*.35,0,7); cx.stroke(); cx.restore(); }
+    el.spark=function(x,y){ for(var i=0;i<26;i++){ var a=Math.random()*6.283, v=1+Math.random()*3.2; SPK.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1}); } };
+    function draw(ms){ if(!CW) build(); var t=ms/1000; cx.clearRect(0,0,CW,CH);
+      cx.lineWidth=1; TR.forEach(function(p){ cx.strokeStyle='rgba(102,255,209,.10)'; cx.beginPath(); p.forEach(function(q,i){ i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]); }); cx.stroke(); cx.fillStyle='rgba(102,255,209,.25)'; cx.beginPath(); cx.arc(p[0][0],p[0][1],2.2,0,7); cx.fill(); });
+      PK.forEach(function(k){ if(!red) k.u=(k.u+k.v)%1; var q=along(TR[k.t],k.u); var g=cx.createRadialGradient(q[0],q[1],0,q[0],q[1],7); g.addColorStop(0,'rgba(102,255,209,.9)'); g.addColorStop(1,'rgba(102,255,209,0)'); cx.fillStyle=g; cx.beginPath(); cx.arc(q[0],q[1],7,0,7); cx.fill(); });
+      gear(CW-60,58,46,12,red?0:t*.25,'rgba(212,175,55,.22)'); gear(CW-128,104,28,9,red?0:-t*.41,'rgba(102,255,209,.18)'); gear(40,CH-40,34,10,red?0:t*.18,'rgba(212,175,55,.14)');
+      for(var i=SPK.length-1;i>=0;i--){ var p=SPK[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=.06; p.l-=.025; if(p.l<=0){ SPK.splice(i,1); continue; } cx.fillStyle='rgba('+(i%3?'102,255,209':'212,175,55')+','+p.l+')'; cx.fillRect(p.x,p.y,2,2); }
+      requestAnimationFrame(draw); }
+    addEventListener('resize',function(){ CW=0; }); requestAnimationFrame(draw);
     var svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','trace'); svg.setAttribute('aria-hidden','true'); el.appendChild(svg);
     function trace(c,s,bad){ var a=el.getBoundingClientRect(), q=c.getBoundingClientRect(), p=s.getBoundingClientRect(); svg.setAttribute('viewBox','0 0 '+a.width+' '+a.height); var x1=q.left-a.left+q.width/2, y1=q.top-a.top+q.height, x2=p.left-a.left+p.width/2, y2=p.top-a.top+8;
       var path=document.createElementNS('http://www.w3.org/2000/svg','path'); path.setAttribute('d','M'+x1+' '+y1+' C'+x1+' '+(y1+60)+' '+x2+' '+(y2-60)+' '+x2+' '+y2); if(bad) path.setAttribute('class','bad'); svg.appendChild(path); setTimeout(function(){ path.remove(); },1300); }
@@ -99,7 +134,7 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
     function pos(node){ var a=el.getBoundingClientRect(), b=node.getBoundingClientRect(); return {x:b.left-a.left, y:b.top-a.top, w:b.width, h:b.height}; }
     function chip(it){ var c=document.createElement('div'); c.className='it'+(it[0]==='folder'?' fold':it[0]==='notepad'?' npad':''); c.innerHTML=ICON[it[0]]+'<span></span>'; c.lastChild.textContent=it[1]; el.appendChild(c); var b=pos(belt); c.style.transition='none'; c.style.transform='translate('+(-c.offsetWidth-20)+'px,'+(b.y+18)+'px)'; void c.offsetWidth; c.style.transition=''; return c; }
     function fly(c,s,cb){ var p=pos(s); c.style.transform='translate('+(p.x+p.w/2-c.offsetWidth/2)+'px,'+(p.y+p.h/2-c.offsetHeight/2)+'px) scale(.85)'; setTimeout(function(){ c.style.opacity='0'; cb&&cb(); setTimeout(function(){ c.remove(); },450); }, red?50:1100); }
-    function bump(s,cls){ s.classList.add(cls); var e=s.querySelector('em'); if(cls==='hit') e.textContent=+e.textContent+1; setTimeout(function(){ s.classList.remove(cls); },700); }
+    function bump(s,cls){ s.classList.add(cls); if(cls==='hit'&&el.spark){ var a=el.getBoundingClientRect(), b=s.getBoundingClientRect(); el.spark(b.left-a.left+b.width/2,b.top-a.top+b.height/2); } var e=s.querySelector('em'); if(cls==='hit') e.textContent=+e.textContent+1; setTimeout(function(){ s.classList.remove(cls); },700); }
     function step(){ if(paused||turn||busy) return; busy=true; var it=L.items[n++%L.items.length], c=chip(it), b=pos(belt);
       setTimeout(function(){ c.style.transform='translate('+(b.w*.42)+'px,'+(b.y+18)+'px)'; },30);
       setTimeout(function(){ var guess=it[3]&&Math.random()<.7?it[3]:it[2], sG=SP[L.spheres.indexOf(guess)], sR=SP[L.spheres.indexOf(it[2])];
@@ -123,8 +158,28 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
         SP.forEach(function(s){ s.onclick=function(){ done(s); }; s.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); done(s); } }; }); })(); };
   });
   document.getElementById('tf').onsubmit=function(e){ e.preventDefault(); var g=function(i){ return document.getElementById(i).value.trim(); }, m=document.getElementById('tm'), b=document.getElementById('tb');
-    if(g('tl').length<8){ m.textContent='Write one lesson first.'; return; } b.disabled=true; m.textContent='Sending…';
-    fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'Train your AI: lesson for '+g('tw'),lesson:g('tl'),name:g('tn'),email:g('te')||'lessons@conceptoasis.com',_hp:g('th')})})
-    .then(function(r){ if(!r.ok) throw 0; document.getElementById('tl').value=''; m.textContent='Thank you ✓ We’ll read it.'; b.disabled=false; }).catch(function(){ b.disabled=false; m.textContent='That didn’t go through. Try again.'; }); };
+    if(g('tl').length<8&&!/^https:\/\/\S+\.\S+/.test(g('tu'))){ m.textContent='Write a lesson or add a link first.'; return; } b.disabled=true; m.textContent='Sending…';
+    fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'Train your AI: lesson for '+g('tw'),lesson:g('tl'),link:g('tu'),name:g('tn'),email:g('te')||'lessons@conceptoasis.com',_hp:g('th')})})
+    .then(function(r){ if(!r.ok) throw 0; document.getElementById('tl').value='';document.getElementById('tu').value=''; m.textContent='Thank you ✓ We’ll read it.'; b.disabled=false; }).catch(function(){ b.disabled=false; m.textContent='That didn’t go through. Try again.'; }); };
 })();
-</script></body></html>
+</script><script>
+(function(){
+  // Ask Sailz: a few of the 1,001, matched by what the question is about
+  var R=[[/expensive|price|cost|afford|cheap/i,'Fair question. Cheap is easy to find; worth it is rarer. Tell me what a new customer is worth to you, and we’ll see if this pays for itself.','the price question'],
+    [/think about|later|not now|sleep on/i,'Please do. Good decisions like a little air. Can I send you a one-page summary so you’re thinking about the right things?','thinking it over'],
+    [/trust|scam|legit|real/i,'You shouldn’t, yet. Start with the free report, see if it’s any good, then decide. Trust is earned one memo at a time.','trust'],
+    [/already have|website|got one/i,'Great, keep it. Drop the link in and Fil will tell you what it’s doing well and what it could do better. No rebuild unless it earns one.','already have one'],
+    [/competitor|other|cheaper elsewhere|someone else/i,'They might be great. Ask them for a sample report; we’ll gladly show you ours. Then pick the one that sounds like you.','the competition'],
+    [/time|busy|no time/i,'That’s exactly why CLaiRE sorts it for you. Drop it here; it takes two minutes, and the report does the reading.','no time'],
+    [/ai|robot|human/i,'AI does the drafting and sorting; a person signs off on what matters. You get speed without losing the human.','AI or person'],
+    [/guarantee|refund|risk/i,'Start free. If the report doesn’t help, you’ve lost two minutes and we’ve learned something. That’s the whole risk.','risk'],
+    [/hello|hi|hey/i,'Hi there! What’s your business, and what would make this week a good one for it?','hello']];
+  var D=['Still learning that one. Honest answer: I’d rather ask than guess. Send it below as a lesson and I’ll have a reply next time.','something new'];
+  var tq=document.getElementById('tqn'); if(tq) tq.textContent=R.length;
+  function ask(q){ q=String(q||'').trim(); if(!q) return; var h=R.filter(function(r){ return r[0].test(q); })[0]||[null].concat(D); var a=document.getElementById('aa'); a.innerHTML='<b>Sailz · on '+h[2]+'</b>'; a.appendChild(document.createTextNode(h[1])); }
+  document.getElementById('ab').onclick=function(){ ask(document.getElementById('aq').value); };
+  document.getElementById('aq').onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); ask(this.value); } };
+  [].forEach.call(document.querySelectorAll('.chips button'),function(b){ b.onclick=function(){ document.getElementById('aq').value=b.textContent; ask(b.textContent); }; });
+})();
+</script>
+</body></html>

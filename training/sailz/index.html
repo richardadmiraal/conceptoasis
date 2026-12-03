@@ -13,7 +13,7 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
 .ask{margin-top:34px;background:#fff;color:#111;border:2.5px solid #111;border-radius:26px;padding:18px;display:grid;gap:10px;max-width:720px}.ask h2{margin:0;color:#111;font-size:20px!important}.ask p{margin:0;color:#444;font-size:14px}
 .ar{display:flex;gap:8px}.ar input{flex:1;min-width:0;border:2px solid #111!important;border-radius:999px;padding:10px 14px;font:15px Inter,sans-serif;color:#111!important;background:#fff!important}
 .aa{min-height:3em;font:500 16px/1.5 Inter,sans-serif;color:#111;border-left:3px solid #d4af37;padding:4px 0 4px 12px}.aa b{display:block;font:600 11.5px "JetBrains Mono",monospace;color:#0d8f9c}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1.5px solid #111;border-radius:999px;background:#effcfd;padding:4px 10px;font:13px Inter,sans-serif;cursor:pointer;color:#111}
+.tq{color:#0d8f9c}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1.5px solid #111;border-radius:999px;background:#effcfd;padding:4px 10px;font:13px Inter,sans-serif;cursor:pointer;color:#111}
 .teach{margin-top:34px;background:#fff;color:#111;border:2.5px solid #111;border-radius:26px;padding:18px;display:grid;gap:10px;max-width:720px}
 .teach h2{margin:0;color:#111;font-size:20px!important}.teach p{margin:0;color:#444;font-size:14px}
 .teach textarea,.teach input{border:2px solid #111!important;border-radius:16px;padding:10px 12px;font:15px Inter,sans-serif;color:#111!important;background:#fff!important;min-width:0;width:100%}.teach textarea{resize:vertical}
@@ -28,13 +28,14 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
   <h1>Training Sailz <span class="ver">version dc</span></h1>
   <p class="lead" style="max-width:66ch">Sailz handles sign-ups, affiliates and sponsors. This version, dc, learned from Dale Carnegie’s classic, How to Win Friends and Influence People. In our words, here’s what Sailz practises.</p>
   <div class="tg"><div class="card"><span class="dom">people first</span><ul><li>Be genuinely interested in the other person</li><li>Remember names, and use them</li><li>Listen more than you talk</li></ul></div><div class="card"><span class="dom">their side</span><ul><li>Talk about what matters to them</li><li>Make people feel valued, and mean it</li><li>See it from their point of view first</li></ul></div><div class="card"><span class="dom">no arguments</span><ul><li>Skip the argument; nobody wins one</li><li>Admit a mistake quickly and plainly</li><li>Let people save face</li></ul></div><div class="card"><span class="dom">agency</span><ul><li>Know who you work for, and say so</li><li>The client’s interest comes first</li><li>Ask before anything goes public</li></ul></div><div class="card"><span class="dom">ethics</span><ul><li>Tell the truth, even when it costs the sale</li><li>No made-up reviews or numbers</li><li>Say “I don’t know” and find out</li></ul></div><div class="card"><span class="dom">honest selling</span><ul><li>Never pressure, never fake urgency</li><li>Every ad labelled as an ad</li><li>Say yes only to what we can deliver</li></ul></div></div>
-  <section class="ask" aria-label="Ask Sailz"><h2>Ask Sailz</h2><p>Sales questions get a witty, honest reply. Sailz is working toward 1,001 of them.</p>
+  <section class="ask" aria-label="Ask Sailz"><h2>Ask Sailz</h2><p>Sales questions get a witty, honest reply. <b class="tq">Trained on <span id="tqn">0</span> questions so far</b>, on the way to 1,001.</p>
     <div class="ar"><input id="aq" maxlength="160" placeholder="e.g. it’s too expensive" aria-label="Your question"><button class="go" type="button" id="ab">Ask</button></div>
     <div class="aa" id="aa" aria-live="polite"></div>
     <div class="chips"><button type="button">it’s too expensive</button><button type="button">I need to think about it</button><button type="button">why should I trust you?</button><button type="button">we already have a website</button></div>
     <p class="note" style="color:#555;margin:0">Sample replies written by co|co in Sailz’s voice. A person checks anything sent to a real customer.</p></section>
   <form class="teach" id="tf" novalidate><h2>Teach Sailz a lesson</h2><p>We start with our own lessons. Yours are welcome: we read every one before it goes into training.</p>
     <textarea id="tl" maxlength="800" rows="3" aria-label="Your lesson" placeholder="one lesson, in your words"></textarea>
+    <input id="tu" type="url" maxlength="300" placeholder="or send a link for consideration: https://" aria-label="A link for consideration">
     <div class="r2"><input id="tn" maxlength="60" placeholder="your name (optional)" aria-label="Your name" autocomplete="name"><input id="te" type="email" maxlength="120" placeholder="email (optional)" aria-label="Email" autocomplete="email"></div>
     <input class="hp" id="th" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div><button class="go" type="submit" id="tb">Send the lesson</button> <span class="msg" id="tm" aria-live="polite"></span></div></form>
@@ -44,9 +45,9 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
 <footer><div class="wrap"><a class="brand" href="../../"><img src="../../assets/img/coco-logo.webp" alt="" width="30" height="30">ConceptOasis</a><span class="cocobar">workflow forms by co | co</span><span><a href="mailto:info@conceptoasis.com">info@conceptoasis.com</a> · &copy; 2026 ConceptOasis, an ideas company</span></div></footer>
 <script>
 document.getElementById('tf').onsubmit=function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim()},m=document.getElementById('tm'),b=document.getElementById('tb');
-if(g('tl').length<8){m.textContent='Write one lesson first.';return}b.disabled=true;m.textContent='Sending…';
-fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'Training Sailz: lesson',lesson:g('tl'),name:g('tn'),email:g('te')||'lessons@conceptoasis.com',_hp:g('th')})})
-.then(function(r){if(!r.ok)throw 0;document.getElementById('tl').value='';m.textContent='Thank you ✓ We’ll read it.';b.disabled=false}).catch(function(){b.disabled=false;m.textContent='That didn’t go through. Try again.'})};
+if(g('tl').length<8&&!/^https:\/\/\S+\.\S+/.test(g('tu'))){m.textContent='Write a lesson or add a link first.';return}b.disabled=true;m.textContent='Sending…';
+fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'Training Sailz: lesson',lesson:g('tl'),link:g('tu'),name:g('tn'),email:g('te')||'lessons@conceptoasis.com',_hp:g('th')})})
+.then(function(r){if(!r.ok)throw 0;document.getElementById('tl').value='';document.getElementById('tu').value='';m.textContent='Thank you ✓ We’ll read it.';b.disabled=false}).catch(function(){b.disabled=false;m.textContent='That didn’t go through. Try again.'})};
 </script><script>
 (function(){
   // Ask Sailz: a few of the 1,001, matched by what the question is about
@@ -59,7 +60,8 @@ fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-T
     [/ai|robot|human/i,'AI does the drafting and sorting; a person signs off on what matters. You get speed without losing the human.','AI or person'],
     [/guarantee|refund|risk/i,'Start free. If the report doesn’t help, you’ve lost two minutes and we’ve learned something. That’s the whole risk.','risk'],
     [/hello|hi|hey/i,'Hi there! What’s your business, and what would make this week a good one for it?','hello']];
-  var D=['Good question. Here’s the honest answer: it depends on you. Tell me a little about your business and I’ll give you a straight reply.','an honest default'];
+  var D=['Still learning that one. Honest answer: I’d rather ask than guess. Send it below as a lesson and I’ll have a reply next time.','something new'];
+  var tq=document.getElementById('tqn'); if(tq) tq.textContent=R.length;
   function ask(q){ q=String(q||'').trim(); if(!q) return; var h=R.filter(function(r){ return r[0].test(q); })[0]||[null].concat(D); var a=document.getElementById('aa'); a.innerHTML='<b>Sailz · on '+h[2]+'</b>'; a.appendChild(document.createTextNode(h[1])); }
   document.getElementById('ab').onclick=function(){ ask(document.getElementById('aq').value); };
   document.getElementById('aq').onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); ask(this.value); } };
