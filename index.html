@@ -65,7 +65,7 @@ h2{font-size:clamp(22px,3vw,32px)!important}
 .roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
 .ag{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}.ag i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 14px "JetBrains Mono",monospace;font-style:normal;color:#0c0f24}
 .ag h3{margin:0;font-size:16px}.ag small{display:block;color:#aab3c5;font-size:12.5px}.ag p{margin:4px 0 0;font-size:14px}
-.port .wide{grid-column:1/-1}.port{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}@media(max-width:900px){.port{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.port{grid-template-columns:1fr}}
+.port .wide{grid-column:1/-1}.smp{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.smp a{font:600 12px "JetBrains Mono",monospace;color:#0c0f24;background:#66ffd1;border-radius:999px;padding:3px 10px;text-decoration:none}.smp a:hover{background:#fff}.port{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}@media(max-width:900px){.port{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.port{grid-template-columns:1fr}}
 .port a.card{text-decoration:none;color:inherit;display:grid;gap:6px}.port a.card:hover{box-shadow:5px 5px 0 rgba(212,175,55,.5)}.port .dom{font:600 12px "JetBrains Mono",monospace;color:#0d8f9c}
 .note{font-size:13px;color:#aab3c5}
 </style>
@@ -122,10 +122,10 @@ h2{font-size:clamp(22px,3vw,32px)!important}
       <span class="pr">Free <small>report · full plan C$240</small></span><a class="btn btn-dark" href="#start">Start here &rarr;</a></div>
     <div class="card"><span class="n" style="background:#d4af37">1</span><h3>Strategic plan</h3><p>Where you are, where you’re going, how you’ll get there, how you’ll know. Fil checks in monthly.</p>
       <span class="pr">C$1,200 <small>one time</small></span><a class="btn btn-line" href="#platform" onclick="var d=document.querySelector('.spv');d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},30);return false;">Preview it &rarr;</a></div>
-    <div class="card"><span class="n" style="background:#66ffd1">2</span><h3>Website for your business</h3><p>Every page filled in from your plan, editable, with AI help on each page. Domain and hosting included.</p>
+    <div class="card"><span class="n" style="background:#66ffd1">2</span><h3>Live website</h3><p>Every page filled in from your plan, editable, with AI help on each page. Domain and hosting included.</p><p><b>+ add in a client-facing form,</b> co|co form designed.</p>
       <span class="pr">C$1,490 <small>once · or C$59/mo</small></span><a class="btn btn-line" href="reco/">Build it &rarr;</a></div>
-    <div class="card co"><span class="n" style="background:#e8288a">3</span><h3>Direct consulting</h3><p>co|co itself, with you: strategy, a launch plan, done together. By application.</p>
-      <span class="pr">C$750/hr <small>strategy day C$6,000</small></span><a class="btn btn-line" style="background:#d4af37;color:#0c0f24;border-color:#d4af37" href="mailto:info@conceptoasis.com?subject=Direct%20consulting">Apply &rarr;</a></div>
+    <div class="card co"><span class="n" style="background:#e8288a">3</span><h3>Direct consulting</h3><p>Available for consulting: co|co itself, with you. Strategy, a launch plan, done together. By application.</p>
+      <span class="pr">from C$750/hr <small>minimum · strategy day C$6,000</small></span><a class="btn btn-line" style="background:#d4af37;color:#0c0f24;border-color:#d4af37" href="mailto:info@conceptoasis.com?subject=Direct%20consulting">Apply &rarr;</a></div>
   </div>
   <p class="note" style="margin-top:12px">Prices in Canadian dollars. Proposed prices, set before launch.</p>
   <details class="spv"><summary>Preview the strategic plan · a sample CLaiRE sorted</summary>
@@ -144,9 +144,9 @@ h2{font-size:clamp(22px,3vw,32px)!important}
     <div class="opts" role="radiogroup" aria-label="Pick one">
       <label><input type="radio" name="o" value="plan" checked><b>Business plan</b><em>C$240</em><small>Fil’s full plan report, from your free report</small></label>
       <label><input type="radio" name="o" value="strategic"><b>Strategic plan</b><em>C$1,200</em><small>four parts, monthly check-ins with Fil</small></label>
-      <label><input type="radio" name="o" value="launch"><b>Website, once</b><em>C$1,490</em><small>live on your domain, first year of hosting</small></label>
-      <label><input type="radio" name="o" value="monthly"><b>Website, monthly</b><em>C$59/mo</em><small>no build fee, 12 months</small></label>
-      <label><input type="radio" name="o" value="consult"><b>Direct consulting</b><em>C$750/hr</em><small>by application · strategy day C$6,000</small></label>
+      <label><input type="radio" name="o" value="launch"><b>Live website, once</b><em>C$1,490</em><small>live on your domain, first year of hosting, plus a client-facing co|co form</small></label>
+      <label><input type="radio" name="o" value="monthly"><b>Live website, monthly</b><em>C$59/mo</em><small>no build fee, 12 months</small></label>
+      <label><input type="radio" name="o" value="consult"><b>Direct consulting</b><em>from C$750/hr</em><small>minimum rate · by application · strategy day C$6,000</small></label>
     </div>
     <div class="r2"><label class="pill"><span>name</span><input id="on" maxlength="80" autocomplete="name"></label><label class="pill"><span>email</span><input id="oe" type="email" maxlength="120" autocomplete="email"></label></div>
     <label class="pill"><span>business</span><input id="ob" maxlength="100" autocomplete="organization"></label>
@@ -196,7 +196,7 @@ h2{font-size:clamp(22px,3vw,32px)!important}
     <a class="card" href="https://www.admiraal.ca/cmareport" target="_blank" rel="noopener"><span class="dom">admiraal.ca</span><h3>CMA Report forms</h3><p>The no-obligation CMA request owners enjoy filling in, with the Live Comp Report.</p></a>
     <a class="card" href="https://memo-wire.com/" target="_blank" rel="noopener"><span class="dom">memo-wire.com</span><h3>memo_wire</h3><p>Send a song, say the thing: e-cards and memos, private or sent.</p></a>
     <a class="card" href="https://file-xo.com/" target="_blank" rel="noopener"><span class="dom">file-xo.com</span><h3>File XO</h3><p>Drop it here, CLaiRE sorts it. We love deal sheets.</p></a>
-    <a class="card" href="#start"><span class="dom">conceptoasis.com</span><h3>co|co forms</h3><p>Forms people enjoy filling in, like the business planner up top. Every form lands said and understood.</p></a>
+    <div class="card"><span class="dom">co|co forms · samples</span><h3>co|co forms</h3><p>Forms people enjoy filling in. Every form lands said and understood.</p><div class="smp"><a href="https://memo-wire.com/" target="_blank" rel="noopener">memo_wire</a><a href="https://www.admiraal.ca/cmareport" target="_blank" rel="noopener">CMA Report</a><a href="#start">business planner</a><a href="#platform" onclick="var d=document.querySelector('.spv');d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},30);return false;">strategic planner</a></div></div>
     <a class="card wide" href="training/"><span class="dom">ongoing · fun · AIs in training</span><h3>Training Fil, training Sailz</h3><p>Fil learns business planning from every report; Sailz learns sign-ups and sponsors. Our AI team gets better each week. Send them a lesson.</p></a>
   </div>
 </div></section>
