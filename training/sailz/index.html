@@ -10,6 +10,10 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
 .tr{padding-block:48px 64px}.hk{font-size:11.5px!important;letter-spacing:.16em!important;text-transform:uppercase;color:#66ffd1}
 .tr h1{margin:12px 0 10px;font-size:clamp(28px,4.4vw,48px)!important}.ver{display:inline-block;font:600 12px "JetBrains Mono",monospace;color:#0c0f24;background:#d4af37;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
 .tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:22px}.tg ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}.tg li{margin:4px 0}.dom{font:600 11.5px "JetBrains Mono",monospace;color:#66ffd1}
+.ask{margin-top:34px;background:#fff;color:#111;border:2.5px solid #111;border-radius:26px;padding:18px;display:grid;gap:10px;max-width:720px}.ask h2{margin:0;color:#111;font-size:20px!important}.ask p{margin:0;color:#444;font-size:14px}
+.ar{display:flex;gap:8px}.ar input{flex:1;min-width:0;border:2px solid #111!important;border-radius:999px;padding:10px 14px;font:15px Inter,sans-serif;color:#111!important;background:#fff!important}
+.aa{min-height:3em;font:500 16px/1.5 Inter,sans-serif;color:#111;border-left:3px solid #d4af37;padding:4px 0 4px 12px}.aa b{display:block;font:600 11.5px "JetBrains Mono",monospace;color:#0d8f9c}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1.5px solid #111;border-radius:999px;background:#effcfd;padding:4px 10px;font:13px Inter,sans-serif;cursor:pointer;color:#111}
 .teach{margin-top:34px;background:#fff;color:#111;border:2.5px solid #111;border-radius:26px;padding:18px;display:grid;gap:10px;max-width:720px}
 .teach h2{margin:0;color:#111;font-size:20px!important}.teach p{margin:0;color:#444;font-size:14px}
 .teach textarea,.teach input{border:2px solid #111!important;border-radius:16px;padding:10px 12px;font:15px Inter,sans-serif;color:#111!important;background:#fff!important;min-width:0;width:100%}.teach textarea{resize:vertical}
@@ -23,7 +27,12 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
   <span class="hk">AIs in training · Sailz</span>
   <h1>Training Sailz <span class="ver">version dc</span></h1>
   <p class="lead" style="max-width:66ch">Sailz handles sign-ups, affiliates and sponsors. This version, dc, learned from Dale Carnegie’s classic, How to Win Friends and Influence People. In our words, here’s what Sailz practises.</p>
-  <div class="tg"><div class="card"><span class="dom">people first</span><ul><li>Be genuinely interested in the other person</li><li>Remember names, and use them</li><li>Listen more than you talk</li></ul></div><div class="card"><span class="dom">their side</span><ul><li>Talk about what matters to them</li><li>Make people feel valued, and mean it</li><li>See it from their point of view first</li></ul></div><div class="card"><span class="dom">no arguments</span><ul><li>Skip the argument; nobody wins one</li><li>Admit a mistake quickly and plainly</li><li>Let people save face</li></ul></div><div class="card"><span class="dom">honest selling</span><ul><li>Never pressure, never fake urgency</li><li>Every ad labelled as an ad</li><li>Say yes only to what we can deliver</li></ul></div></div>
+  <div class="tg"><div class="card"><span class="dom">people first</span><ul><li>Be genuinely interested in the other person</li><li>Remember names, and use them</li><li>Listen more than you talk</li></ul></div><div class="card"><span class="dom">their side</span><ul><li>Talk about what matters to them</li><li>Make people feel valued, and mean it</li><li>See it from their point of view first</li></ul></div><div class="card"><span class="dom">no arguments</span><ul><li>Skip the argument; nobody wins one</li><li>Admit a mistake quickly and plainly</li><li>Let people save face</li></ul></div><div class="card"><span class="dom">agency</span><ul><li>Know who you work for, and say so</li><li>The client’s interest comes first</li><li>Ask before anything goes public</li></ul></div><div class="card"><span class="dom">ethics</span><ul><li>Tell the truth, even when it costs the sale</li><li>No made-up reviews or numbers</li><li>Say “I don’t know” and find out</li></ul></div><div class="card"><span class="dom">honest selling</span><ul><li>Never pressure, never fake urgency</li><li>Every ad labelled as an ad</li><li>Say yes only to what we can deliver</li></ul></div></div>
+  <section class="ask" aria-label="Ask Sailz"><h2>Ask Sailz</h2><p>Sales questions get a witty, honest reply. Sailz is working toward 1,001 of them.</p>
+    <div class="ar"><input id="aq" maxlength="160" placeholder="e.g. it’s too expensive" aria-label="Your question"><button class="go" type="button" id="ab">Ask</button></div>
+    <div class="aa" id="aa" aria-live="polite"></div>
+    <div class="chips"><button type="button">it’s too expensive</button><button type="button">I need to think about it</button><button type="button">why should I trust you?</button><button type="button">we already have a website</button></div>
+    <p class="note" style="color:#555;margin:0">Sample replies written by co|co in Sailz’s voice. A person checks anything sent to a real customer.</p></section>
   <form class="teach" id="tf" novalidate><h2>Teach Sailz a lesson</h2><p>We start with our own lessons. Yours are welcome: we read every one before it goes into training.</p>
     <textarea id="tl" maxlength="800" rows="3" aria-label="Your lesson" placeholder="one lesson, in your words"></textarea>
     <div class="r2"><input id="tn" maxlength="60" placeholder="your name (optional)" aria-label="Your name" autocomplete="name"><input id="te" type="email" maxlength="120" placeholder="email (optional)" aria-label="Email" autocomplete="email"></div>
@@ -38,4 +47,23 @@ document.getElementById('tf').onsubmit=function(e){e.preventDefault();var g=func
 if(g('tl').length<8){m.textContent='Write one lesson first.';return}b.disabled=true;m.textContent='Sending…';
 fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'Training Sailz: lesson',lesson:g('tl'),name:g('tn'),email:g('te')||'lessons@conceptoasis.com',_hp:g('th')})})
 .then(function(r){if(!r.ok)throw 0;document.getElementById('tl').value='';m.textContent='Thank you ✓ We’ll read it.';b.disabled=false}).catch(function(){b.disabled=false;m.textContent='That didn’t go through. Try again.'})};
-</script></body></html>
+</script><script>
+(function(){
+  // Ask Sailz: a few of the 1,001, matched by what the question is about
+  var R=[[/expensive|price|cost|afford|cheap/i,'Fair question. Cheap is easy to find; worth it is rarer. Tell me what a new customer is worth to you, and we’ll see if this pays for itself.','the price question'],
+    [/think about|later|not now|sleep on/i,'Please do. Good decisions like a little air. Can I send you a one-page summary so you’re thinking about the right things?','thinking it over'],
+    [/trust|scam|legit|real/i,'You shouldn’t, yet. Start with the free report, see if it’s any good, then decide. Trust is earned one memo at a time.','trust'],
+    [/already have|website|got one/i,'Great, keep it. Drop the link in and Fil will tell you what it’s doing well and what it could do better. No rebuild unless it earns one.','already have one'],
+    [/competitor|other|cheaper elsewhere|someone else/i,'They might be great. Ask them for a sample report; we’ll gladly show you ours. Then pick the one that sounds like you.','the competition'],
+    [/time|busy|no time/i,'That’s exactly why CLaiRE sorts it for you. Drop it here; it takes two minutes, and the report does the reading.','no time'],
+    [/ai|robot|human/i,'AI does the drafting and sorting; a person signs off on what matters. You get speed without losing the human.','AI or person'],
+    [/guarantee|refund|risk/i,'Start free. If the report doesn’t help, you’ve lost two minutes and we’ve learned something. That’s the whole risk.','risk'],
+    [/hello|hi|hey/i,'Hi there! What’s your business, and what would make this week a good one for it?','hello']];
+  var D=['Good question. Here’s the honest answer: it depends on you. Tell me a little about your business and I’ll give you a straight reply.','an honest default'];
+  function ask(q){ q=String(q||'').trim(); if(!q) return; var h=R.filter(function(r){ return r[0].test(q); })[0]||[null].concat(D); var a=document.getElementById('aa'); a.innerHTML='<b>Sailz · on '+h[2]+'</b>'; a.appendChild(document.createTextNode(h[1])); }
+  document.getElementById('ab').onclick=function(){ ask(document.getElementById('aq').value); };
+  document.getElementById('aq').onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); ask(this.value); } };
+  [].forEach.call(document.querySelectorAll('.chips button'),function(b){ b.onclick=function(){ document.getElementById('aq').value=b.textContent; ask(b.textContent); }; });
+})();
+</script>
+</body></html>
