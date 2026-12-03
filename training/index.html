@@ -21,7 +21,7 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
 .sp::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px dashed rgba(102,255,209,.45);animation:spin 14s linear infinite}
 .sp::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid transparent;border-top-color:rgba(212,175,55,.7);border-right-color:rgba(212,175,55,.25);animation:spin 3.5s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.who .av{width:52px;height:52px;border-radius:50%;filter:drop-shadow(0 0 10px rgba(102,255,209,.35));animation:hover 4s ease-in-out infinite}@keyframes hover{50%{transform:translateY(-3px)}}
+.who .av{width:52px;height:52px;border-radius:50%;filter:drop-shadow(0 0 10px rgba(102,255,209,.35));animation:hover 4s ease-in-out infinite}@keyframes hover{50%{transform:translateY(-3px)}}.who .av[src*=sailz]{border-radius:12px}
 .who i{position:relative}.who i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed #66ffd1;animation:spin 6s linear infinite}
 .build{font:600 11px "JetBrains Mono",monospace;color:#d4af37}.build::after{content:"▮";animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.sp::before,.sp::after,.who i::after,.build::after{animation:none}}
