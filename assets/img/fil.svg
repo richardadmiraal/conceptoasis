@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Fil, the file-wise owl">
-  <defs><radialGradient id="g" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#16244d"/><stop offset="1" stop-color="#060a18"/></radialGradient>
-  <radialGradient id="e" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d9fff4"/><stop offset=".45" stop-color="#66ffd1"/><stop offset="1" stop-color="#0d8f9c"/></radialGradient></defs>
-  <circle cx="48" cy="48" r="46" fill="url(#g)" stroke="#d4af37" stroke-width="2"/>
-  <path d="M22 30 L30 16 L38 27 Q48 23 58 27 L66 16 L74 30 Q80 44 76 58 Q70 78 48 82 Q26 78 20 58 Q16 44 22 30Z" fill="#0c1430" stroke="#66ffd1" stroke-width="2" stroke-linejoin="round"/>
-  <circle cx="36" cy="44" r="11" fill="#060a18" stroke="#d4af37" stroke-width="2"/><circle cx="60" cy="44" r="11" fill="#060a18" stroke="#d4af37" stroke-width="2"/>
-  <circle cx="36" cy="44" r="6" fill="url(#e)"/><circle cx="60" cy="44" r="6" fill="url(#e)"/>
-  <circle cx="38" cy="42" r="1.8" fill="#fff"/><circle cx="62" cy="42" r="1.8" fill="#fff"/>
-  <path d="M44 54 L52 54 L48 62Z" fill="#d4af37"/>
-  <path d="M30 66 h8 v4 h6 M66 66 h-8 v4 h-6" fill="none" stroke="#66ffd1" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
-  <circle cx="48" cy="70" r="2" fill="#66ffd1"/>
-  <path d="M26 34 h6 M70 34 h-6" stroke="#66ffd1" stroke-width="1.4" opacity=".6"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Fil, the file-wise owl"><circle cx="48" cy="48" r="46" fill="#fff" stroke="#111" stroke-width="3"/><g transform="translate(16 14)" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12l6 6m26-6-6 6"/><path d="M16 12c-1 6 0 10 2 13-3 6-3 14 2 20 3 4 8 6 12 6s9-2 12-6c5-6 5-14 2-20 2-3 3-7 2-13-5 2-9 3-16 3s-11-1-16-3z" fill="#fff"/><circle cx="24" cy="25" r="6"/><circle cx="40" cy="25" r="6"/><circle cx="24" cy="25" r="2.4" fill="#111"/><circle cx="40" cy="25" r="2.4" fill="#111"/><path d="M30 31l2 3 2-3"/><path d="M24 40c3 3 13 3 16 0"/><path d="M6 54h52"/><path d="M24 51v3m4-3v3m8-3v3m4-3v3"/></g></svg>
