@@ -1,0 +1,86 @@
+<!-- Strata in the News block for admiraal.ca/strata-news. Refreshed weekly, fully updated monthly, by PAIge Turner. Rules: pages/strata-news/README.md in admiraal-kai-c. -->
+<style>
+.ksn{--ink:#111418;--sub:#4a5160;--rule:#d9dce3;--navy:#161e4a;--fuch:#d61e6e;--go:#12a150;color:var(--ink);font:400 17px/1.6 "Source Serif 4",Georgia,serif}
+.ksn *{box-sizing:border-box}.ksn a{color:inherit;text-decoration:none}.ksn a:hover{text-decoration:underline}
+.ksn b{font-weight:400}
+.ksn .dl{margin:0;padding:0 0 8px;border-bottom:1px solid var(--rule);font:400 15px/1.4 "League Spartan",Arial,sans-serif;color:var(--sub)}
+.ksn .lbl{display:flex;align-items:center;gap:12px;margin:12px 0 14px;font:800 14px/1.3 "League Spartan",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.ksn .lbl:after{content:"";flex:1;height:1px;background:var(--ink)}
+.ksn .rd{margin:0 0 30px;padding:20px 18px 16px;background:#fafbff;border:2px solid #0a1461;border-top:6px solid var(--fuch);border-radius:6px}
+.ksn .k{display:block;font:800 13px/1.3 "League Spartan",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--fuch)}
+.ksn .rd>h2{margin:6px 0 14px;font:800 26px/1.15 "League Spartan",Arial,sans-serif;color:#0a1461;letter-spacing:0;text-transform:none}
+.ksn .cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ksn .cs>div{padding:14px 14px 16px;background:#fff;border:1px solid var(--rule);border-radius:6px}
+.ksn .cs h3{margin:0 0 6px;font:800 14px/1.3 "League Spartan",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#0a1461}
+.ksn .cs p{margin:0 0 10px;font-size:16px;line-height:1.5}
+.ksn a.g{display:inline-block;padding:10px 14px 8px;border-radius:5px;background:var(--go);color:#fff;font:800 16px/1.1 "League Spartan",Arial,sans-serif}.ksn a.g:hover{background:#0e8a44}
+.ksn .front{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) minmax(0,1fr)}
+.ksn .front>div{padding:0 20px}.ksn .front>div:first-child{padding-left:0}.ksn .front>div:last-child{padding-right:0}.ksn .front>div+div{border-left:1px solid var(--rule)}
+.ksn .lead h2{letter-spacing:-.02em!important;margin:8px 0 10px;font:800 clamp(30px,3.6vw,44px)/1.04 "League Spartan",Arial,sans-serif;color:var(--ink);text-wrap:balance;letter-spacing:0;text-transform:none}
+.ksn .deck{margin:0 0 12px;font-size:20px;line-height:1.4;color:var(--sub)}
+.ksn .tag{display:inline-block;margin:0 0 12px;padding:5px 10px 3px;border:1px solid #bfe3cd;border-radius:999px;font:800 12px/1.2 "League Spartan",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0b7438}
+.ksn .lead p.t{margin:0 0 12px}.ksn .lead p.f:first-letter{float:left;margin:7px 9px 0 0;font:800 58px/.85 "League Spartan",Arial,sans-serif}
+.ksn .src{font:400 14px/1.45 "League Spartan",Arial,sans-serif;color:var(--sub)}.ksn .src a{color:var(--navy);text-decoration:underline}
+.ksn .m{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+.ksn .m h3{margin:4px 0 6px;font:800 24px/1.15 "League Spartan",Arial,sans-serif;color:var(--ink);text-wrap:balance}.ksn .m p{margin:0 0 6px}
+.ksn h2.c{margin:0;padding-bottom:7px;border-bottom:2px solid var(--ink);font:800 15px/1.2 "League Spartan",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.ksn ul+h2.c{margin-top:32px}
+.ksn ul{list-style:none;margin:0;padding:0}.ksn li{margin:0;padding:13px 0;border-bottom:1px solid var(--rule)}
+.ksn li>a{font:800 19px/1.2 "League Spartan",Arial,sans-serif}
+.ksn li p{margin:4px 0 2px;font-size:16px;line-height:1.45;color:#2b313c}.ksn li .src{display:block}
+.ksn .sg{display:grid;grid-template-columns:1.1fr 1.6fr 1fr auto;gap:8px 16px;align-items:end;margin-top:30px;padding:18px;background:#f7f9fe;border:1px solid var(--rule);border-radius:6px;font:400 14px/1.45 "League Spartan",Arial,sans-serif}
+.ksn .sg h2{margin:0;align-self:center;font:800 24px/1.15 "League Spartan",Arial,sans-serif;color:var(--ink)}
+.ksn .sg label{display:block;font-weight:400;color:var(--sub)}
+.ksn .sg input:not([type=hidden]){display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #8d95a8;border-radius:5px;background:#fff;color:var(--ink);font:400 16px "League Spartan",Arial,sans-serif}
+.ksn .sg button{height:42px;padding:2px 18px 0;border:0;border-radius:5px;background:var(--go);color:#fff;font:800 16px/1.1 "League Spartan",Arial,sans-serif;cursor:pointer}.ksn .sg button:hover{background:#0e8a44}
+.ksn .sg p{grid-column:1/-1;margin:4px 0 0;color:var(--sub)}
+.ksn .up{margin:28px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
+@media(max-width:980px){.ksn .sg{grid-template-columns:1fr}.ksn .front{grid-template-columns:1fr 1fr}.ksn .front>div:first-child{grid-column:1/-1;padding:0;margin-bottom:30px}.ksn .front>div:nth-child(2){padding-left:0;border-left:0}}
+@media(max-width:700px){.ksn .cs,.ksn .front{grid-template-columns:1fr}.ksn .front>div{padding:0!important;border:0!important}.ksn .front>div+div{margin-top:30px}.ksn .front>div:first-child{margin-bottom:0}}
+</style>
+<div class="ksn">
+<p class="dl">December 2026 edition &middot; Last refreshed December 7, 2026</p>
+<div class="lbl">Featured stories</div>
+
+<section class="rd"><span class="k">Strata roundup &middot; December</span><h2>Year end: three things to check</h2><div class="cs">
+<div><h3>AGM season</h3><p>A strata must hold its annual general meeting within <b>two months of its year end</b>. Owners vote on the budget there, so read the notice for fee changes and special levies.</p></div>
+<div><h3>Your insurance</h3><p>If damage starts in your unit, you could be asked to pay the strata&rsquo;s deductible. <b>Ask your broker</b> whether your own policy covers it, and up to what amount.</p></div>
+<div><h3>Buying a strata home?</h3><p>Take our one-page checklist with you when you review the strata documents.</p><a class="g" href="https://conceptoasis.com/admiraal/strata-document-checklist.pdf" target="_blank" rel="noopener">Print the checklist</a></div>
+</div></section>
+
+<div class="front"><div>
+<article class="lead"><span class="k">Feature &middot; Deadline December 31</span>
+<h2><a href="https://www2.gov.bc.ca/gov/content/housing-tenancy/strata-housing/operating-a-strata/the-environment/electrical-planning-report" target="_blank" rel="noopener">Fraser Valley stratas need an electrical planning report by year end</a></h2>
+<p class="deck">The report shows whether a complex has the power for EV chargers, heat pumps and what comes next.</p>
+<span class="tag">From the source &middot; Province of B.C.</span>
+<p class="t f">Stratas with five or more lots in the Fraser Valley must have an electrical planning report by December 31, 2026. The same date applies in Metro Vancouver and the Capital Region. Most other areas have until the end of 2028.</p>
+<p class="t">It matters to owners who want to charge a car at home. Once a strata has its report, or its deadline passes, council has three months to decide on an owner&rsquo;s EV charging request and can&rsquo;t refuse it unreasonably. The owner can be asked to pay the cost.</p>
+<p class="t">If you&rsquo;re buying, ask whether the report is done. A copy has to be attached to the Form B.</p>
+<div class="src">Sources: <a href="https://www2.gov.bc.ca/gov/content/housing-tenancy/strata-housing/operating-a-strata/the-environment/electrical-planning-report" target="_blank" rel="noopener">Electrical planning reports</a> &middot; <a href="https://www2.gov.bc.ca/gov/content/housing-tenancy/strata-housing/operating-a-strata/the-environment/electric-vehicle-charging" target="_blank" rel="noopener">EV charging in stratas</a> &middot; <a href="https://www2.gov.bc.ca/gov/content/housing-tenancy/strata-housing/renting-buying-selling/buying-and-selling-strata/paperwork-for-buyers-and-sellers/form-b-information-certificate" target="_blank" rel="noopener">Form B</a></div></article>
+<article class="m"><span class="k">Pets</span><h3><a href="https://www.castanet.net/news/BC/635662/BC-tribunal-orders-strata-to-allow-emotional-support-cat-to-stay" target="_blank" rel="noopener">Emotional support cat can stay in a no-pets building</a></h3><p>The strata had to accommodate the owner&rsquo;s disability, and it didn&rsquo;t show that one cat would cause undue hardship. She had asked for permission twice before she bought.</p><div class="src">Castanet &middot; Oct 25</div></article>
+<article class="m"><span class="k">Reform</span><h3><a href="https://www.reminetwork.com/articles/b-c-strata-sector-overdue-reform/" target="_blank" rel="noopener">Calls for a full review of the Strata Property Act</a></h3><p>An opinion piece from the strata industry argues for higher reserve fund contributions and more accountability for councils and managers.</p><div class="src">REMI Network &middot; June 4</div></article>
+</div><div>
+<h2 class="c">Strata headlines</h2><ul>
+<li><a href="https://www.delta-optimist.com/local-news/bc-strata-found-not-obligated-to-allow-parking-of-large-travel-trailer-13061269" target="_blank" rel="noopener">Strata can say no to a 30-foot trailer</a><p>The tribunal said a West Kelowna strata was reasonable in looking at its size and visibility.</p><span class="src">Delta Optimist &middot; Dec 5</span></li>
+<li><a href="https://dailyhive.com/vancouver/bc-strata-marijuana-second-hand-smoke" target="_blank" rel="noopener">Strata to pay $2,225 over smoke complaints</a><p>An owner made 55 complaints about marijuana smoke. The strata acted on only some of them.</p><span class="src">Daily Hive &middot; Dec 3</span></li>
+<li><a href="https://dailyhive.com/vancouver/bc-strata-property-management-decision-liens" target="_blank" rel="noopener">Strata to pay $16,175 over &ldquo;completely pointless&rdquo; liens</a><p>The steps were followed, but the strata knew the levy money was only days away.</p><span class="src">Daily Hive &middot; Aug 11</span></li>
+<li><a href="https://www.castanetkamloops.net/news/BC/625401/Not-having-no-smoking-bylaw-not-a-shield-for-Metro-Vancouver-strata" target="_blank" rel="noopener">No smoking bylaw? Nuisance bylaws can still apply</a><p>A Coquitlam townhouse strata was ordered to pay an owner $2,803.</p><span class="src">Castanet Kamloops &middot; July 20</span></li>
+</ul>
+<h2 class="c">Condo Smarts</h2><ul>
+<li><a href="https://www.timescolonist.com/homes/condo-smarts-evidence-key-to-recovering-deductible-13084162" target="_blank" rel="noopener">Collecting a $50,000 deductible takes good records</a><span class="src">Times Colonist &middot; Dec 7</span></li>
+<li><a href="https://www.timescolonist.com/homes/condo-smarts-owner-can-be-liable-for-tenants-damage-13064222" target="_blank" rel="noopener">Owners can be on the hook for a tenant&rsquo;s damage</a><p>Weekly column by Tony Gioventu of CHOA.</p><span class="src">Times Colonist &middot; Nov 30</span></li>
+</ul>
+</div><div>
+<h2 class="c">Changes to strata law</h2><ul>
+<li><a href="https://www2.gov.bc.ca/gov/content/housing-tenancy/strata-housing/operating-a-strata/repairs-and-maintenance/depreciation-reports/depreciation-report-requirements" target="_blank" rel="noopener">Depreciation report deadline passed in the Fraser Valley</a><p>It applied to stratas of five or more lots with no report since the end of 2020. Reports are now due every five years.</p><span class="src">Province of B.C. &middot; July 1, 2026</span></li>
+<li><a href="https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/12_43_2000" target="_blank" rel="noopener">Emergency meeting rules updated</a><p>In a declared emergency, some strata meetings can be held up to two months late.</p><span class="src">BC Laws &middot; May 11, 2026</span></li>
+<li><a href="https://www2.gov.bc.ca/gov/content/housing-tenancy/strata-housing/legislation-and-changes/changes-to-legislation" target="_blank" rel="noopener">More professionals can write required reports</a><p>This covers depreciation and electrical planning reports.</p><span class="src">Province of B.C. &middot; Oct 27, 2025</span></li>
+</ul>
+<h2 class="c">Strata magazines</h2><ul>
+<li><a href="https://choa.bc.ca/resources/choa-journal/" target="_blank" rel="noopener">CHOA Journal</a><p>Quarterly, from the Condominium Home Owners Association of B.C.</p><span class="src">Summer 2026</span></li>
+<li><a href="https://visoa.bc.ca/wp-content/uploads/2026/08/VISOA-Bulletin-August-2026.pdf" target="_blank" rel="noopener">VISOA Bulletin: ten years of the Civil Resolution Tribunal</a><p>Quarterly, from the Vancouver Island Strata Owners Association.</p><span class="src">August 2026</span></li>
+<li><a href="https://ccibcchapter.ca/magazine/" target="_blank" rel="noopener">Strata Connection</a><p>Twice a year, from the Canadian Condominium Institute&rsquo;s B.C. chapter.</p><span class="src">Latest edition</span></li>
+</ul>
+</div></div>
+<form class="sg" action="https://formspree.io/f/xbggejnn" method="POST"><input type="hidden" name="_subject" value="Strata in the News: suggested link"><input type="hidden" name="section" value="Strata in the News"><h2>Suggest a strata story</h2><label>Link to the story<input name="link" type="url" placeholder="https://..." required></label><label>Your first name (optional)<input name="recommended_by" autocomplete="given-name"></label><button type="submit">Send it to PAIge</button><p>Goes to PAIge and Richard. We check every link before it appears, and may credit you by first name. Please don&rsquo;t send private strata documents.</p></form>
+<p class="src up">Summaries are in our own words. AI can make mistakes, so check the linked source. General information, not legal or insurance advice.</p>
+</div>
