@@ -1,0 +1,154 @@
+<!-- Kai-C: SRES tools (go-to-market checklist + declutter guide) -->
+<section class="srt" id="sres-tools">
+<style>
+.srt{max-width:1100px;margin:34px auto;padding:0 18px;font:17px/1.6 Georgia,serif;color:#1d1d1d}
+.srt *{box-sizing:border-box}
+.srt .k{font:800 12px "League Spartan",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d61e6e}
+.srt h2{font:900 34px/1.12 "League Spartan",Arial,sans-serif;color:#0a1461;margin:4px 0 8px}
+.srt .lede{color:#4a5160;margin:0 0 18px;max-width:62ch}
+.srt .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.srt .tabs button{font:800 15px "League Spartan",Arial,sans-serif;border:2px solid #0a1461;background:#fff;color:#0a1461;border-radius:999px;padding:10px 18px;cursor:pointer}
+.srt .tabs button.on{background:#0a1461;color:#fff}
+.srt .pane{display:none;border:1px solid #d9dce3;border-top:5px solid #d61e6e;border-radius:8px;padding:20px;background:#fbfcff}
+.srt .pane.on{display:block}
+.srt h3{font:800 21px/1.25 "League Spartan",Arial,sans-serif;color:#0a1461;margin:18px 0 6px}
+.srt h3 small{font:600 13px Inter,Arial,sans-serif;color:#5b6b85;margin-left:6px}
+.srt ul.ck{list-style:none;margin:0;padding:0}
+.srt ul.ck li{padding:6px 0;border-bottom:1px dashed #e1e5ee}
+.srt ul.ck label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.srt ul.ck input{width:20px;height:20px;margin-top:4px;flex:0 0 auto;accent-color:#12a150}
+.srt ul.ck input:checked+span{color:#5b6b85;text-decoration:line-through}
+.srt .bar{height:10px;background:#e6e9ef;border-radius:6px;overflow:hidden;margin:6px 0 2px}.srt .bar i{display:block;height:100%;width:0;background:#12a150;transition:width .3s}
+.srt .prog{font:700 14px Inter,Arial,sans-serif;color:#0a1461}
+.srt details{border-top:1px solid #d9dce3;padding:10px 0}
+.srt summary{cursor:pointer;font:800 18px/1.3 "League Spartan",Arial,sans-serif;color:#0a1461}
+.srt .boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+@media(max-width:700px){.srt .boxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.srt .boxes div{background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:10px;text-align:center;font:700 15px Inter,Arial,sans-serif;color:#0a1461}
+.srt .boxes b{display:block;font:900 22px "League Spartan",Arial,sans-serif;color:#d61e6e}
+.srt form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px;padding:14px;border:1px solid #c9d1de;border-radius:8px;background:#fff}
+.srt form h4{grid-column:1/-1;margin:0;font:800 18px "League Spartan",Arial,sans-serif;color:#0a1461}
+.srt form label{font:800 11px "League Spartan",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b6b85}
+.srt form input,.srt form select,.srt form textarea{width:100%;font:16px Georgia,serif;padding:9px;border:1px solid #c9d1de;border-radius:4px;background:#fff}
+.srt form .full{grid-column:1/-1}
+.srt form button{grid-column:1/-1;font:800 16px "League Spartan",Arial,sans-serif;background:#12a150;color:#fff;border:0;border-radius:999px;padding:13px;cursor:pointer}
+.srt form button:hover{background:#0e8a44}
+.srt form .fn{grid-column:1/-1;font-size:12px;color:#5b6b85;margin:0}
+.srt .ok{display:none;grid-column:1/-1;background:#e5f4e4;border-radius:6px;padding:10px;font-weight:700;color:#0a1461}
+.srt .pr{font:800 14px "League Spartan",Arial,sans-serif;background:#fff;color:#0a1461;border:2px solid #0a1461;border-radius:999px;padding:8px 14px;cursor:pointer;float:right}
+.srt a{color:#0a1461;font-weight:700}
+.srt .note{font-size:12px;color:#5b6b85;margin-top:14px}
+@media print{body *{visibility:hidden}#sres-tools .pane.on,#sres-tools .pane.on *{visibility:visible}#sres-tools .pane.on{position:absolute;left:0;top:0;border:0}#sres-tools form,#sres-tools .pr{display:none}}
+</style>
+<span class="k">Free tools for your move</span>
+<h2>Get ready, one step at a time</h2>
+<p class="lede">Two free tools from Cynthia and Richard Admiraal: a to-do list for getting your home ready for market, and a simple guide to decluttering. Use them on your own, or send them to us and we'll help.</p>
+<div class="tabs" role="tablist"><button type="button" class="on" data-p="srt-list">Get ready to go to market: to-do list</button><button type="button" data-p="srt-dec">How to declutter</button></div>
+
+<div class="pane on" id="srt-list">
+<button type="button" class="pr" data-print>Print</button>
+<div class="prog"><span id="srt-n">0</span> of <span id="srt-t">0</span> done</div><div class="bar"><i id="srt-bar"></i></div>
+<h3>Planning and money <small>3 to 6 months out</small></h3>
+<ul class="ck">
+<li><label><input type="checkbox"><span>Talk with family about the plan, and who should be part of decisions.</span></label></li>
+<li><label><input type="checkbox"><span>Find out what your home could sell for: start with a free <a href="https://www.admiraal.ca/CMAreport">CMA Report</a>.</span></label></li>
+<li><label><input type="checkbox"><span>Ask your lender for the mortgage payout and any prepayment penalty.</span></label></li>
+<li><label><input type="checkbox"><span>Ask your accountant or lawyer about tax, the principal residence exemption and estate plans.</span></label></li>
+<li><label><input type="checkbox"><span>Decide where you'll go next: a <a href="https://www.admiraal.ca/chilliwack-sardis-age-55-gated-communities">55+ or gated community</a>, a rancher, a condo or family.</span></label></li>
+<li><label><input type="checkbox"><span>Sell first or buy first? Talk it through with us before you commit.</span></label></li>
+</ul>
+<h3>Room by room <small>2 to 3 months out</small></h3>
+<ul class="ck">
+<li><label><input type="checkbox"><span>Declutter one room at a time (see the <a href="#srt-dec" data-go="srt-dec">declutter guide</a>).</span></label></li>
+<li><label><input type="checkbox"><span>Offer family their pick of furniture, photos and keepsakes.</span></label></li>
+<li><label><input type="checkbox"><span>Gather manuals, warranties, permits and renovation receipts.</span></label></li>
+<li><label><input type="checkbox"><span>Strata home? Request the strata documents early.</span></label></li>
+<li><label><input type="checkbox"><span>Measure your next home and decide which furniture fits.</span></label></li>
+</ul>
+<h3>House and trades <small>1 to 2 months out</small></h3>
+<ul class="ck">
+<li><label><input type="checkbox"><span>Fix the small things: dripping taps, burnt-out bulbs, sticky doors, paint touch-ups.</span></label></li>
+<li><label><input type="checkbox"><span>Service the furnace, and test the smoke and carbon monoxide alarms.</span></label></li>
+<li><label><input type="checkbox"><span>Clean gutters, tidy the yard and wash the windows.</span></label></li>
+<li><label><input type="checkbox"><span>Deep clean, or book a cleaner for the week before photos.</span></label></li>
+<li><label><input type="checkbox"><span>Ask us before any big renovation: it often won't pay back.</span></label></li>
+</ul>
+<h3>Listing ready <small>2 to 4 weeks out</small></h3>
+<ul class="ck">
+<li><label><input type="checkbox"><span>Book photos and a floor plan. Richard attends the shoot.</span></label></li>
+<li><label><input type="checkbox"><span>Put away valuables, medications and private papers.</span></label></li>
+<li><label><input type="checkbox"><span>Plan where you (and any pets) will go during showings.</span></label></li>
+<li><label><input type="checkbox"><span>Book movers early, especially around month end.</span></label></li>
+<li><label><input type="checkbox"><span>Start your change of address list: bank, pension, doctor, utilities.</span></label></li>
+</ul>
+<form data-srt="list" action="https://formspree.io/f/xbggejnn" method="POST">
+<h4>Send us your list and we'll help with the rest</h4>
+<input type="hidden" name="_subject" value="SRES: go-to-market to-do list">
+<input type="hidden" name="form" value="SRES to-do list">
+<input type="hidden" name="list_progress" value="">
+<input type="hidden" name="still_to_do" value="">
+<div><label>Your name</label><input name="name" required autocomplete="name"></div>
+<div><label>Email</label><input type="email" name="email" required autocomplete="email"></div>
+<div><label>Phone (optional)</label><input name="phone" autocomplete="tel"></div>
+<div><label>Thinking of moving</label><select name="timeline"><option>Just exploring</option><option>Within 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>Helping a parent</option></select></div>
+<div class="full"><label>Anything we should know? (optional)</label><textarea name="message" rows="2"></textarea></div>
+<button type="submit">Send my list to Cynthia and Richard</button>
+<p class="fn">We'll reply personally with your plan, usually within one business day. No obligation and no mailing list.</p>
+<div class="ok">Thank you! Your list is on its way to Cynthia and Richard.</div>
+</form>
+</div>
+
+<div class="pane" id="srt-dec">
+<button type="button" class="pr" data-print>Print</button>
+<h3>Start with four boxes</h3>
+<div class="boxes"><div><b>Keep</b>Use it, love it, it fits</div><div><b>Family</b>Offer it first</div><div><b>Donate or sell</b>Someone else's treasure</div><div><b>Recycle or shred</b>Old papers, broken things</div></div>
+<details open><summary>Go small, and go slow</summary><p>Start with one drawer or one closet, not the whole house. Twenty minutes a day adds up. Begin in rooms with fewer memories, like the bathroom or linen closet, and save the photos and keepsakes for last.</p></details>
+<details><summary>Kitchen</summary><p>Keep the dishes and pots you use every week. Most two-person households need one set of everyday dishes, a few pots and one good knife set. Gadgets that haven't come out in a year can go.</p></details>
+<details><summary>Closets and bedrooms</summary><p>If it hasn't been worn in a year, it's a candidate to donate. Clear the floor and the tops of dressers: buyers notice space. Spare bedrooms stage best as a simple bedroom or office.</p></details>
+<details><summary>Garage, shed and workshop</summary><p>Sort tools into keep, family and sell. Old paint and chemicals need proper disposal: check the City of Chilliwack or your municipality for drop-off days. Leave clear walkways for showings.</p></details>
+<details><summary>Paper and photos</summary><p>Keep what your accountant and lawyer need, and shred old statements. Photos can be scanned or shared with family. A memory box for each person keeps the best of it.</p></details>
+<details><summary>Sentimental things</summary><p>Take a photo of items you can't keep. Ask family what they'd treasure, and write down the stories that go with them. There's no rush here; this part is about care, not speed.</p></details>
+<h3>Local places to donate</h3>
+<ul>
+<li><a href="https://www.habitatgv.ca/restore" target="_blank" rel="noopener">Habitat for Humanity ReStore, Chilliwack</a>: furniture, appliances and building materials. 7900 Evans Rd, Unit 103/104.</li>
+<li><a href="https://mccthrift.com/locations/chilliwack-mcc-thrift-shop" target="_blank" rel="noopener">MCC Thrift Shop, Chilliwack</a>: 45774 Kipp Ave.</li>
+<li><a href="https://bc.211.ca/result/thrift-stores-chilliwack-50962958" target="_blank" rel="noopener">Salvation Army Thrift Store, Chilliwack</a>: clothing and household goods (not furniture). 45680 Hocking Ave.</li>
+</ul>
+<p style="font-size:14px;color:#5b6b85">Call ahead: what each place accepts can change.</p>
+<form data-srt="dec" action="https://formspree.io/f/xbggejnn" method="POST">
+<h4>Want a hand? Book a free downsizing chat</h4>
+<input type="hidden" name="_subject" value="SRES: declutter and downsizing chat">
+<input type="hidden" name="form" value="SRES declutter guide">
+<div><label>Your name</label><input name="name" required autocomplete="name"></div>
+<div><label>Phone or email</label><input name="contact" required></div>
+<div><label>Best time to reach you</label><select name="best_time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></div>
+<div><label>Who is moving?</label><select name="who"><option>Me or us</option><option>A parent or family member</option></select></div>
+<button type="submit">Book my free chat</button>
+<p class="fn">A friendly call from Cynthia or Richard. No pressure, no obligation.</p>
+<div class="ok">Thank you! We'll be in touch soon.</div>
+</form>
+</div>
+<p class="note">Cynthia Admiraal, SRES®, and Richard Admiraal, REALTOR®. Admiraal Real Estate, Advantage Property Management, Real Estate Division. General information, not legal, tax or financial advice. Tools written with AI by Kai-C; AI can make mistakes.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do we have to sell?","acceptedAnswer":{"@type":"Answer","text":"No. Many consultations end with a plan to stay, adapt the home, or wait. A good SRES visit should make the choice clearer, not force a listing."}},
+{"@type":"Question","name":"Should we sell first or buy first?","acceptedAnswer":{"@type":"Answer","text":"It depends on equity, the next home's availability, and whether you can handle two properties for a short time. We compare the local risk of each path."}},
+{"@type":"Question","name":"Can our children be involved?","acceptedAnswer":{"@type":"Answer","text":"Yes, when you want them to be. You remain the client. We can hold a family meeting so everyone hears the same numbers."}},
+{"@type":"Question","name":"What if the house needs work?","acceptedAnswer":{"@type":"Answer","text":"Often the best path is light preparation, honest pricing, and the right buyer, not a full renovation. We will say so if repairs will not return the money."}},
+{"@type":"Question","name":"How is this different from a regular listing?","acceptedAnswer":{"@type":"Answer","text":"More time on options, family communication, referrals, and the next home, not only photos and an offer."}}]}</script>
+<script>(function(){var R=document.getElementById('sres-tools');if(!R)return;var K='kxSresList';
+function show(id){[].forEach.call(R.querySelectorAll('.tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-p')===id)});[].forEach.call(R.querySelectorAll('.pane'),function(p){p.classList.toggle('on',p.id===id)})}
+[].forEach.call(R.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(){show(b.getAttribute('data-p'))})});
+[].forEach.call(R.querySelectorAll('[data-go]'),function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.getAttribute('data-go'));R.scrollIntoView({behavior:'smooth'})})});
+[].forEach.call(R.querySelectorAll('[data-print]'),function(b){b.addEventListener('click',function(){window.print()})});
+var boxes=R.querySelectorAll('#srt-list ul.ck input');var saved=[];try{saved=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+[].forEach.call(boxes,function(c,i){c.checked=saved.indexOf(i)>=0;c.addEventListener('change',upd)});
+function upd(){var on=[],todo=[];[].forEach.call(boxes,function(c,i){if(c.checked)on.push(i);else todo.push(c.parentNode.textContent.trim())});
+document.getElementById('srt-n').textContent=on.length;document.getElementById('srt-t').textContent=boxes.length;document.getElementById('srt-bar').style.width=(boxes.length?on.length/boxes.length*100:0)+'%';
+try{localStorage.setItem(K,JSON.stringify(on))}catch(e){}
+var f=R.querySelector('form[data-srt=list]');f.elements.list_progress.value=on.length+' of '+boxes.length+' done';f.elements.still_to_do.value=todo.join(' | ')}
+upd();
+[].forEach.call(R.querySelectorAll('form[data-srt]'),function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;f.querySelector('.ok').style.display='block';b.style.display='none'}).catch(function(){b.disabled=false;b.textContent='Please try again'})})});
+})();</script>
+</section>
+<!-- /Kai-C: SRES tools -->
