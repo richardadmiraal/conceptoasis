@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- admiraal.ca pages hidden from the RealtyNinja menu (so missing from its automatic sitemap) but meant for search. Kept by Kai-C. Listed in admiraal.ca/robots.txt. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.admiraal.ca/strata-news</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.admiraal.ca/chilliwack-news</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.admiraal.ca/abbotsford-east-news</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.admiraal.ca/chilliwack-price-drops</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.admiraal.ca/sardis-price-drops</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.admiraal.ca/abbotsford-east-price-drops</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.admiraal.ca/langley-price-drops</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.admiraal.ca/video-library</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.admiraal.ca/reel-archive</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.admiraal.ca/sardis-homes-forsale-by-school-catchment</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.admiraal.ca/privacy</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+</urlset>
