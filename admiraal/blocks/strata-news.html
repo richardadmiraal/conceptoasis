@@ -82,5 +82,13 @@
 </ul>
 </div></div>
 <form class="sg" action="https://formspree.io/f/xbggejnn" method="POST"><input type="hidden" name="_subject" value="Strata in the News: suggested link"><input type="hidden" name="section" value="Strata in the News"><h2>Suggest a strata story</h2><label>Link to the story<input name="link" type="url" placeholder="https://..." required></label><label>Your first name (optional)<input name="recommended_by" autocomplete="given-name"></label><button type="submit">Send it to PAIge</button><p>Goes to PAIge and Richard. We check every link before it appears, and may credit you by first name. Please don&rsquo;t send private strata documents.</p></form>
+<script>
+(function(){if(window.kcStrataForm)return;window.kcStrataForm=1;
+document.addEventListener('submit',function(e){var f=e.target;if(!f.matches||!f.matches('.ksn form.sg')||!window.fetch)return;
+e.preventDefault();var b=f.querySelector('button'),m=f.querySelector('[role=status]'),t=b.textContent;
+if(!m){m=document.createElement('p');m.setAttribute('role','status');f.appendChild(m)}
+b.disabled=true;b.textContent='Sending...';m.textContent='';
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='Thank you! PAIge and Richard have your link.'}).catch(function(){m.textContent='That didn\u2019t send. Please try again, or call Richard at 604-701-2955.'}).then(function(){b.disabled=false;b.textContent=t})})})();
+</script>
 <p class="src up">Summaries are in our own words. AI can make mistakes, so check the linked source. General information, not legal or insurance advice.</p>
 </div>
