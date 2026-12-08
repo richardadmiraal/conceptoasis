@@ -1,5 +1,6 @@
-<!-- Kai-C: listings first (Dec 8, 2026). Keeps the title and intro on top, moves the search hub folder, extras and videos below the listings. -->
+<!-- Kai-C: listings first, v2 (Dec 8, 2026). Order: title, banner ad, listings, search hub, weather, stats, about, videos, then the rest. -->
 <script>(function(){
+function sec(e){return e&&e.closest?e.closest('section.content-section')||e:null}
 function go(){
 var h=document.getElementById('kc-hero'),mls=document.querySelector('section.section-mls-search');
 if(!h||!mls||document.getElementById('kc-hero-more'))return;
@@ -7,21 +8,20 @@ var kr=h.querySelector('.kr'),desc=kr&&kr.querySelector('.desc'),fold=kr&&kr.chi
 if(!desc||!fold)return;
 var css='';[].forEach.call(document.querySelectorAll('style'),function(s){if(s.textContent.indexOf('#kc-hero')>-1&&s.textContent.indexOf('.kr')>-1)css+=s.textContent});
 var st=document.createElement('style');
-st.textContent=css.replace(/#kc-hero\b/g,'#kc-hero-more')+'#kc-hero .kr{grid-template-columns:1fr!important}#kc-hero .desc{padding-bottom:22px}#kc-hero .kx-go{align-self:flex-start;margin-top:6px;background:#12a150;color:#fff!important;text-decoration:none;border-radius:999px;padding:13px 22px;font:800 17px "League Spartan",Arial,sans-serif}#kc-hero .kx-go:hover{background:#0e8a44}#kc-hero-more{margin-top:28px}';
+st.textContent=css.replace(/#kc-hero\b/g,'#kc-hero-more')+css.replace(/#kc-hero\b/g,'#kc-hero-about')+
+'#kc-hero .kr,#kc-hero-more .kr,#kc-hero-about .kr{grid-template-columns:1fr!important}#kc-hero .desc{padding:18px 24px 16px}#kc-hero .desc h1{margin:6px 0 0}#kc-hero{margin-bottom:12px}#kc-hero-more,#kc-hero-about{margin-top:26px}.kx-move-banner{max-width:1180px;margin:0 auto 14px;padding:0 16px}';
 document.head.appendChild(st);
-var more=document.createElement('section');more.id='kc-hero-more';
-var mkr=document.createElement('div');mkr.className='kr';
-var mdesc=document.createElement('div');mdesc.className='desc';
-[].forEach.call(desc.querySelectorAll(':scope > .sub, :scope > .pills, :scope > .tools, :scope > .wm'),function(e){mdesc.appendChild(e)});
-mkr.appendChild(mdesc);mkr.appendChild(fold);more.appendChild(mkr);
-if(!mls.id)mls.id='kx-listings';
-var go=document.createElement('a');go.className='kx-go';go.href='#'+mls.id;
-var nm=(h.querySelector('h1')||{}).textContent||'';nm=nm.replace(/\s*(Real Estate|Homes)[\s\S]*$/i,'').trim()||'local';
-go.textContent='See '+nm+' homes for sale ↓';
-go.addEventListener('click',function(e){e.preventDefault();mls.scrollIntoView({behavior:'smooth'})});
-desc.appendChild(go);
-var after=mls;after.parentNode.insertBefore(more,after.nextSibling);
-[].forEach.call(document.querySelectorAll('section.content-section'),function(s){if(/market videos/i.test(s.textContent)&&s.compareDocumentPosition(mls)&Node.DOCUMENT_POSITION_FOLLOWING){more.parentNode.insertBefore(s,more.nextSibling)}});
+function wrap(id,kids){var s=document.createElement('section');s.id=id;var k=document.createElement('div');k.className='kr';kids.forEach(function(x){if(x)k.appendChild(x)});s.appendChild(k);return s}
+// about: everything in the intro after the title
+var about=document.createElement('div');about.className='desc';
+[].slice.call(desc.children).forEach(function(c){if(c.tagName!=='H1'&&c.tagName!=='I')about.appendChild(c)});
+var hub=wrap('kc-hero-more',[fold]),ab=wrap('kc-hero-about',[about]);
+// banner ad (price drops) above the listings
+var kbn=document.querySelector('.kbn');
+if(kbn){var bw=document.createElement('div');bw.className='kx-move-banner';bw.appendChild(kbn);mls.parentNode.insertBefore(bw,mls)}
+var weather=sec(document.querySelector('[id^="satellite-tracker"]')),stats=sec(document.getElementById('market-stats')),videos=sec(document.querySelector('[id^="avs-"]'));
+var seq=[hub,weather,stats,ab,videos],at=mls;
+seq.forEach(function(x){if(x&&x!==mls){at.parentNode.insertBefore(x,at.nextSibling);at=x}});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();</script>
