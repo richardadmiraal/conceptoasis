@@ -1,4 +1,4 @@
-<!-- Kai-C: listings first, v3 (Dec 8, 2026). Order: title bar, banner ad, newest listings, search hub, weather, stats, about, the rest, videos last. -->
+<!-- Kai-C: listings first, v4 (Dec 8, 2026). Order: title bar, banner ad, newest listings, search hub, weather, stats, about, the rest, videos last. -->
 <script>(function(){
 function sec(e){return e&&e.closest?e.closest('section.content-section')||e:null}
 function go(){
@@ -15,6 +15,7 @@ st.textContent=css.replace(/#kc-hero\b/g,'#kc-hero-more')+css.replace(/#kc-hero\
 '#kc-hero .desc:after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-18deg);animation:kxShine 6s ease-in-out infinite;pointer-events:none}'+
 '@keyframes kxShine{0%{left:-60%}55%,100%{left:130%}}@media (prefers-reduced-motion:reduce){#kc-hero .desc:after{animation:none;display:none}}'+
 '#kc-hero .desc h1{margin:6px 0 4px}#kc-hero .kx-lede{position:relative;color:#fff;font:500 15px/1.4 "League Spartan",Arial,sans-serif;margin:0;opacity:.92}'+
+'#kc-hero-more .fold .go{display:none!important}.kx-ht{float:right;margin:-2px 0 0 10px;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font:800 12px "League Spartan",Arial,sans-serif;letter-spacing:.04em;padding:5px 11px;cursor:pointer;text-transform:none}.kx-ht:hover{background:rgba(255,255,255,.3)}.kx-min .band,.kx-min .grid{display:none!important}.kx-hubpill{display:none;border:0;border-radius:999px;background:#12a150;color:#fff;font:800 17px "League Spartan",Arial,sans-serif;padding:13px 22px;cursor:pointer}.kx-hubpill:hover{background:#0e8a44}#kc-hero-more.kx-closed .kr{display:none}#kc-hero-more.kx-closed .kx-hubpill{display:inline-block}'+
 '#kc-hero-more,#kc-hero-about{margin-top:26px}.kx-move-banner{max-width:1180px;margin:0 auto 14px;padding:0 16px}'+
 '.kx-newest{max-width:1180px;margin:8px auto 4px;padding:0 16px;font:900 26px/1.1 "League Spartan",Arial,sans-serif;color:#0a1461;letter-spacing:.02em;text-transform:uppercase}'+
 '.kx-hubnote{margin:0 0 10px;font:500 15px/1.4 "League Spartan",Arial,sans-serif;color:#5b6b85}'+
@@ -28,6 +29,14 @@ var about=document.createElement('div');about.className='desc';
 var note=document.createElement('p');note.className='kx-hubnote';note.textContent='Explore more of '+town+' by neighbourhood or type of home. The same list is always under Search Hubs at the top of every page.';
 var hub=wrap('kc-hero-more',[fold]);hub.insertBefore(note,hub.firstChild);note.style.maxWidth='1180px';
 var ab=wrap('kc-hero-about',[about]);
+var gl=fold.querySelector('a.go');if(gl)gl.parentNode.removeChild(gl);
+var tab=fold.querySelector('.tab'),K='kxHubMin';
+var pill=document.createElement('button');pill.type='button';pill.className='kx-hubpill';pill.textContent='\u{1F50E} Search Hub: '+town+' neighbourhoods and home types \u25B8';
+hub.insertBefore(pill,note.nextSibling);
+function setMin(m){hub.classList.toggle('kx-closed',m);try{localStorage.setItem(K,m?'1':'0')}catch(e){}}
+if(tab){var bt=document.createElement('button');bt.type='button';bt.className='kx-ht';bt.textContent='\u2212 Minimize';bt.setAttribute('aria-label','Minimize the search hub');bt.addEventListener('click',function(){setMin(true)});tab.appendChild(bt)}
+pill.addEventListener('click',function(){setMin(false)});
+try{if(localStorage.getItem(K)==='1')hub.classList.add('kx-closed')}catch(e){}
 var kbn=document.querySelector('.kbn');
 if(kbn){var bw=document.createElement('div');bw.className='kx-move-banner';bw.appendChild(kbn);mls.parentNode.insertBefore(bw,mls)}
 var nh=document.createElement('h2');nh.className='kx-newest';nh.textContent='The newest listings in '+town;mls.parentNode.insertBefore(nh,mls);
