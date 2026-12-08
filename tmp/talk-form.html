@@ -31,6 +31,8 @@
 <form action="https://formspree.io/f/xbggejnn" method="POST">
 <input type="hidden" name="_subject" value="Talk to text: message for Richard">
 <input type="hidden" name="form" value="Talk to text">
+<input type="hidden" name="page" value="">
+<input type="hidden" name="page_title" value="">
 <label class="l" for="ttt-msg">Your message</label>
 <button type="button" class="mic big" data-for="ttt-msg">🎤 Tap and talk</button>
 <textarea id="ttt-msg" name="message" required placeholder="For example: We are thinking of selling our house in the spring. Please call me after lunch."></textarea>
@@ -55,6 +57,7 @@
 </form>
 <script>(function(){var R=document.getElementById('talk-to-richard');if(!R||R.getAttribute('data-done'))return;R.setAttribute('data-done','1');
 var f=R.querySelector('form'),SR=window.SpeechRecognition||window.webkitSpeechRecognition,cur=null;
+f.elements.page.value=location.href;var pt=(document.title||'').split('|')[0].trim();f.elements.page_title.value=pt;f.elements._subject.value='Talk to text: '+(pt||location.pathname);
 [].forEach.call(f.querySelectorAll('input[name=reply_by]'),function(r){r.addEventListener('change',function(){[].forEach.call(f.querySelectorAll('[data-show]'),function(d){var on=d.getAttribute('data-show')===r.value;d.hidden=!on;[].forEach.call(d.querySelectorAll('input'),function(i){i.required=on})})})});
 f.querySelector('#ttt-email').required=true;
 if(!SR){[].forEach.call(R.querySelectorAll('.mic'),function(b){b.hidden=true});R.querySelector('.nomic').hidden=false}
