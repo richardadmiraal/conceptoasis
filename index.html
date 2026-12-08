@@ -55,6 +55,7 @@ h2{font-size:clamp(22px,3vw,32px)!important}
 .ord{max-width:820px;margin-top:56px}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
 .opts label{position:relative;display:grid;gap:2px;border:2px solid #111;border-radius:16px;padding:10px 12px;cursor:pointer;background:#fff;color:#111}
 .opts input{position:absolute;opacity:0}.opts label:has(input:checked){background:#effcfd;box-shadow:4px 4px 0 #111}.opts label:has(input:focus-visible){outline:3px solid #13b6c6}
+.promise{margin:10px 0 0;font:600 13px/1.6 Inter,sans-serif;letter-spacing:.04em;color:#66ffd1;border:1px solid rgba(102,255,209,.35);border-radius:14px;padding:8px 14px}
 .opts b{font-size:15px}.opts em{font-style:normal;font:800 18px Inter,sans-serif;color:#0d2a5c}.opts small{color:#555;font-size:12.5px}
 @media(max-width:720px){header.nav nav a:not(.btn){display:none}}
 .kn{position:relative;overflow:hidden;background:#02040b;min-height:clamp(600px,82vh,760px);display:flex;align-items:flex-end}
@@ -124,17 +125,18 @@ h2{font-size:clamp(22px,3vw,32px)!important}
   <span class="kick">The platform · a U + 3</span>
   <h2>Your business plan, then three ways up.</h2>
   <div class="p4">
-    <div class="card u"><span class="n" style="background:#13b6c6">U</span><h3>Business plan</h3><p><b>File XO: drop it here, we’ll sort it,</b> and send you a report.</p>
-      <ul><li>executive summary</li><li>additional suggestions</li></ul>
-      <span class="pr">Free <small>report · full plan C$240</small></span><a class="btn btn-dark" href="#start">Start here &rarr;</a></div>
-    <div class="card"><span class="n" style="background:#d4af37">1</span><h3>Strategic plan</h3><p>Where you are, where you’re going, how you’ll get there, how you’ll know. Fil checks in monthly.</p>
+    <div class="card u"><span class="n" style="background:#13b6c6">U</span><h3>Plan to site</h3><p><b>Drop everything you have, talk it through with Fil,</b> and get your business plan and an original website, live within the week.</p>
+      <ul><li>business plan report</li><li>an original website of up to 10 pages, or a redesign of yours</li><li>talk-to-text customer form</li><li>one recomemo coupon</li></ul>
+      <span class="pr">C$450 <small>+ GST · founding price, first 10 · hosting C$20/mo</small></span><a class="btn btn-dark" href="plan-to-site/">Start here &rarr;</a></div>
+    <div class="card"><span class="n" style="background:#d4af37">1</span><h3>Strategic plan</h3><p>Where you are, where you’re going, how you’ll get there, how you’ll know. Three months of check-ins with Fil.</p>
       <span class="pr">C$1,200 <small>one time</small></span><a class="btn btn-line" href="#platform" onclick="var d=document.querySelector('.spv');d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},30);return false;">Preview it &rarr;</a></div>
-    <div class="card"><span class="n" style="background:#66ffd1">2</span><h3>Live website</h3><p>Every page filled in from your plan, editable, with AI help on each page. Domain and hosting included.</p><p><b>+ add in a client-facing form,</b> co|co form designed.</p>
-      <span class="pr">C$1,490 <small>once · or C$59/mo</small></span><a class="btn btn-line" href="reco/">Build it &rarr;</a></div>
+    <div class="card"><span class="n" style="background:#66ffd1">2</span><h3>Custom website</h3><p>Plan to site is likely all you’ll need. For a larger or custom site, we start with a consult and quote it for you.</p><p><b>We don’t build online stores,</b> but your site can link to yours (Shopify, Square, Etsy and the like).</p>
+      <span class="pr">from C$1,490 <small>+ GST · by consult</small></span><a class="btn btn-line" href="plan-to-site/?quote=1">Get a quote &rarr;</a></div>
     <div class="card co"><span class="n" style="background:#e8288a">3</span><h3>Direct consulting</h3><p>Available for consulting: co|co itself, with you. Strategy, a launch plan, done together. By application.</p>
       <span class="pr">from C$750/hr <small>minimum · strategy day C$6,000</small></span><a class="btn btn-line" style="background:#d4af37;color:#0c0f24;border-color:#d4af37" href="mailto:info@conceptoasis.com?subject=Direct%20consulting">Apply &rarr;</a></div>
   </div>
-  <p class="note" style="margin-top:12px">Prices in Canadian dollars. Proposed prices, set before launch.</p>
+  <p class="note" style="margin-top:12px">Prices in Canadian dollars, plus GST for Canadian customers. Hosting C$20/mo starts the day your site goes live.</p>
+  <p class="promise">AI-built &middot; human-checked &middot; two rounds of changes, described right on your preview &middot; your business plan PDF is yours to keep &middot; your files stay private &middot; your domain stays yours</p>
   <details class="spv"><summary>Preview the strategic plan · a sample CLaiRE sorted</summary>
     <div class="spg"><p class="note" style="grid-column:1/-1;margin:0">Sample for an imagined business, Fraser Valley Bakery. Yours is built from what you send.</p>
       <div class="card"><span class="dom">1 · where you are</span><h3>Scorecard</h3><ul><li>Strengths: loyal regulars, rye nobody else makes</li><li>Gaps: no online orders, Google profile half done</li><li>Chance: Sardis has no bakery open before 7</li><li>Watch: rent review in March</li></ul></div>
@@ -149,10 +151,10 @@ h2{font-size:clamp(22px,3vw,32px)!important}
   <h2>What we’re paid for.</h2>
   <form class="fold ord" id="of" novalidate><a class="ftab" href="./">co|co order form</a><div class="fin">
     <div class="opts" role="radiogroup" aria-label="Pick one">
-      <label><input type="radio" name="o" value="plan" checked><b>Business plan</b><em>C$240</em><small>Fil’s full plan report, from your free report</small></label>
-      <label><input type="radio" name="o" value="strategic"><b>Strategic plan</b><em>C$1,200</em><small>four parts, monthly check-ins with Fil</small></label>
-      <label><input type="radio" name="o" value="launch"><b>Live website, once</b><em>C$1,490</em><small>live on your domain, first year of hosting, plus a client-facing co|co form</small></label>
-      <label><input type="radio" name="o" value="monthly"><b>Live website, monthly</b><em>C$59/mo</em><small>no build fee, 12 months</small></label>
+      <label><input type="radio" name="o" value="plan" checked><b>Plan to site</b><em>C$450</em><small>business plan + an original website · founding price, first 10 · hosting C$20/mo from go-live</small></label>
+      <label><input type="radio" name="o" value="strategic"><b>Strategic plan</b><em>C$1,200</em><small>four parts, 3 months of check-ins with Fil</small></label>
+      <label><input type="radio" name="o" value="launch"><b>Custom website</b><em>from C$1,490</em><small>larger or custom sites · by consult · can link to your store</small></label>
+      <label><input type="radio" name="o" value="logo"><b>Logo enhancement</b><em>C$199</em><small>a sharper version of your logo, web and print files</small></label>
       <label><input type="radio" name="o" value="consult"><b>Direct consulting</b><em>from C$750/hr</em><small>minimum rate · by application · strategy day C$6,000</small></label>
     </div>
     <div class="r2"><label class="pill"><span>name</span><input id="on" maxlength="80" autocomplete="name"></label><label class="pill"><span>email</span><input id="oe" type="email" maxlength="120" autocomplete="email"></label></div>
@@ -273,17 +275,17 @@ h2{font-size:clamp(22px,3vw,32px)!important}
 <script>
 (function(){
   // co|co order form: Stripe Payment Links go in PAY (no keys here); empty means reserve by email
-  var PAY={plan:'',strategic:'',launch:'',monthly:'',consult:''}, f=document.getElementById('of'); if(!f) return;
+  var PAY={plan:'plan-to-site/',strategic:'',launch:'plan-to-site/?quote=1',logo:'',consult:''}, f=document.getElementById('of'); if(!f) return;
   var $=function(i){ return document.getElementById(i); };
   function pick(){ return f.querySelector('input[name=o]:checked').value; }
-  function label(){ var k=pick(); $('ogo').textContent=k==='consult'?'Apply':PAY[k]?'Pay with Stripe':'Reserve'; }
+  function label(){ var k=pick(); $('ogo').textContent=k==='consult'?'Apply':k==='plan'?'Start':k==='launch'?'Get a quote':PAY[k]?'Pay with Stripe':'Reserve'; }
   f.addEventListener('change',label); label();
   f.onsubmit=function(e){ e.preventDefault(); var k=pick(), em=$('oe').value.trim(), m=$('omsg');
     if(!/^\S+@\S+\.\S+$/.test(em)){ m.textContent='Add your email.'; $('oe').focus(); return; }
     if(PAY[k]){ location.href=PAY[k]+(PAY[k].indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(em); return; }
     $('ogo').disabled=true; m.textContent='Sending…';
     fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'co|co order: '+k,name:$('on').value.trim(),email:em,business:$('ob').value.trim(),_hp:$('ohp').value})})
-    .then(function(r){ if(!r.ok) throw 0; m.textContent=k==='consult'?'Applied ✓ We’ll be in touch.':'Reserved ✓ We’ll email you to pay.'; })
+    .then(function(r){ if(!r.ok) throw 0; m.textContent=(k==='consult'||k==='launch')?'Applied ✓ We’ll be in touch.':'Reserved ✓ We’ll email you to pay.'; })
     .catch(function(){ $('ogo').disabled=false; m.textContent='That didn’t go through. Email info@conceptoasis.com.'; }); };
 })();
 </script>

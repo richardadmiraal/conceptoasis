@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plan to site · ConceptOasis</title>
+<meta name="description" content="Drop everything you have. CLaiRE sorts it, Fil fills in your plan, you pick the look. Your business plan and an original website, live within the week.">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&family=Lora:wght@500;700&family=Source+Sans+3:wght@400;600&family=Nunito:wght@600;800&family=Archivo+Black&family=Playfair+Display:wght@600;800&display=swap">
+<style>
+:root{--bg:#070a1a;--panel:#0f1430;--line:#26305e;--fg:#eef1ff;--mut:#9aa3c7;--mint:#66ffd1;--teal:#13b6c6;--pink:#e8288a;--gold:#d4af37}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b2160 0,transparent 60%),var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--mint)}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:800 18px Inter}
+.brand img{width:38px;height:38px;border-radius:50%;background:#fff}
+.kick{font:600 12px Orbitron,sans-serif;letter-spacing:.32em;color:var(--mint);text-transform:uppercase}
+h1{font:800 clamp(28px,5vw,46px)/1.1 Orbitron,sans-serif;margin:14px 0 8px;text-wrap:balance}
+h2{font:800 20px Orbitron,sans-serif;margin:0 0 4px;letter-spacing:.02em}
+.lead{color:var(--mut);max-width:62ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:26px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.fil{position:static!important;order:-1}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:18px}
+.step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#04131a;font:800 13px Orbitron;margin-right:8px;vertical-align:2px}
+.hint{color:var(--mut);font-size:14px;margin:2px 0 12px}
+.drop{border:2px dashed #3b4a8f;border-radius:18px;padding:28px 16px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.drop.on,.drop:hover{border-color:var(--mint);background:rgba(102,255,209,.06)}
+.drop b{display:block;font:800 18px Orbitron;margin-bottom:4px}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--mut)}
+.chip.k{border-color:var(--teal);color:var(--fg)}
+label.f{display:block;margin:10px 0 0}
+label.f span{display:flex;justify-content:space-between;gap:8px;font:600 13px Inter;color:var(--mut);margin-bottom:4px}
+label.f span em{font-style:normal;color:var(--mint);font-weight:600}
+input[type=text],input[type=email],input[type=url],input[type=tel],textarea{width:100%;background:#0a0e24;border:1px solid var(--line);border-radius:12px;color:var(--fg);font:15px Inter;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.r2{grid-template-columns:1fr}}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label>span{display:block;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;background:#0a0e24}
+.opts label input:checked+span{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint) inset;background:rgba(102,255,209,.08)}
+.opts label input:focus-visible+span{outline:2px solid var(--teal)}
+.opts small{display:block;color:var(--mut);font-size:12px}
+.fonts label>span{min-width:150px}
+.fonts .sm{font-size:22px;line-height:1.1;display:block;color:var(--fg)}
+.sw{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.sw input[type=color]{width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:none;padding:2px;cursor:pointer}
+.grp{margin-top:14px}.grp>b{display:block;font:600 13px Inter;color:var(--mut);margin-bottom:6px}
+.fil{position:sticky;top:18px;background:linear-gradient(160deg,#141b45,#0d1230);border:1px solid #33408a;border-radius:22px;padding:16px}
+.fil .hd{display:flex;align-items:center;gap:10px}
+.fil img{width:52px;height:52px;border-radius:50%;background:#fff;padding:4px}
+.fil .hd b{font:800 15px Orbitron}.fil .hd small{display:block;color:var(--mut);font-size:12px}
+.say{margin-top:12px;background:#0a0e24;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px;font-size:14.5px;min-height:70px}
+.log{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:13px}
+.prev{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;color:#111}
+.prev .bar{display:flex;gap:8px;align-items:center;padding:8px 10px;color:#fff;font:700 12px Inter}
+.prev .bar i{display:block;width:18px;height:18px;border-radius:50%;background:#fff}
+.prev .bd{padding:12px}.prev .bd h4{margin:0 0 4px;font-size:18px}.prev .bd p{margin:0;font-size:12px;color:#444}
+.prev.side{display:grid;grid-template-columns:70px 1fr}.prev.side .bar{flex-direction:column;align-items:flex-start;min-height:120px}
+.pay{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.btn{border:0;border-radius:999px;padding:13px 22px;font:800 15px Inter;cursor:pointer;background:var(--mint);color:#04131a}
+.btn:disabled{opacity:.6;cursor:wait}
+.msg{font-size:14px;color:var(--mut)}
+.promise{margin:12px 0 0;font:600 12.5px/1.6 Inter;letter-spacing:.03em;color:var(--mint)}
+.hp{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="../"><img src="../assets/img/coco-logo.webp" alt="">ConceptOasis</a><a href="../#order">Back to the platform</a></div>
+  <span class="kick" style="display:block;margin-top:26px">Plan to site · C$450 + GST · founding price</span>
+  <h1>Drop it here. We’ll build it.</h1>
+  <p class="lead">CLaiRE reads everything you drop and starts your business plan. Fil fills in the rest with you, by typing or talking. You pick the look, or let us decide.</p>
+
+  <div class="grid">
+  <form id="pf" novalidate>
+    <div class="step" id="modebox" style="padding:14px 20px"><div class="opts" role="radiogroup" aria-label="What you need">
+      <label><input type="radio" name="mode" value="plan" checked><span><b>Plan to site</b> · C$450 + GST<small>business plan + an original site, up to 10 pages</small></span></label>
+      <label><input type="radio" name="mode" value="quote"><span><b>Get a custom quote</b> · from C$1,490<small>store, bookings, logins, or something bigger · no payment now</small></span></label></div>
+      <div class="grp" id="needs" hidden><b>What do you need? (tick any)</b><div class="opts">
+      <label><input type="checkbox" name="need" value="Online store"><span>Online store</span></label><label><input type="checkbox" name="need" value="Bookings"><span>Bookings</span></label><label><input type="checkbox" name="need" value="Member logins"><span>Member logins</span></label><label><input type="checkbox" name="need" value="More than 10 pages"><span>More than 10 pages</span></label><label><input type="checkbox" name="need" value="Not sure, advise me"><span>Not sure, advise me</span></label></div>
+      <label class="f"><span>Anything else we should know</span><textarea id="qnote" maxlength="1500" data-mic placeholder="Tell us about the site you have in mind."></textarea></label></div></div>
+    <section class="step" aria-labelledby="s1"><h2 id="s1"><span class="n">1</span>Drop everything you have</h2>
+      <p class="hint">Brochures, menus, price lists, photos, your logo, an old plan. PDF, Word, text and images. CLaiRE reads them right here and starts filling your plan.</p>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files or drop them here"><b>Drop files here</b><span class="hint">or tap to choose · up to 20 files, 4 MB each</span></div>
+      <input type="file" id="fi" multiple hidden accept=".pdf,.doc,.docx,.txt,.md,.csv,.html,.htm,image/*">
+      <div class="files" id="files"></div>
+      <label class="f"><span>Have a website already? <em id="urlst"></em></span><input type="url" id="url" placeholder="https://yourbusiness.com" autocomplete="url"></label>
+    </section>
+
+    <section class="step" aria-labelledby="s2"><h2 id="s2"><span class="n">2</span>Your business, with Fil</h2>
+      <p class="hint">Fil fills what CLaiRE found. Check it, fix it, or tap the mic and just talk.</p>
+      <div class="r2">
+        <label class="f"><span>Business name <em data-src="name"></em></span><input type="text" id="name" maxlength="100" autocomplete="organization" data-mic></label>
+        <label class="f"><span>Tagline <em data-src="tag"></em></span><input type="text" id="tag" maxlength="140" data-mic></label>
+      </div>
+      <label class="f"><span>What you do <em data-src="what"></em></span><textarea id="what" maxlength="1500" data-mic placeholder="In a sentence or two."></textarea></label>
+      <label class="f"><span>Services or products <em data-src="svc"></em></span><textarea id="svc" maxlength="2000" data-mic placeholder="One per line."></textarea></label>
+      <div class="r2">
+        <label class="f"><span>Who your customers are</span><textarea id="cust" maxlength="800" data-mic></textarea></label>
+        <label class="f"><span>What makes you different</span><textarea id="diff" maxlength="800" data-mic></textarea></label>
+      </div>
+      <div class="r2">
+        <label class="f"><span>Service area <em data-src="area"></em></span><input type="text" id="area" maxlength="200" data-mic placeholder="e.g. Chilliwack and the Fraser Valley"></label>
+        <label class="f"><span>Business phone <em data-src="phone"></em></span><input type="tel" id="phone" maxlength="40" autocomplete="tel"></label>
+      </div>
+      <div class="r2">
+        <label class="f"><span>Business email <em data-src="bemail"></em></span><input type="email" id="bemail" maxlength="120"></label>
+        <label class="f"><span>Your coupon offer</span><input type="text" id="coupon" maxlength="140" data-mic placeholder="e.g. 20 dollars off your first visit"></label>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="s3"><h2 id="s3"><span class="n">3</span>The look</h2>
+      <p class="hint">Every site is an original. Pick what you like, or leave it on “Let us decide.”</p>
+      <div class="grp"><b>Fonts</b><div class="opts fonts" id="fonts"></div></div>
+      <div class="grp"><b>Colours <em id="colst" style="font-style:normal;color:var(--mint)"></em></b>
+        <div class="opts"><label><input type="radio" name="cmode" value="auto" checked><span>Let us decide</span></label><label><input type="radio" name="cmode" value="logo"><span>From my logo</span></label><label><input type="radio" name="cmode" value="pick"><span>I’ll pick</span></label></div>
+        <div class="sw" id="sw"></div></div>
+      <div class="grp"><b>Menu</b><div class="opts" data-g="menu"></div></div>
+      <div class="grp"><b>Feel</b><div class="opts" data-g="feel"></div></div>
+      <div class="grp"><b>Home page</b><div class="opts" data-g="home"></div></div>
+      <div class="grp"><b>Extras</b><div class="opts" id="extras"></div></div>
+    </section>
+
+    <section class="step" aria-labelledby="s4"><h2 id="s4"><span class="n">4</span><span id="s4t">You, then pay</span></h2>
+      <div class="r2">
+        <label class="f"><span>Your name</span><input type="text" id="who" maxlength="80" autocomplete="name"></label>
+        <label class="f"><span>Your email (for your plan PDF and preview)</span><input type="email" id="em" maxlength="120" autocomplete="email"></label>
+      </div>
+      <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="pay"><button class="btn" type="submit" id="go">Continue to secure payment</button><span class="msg" id="msg" role="status"></span></div>
+      <p class="promise">Secure checkout by Stripe · AI-built, human-checked · up to 10 pages · two rounds of changes on your preview · your plan PDF is yours to keep · <a href="../terms/">terms</a></p>
+    </section>
+  </form>
+
+  <aside class="fil" aria-live="polite">
+    <div class="hd"><img src="../assets/img/fil.svg" alt=""><div><b>Fil</b><small>your AI business advisor · on this form</small></div></div>
+    <div class="say" id="say">Hi, I’m Fil. Drop your files on the left and CLaiRE will start reading. I’ll fill in what she finds.</div>
+    <ul class="log" id="log"></ul>
+    <div class="prev" id="prev"><div class="bar" id="pbar"><i></i><span id="pnm">Your business</span></div><div class="bd"><h4 id="ph">Your business</h4><p id="pt">Your tagline here.</p></div></div>
+  </aside>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="../assets/js/coco-mic.js"></script>
+<script>
+(function(){
+  var PAY='https://buy.stripe.com/6oUfZh5fifIr5kL1qF3sI00', XB='https://file-xo.com/send', FORM='https://profile.recomemo.com/api/form';
+  var $=function(i){ return document.getElementById(i); }, esc=function(s){ return String(s||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  var FILES=[], TEXT='', LOGO=null, FOUND={};
+  function say(t){ $('say').textContent=t; }
+  function log(t){ var li=document.createElement('li'); li.textContent=t; $('log').appendChild(li); }
+
+  // ---- choices
+  var FONTS=[['auto','Let us decide','Inter','Inter'],['modern','Modern','Space Grotesk','Inter'],['classic','Classic','Lora','Source Sans 3'],['friendly','Friendly','Nunito','Nunito'],['bold','Bold','Archivo Black','Inter'],['elegant','Elegant','Playfair Display','Source Sans 3'],['tech','High-tech','Orbitron','Inter']];
+  $('fonts').innerHTML=FONTS.map(function(f,i){ return '<label><input type="radio" name="font" value="'+f[0]+'"'+(i?'':' checked')+'><span><i class="sm" style="font-style:normal;font-family:\''+f[2]+'\'">Aa '+f[1]+'</i><small style="font-family:\''+f[3]+'\'">'+(i?f[2]+(f[2]!==f[3]?' + '+f[3]:''):'we match your business')+'</small></span></label>'; }).join('');
+  var G={menu:['Let us decide','Top bar','Side menu'],feel:['Let us decide','Clean and calm','Bold and bright','Warm and friendly','High-tech'],home:['Let us decide','Big photo','Photo and text side by side','Short video']};
+  [].forEach.call(document.querySelectorAll('[data-g]'),function(d){ var g=d.getAttribute('data-g'); d.innerHTML=G[g].map(function(x,i){ return '<label><input type="radio" name="'+g+'" value="'+esc(x)+'"'+(i?'':' checked')+'><span>'+esc(x)+(i?'':' <small>recommended</small>')+'</span></label>'; }).join(''); });
+  var EX=['Pop-out explainers','FAQ','Photo gallery','Reviews strip','Map and hours','Coupon banner'];
+  $('extras').innerHTML='<label><input type="checkbox" checked disabled><span>Talk-to-text form <small>always included</small></span></label>'+EX.map(function(x){ return '<label><input type="checkbox" name="ex" value="'+esc(x)+'"'+(/Coupon|Map/.test(x)?' checked':'')+'><span>'+esc(x)+'</span></label>'; }).join('');
+  var COL=['#0d2a5c','#13b6c6','#f4f1ea','#e8288a'];
+  function swatches(){ $('sw').innerHTML=COL.map(function(c,i){ return '<input type="color" value="'+c+'" data-i="'+i+'" aria-label="Colour '+(i+1)+'">'; }).join(''); paint(); }
+  $('sw').addEventListener('input',function(e){ var i=e.target.getAttribute('data-i'); if(i!=null){ COL[+i]=e.target.value; document.querySelector('[name=cmode][value=pick]').checked=true; paint(); } });
+  function pick(n){ var x=document.querySelector('[name='+n+']:checked'); return x?x.value:''; }
+  function paint(){ var f=FONTS.filter(function(x){ return x[0]===pick('font'); })[0]||FONTS[0];
+    $('pbar').style.background=COL[0]; $('pbar').querySelector('i').style.background=COL[1];
+    $('ph').style.fontFamily="'"+f[2]+"'"; $('pt').style.fontFamily="'"+f[3]+"'"; $('ph').style.color=COL[0];
+    $('prev').className='prev'+(pick('menu')==='Side menu'?' side':'');
+    $('ph').textContent=$('name').value.trim()||'Your business'; $('pnm').textContent=$('name').value.trim()||'Your business'; $('pt').textContent=$('tag').value.trim()||'Your tagline here.'; }
+  document.addEventListener('change',paint); $('name').addEventListener('input',paint); $('tag').addEventListener('input',paint);
+  swatches();
+
+  // ---- plan or quote
+  function mode(){ return pick('mode')||'plan'; }
+  function setMode(){ var q=mode()==='quote'; $('needs').hidden=!q; $('s4t').textContent=q?'You, then your quote':'You, then pay'; $('go').textContent=q?'Request my quote':'Continue to secure payment';
+    say(q?'Custom it is. Drop what you have and tell me what you need. We scope it together and you get a quote by email. No payment now.':'Hi, I’m Fil. Drop your files on the left and CLaiRE will start reading. I’ll fill in what she finds.'); }
+  document.addEventListener('change',function(e){ if(e.target.name==='mode') setMode(); });
+  if(/[?&]quote=1/.test(location.search)){ document.querySelector('[name=mode][value=quote]').checked=true; setMode(); }
+
+  // ---- drop zone
+  var drop=$('drop');
+  drop.onclick=function(){ $('fi').click(); }; drop.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('fi').click(); } };
+  ['dragenter','dragover'].forEach(function(t){ drop.addEventListener(t,function(e){ e.preventDefault(); drop.classList.add('on'); }); });
+  ['dragleave','drop'].forEach(function(t){ drop.addEventListener(t,function(e){ e.preventDefault(); drop.classList.remove('on'); }); });
+  drop.addEventListener('drop',function(e){ add(e.dataTransfer.files); }); $('fi').onchange=function(){ add(this.files); this.value=''; };
+  function kind(f){ var n=f.name.toLowerCase(); return /\.pdf$/.test(n)?'pdf':/\.docx$/.test(n)?'docx':/\.(txt|md|csv|html?)$/.test(n)||/^text\//.test(f.type)?'text':/^image\//.test(f.type)?'image':'other'; }
+  function add(list){ var n=0; [].forEach.call(list,function(f){ if(FILES.length>=20) return; if(f.size>4*1024*1024){ log(f.name+' is over 4 MB, skipped.'); return; } FILES.push(f); n++; }); drawFiles(); if(n){ say('CLaiRE is reading '+n+' file'+(n>1?'s':'')+'…'); readAll(list); } }
+  function drawFiles(){ $('files').innerHTML=FILES.map(function(f){ var k=kind(f); return '<span class="chip'+(f===LOGO?' k':'')+'">'+(k==='image'?'🖼':k==='pdf'?'📄':'📝')+' '+esc(f.name)+(f===LOGO?' · logo':'')+'</span>'; }).join(''); }
+
+  function readText(f){ var k=kind(f);
+    if(k==='text') return f.text();
+    if(k==='pdf'&&window.pdfjsLib) return f.arrayBuffer().then(function(b){ return pdfjsLib.getDocument({data:b}).promise; }).then(function(doc){ var ps=[],n=Math.min(doc.numPages,12); for(var i=1;i<=n;i++) ps.push(doc.getPage(i).then(function(p){ return p.getTextContent(); }).then(function(c){ return c.items.map(function(x){ return x.str+(x.hasEOL?'\n':' '); }).join(''); })); return Promise.all(ps); }).then(function(a){ return a.join('\n'); });
+    if(k==='docx'&&window.mammoth) return f.arrayBuffer().then(function(b){ return mammoth.extractRawText({arrayBuffer:b}); }).then(function(r){ return r.value; });
+    return Promise.resolve(''); }
+  function readAll(list){ var arr=[].slice.call(list), imgs=arr.filter(function(f){ return kind(f)==='image'; });
+    Promise.all(arr.map(function(f){ return readText(f).catch(function(){ return ''; }); })).then(function(ts){ var t=ts.join('\n').replace(/\r/g,''); TEXT+='\n'+t; if(t.trim()) log('Read '+ts.filter(function(x){ return x.trim(); }).length+' document'+(ts.filter(function(x){ return x.trim(); }).length>1?'s':'')+'.'); prefill(); });
+    if(imgs.length&&!LOGO){ var lg=imgs.filter(function(f){ return /logo/i.test(f.name); })[0]||imgs.slice().sort(function(a,b){ return a.size-b.size; })[0]; LOGO=lg; drawFiles(); palette(lg); }
+    if(imgs.length) log(imgs.length+' photo'+(imgs.length>1?'s':'')+' saved for your site.'); }
+
+  // ---- logo colours (on this device)
+  function palette(f){ var img=new Image(), u=URL.createObjectURL(f); img.onload=function(){ var c=document.createElement('canvas'), s=64; c.width=s; c.height=s; var x=c.getContext('2d'); x.drawImage(img,0,0,s,s); var d=x.getImageData(0,0,s,s).data, B={};
+      for(var i=0;i<d.length;i+=4){ if(d[i+3]<128) continue; var r=d[i],g=d[i+1],b=d[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b); if(mx>240&&mn>230) continue; var k=(r>>5)+','+(g>>5)+','+(b>>5); B[k]=B[k]||{n:0,r:0,g:0,b:0}; B[k].n++; B[k].r+=r; B[k].g+=g; B[k].b+=b; }
+      var top=Object.keys(B).map(function(k){ var v=B[k]; return {n:v.n,c:[v.r/v.n,v.g/v.n,v.b/v.n]}; }).sort(function(a,b){ return b.n-a.n; }).slice(0,4);
+      if(top.length){ top.sort(function(a,b){ return (a.c[0]+a.c[1]+a.c[2])-(b.c[0]+b.c[1]+b.c[2]); }); var hex=function(c){ return '#'+c.map(function(v){ return ('0'+Math.round(v).toString(16)).slice(-2); }).join(''); };
+        COL=top.map(function(t){ return hex(t.c); }); while(COL.length<4) COL.push(['#f4f1ea','#111111','#13b6c6'][COL.length-1]||'#f4f1ea');
+        document.querySelector('[name=cmode][value=logo]').checked=true; $('colst').textContent='· from your logo'; swatches(); log('Took 4 colours from '+f.name+'.'); }
+      URL.revokeObjectURL(u); }; img.src=u; }
+
+  // ---- prefill (CLaiRE's first pass, on this device; nothing leaves it until you continue)
+  function set(id,v,src){ var el=$(id); if(!v||el.value.trim()) return false; el.value=v; var m=document.querySelector('[data-src='+id+']'); if(m) m.textContent='filled by CLaiRE'; FOUND[id]=src||1; return true; }
+  function prefill(){ var t=TEXT, got=[];
+    var em=(t.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)||[])[0]; if(set('bemail',em)) got.push('your email');
+    var ph=(t.match(/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/)||[])[0]; if(set('phone',ph&&ph.trim())) got.push('your phone');
+    var lines=t.split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
+    var bul=lines.filter(function(l){ return /^[•\-\*–·▪►✓]\s*\S/.test(l)&&l.length<90; }).map(function(l){ return l.replace(/^[•\-\*–·▪►✓]\s*/,''); });
+    if(bul.length>=2&&set('svc',bul.slice(0,15).join('\n'))) got.push(Math.min(bul.length,15)+' services');
+    var area=(t.match(/\b(?:serving|service area[s]?:?|located in|proudly serving)\s+([A-Z][^.\n]{3,80})/i)||[])[1]; if(set('area',area&&area.trim())) got.push('your service area');
+    var head=lines.slice(0,8).filter(function(l){ return l.length>2&&l.length<50&&!/@|\d{3}.*\d{4}|www\.|http/i.test(l); });
+    if(head[0]&&set('name',head[0].replace(/\s+/g,' '))) got.push('a name');
+    var para=lines.filter(function(l){ return l.length>80&&l.length<600; })[0]; if(set('what',para)) got.push('what you do');
+    var tg=lines.slice(0,12).filter(function(l){ return l.length>12&&l.length<90&&/[a-z]/.test(l)&&l!==$('name').value; })[0]; if(head.length&&set('tag',tg)) got.push('a tagline');
+    paint();
+    say(got.length?'CLaiRE found '+got.join(', ')+'. Check it over, then fill the rest: type, or tap a mic and talk.':'I couldn’t read much from those, so let’s fill it in together. Tap a mic and tell me about your business.'); }
+
+  // existing website: title, description and image through our link preview
+  var ut; $('url').addEventListener('input',function(){ clearTimeout(ut); var u=this.value.trim(); if(!/^https?:\/\/\S+\.\S+/.test(u)) return; ut=setTimeout(function(){ $('urlst').textContent='reading…';
+    fetch('https://profile.recomemo.com/api/preview?u='+encodeURIComponent(u)).then(function(r){ return r.ok?r.json():null; }).then(function(v){ if(!v||!v.ok){ $('urlst').textContent=''; return; } var g=[];
+      if(set('name',(v.site||v.title||'').split(/[|\-–]/)[0].trim())) g.push('name'); if(set('what',v.description)) g.push('description'); $('urlst').textContent=g.length?'read ✓':'';
+      paint(); if(g.length){ log('Read '+u.replace(/^https?:\/\//,'')+'.'); say('I read your current site: we’ll redesign it as an original. Anything to change?'); } }).catch(function(){ $('urlst').textContent=''; }); },700); });
+
+  // ---- send: files to CLaiRE (File XO), the brief to us, then Stripe
+  $('pf').addEventListener('submit',function(e){ e.preventDefault(); var m=$('msg'), nm=$('name').value.trim(), who=$('who').value.trim(), em=$('em').value.trim();
+    if(!nm){ m.textContent='Add your business name.'; $('name').focus(); return; } if(!who){ m.textContent='Add your name.'; $('who').focus(); return; }
+    if(!/^\S+@\S+\.\S+$/.test(em)){ m.textContent='Add your email so we can send your plan.'; $('em').focus(); return; }
+    var b=$('go'); b.disabled=true; m.textContent='Sending…';
+    var ex=[].map.call(document.querySelectorAll('[name=ex]:checked'),function(x){ return x.value; });
+    var Q=mode()==='quote', brief={form:Q?'Custom site: quote request':'Plan to site: order',needs:Q?[].map.call(document.querySelectorAll('[name=need]:checked'),function(x){ return x.value; }).join(', '):'',quote_note:Q?$('qnote').value.trim():'',name:who,email:em,business:nm,tagline:$('tag').value.trim(),what:$('what').value.trim(),services:$('svc').value.trim(),customers:$('cust').value.trim(),different:$('diff').value.trim(),service_area:$('area').value.trim(),phone:$('phone').value.trim(),business_email:$('bemail').value.trim(),coupon:$('coupon').value.trim(),existing_site:$('url').value.trim(),
+      font:pick('font'),colours:pick('cmode')==='auto'?'let us decide':COL.join(' '),menu:pick('menu'),feel:pick('feel'),home:pick('home'),extras:ex.join(', '),prefilled:Object.keys(FOUND).join(', '),_hp:$('hp').value};
+    var token='';
+    var files=function(){ if(!FILES.length) return Promise.resolve(); return fetch(XB+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:who,email:em,business:nm,source:'conceptoasis.com '+(Q?'custom quote':'plan to site')})})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok||!j.token) throw j; return j; }); })
+      .then(function(j){ token=j.token; brief.file_xo=j.url; var i=0; return new Promise(function(done){ (function next(){ if(i>=FILES.length) return done(); m.textContent='Sending your files to CLaiRE: '+(i+1)+' of '+FILES.length+'…'; var fd=new FormData(); fd.append('file',FILES[i]); fetch(XB+'/'+j.token+'/file',{method:'POST',body:fd}).catch(function(){}).then(function(){ i++; next(); }); })(); }); })
+      .catch(function(){ brief.file_note='Files could not reach File XO; ask the customer to resend.'; }); };
+    files().then(function(){ m.textContent='Saving your brief…'; return fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(brief)}); })
+      .then(function(r){ if(!r.ok) throw 0; if(Q){ b.textContent='Requested ✓'; m.textContent='Got it. We’ll email your quote within 2 business days.'; say('Thanks, '+who.split(' ')[0]+'. I’m drafting the scope now. We’ll review it and send your quote.'); return; } m.textContent='Taking you to secure payment…'; say('Thanks, '+who.split(' ')[0]+'. After payment I’ll start your plan PDF, then your preview.');
+        location.href=PAY+'?prefilled_email='+encodeURIComponent(em)+(token?'&client_reference_id='+encodeURIComponent(token):''); })
+      .catch(function(){ b.disabled=false; m.textContent='That didn’t go through. Try again, or email info@conceptoasis.com.'; }); });
+})();
+</script>
+</body>
+</html>
