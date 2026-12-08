@@ -131,7 +131,7 @@ h2{font-size:clamp(22px,3vw,32px)!important}
     <div class="card"><span class="n" style="background:#d4af37">1</span><h3>Strategic plan</h3><p>Where you are, where you’re going, how you’ll get there, how you’ll know. Three months of check-ins with Fil.</p>
       <span class="pr">C$1,200 <small>one time</small></span><a class="btn btn-line" href="#platform" onclick="var d=document.querySelector('.spv');d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},30);return false;">Preview it &rarr;</a></div>
     <div class="card"><span class="n" style="background:#66ffd1">2</span><h3>Custom website</h3><p>Plan to site is likely all you’ll need. For a larger or custom site, we start with a consult and quote it for you.</p><p><b>We don’t build online stores,</b> but your site can link to yours (Shopify, Square, Etsy and the like).</p>
-      <span class="pr">from C$1,490 <small>+ GST · by consult</small></span><a class="btn btn-line" href="#order" onclick="var r=document.querySelector('#of input[value=launch]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}">Talk to us &rarr;</a></div>
+      <span class="pr">from C$1,490 <small>+ GST · by consult</small></span><a class="btn btn-line" href="plan-to-site/?quote=1">Get a quote &rarr;</a></div>
     <div class="card co"><span class="n" style="background:#e8288a">3</span><h3>Direct consulting</h3><p>Available for consulting: co|co itself, with you. Strategy, a launch plan, done together. By application.</p>
       <span class="pr">from C$750/hr <small>minimum · strategy day C$6,000</small></span><a class="btn btn-line" style="background:#d4af37;color:#0c0f24;border-color:#d4af37" href="mailto:info@conceptoasis.com?subject=Direct%20consulting">Apply &rarr;</a></div>
   </div>
@@ -275,10 +275,10 @@ h2{font-size:clamp(22px,3vw,32px)!important}
 <script>
 (function(){
   // co|co order form: Stripe Payment Links go in PAY (no keys here); empty means reserve by email
-  var PAY={plan:'plan-to-site/',strategic:'',launch:'',logo:'',consult:''}, f=document.getElementById('of'); if(!f) return;
+  var PAY={plan:'plan-to-site/',strategic:'',launch:'plan-to-site/?quote=1',logo:'',consult:''}, f=document.getElementById('of'); if(!f) return;
   var $=function(i){ return document.getElementById(i); };
   function pick(){ return f.querySelector('input[name=o]:checked').value; }
-  function label(){ var k=pick(); $('ogo').textContent=(k==='consult'||k==='launch')?'Apply':k==='plan'?'Start':PAY[k]?'Pay with Stripe':'Reserve'; }
+  function label(){ var k=pick(); $('ogo').textContent=k==='consult'?'Apply':k==='plan'?'Start':k==='launch'?'Get a quote':PAY[k]?'Pay with Stripe':'Reserve'; }
   f.addEventListener('change',label); label();
   f.onsubmit=function(e){ e.preventDefault(); var k=pick(), em=$('oe').value.trim(), m=$('omsg');
     if(!/^\S+@\S+\.\S+$/.test(em)){ m.textContent='Add your email.'; $('oe').focus(); return; }
