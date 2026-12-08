@@ -1,4 +1,4 @@
-<!-- Kai-C: listings first, v4 (Dec 8, 2026). Order: title bar, banner ad, newest listings, search hub, weather, stats, about, the rest, videos last. -->
+<!-- Kai-C: listings first, v5 (Dec 8, 2026). Order: title bar, banner ad, newest listings, search hub, weather, stats, about, the rest, videos last. -->
 <script>(function(){
 function sec(e){return e&&e.closest?e.closest('section.content-section')||e:null}
 function go(){
@@ -17,7 +17,7 @@ st.textContent=css.replace(/#kc-hero\b/g,'#kc-hero-more')+css.replace(/#kc-hero\
 '#kc-hero .desc h1{margin:6px 0 4px}#kc-hero .kx-lede{position:relative;color:#fff;font:500 15px/1.4 "League Spartan",Arial,sans-serif;margin:0;opacity:.92}'+
 '#kc-hero-more .fold .go{display:none!important}.kx-ht{float:right;margin:-2px 0 0 10px;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font:800 12px "League Spartan",Arial,sans-serif;letter-spacing:.04em;padding:5px 11px;cursor:pointer;text-transform:none}.kx-ht:hover{background:rgba(255,255,255,.3)}.kx-min .band,.kx-min .grid{display:none!important}.kx-hubpill{display:none;border:0;border-radius:999px;background:#12a150;color:#fff;font:800 17px "League Spartan",Arial,sans-serif;padding:13px 22px;cursor:pointer}.kx-hubpill:hover{background:#0e8a44}#kc-hero-more.kx-closed .kr{display:none}#kc-hero-more.kx-closed .kx-hubpill{display:inline-block}'+
 '#kc-hero-more,#kc-hero-about{margin-top:26px}.kx-move-banner{max-width:1180px;margin:0 auto 14px;padding:0 16px}'+
-'.kx-newest{max-width:1180px;margin:8px auto 4px;padding:0 16px;font:900 26px/1.1 "League Spartan",Arial,sans-serif;color:#0a1461;letter-spacing:.02em;text-transform:uppercase}'+
+'.kx-newest{margin:6px 0 14px;padding:0;font:900 26px/1.1 "League Spartan",Arial,sans-serif;color:#0a1461;letter-spacing:.02em;text-transform:uppercase}'+
 '.kx-hubnote{margin:0 0 10px;font:500 15px/1.4 "League Spartan",Arial,sans-serif;color:#5b6b85}'+
 '@media(max-width:700px){.kx-move-banner .kbn{padding:14px 16px!important}.kx-move-banner .kbn-tag,.kx-move-banner .kbn-l span{display:none!important}.kx-move-banner .kbn-l b{font-size:21px!important;line-height:1.1!important}.kx-move-banner .kbn-p{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;margin-top:8px!important}.kx-move-banner .kbn-p a{padding:8px 12px!important;font-size:14px!important;flex:1 1 auto}.kx-move-banner .kbn-f{font-size:10px!important;line-height:1.3!important;margin-top:8px!important}.kx-newest{font-size:21px}}';
 document.head.appendChild(st);
@@ -39,7 +39,7 @@ pill.addEventListener('click',function(){setMin(false)});
 try{if(localStorage.getItem(K)==='1')hub.classList.add('kx-closed')}catch(e){}
 var kbn=document.querySelector('.kbn');
 if(kbn){var bw=document.createElement('div');bw.className='kx-move-banner';bw.appendChild(kbn);mls.parentNode.insertBefore(bw,mls)}
-var nh=document.createElement('h2');nh.className='kx-newest';nh.textContent='The newest listings in '+town;mls.parentNode.insertBefore(nh,mls);
+var nh=document.createElement('h2');nh.className='kx-newest';nh.textContent='The newest listings in '+town;var mc=mls.querySelector('.container')||mls;mc.insertBefore(nh,mc.firstChild);
 var weather=sec(document.querySelector('[id^="satellite-tracker"]')),stats=sec(document.getElementById('market-stats')),videos=sec(document.querySelector('[id^="avs-"]'));
 var at=mls;[hub,weather,stats,ab].forEach(function(x){if(x&&x!==mls){at.parentNode.insertBefore(x,at.nextSibling);at=x}});
 if(videos){var all=[].filter.call(document.querySelectorAll('section.content-section'),function(s){return !/footer/i.test(s.className)&&!s.querySelector('.section-custom-footer')});var last=all[all.length-1];if(last&&last!==videos)last.parentNode.insertBefore(videos,last.nextSibling)}
