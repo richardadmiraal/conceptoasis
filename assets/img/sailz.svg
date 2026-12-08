@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sailz">
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6fb4ff"/><stop offset=".5" stop-color="#1f4fd8"/><stop offset="1" stop-color="#0b1450"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="#161e4a"/>
+  <!-- two filled sails in the double-A shape -->
+  <path d="M120 356 L226 96 L226 356 Z" fill="url(#g)"/>
+  <path d="M236 356 L236 96 L300 356 Z" fill="#fff" opacity=".9"/>
+  <path d="M250 356 L346 140 L346 356 Z" fill="url(#g)" opacity=".85"/>
+  <path d="M356 356 L356 140 L404 356 Z" fill="#fff" opacity=".75"/>
+  <path d="M96 374 H424 L392 418 H128 Z" fill="#2ee6b8"/>
+  <text x="256" y="474" text-anchor="middle" font-family="Courier Prime, Courier New, monospace" font-size="44" letter-spacing="14" fill="#fff">SAILZ</text>
+</svg>
