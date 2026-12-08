@@ -1,0 +1,100 @@
+<!-- Kai-C: Hub talk to text (collapsed bar, co|co forms), Dec 8, 2026 -->
+<section class="ttt closed" id="talk-to-richard">
+<style>
+.ttt{max-width:760px;margin:30px auto;padding:26px 24px;border:2px solid #0a1461;border-radius:14px;background:#fff;font:20px/1.55 Georgia,serif;color:#1d1d1d}
+.ttt *{box-sizing:border-box}
+.ttt h2{font:900 34px/1.15 "League Spartan",Arial,sans-serif;color:#0a1461;margin:0 0 8px}
+.ttt .dir{background:#eef1f7;border-radius:10px;padding:14px 16px;margin:0 0 18px}
+.ttt .dir b{color:#0a1461}
+.ttt label.l{display:block;font:800 18px "League Spartan",Arial,sans-serif;color:#0a1461;margin:16px 0 6px}
+.ttt .row{display:flex;gap:10px;align-items:stretch}
+.ttt input[type=text],.ttt input[type=email],.ttt input[type=tel],.ttt textarea,.ttt select{width:100%;font:22px Georgia,serif;padding:12px 14px;border:2px solid #9aa6bf;border-radius:10px;background:#fff;color:#1d1d1d}
+.ttt input:focus,.ttt textarea:focus,.ttt select:focus{outline:3px solid #12a150;border-color:#12a150}
+.ttt textarea{min-height:170px;resize:vertical}
+.ttt .mic{flex:0 0 auto;min-width:64px;font:800 17px "League Spartan",Arial,sans-serif;border:0;border-radius:10px;background:#0a1461;color:#fff;cursor:pointer;padding:0 14px}
+.ttt .mic.big{display:block;width:100%;padding:18px;font-size:22px;margin:0 0 10px;border-radius:999px}
+.ttt .mic.on{background:#d61e6e;animation:tttp 1.2s infinite}
+@keyframes tttp{50%{box-shadow:0 0 0 10px rgba(214,30,110,.18)}}
+.ttt .hint{font-size:16px;color:#4a5160;margin:6px 0 0}
+.ttt .note{border-left:6px solid #d61e6e;background:#fff7fb;border-radius:8px;padding:12px 14px;margin:20px 0 6px;font-size:18px}
+.ttt .choice{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ttt .choice label{display:flex;gap:12px;align-items:center;border:2px solid #d9dce3;border-radius:10px;padding:12px 14px;cursor:pointer}
+.ttt .choice input{width:28px;height:28px;accent-color:#12a150;flex:0 0 auto}
+.ttt .send{display:block;width:100%;margin-top:22px;font:900 24px "League Spartan",Arial,sans-serif;background:#12a150;color:#fff;border:0;border-radius:999px;padding:18px;cursor:pointer}
+.ttt .send:hover{background:#0e8a44}
+.ttt .ok{display:none;background:#e5f4e4;border-radius:10px;padding:16px;font-weight:700;color:#0a1461;margin-top:16px}
+.ttt .fine{font-size:13px;color:#5b6b85;margin-top:14px}
+.ttt [hidden]{display:none!important}
+.ttt.closed{max-width:1090px;margin:0 auto 26px;padding:16px 20px;border-width:0;background:linear-gradient(120deg,#0a1461,#161e4a);position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(10,20,97,.18)}
+.ttt.closed>h2,.ttt.closed>.dir,.ttt.closed>form{display:none}
+.ttt .tb{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ttt:not(.closed) .tb{display:none}
+.ttt .tb b{display:block;font:900 22px/1.15 "League Spartan",Arial,sans-serif;color:#fff}
+.ttt .tb span{display:block;font:400 15px/1.4 Arial,sans-serif;color:#cfd8f2;margin-top:3px}
+.ttt .tb-go{font:900 19px "League Spartan",Arial,sans-serif;background:#12a150;color:#fff;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;white-space:nowrap}
+.ttt .tb-go:hover{background:#0e8a44}
+.ttt.closed:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:tttShine 7s ease-in-out infinite;pointer-events:none}
+@keyframes tttShine{0%{left:-60%}50%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.ttt.closed:after{display:none}}
+.ttt .coco{margin:10px 0 0;text-align:right;font:800 12px "League Spartan",Arial,sans-serif;letter-spacing:.06em}
+.ttt .coco a{color:#5b6b85!important;text-decoration:none!important}
+.ttt .coco a:hover{color:#0a1461!important}
+@media(max-width:700px){.ttt .tb-go{width:100%}.ttt .tb b{font-size:20px}}
+</style>
+<div class="tb"><div><b>Questions about a home or the market?</b><span>Tap and talk. Richard gets your message by email.</span></div><button type="button" class="tb-go" aria-expanded="false" aria-controls="ttt-msg">🎤 Talk to Richard</button></div>
+<h2>Talk to Richard</h2>
+<div class="dir"><b>Talk this form through.</b> Tap a microphone and just speak. Your words appear in the box. Check them, fix anything if you like, then tap <b>Send to Richard</b>.<span class="nomic" hidden> On a phone, you can also tap the microphone on your keyboard to talk.</span></div>
+<form action="https://formspree.io/f/xbggejnn" method="POST">
+<input type="hidden" name="_subject" value="Talk to text: message for Richard">
+<input type="hidden" name="form" value="Talk to text">
+<input type="hidden" name="page" value="">
+<input type="hidden" name="page_title" value="">
+<label class="l" for="ttt-msg">Your message</label>
+<button type="button" class="mic big" data-for="ttt-msg">🎤 Tap and talk</button>
+<p class="hint">Tip: when you are finished, just say <b>"Send to Richard"</b>.</p>
+<p class="hint vhint" hidden style="color:#b0135a;font-weight:700"></p>
+<textarea id="ttt-msg" name="message" required placeholder="For example: We are thinking of selling our house in the spring. Please call me after lunch."></textarea>
+<label class="l" for="ttt-name">Your name</label>
+<div class="row"><input type="text" id="ttt-name" name="name" required autocomplete="name"><button type="button" class="mic" data-for="ttt-name" aria-label="Talk your name">🎤</button></div>
+<label class="l">How should Richard reply?</label>
+<div class="choice">
+<label><input type="radio" name="reply_by" value="Email" checked> Reply to me by email</label>
+<label><input type="radio" name="reply_by" value="Phone call"> Schedule a call with Richard</label>
+</div>
+<div data-show="Email"><label class="l" for="ttt-email">Your email</label>
+<div class="row"><input type="email" id="ttt-email" name="email" autocomplete="email"><button type="button" class="mic" data-for="ttt-email" aria-label="Talk your email">🎤</button></div></div>
+<div data-show="Phone call" hidden><label class="l" for="ttt-phone">Your phone number</label>
+<div class="row"><input type="tel" id="ttt-phone" name="phone" autocomplete="tel"><button type="button" class="mic" data-for="ttt-phone" aria-label="Talk your phone number">🎤</button></div>
+<label class="l" for="ttt-time">Best time to call</label>
+<select id="ttt-time" name="best_time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></div>
+<p class="hint">Please check numbers and email addresses after talking: they are the easiest to mishear.</p>
+<p class="note">Please note: Richard will receive your talk-to-text message as an email. Please allow time for him to receive and review your request.</p>
+<button type="submit" class="send">Send to Richard</button>
+<div class="ok">Thank you! Your message is on its way to Richard.</div>
+<p class="fine">Talk to text uses your browser's own speech service (in Chrome, the speech is processed by Google). Nothing is sent to Richard until you tap Send. Richard Admiraal, REALTOR®, Admiraal Real Estate, Advantage Property Management, Real Estate Division.</p>
+<p class="coco"><a href="https://conceptoasis.com" target="_blank" rel="noopener">co|co forms</a></p>
+</form>
+<script>(function(){var R=document.getElementById('talk-to-richard');if(!R||R.getAttribute('data-done'))return;R.setAttribute('data-done','1');
+var tg=R.querySelector('.tb-go');if(tg)tg.addEventListener('click',function(){R.classList.remove('closed');tg.setAttribute('aria-expanded','true');var m=R.querySelector('.mic.big');if(m)m.focus();R.scrollIntoView({behavior:'smooth',block:'start'})});
+var f=R.querySelector('form'),SR=window.SpeechRecognition||window.webkitSpeechRecognition,cur=null;
+f.elements.page.value=location.href;var pt=(document.title||'').split('|')[0].trim();f.elements.page_title.value=pt;f.elements._subject.value='Talk to text: '+(pt||location.pathname);
+[].forEach.call(f.querySelectorAll('input[name=reply_by]'),function(r){r.addEventListener('change',function(){[].forEach.call(f.querySelectorAll('[data-show]'),function(d){var on=d.getAttribute('data-show')===r.value;d.hidden=!on;[].forEach.call(d.querySelectorAll('input'),function(i){i.required=on})})})});
+f.querySelector('#ttt-email').required=true;
+if(!SR){[].forEach.call(R.querySelectorAll('.mic'),function(b){b.hidden=true});R.querySelector('.nomic').hidden=false}
+else{[].forEach.call(R.querySelectorAll('.mic'),function(b){var lab=b.innerHTML;b.addEventListener('click',function(){
+if(cur){cur.stop();return}
+var el=document.getElementById(b.getAttribute('data-for')),rec=new SR(),base=el.value?el.value.replace(/\s*$/,' '):'';
+rec.lang='en-CA';rec.interimResults=true;rec.continuous=el.tagName==='TEXTAREA';
+rec.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
+if(el.type==='email')t=t.toLowerCase().replace(/\s+at\s+/g,'@').replace(/\s+dot\s+/g,'.').replace(/\s/g,'');
+if(el.type==='tel')t=t.replace(/[^0-9+]/g,'');
+var cmd=/[\s,.]*(please\s+)?send( it| this| my message)? to richard[\s.!]*$/i;if(el.tagName==='TEXTAREA'&&cmd.test(t)&&e.results[e.results.length-1].isFinal){t=t.replace(cmd,'');el.value=base+t;rec.onresult=null;rec.stop();setTimeout(voiceSend,300);return}el.value=(el.type==='email'||el.type==='tel')?t:base+t};
+rec.onend=function(){cur=null;b.classList.remove('on');b.innerHTML=lab};
+rec.onerror=function(){rec.onend()};
+cur=rec;b.classList.add('on');b.innerHTML=b.classList.contains('big')?'⏹ Listening... tap to stop':'⏹';el.focus();rec.start()})})}
+function voiceSend(){var miss=[].filter.call(f.querySelectorAll('input[required],textarea[required]'),function(i){return !i.value.trim()});var hint=R.querySelector('.vhint');if(miss.length){hint.textContent='Almost there: please fill in '+miss.map(function(i){var l=f.querySelector('label[for="'+i.id+'"]');return l?l.textContent.toLowerCase():i.name}).join(' and ')+', then say or tap Send.';hint.hidden=false;miss[0].focus();return}if(f.requestSubmit)f.requestSubmit();else f.querySelector('.send').click()}
+f.addEventListener('submit',function(e){e.preventDefault();if(cur)cur.stop();var s=f.querySelector('.send');s.disabled=true;s.textContent='Sending...';
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;f.querySelector('.ok').style.display='block';s.style.display='none'}).catch(function(){s.disabled=false;s.textContent='Please try again'})});
+})();</script>
+</section>
+<!-- /Kai-C: Hub talk to text -->
