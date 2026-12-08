@@ -182,7 +182,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
   // ---- plan or quote
   function mode(){ return pick('mode')||'plan'; }
   function setMode(){ var q=mode()==='quote'; $('needs').hidden=!q; $('s4t').textContent=q?'You, then your quote':'You, then pay'; $('go').textContent=q?'Request my quote':'Continue to secure payment';
-    say(q?'Custom it is. Drop what you have and tell me what you need. You and I scope it, Richard prices it, and you get a quote by email. No payment now.':'Hi, I’m Fil. Drop your files on the left and CLaiRE will start reading. I’ll fill in what she finds.'); }
+    say(q?'Custom it is. Drop what you have and tell me what you need. We scope it together and you get a quote by email. No payment now.':'Hi, I’m Fil. Drop your files on the left and CLaiRE will start reading. I’ll fill in what she finds.'); }
   document.addEventListener('change',function(e){ if(e.target.name==='mode') setMode(); });
   if(/[?&]quote=1/.test(location.search)){ document.querySelector('[name=mode][value=quote]').checked=true; setMode(); }
 
@@ -251,7 +251,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
       .then(function(j){ token=j.token; brief.file_xo=j.url; var i=0; return new Promise(function(done){ (function next(){ if(i>=FILES.length) return done(); m.textContent='Sending your files to CLaiRE: '+(i+1)+' of '+FILES.length+'…'; var fd=new FormData(); fd.append('file',FILES[i]); fetch(XB+'/'+j.token+'/file',{method:'POST',body:fd}).catch(function(){}).then(function(){ i++; next(); }); })(); }); })
       .catch(function(){ brief.file_note='Files could not reach File XO; ask the customer to resend.'; }); };
     files().then(function(){ m.textContent='Saving your brief…'; return fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(brief)}); })
-      .then(function(r){ if(!r.ok) throw 0; if(Q){ b.textContent='Requested ✓'; m.textContent='Got it. We’ll email your quote within 2 business days.'; say('Thanks, '+who.split(' ')[0]+'. I’m drafting the scope now; Richard will review it and send your quote.'); return; } m.textContent='Taking you to secure payment…'; say('Thanks, '+who.split(' ')[0]+'. After payment I’ll start your plan PDF, then your preview.');
+      .then(function(r){ if(!r.ok) throw 0; if(Q){ b.textContent='Requested ✓'; m.textContent='Got it. We’ll email your quote within 2 business days.'; say('Thanks, '+who.split(' ')[0]+'. I’m drafting the scope now. We’ll review it and send your quote.'); return; } m.textContent='Taking you to secure payment…'; say('Thanks, '+who.split(' ')[0]+'. After payment I’ll start your plan PDF, then your preview.');
         location.href=PAY+'?prefilled_email='+encodeURIComponent(em)+(token?'&client_reference_id='+encodeURIComponent(token):''); })
       .catch(function(){ b.disabled=false; m.textContent='That didn’t go through. Try again, or email info@conceptoasis.com.'; }); });
 })();
