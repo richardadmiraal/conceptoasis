@@ -1,4 +1,4 @@
-<!-- Kai-C: Hub talk to text (collapsed bar, co|co forms), Dec 8, 2026 -->
+<!-- Kai-C: Hub talk to text v2 (Talk to Text, voice navigation, co|co forms), Dec 8, 2026 -->
 <section class="ttt closed" id="talk-to-richard">
 <style>
 .ttt{max-width:760px;margin:30px auto;padding:26px 24px;border:2px solid #0a1461;border-radius:14px;background:#fff;font:20px/1.55 Georgia,serif;color:#1d1d1d}
@@ -25,6 +25,9 @@
 .ttt .ok{display:none;background:#e5f4e4;border-radius:10px;padding:16px;font-weight:700;color:#0a1461;margin-top:16px}
 .ttt .fine{font-size:13px;color:#5b6b85;margin-top:14px}
 .ttt [hidden]{display:none!important}
+.ttt{position:relative}.ttt .ttt-min{position:absolute;top:14px;right:14px;border:1.5px solid #9aa6bf;background:#fff;color:#0a1461;border-radius:999px;padding:6px 14px;font:800 15px "League Spartan",Arial,sans-serif;cursor:pointer}.ttt.closed .ttt-min{display:none}
+.ttt .nav{background:#f3f5fa;border:2px dashed #9aa6bf;border-radius:12px;padding:12px 14px;margin:0 0 18px}.ttt.closed>.nav{display:none}
+.ttt .gomic{display:block;width:100%;border:0;border-radius:999px;background:linear-gradient(135deg,#a3acba,#5d6675 50%,#2d333d);color:#fff;font:800 20px "League Spartan",Arial,sans-serif;padding:14px;cursor:pointer}.ttt .gomic.on{background:#d61e6e}
 .ttt.closed{max-width:1090px;margin:0 auto 26px;padding:16px 20px;border-width:0;background:linear-gradient(120deg,#0a1461,#161e4a);position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(10,20,97,.18)}
 .ttt.closed>h2,.ttt.closed>.dir,.ttt.closed>form{display:none}
 .ttt .tb{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -41,8 +44,10 @@
 .ttt .coco a:hover{color:#0a1461!important}
 @media(max-width:700px){.ttt .tb-go{width:100%}.ttt .tb b{font-size:20px}}
 </style>
-<div class="tb"><div><b>Questions about a home or the market?</b><span>Tap and talk. Richard gets your message by email.</span></div><button type="button" class="tb-go" aria-expanded="false" aria-controls="ttt-msg">🎤 Talk to Richard</button></div>
-<h2>Talk to Richard</h2>
+<div class="tb"><div><b>Talk to Text</b><span>Send Richard a message, or just say where you’d like to go on the site.</span></div><button type="button" class="tb-go" aria-expanded="false" aria-controls="ttt-msg">🎤 Talk to Text</button></div>
+<button type="button" class="ttt-min">− Minimize</button>
+<h2>Talk to Text</h2>
+<div class="nav"><button type="button" class="gomic">🧭 Tap and say a page</button><p class="hint">Try “price drops”, “55+ homes”, “mortgage calculator” or “what’s my home worth”.</p><p class="hint gohint" hidden style="color:#0a1461;font-weight:700"></p></div>
 <div class="dir"><b>Talk this form through.</b> Tap a microphone and just speak. Your words appear in the box. Check them, fix anything if you like, then tap <b>Send to Richard</b>.<span class="nomic" hidden> On a phone, you can also tap the microphone on your keyboard to talk.</span></div>
 <form action="https://formspree.io/f/xbggejnn" method="POST">
 <input type="hidden" name="_subject" value="Talk to text: message for Richard">
@@ -75,7 +80,8 @@
 <p class="coco"><a href="https://conceptoasis.com" target="_blank" rel="noopener">co|co forms</a></p>
 </form>
 <script>(function(){var R=document.getElementById('talk-to-richard');if(!R||R.getAttribute('data-done'))return;R.setAttribute('data-done','1');
-var tg=R.querySelector('.tb-go');if(tg)tg.addEventListener('click',function(){R.classList.remove('closed');tg.setAttribute('aria-expanded','true');var m=R.querySelector('.mic.big');if(m)m.focus();R.scrollIntoView({behavior:'smooth',block:'start'})});
+var tg=R.querySelector('.tb-go');function open(){R.classList.remove('closed');if(tg)tg.setAttribute('aria-expanded','true');R.scrollIntoView({behavior:'smooth',block:'start'});var m=R.querySelector('.mic.big');if(m)setTimeout(function(){m.focus({preventScroll:true})},400)}function shut(){R.classList.add('closed');if(tg)tg.setAttribute('aria-expanded','false')}
+window.kxTalk=function(){if(R.classList.contains('closed'))open();else shut()};if(tg)tg.addEventListener('click',open);R.querySelector('.ttt-min').addEventListener('click',shut);if(location.hash==='#talk-to-richard')open();
 var f=R.querySelector('form'),SR=window.SpeechRecognition||window.webkitSpeechRecognition,cur=null;
 f.elements.page.value=location.href;var pt=(document.title||'').split('|')[0].trim();f.elements.page_title.value=pt;f.elements._subject.value='Talk to text: '+(pt||location.pathname);
 [].forEach.call(f.querySelectorAll('input[name=reply_by]'),function(r){r.addEventListener('change',function(){[].forEach.call(f.querySelectorAll('[data-show]'),function(d){var on=d.getAttribute('data-show')===r.value;d.hidden=!on;[].forEach.call(d.querySelectorAll('input'),function(i){i.required=on})})})});
@@ -88,10 +94,15 @@ rec.lang='en-CA';rec.interimResults=true;rec.continuous=el.tagName==='TEXTAREA';
 rec.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
 if(el.type==='email')t=t.toLowerCase().replace(/\s+at\s+/g,'@').replace(/\s+dot\s+/g,'.').replace(/\s/g,'');
 if(el.type==='tel')t=t.replace(/[^0-9+]/g,'');
-var cmd=/[\s,.]*(please\s+)?send( it| this| my message)? to richard[\s.!]*$/i;if(el.tagName==='TEXTAREA'&&cmd.test(t)&&e.results[e.results.length-1].isFinal){t=t.replace(cmd,'');el.value=base+t;rec.onresult=null;rec.stop();setTimeout(voiceSend,300);return}el.value=(el.type==='email'||el.type==='tel')?t:base+t};
+var cmd=/[\s,.]*(please\s+)?send( it| this| my message)? to richard[\s.!]*$/i;var nav=/^\s*(go to|open|take me to|show me)\s+(.{2,40})$/i;if(el.tagName==='TEXTAREA'&&!base&&e.results[e.results.length-1].isFinal&&nav.test(t)&&t.split(/\s+/).length<=8){if(goTo(t.replace(nav,'$2'))){el.value='';rec.onresult=null;rec.stop();return}}if(el.tagName==='TEXTAREA'&&cmd.test(t)&&e.results[e.results.length-1].isFinal){t=t.replace(cmd,'');el.value=base+t;rec.onresult=null;rec.stop();setTimeout(voiceSend,300);return}el.value=(el.type==='email'||el.type==='tel')?t:base+t};
 rec.onend=function(){cur=null;b.classList.remove('on');b.innerHTML=lab};
 rec.onerror=function(){rec.onend()};
 cur=rec;b.classList.add('on');b.innerHTML=b.classList.contains('big')?'⏹ Listening... tap to stop':'⏹';el.focus();rec.start()})})}
+var SYN=[[/fifty[\s-]?five|55 ?plus/g,'55'],[/over 55|seniors?|retire\w*/g,'55'],[/what'?s my home worth|home value|value my home|appraisal/g,'cma report'],[/calculator|mortgage/g,'mortgage calculator'],[/price drops?|reduced|reductions?/g,'price drops'],[/open houses?/g,'open houses'],[/condos?|apartments?/g,'condos'],[/town ?homes?|town ?houses?/g,'townhomes']];
+function norm(t){t=t.toLowerCase().replace(/[’']/g,"'");SYN.forEach(function(x){t=t.replace(x[0],x[1])});return t.replace(/[^a-z0-9+ ]/g,' ').replace(/\b(the|a|an|to|me|please|page|go|open|show|take|find|on|for|of|in|and|my)\b/g,' ').split(/\s+/).filter(Boolean)}
+function findPage(said){var w=norm(said);if(!w.length)return null;var seen={},best=null,bs=0;[].forEach.call(document.querySelectorAll('header a[href],.ah-nav a[href],.ah-sub a[href],nav a[href],a[href]'),function(a){var h=a.getAttribute('href')||'';if(!/^(\/|https?:\/\/(www\.)?admiraal\.ca)/.test(h)||/#|mailto|tel:|\/manage/.test(h))return;var txt=(a.textContent+' '+h.replace(/https?:\/\/[^/]+/,'').replace(/[-\/_]/g,' ')).trim();if(seen[h+'|'+txt])return;seen[h+'|'+txt]=1;var tw=norm(txt),hit=0;w.forEach(function(x){if(tw.indexOf(x)>=0)hit++});var sc=hit/w.length+(hit?1/(4+tw.length):0);if(sc>bs){bs=sc;best={h:h,t:a.textContent.replace(/\s+/g,' ').trim()||h}}});return bs>=.5?best:null}
+window.kxFind=findPage;function goTo(said){var gh=R.querySelector('.gohint'),p=findPage(said);gh.hidden=false;if(!p){gh.textContent='Sorry, I couldn’t find “'+said.trim()+'”. Try other words, or send Richard a message below.';return false}gh.textContent='Opening '+p.t+'…';setTimeout(function(){location.assign(p.h)},900);return true}
+var gm=R.querySelector('.gomic');if(!SR)gm.hidden=true;else gm.addEventListener('click',function(){if(cur){cur.stop();return}var rec=new SR();rec.lang='en-CA';rec.interimResults=false;rec.continuous=false;rec.onresult=function(e){goTo(e.results[0][0].transcript)};rec.onend=function(){cur=null;gm.classList.remove('on');gm.textContent='\u{1F9ED} Tap and say a page'};rec.onerror=rec.onend;cur=rec;gm.classList.add('on');gm.textContent='⏹ Listening… say a page';rec.start()});
 function voiceSend(){var miss=[].filter.call(f.querySelectorAll('input[required],textarea[required]'),function(i){return !i.value.trim()});var hint=R.querySelector('.vhint');if(miss.length){hint.textContent='Almost there: please fill in '+miss.map(function(i){var l=f.querySelector('label[for="'+i.id+'"]');return l?l.textContent.toLowerCase():i.name}).join(' and ')+', then say or tap Send.';hint.hidden=false;miss[0].focus();return}if(f.requestSubmit)f.requestSubmit();else f.querySelector('.send').click()}
 f.addEventListener('submit',function(e){e.preventDefault();if(cur)cur.stop();var s=f.querySelector('.send');s.disabled=true;s.textContent='Sending...';
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;f.querySelector('.ok').style.display='block';s.style.display='none'}).catch(function(){s.disabled=false;s.textContent='Please try again'})});
