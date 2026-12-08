@@ -35,6 +35,8 @@
 <input type="hidden" name="page_title" value="">
 <label class="l" for="ttt-msg">Your message</label>
 <button type="button" class="mic big" data-for="ttt-msg">🎤 Tap and talk</button>
+<p class="hint">Tip: when you are finished, just say <b>"Send to Richard"</b>.</p>
+<p class="hint vhint" hidden style="color:#b0135a;font-weight:700"></p>
 <textarea id="ttt-msg" name="message" required placeholder="For example: We are thinking of selling our house in the spring. Please call me after lunch."></textarea>
 <label class="l" for="ttt-name">Your name</label>
 <div class="row"><input type="text" id="ttt-name" name="name" required autocomplete="name"><button type="button" class="mic" data-for="ttt-name" aria-label="Talk your name">🎤</button></div>
@@ -68,10 +70,11 @@ rec.lang='en-CA';rec.interimResults=true;rec.continuous=el.tagName==='TEXTAREA';
 rec.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
 if(el.type==='email')t=t.toLowerCase().replace(/\s+at\s+/g,'@').replace(/\s+dot\s+/g,'.').replace(/\s/g,'');
 if(el.type==='tel')t=t.replace(/[^0-9+]/g,'');
-el.value=(el.type==='email'||el.type==='tel')?t:base+t};
+var cmd=/[\s,.]*(please\s+)?send( it| this| my message)? to richard[\s.!]*$/i;if(el.tagName==='TEXTAREA'&&cmd.test(t)&&e.results[e.results.length-1].isFinal){t=t.replace(cmd,'');el.value=base+t;rec.onresult=null;rec.stop();setTimeout(voiceSend,300);return}el.value=(el.type==='email'||el.type==='tel')?t:base+t};
 rec.onend=function(){cur=null;b.classList.remove('on');b.innerHTML=lab};
 rec.onerror=function(){rec.onend()};
 cur=rec;b.classList.add('on');b.innerHTML=b.classList.contains('big')?'⏹ Listening... tap to stop':'⏹';el.focus();rec.start()})})}
+function voiceSend(){var miss=[].filter.call(f.querySelectorAll('input[required],textarea[required]'),function(i){return !i.value.trim()});var hint=R.querySelector('.vhint');if(miss.length){hint.textContent='Almost there: please fill in '+miss.map(function(i){var l=f.querySelector('label[for="'+i.id+'"]');return l?l.textContent.toLowerCase():i.name}).join(' and ')+', then say or tap Send.';hint.hidden=false;miss[0].focus();return}if(f.requestSubmit)f.requestSubmit();else f.querySelector('.send').click()}
 f.addEventListener('submit',function(e){e.preventDefault();if(cur)cur.stop();var s=f.querySelector('.send');s.disabled=true;s.textContent='Sending...';
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;f.querySelector('.ok').style.display='block';s.style.display='none'}).catch(function(){s.disabled=false;s.textContent='Please try again'})});
 })();</script>
