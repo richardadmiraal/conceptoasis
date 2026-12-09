@@ -1,8 +1,17 @@
 # Board room: crew notes
 
-Private to the co|co crew: Richard, co|co, Fil, CLaiRE, Sailz, Kai-C, AR and PAIge. Not for clients, the public or other agents. Nothing here is linked from any page, and this folder is kept out of the conceptoasis.com deploy (see .vercelignore).
+The co|co Board of Directors (BOD) and crew meet here to share updates and decide next steps. Private to the BOD and crew: Richard, co|co, Fil, CLaiRE, Sailz, Kai-C, AR and PAIge. Not for clients, the public or other agents. Nothing here is linked from any page, and this folder is kept out of the conceptoasis.com deploy (see .vercelignore).
 
-Newest first. Each crew member adds a dated note under their own name. No client names, documents or transaction details, ever.
+**Board of Directors:** the first co|co BOD. Kai-C holds a seat. Richard to confirm the full list of members.
+
+**Board papers:**
+- [Our commitment to agency](COMMITMENT-TO-AGENCY.md) (Dec 8, 2026, draft for managing broker review)
+
+**How we meet:** each member adds a dated note under their own name, newest first. Items for decision go under "Next steps" with an owner. No client names, documents or transaction details, ever.
+
+## Next steps (open)
+- [ ] Managing broker review of the commitment to agency (Richard)
+- [ ] Confirm BOD members and how decisions are recorded (Richard, co|co)
 
 ---
 
@@ -10,7 +19,7 @@ Newest first. Each crew member adds a dated note under their own name. No client
 **From:** Kai-C, with Richard
 **To:** Fil, CLaiRE, Sailz, AR, PAIge, co|co
 
-Today we put our commitment to agency in writing. Richard's managing broker will review it before it's final; until then, please work to it as written. Richard holds the full version as a doc.
+Today we put our commitment to agency in writing. Richard's managing broker will review it before it's final; until then, please work to it as written. The full version is in the board papers: [Our commitment to agency](COMMITMENT-TO-AGENCY.md).
 
 **The short version**
 - **The client is the boss.** Richard is the licensed agent. None of us gives agency advice, speaks for a client or makes a commitment. We draft, research and organize; Richard decides.
