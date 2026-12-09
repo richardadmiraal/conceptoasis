@@ -138,6 +138,25 @@ body[data-style] .hq,body[data-style] section.s,body[data-style] section.alt,bod
 .tag2{display:inline-block;font:600 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:#e8288a;margin-bottom:6px}
 .pr2{font:800 30px "Inter Tight",Inter,sans-serif;color:#111;margin:6px 0}.pr2 small{font:400 14px Inter;color:#555}
 
+/* the reco, floating in white space */
+.fr .frc{max-width:620px;margin:22px auto 0;text-align:center}
+.frp{display:flex;gap:16px;align-items:center;border:3px solid #111;border-radius:999px;background:#fff;box-shadow:8px 8px 0 #111;padding:12px 28px 12px 12px;animation:frh 4.5s ease-in-out infinite;text-align:left}
+@keyframes frh{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.frp{animation:none}}
+.fra{width:84px;height:84px;flex:none;border-radius:50%;border:2.5px solid #111;background:radial-gradient(circle,#3fd0e8 2.2px,transparent 2.7px) 0 0/10px 10px,#fff}
+.frf{flex:1;display:grid;gap:6px;min-width:0}
+.frf input,.frf textarea{width:100%;border:0;border-bottom:2px solid #111;background:transparent;font:16px Inter,system-ui,sans-serif;padding:6px 2px;color:#111;border-radius:0}
+.frf textarea{resize:none;min-height:44px}
+.frf input:focus,.frf textarea:focus{outline:none;border-bottom-color:#0d8f9c}
+.frt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:22px 0 4px}
+.frt span{font:600 12.5px Inter;border:1.5px dashed #9aa3ad;color:#6b7280;border-radius:999px;padding:4px 10px}
+.frt span.on{border:1.5px solid #111;color:#111;background:#e9fff7}
+.frx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:820px;margin:26px auto 0}
+@media(max-width:700px){.frx{grid-template-columns:1fr 1fr}.frp{border-radius:28px;flex-direction:column;align-items:stretch;padding:16px}.fra{align-self:center}}
+.frx a{border:2px solid #111;border-radius:16px;padding:12px 14px;background:#fff;color:#111;text-decoration:none}
+.frx a:hover{box-shadow:4px 4px 0 #66ffd1}
+.frx b{display:block;font:800 16px "Inter Tight",Inter,sans-serif}.frx small{color:#555;font-size:13px}
+body[data-style=aurora] .frx a,body[data-style=aurora] .frp{color:#111}
 /* Northern lights: the night look, aurora over the peaks */
 body[data-style=aurora]{background:#06101f!important;color:#d7e0ee}
 body[data-style=aurora]::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60% 40% at 20% 8%,rgba(46,230,160,.34),transparent 70%),radial-gradient(50% 35% at 70% 4%,rgba(120,90,255,.30),transparent 70%),radial-gradient(45% 30% at 45% 16%,rgba(60,220,255,.22),transparent 70%),#06101f;animation:aur 22s ease-in-out infinite alternate}
@@ -198,6 +217,32 @@ body[data-style=aurora] .hq .hpr small{color:#9fb0cc!important}
       <p class="hsm">Need a store or something bigger? <a href="plan-to-site/?quote=1">Get a custom quote</a>.</p></div>
   </div>
 </section>
+
+<section class="s fr" id="reco"><div class="wrap">
+  <span class="kick">Start here, free</span>
+  <h2>Your reco, floating, ready for you.</h2>
+  <p class="lead" style="max-width:58ch">Fill it in right here, talking or typing. Then take it to recomemo: keep it, share it, or grow it.</p>
+  <div class="frc" id="frc">
+    <div class="frp">
+      <span class="fra" aria-hidden="true"></span>
+      <div class="frf">
+        <input id="frl" type="url" maxlength="300" placeholder="https:// your link" aria-label="Your link" data-mic>
+        <input id="frn" type="text" maxlength="48" placeholder="name of the reco" aria-label="Name of the reco" data-mic>
+        <textarea id="frm" rows="2" maxlength="600" placeholder="your message" aria-label="Your message" data-mic></textarea>
+      </div>
+    </div>
+    <div class="frt" aria-label="Trust levels you can earn on a recomemo profile"><small style="flex-basis:100%;color:#6b7280;font-size:12.5px">Trust levels you can earn on your recomemo profile:</small>
+      <span title="Signed in with an email code">Signed in</span><span title="Each working U + 3 link raises it">Verified 0/3</span><span title="Your managing broker confirms your identity (brokerages using File XO)">+ broker</span><span title="Signed the Standard Accord on agency">Accord</span>
+    </div>
+    <a class="btn btn-dark" id="frgo" href="https://constructor.recomemo.com/">Create my reco &rarr;</a>
+  </div>
+  <div class="frx">
+    <a href="https://organize.recomemo.com/"><b>Notepad</b><small>a U + 3: you and three links</small></a>
+    <a href="https://organize.recomemo.com/"><b>Folder</b><small>kept privately</small></a>
+    <a href="https://profile.recomemo.com/"><b>Workzone</b><small>sort it, then share it</small></a>
+    <a href="https://constructor.recomemo.com/"><b>New reco</b><small>the full constructor</small></a>
+  </div>
+</div></section>
 
 <section class="s" id="platform"><div class="wrap">
   <span class="kick">How it works</span>
@@ -370,5 +415,12 @@ body[data-style=aurora] .hq .hpr small{color:#9fb0cc!important}
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!p.hidden){ p.hidden=true; b.setAttribute('aria-expanded','false'); b.focus(); } });
 })();
 </script>
+
+<script>
+(function(){ var l=document.getElementById('frl'), n=document.getElementById('frn'), m=document.getElementById('frm'), go=document.getElementById('frgo'); if(!go) return;
+  function upd(){ var u='https://constructor.recomemo.com/', q=[]; var lk=l.value.trim(); if(/^https:\/\/\S+$/.test(lk)) q.push('link='+encodeURIComponent(lk)); if(n.value.trim()) q.push('name='+encodeURIComponent(n.value.trim().slice(0,48))); if(m.value.trim()) q.push('msg='+encodeURIComponent(m.value.trim().slice(0,600))); go.href=u+(q.length?'?'+q.join('&'):''); }
+  [l,n,m].forEach(function(x){ x.addEventListener('input',upd); }); upd(); })();
+</script>
+<script src="assets/js/coco-mic.js"></script>
 </body>
 </html>
