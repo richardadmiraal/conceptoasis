@@ -46,10 +46,10 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
     <li><b>Real estate rules on agency and advertising</b>, BCFSA <i>rules · always</i></li></ul>
     <p class="note" style="margin:6px 0 0">Lessons are written in our own words, never copied from the books. Suggest a book or a link below.</p></details>
   <form class="teach" id="tf" novalidate><h2>Teach Fil a lesson</h2><p>We start with our own lessons. Yours are welcome: we read every one before it goes into training.</p>
-    <textarea id="tl" maxlength="800" rows="3" aria-label="Your lesson" placeholder="one lesson, in your words"></textarea>
+    <textarea id="tl" maxlength="800" rows="3" aria-label="Your lesson" placeholder="one lesson, in your words" data-mic></textarea>
     <input id="tu" type="url" maxlength="300" placeholder="or send a link for consideration: https://" aria-label="A link for consideration">
-    <div class="r2"><input id="tn" maxlength="60" placeholder="your name (optional)" aria-label="Your name" autocomplete="name"><input id="te" type="email" maxlength="120" placeholder="email (optional)" aria-label="Email" autocomplete="email"></div>
-    <input class="hp" id="th" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="r2"><input id="tn" maxlength="60" placeholder="your name (optional)" aria-label="Your name" autocomplete="name" data-mic><input id="te" type="email" maxlength="120" placeholder="email (optional)" aria-label="Email" autocomplete="email"></div>
+    <input class="hp" id="th" tabindex="-1" autocomplete="off" aria-hidden="true" data-mic>
     <div><button class="go" type="submit" id="tb">Send the lesson</button> <span class="msg" id="tm" aria-live="polite"></span></div></form>
   <p class="note" style="margin-top:14px">An AI in training. It can make mistakes; people review what it does and decide.</p>
   <p class="other">Also in training: <a href="../sailz/">Sailz</a>.</p>
@@ -60,4 +60,5 @@ document.getElementById('tf').onsubmit=function(e){e.preventDefault();var g=func
 if(g('tl').length<8&&!/^https:\/\/\S+\.\S+/.test(g('tu'))){m.textContent='Write a lesson or add a link first.';return}b.disabled=true;m.textContent='Sending…';
 fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'Training Fil: lesson',lesson:g('tl'),link:g('tu'),name:g('tn'),email:g('te')||'lessons@conceptoasis.com',_hp:g('th')})})
 .then(function(r){if(!r.ok)throw 0;document.getElementById('tl').value='';document.getElementById('tu').value='';m.textContent='Thank you ✓ We’ll read it.';b.disabled=false}).catch(function(){b.disabled=false;m.textContent='That didn’t go through. Try again.'})};
-</script></body></html>
+</script><script src="../../assets/js/coco-mic.js"></script>
+</body></html>

@@ -117,15 +117,15 @@ label.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:1
           <label class="f">Role<select id="oRole"><option>Organizer</option><option>Agent</option><option>Broker</option><option>Team</option><option>Sponsor</option></select></label>
           <label class="f">Colour<select id="oCol"><option value="#0b0b0d">Black</option><option value="#16a3a6">Teal</option><option value="#e9b44c">Gold</option><option value="#e0458f">Pink</option><option value="#2a5bd7">Blue</option><option value="#6b4fd8">Violet</option></select></label>
         </div>
-        <label class="f">Their spot on the pad (one of the 12)<input id="oOff" maxlength="70" placeholder="e.g. $1,000 cash back on your 2nd transaction within 12 months"></label>
-        <label class="f">Disclaimer<input id="oDet" maxlength="90" placeholder="e.g. Restrictions may apply on discounted commissions."></label>
+        <label class="f">Their spot on the pad (one of the 12)<input id="oOff" maxlength="70" placeholder="e.g. $1,000 cash back on your 2nd transaction within 12 months" data-mic></label>
+        <label class="f">Disclaimer<input id="oDet" maxlength="90" placeholder="e.g. Restrictions may apply on discounted commissions." data-mic></label>
         <div class="imgrow"><span class="th" id="oLogoTh"></span><label class="btn">Logo<input type="file" id="oLogo" accept="image/*"></label><button type="button" data-clear="oLogo">remove</button>
           <span class="th" id="oBgTh"></span><label class="btn">Background<input type="file" id="oBg" accept="image/*"></label><button type="button" data-clear="oBg">remove</button></div>
-        <label class="f">Name<input id="oName" placeholder="Your name" autocomplete="name"></label>
-        <label class="f">Brokerage<input id="oBrok" placeholder="Your brokerage (printed on every pad)"></label>
+        <label class="f">Name<input id="oName" placeholder="Your name" autocomplete="name" data-mic></label>
+        <label class="f">Brokerage<input id="oBrok" placeholder="Your brokerage (printed on every pad)" data-mic></label>
         <div class="row2">
           <label class="f">Phone<input id="oPhone" placeholder="604-555-0100" inputmode="tel"></label>
-          <label class="f">recomemo<input id="oSite" placeholder="profile.recomemo.com/you"></label>
+          <label class="f">recomemo<input id="oSite" placeholder="profile.recomemo.com/you" data-mic></label>
         </div>
       </div>
 
@@ -136,9 +136,9 @@ label.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:1
         <p class="hint">Drag a pill onto the page, or tap an empty spot and then tap a pill.</p>
         <details style="margin-top:10px">
           <summary class="btn" style="list-style:none" id="cSum">+ Make a coupon with a merchant</summary>
-          <label class="f">Merchant<input id="cMer" placeholder="e.g. Corner Barber Shop"></label>
-          <label class="f">The offer<input id="cOff" placeholder="e.g. $10 off a haircut" maxlength="70"></label>
-          <label class="f">Details or disclaimer<input id="cDet" placeholder="e.g. 123 Main St · restrictions may apply" maxlength="90"></label>
+          <label class="f">Merchant<input id="cMer" placeholder="e.g. Corner Barber Shop" data-mic></label>
+          <label class="f">The offer<input id="cOff" placeholder="e.g. $10 off a haircut" maxlength="70" data-mic></label>
+          <label class="f">Details or disclaimer<input id="cDet" placeholder="e.g. 123 Main St · restrictions may apply" maxlength="90" data-mic></label>
           <div class="imgrow"><span class="th" id="cLogoTh"></span><label class="btn">Logo<input type="file" id="cLogo" accept="image/*"></label><button type="button" data-clear="cLogo">remove</button>
             <span class="th" id="cBgTh"></span><label class="btn">Background<input type="file" id="cBg" accept="image/*"></label><button type="button" data-clear="cBg">remove</button></div>
           <div class="row2">
@@ -154,13 +154,13 @@ label.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:1
       <div class="card">
         <h2>The pad</h2>
         <div class="row2">
-          <label class="f">Coupon pages<input id="pCoup" readonly></label>
+          <label class="f">Coupon pages<input id="pCoup" readonly data-mic></label>
           <label class="f">Pages per pad<select id="pTotal"><option>10</option><option selected>20</option><option>30</option><option>40</option></select></label>
         </div>
         <p class="hint">Add as many coupon pages as you like with <b>+ Coupon page</b> above the sheet. Each one can carry twelve different coupons.</p>
         <label class="ck"><input type="checkbox" id="pRot"> Repeat page one on pages 2 and 3, with the strips rotated, so every pad carries all twelve of page one&rsquo;s coupons.</label>
         <label class="f">Header on the note pages<select id="hMode"><option value="org">The organizer</option><option value="text">A custom header</option><option value="coupon">A coupon</option></select></label>
-        <div id="hTextL" hidden><label class="f">Custom header<input id="hText" maxlength="40" placeholder="e.g. Notes from Sardis"></label>
+        <div id="hTextL" hidden><label class="f">Custom header<input id="hText" maxlength="40" placeholder="e.g. Notes from Sardis" data-mic></label>
           <div class="imgrow"><span class="th" id="hBgTh"></span><label class="btn">Header image<input type="file" id="hBg" accept="image/*"></label><button type="button" data-clear="hBg">remove</button></div></div>
         <label class="f" id="hCouponL" hidden>Coupon for the header<select id="hCoupon"></select></label>
       </div>
@@ -190,7 +190,7 @@ label.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:1
         </ul>
         <div class="row2" style="margin-top:6px">
           <label class="f">Sets to print<input id="qty" type="number" min="1" value="100"></label>
-          <label class="f">Notepads made<input id="pads" readonly></label>
+          <label class="f">Notepads made<input id="pads" readonly data-mic></label>
         </div>
         <h2 style="margin-top:16px">Shared costs <span class="pill">cover spots weigh more</span></h2>
         <div class="row2">
@@ -518,5 +518,6 @@ label.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:1
   thumb('hBg',S.hdr.bg||''); fillOrg(); drawOrgs(); specs(); drawLib(); drawTabs(); drawSheet();
 })();
 </script>
+<script src="../assets/js/coco-mic.js"></script>
 </body>
 </html>
