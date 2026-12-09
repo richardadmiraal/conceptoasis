@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strategic plan · ConceptOasis</title>
+<meta name="description" content="Fill out the co|co strategic plan form with Fil, talking or typing. You get a creative executive summary, like a short course with our best recommendations, then a session with our team. C$1,250 + GST.">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--mut:#555;--teal:#0d8f9c;--pink:#e8288a;--mint:#66ffd1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--fg);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:800px;margin:0 auto;padding-block:26px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:800 18px Inter}
+.brand img{width:34px;height:34px;border-radius:50%}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,52px);margin-top:34px}
+.sub{color:var(--mut);margin:10px 0 0;font-size:18px;max-width:60ch}
+h2{font-size:22px;margin:0 0 6px}
+.card{border:2.5px solid #111;border-radius:22px;padding:18px 20px;box-shadow:6px 6px 0 rgba(102,255,209,.55);background:#fff;margin-top:20px}
+.f{display:block;margin:12px 0}.f>span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input[type=text],input[type=email],textarea{width:100%;min-height:46px;border:2px solid #111;border-radius:14px;padding:10px 12px;font:16px Inter;background:#fff;color:#111}
+textarea{min-height:90px;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.r2{grid-template-columns:1fr}}
+.fil{display:flex;gap:12px;align-items:flex-start;margin-top:20px;border:2.5px solid #111;border-radius:20px;padding:12px 14px;background:#f3fbfa}
+.fil img{width:48px;height:48px;border-radius:50%;background:#fff;border:1.5px solid #111;flex:none}.fil p{margin:0}
+.get{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none;counter-reset:l}
+.get li{counter-increment:l;border:2px solid #111;border-radius:14px;padding:10px 12px;font-size:15px}
+.get li::before{content:"Lesson " counter(l);display:block;font:600 12px Inter;color:var(--pink)}
+.btn{display:inline-flex;align-items:center;min-height:50px;margin-top:12px;border:2.5px solid #111;border-radius:999px;padding:10px 22px;font:800 16px Inter;background:#111;color:#fff;box-shadow:4px 4px 0 var(--mint);cursor:pointer}
+.btn[disabled]{opacity:.5}
+.small{font-size:14px;color:var(--mut)}
+.msg{display:block;margin-top:10px;font-weight:600}
+.hp{position:absolute;left:-9999px}
+/* the co|co feather signature */
+body{position:relative;isolation:isolate}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:-10vh -20vw;background:url(../assets/img/coco-feathers.png) 78% 40%/min(1500px,170vw) no-repeat;opacity:.18;filter:blur(1px) saturate(1.35) brightness(1.05);transform:rotate(-14deg);animation:feath 38s ease-in-out infinite}
+@keyframes feath{0%,100%{transform:rotate(-14deg) translate(0,0) scale(1)}50%{transform:rotate(-8deg) translate(-2vw,-1.5vh) scale(1.04)}}
+@media(max-width:860px){body::after{background-size:220vw;background-position:60% 30%;opacity:.16}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="../"><img src="../assets/img/coco-logo.webp" alt="">ConceptOasis</a><span class="small">Strategic plan · C$1,250 + GST</span></div>
+
+  <h1>Your strategic plan starts here.</h1>
+  <p class="sub">Fill out our strategic plan form, talking or typing. From your answers we create a creative executive summary, like a short course with our best recommendations. Then you sit down with our team.</p>
+  <div class="fil"><img src="../assets/img/fil.svg" alt=""><p><b>Fil</b> <span class="small">AI</span> · I can Fil this form out with you. Tap a mic in any box and just talk.</p></div>
+
+  <div class="card"><h2>What you’ll get</h2>
+    <ol class="get"><li>Where you stand, on one honest page</li><li>Your direction: three goals</li><li>Our best recommendations, in order</li><li>Your team: an owner and a date for each goal</li><li>Four numbers to watch</li><li>The risks, and your move if one happens</li></ol>
+    <p class="small" style="margin:10px 0 0">Plus homework: your first 30 days as a checklist. Delivered as a web page and a PDF to keep, then a session with our team. Consulting beyond the plan is by quote.</p></div>
+
+  <form id="sf" novalidate>
+    <div class="card"><h2>1. Where you are</h2>
+      <div class="r2"><label class="f"><span>Business name</span><input type="text" id="biz" maxlength="100" data-mic autocomplete="organization"></label><label class="f"><span>Your role</span><input type="text" id="role" maxlength="80" data-mic placeholder="Owner, CEO, managing broker…"></label></div>
+      <label class="f"><span>What the business does, and for whom</span><textarea id="now" maxlength="1500" data-mic></textarea></label>
+      <label class="f"><span>Team size, and the numbers you know (sales, customers, margins)</span><textarea id="nums" maxlength="1500" data-mic></textarea></label></div>
+    <div class="card"><h2>2. Where you want to be</h2>
+      <label class="f"><span>A year from now, what does success look like?</span><textarea id="goal" maxlength="1500" data-mic></textarea></label></div>
+    <div class="card"><h2>3. What’s in the way</h2>
+      <label class="f"><span>The problems, gaps or worries holding you back</span><textarea id="block" maxlength="1500" data-mic></textarea></label></div>
+    <div class="card"><h2>4. Who owns what</h2>
+      <label class="f"><span>Your key people and what each one handles</span><textarea id="who2" maxlength="1500" data-mic></textarea></label></div>
+    <div class="card"><h2>You</h2>
+      <div class="r2"><label class="f"><span>Your name</span><input type="text" id="nm" maxlength="80" autocomplete="name"></label><label class="f"><span>Email</span><input type="email" id="em" maxlength="120" autocomplete="email"></label></div>
+      <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" id="go">Send my strategic plan form</button><span class="msg" id="msg" role="status"></span>
+      <p class="small">C$1,250 + GST. We confirm by email within 2 business days and send a secure payment link; work starts on payment. Your answers stay private. Fil is an AI: he drafts, and our team checks. <a href="../terms/">Terms</a></p></div>
+  </form>
+</div>
+<script>
+(function(){
+  var FORM='https://profile.recomemo.com/api/form', $=function(i){ return document.getElementById(i); }, v=function(i){ return $(i).value.trim(); };
+  $('sf').addEventListener('submit',function(e){ e.preventDefault(); var m=$('msg');
+    if(!v('biz')){ m.textContent='Add your business name.'; $('biz').focus(); return; }
+    if(!v('nm')){ m.textContent='Add your name.'; $('nm').focus(); return; }
+    if(!/^\S+@\S+\.\S+$/.test(v('em'))){ m.textContent='Add your email so we can send your plan.'; $('em').focus(); return; }
+    var b=$('go'); b.disabled=true; m.textContent='Sending…';
+    var brief={form:'Strategic plan: request (C$1,250 + GST)',name:v('nm'),email:v('em'),business:v('biz'),role:v('role'),where_now:v('now'),numbers:v('nums'),goal:v('goal'),obstacles:v('block'),people:v('who2'),_hp:$('hp').value};
+    fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(brief)})
+      .then(function(r){ if(!r.ok) throw 0; b.textContent='Sent ✓'; m.textContent='Thank you, '+v('nm').split(' ')[0]+'. Fil is reading your answers. We’ll email you within 2 business days to confirm and send your payment link.'; })
+      .catch(function(){ b.disabled=false; m.textContent='That didn’t go through. Try again, or email info@conceptoasis.com.'; }); });
+})();
+</script>
+<script src="../assets/js/coco-mic.js"></script>
+</body>
+</html>
