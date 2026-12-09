@@ -128,6 +128,14 @@ body[data-style] .hq,body[data-style] section.s,body[data-style] section.alt,bod
 .sty .opt:hover,.sty .opt[aria-pressed=true]{background:#f3fbfa}
 .sty .opt small{display:block;font-weight:400;color:#666;font-size:12.5px}
 .sw-white{background:#fff}.sw-sunrise{background:linear-gradient(135deg,#ffd9b8,#ffc7da)}.sw-sand{background:linear-gradient(135deg,#f4e3c1,#e7d2ab)}.sw-dusk{background:linear-gradient(135deg,#d9dcff,#c9eef3)}
+.inc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:18px}
+@media(max-width:860px){.inc{grid-template-columns:1fr}}
+.incb{border:2.5px solid #111;border-radius:20px;padding:18px 20px;background:#fff;color:#2b2f36}
+.incb h3{margin:0 0 8px;font:800 22px "Inter Tight",Inter,sans-serif;color:#111}
+.incb ol{margin:0 0 14px;padding-left:22px;display:grid;gap:4px;font-size:15.5px}
+.incb.up{background:#f3fbfa;box-shadow:6px 6px 0 #66ffd1}
+.tag2{display:inline-block;font:600 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:#e8288a;margin-bottom:6px}
+.pr2{font:800 30px "Inter Tight",Inter,sans-serif;color:#111;margin:6px 0}.pr2 small{font:400 14px Inter;color:#555}
 </style>
 </head>
 <body>
@@ -176,7 +184,20 @@ body[data-style] .hq,body[data-style] section.s,body[data-style] section.alt,bod
     <li><span>03 · included</span><b>Incoming</b>Inquiries start arriving. We set up how you’ll handle them, and help when you need it.</li>
     <li><span>04 · by quote</span><b>Enterprise</b>Custom projects and forms for your business, from C$1,490.<a href="plan-to-site/?quote=1">Get a quote &rarr;</a></li>
   </ol>
-  <p class="note" style="margin-top:14px">Prices in Canadian dollars, plus GST for Canadian customers. Up to 10 pages, two rounds of changes, hosting C$20/mo from go-live. First 10 clients at this price.</p>
+  <div class="inc">
+    <div class="incb"><h3>C$450 includes</h3><ol>
+      <li>A File XO sort: CLaiRE organizes everything you send</li>
+      <li>Your business plan report, written with Fil, yours to keep</li>
+      <li>An original website, up to 10 pages (or a fresh redesign of yours)</li>
+      <li>Look, pages and dialogue, suggested for you</li>
+      <li>A talk-to-text customer form, with Fil on it</li>
+      <li>A reco on recomemo, sent to a sphere</li>
+      <li>Two rounds of changes, right on your preview</li>
+      <li>Incoming, set up: how inquiries reach you</li></ol>
+      <a class="btn btn-dark" href="plan-to-site/">Just hire us &rarr;</a></div>
+    <div class="incb up"><span class="tag2">The one add-on</span><h3>Keep it growing</h3><p>Hosting and care from go-live: your site stays fast and secure, your form keeps answering, and your reco stays current.</p><p class="pr2">C$20<small>/month + GST</small></p><p class="note" style="margin:0">Cancel anytime. Your domain stays yours.</p></div>
+  </div>
+  <p class="note" style="margin-top:14px">Prices in Canadian dollars, plus GST for Canadian customers. First 10 clients at this price.</p>
   <p class="promise">AI-built &middot; human-checked &middot; your files stay private &middot; your domain stays yours</p>
 </div></section>
 
