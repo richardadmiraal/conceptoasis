@@ -37,6 +37,10 @@ textarea{min-height:80px;resize:vertical}
 .small{font-size:14px;color:var(--mut)}
 .msg{display:block;margin-top:10px;font-weight:600}
 .hp{position:absolute;left:-9999px}
+.dec{margin:14px 0 0;border:2px solid #111;border-radius:16px;padding:12px 14px;background:#f3fbfa}
+.dec.no{background:#fff0f6;border-color:var(--pink)}
+.dec b{display:block;font:800 17px "Inter Tight",sans-serif}.dec small{color:var(--mut)}
+.dec a{font-weight:700;margin-right:12px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
 @media(max-width:600px){.steps{grid-template-columns:1fr 1fr}}
 .steps li{counter-increment:s;border:2px solid #111;border-radius:14px;padding:8px 10px;font-size:14px}.steps li::before{content:counter(s);display:block;font:800 13px Inter;color:var(--pink)}
@@ -57,6 +61,7 @@ body::after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:-10vh
     <div class="or">or</div>
     <label class="f"><span>Paste a link</span><input type="url" id="lk" maxlength="500" placeholder="https://" data-mic></label>
     <ul class="chk" id="chk" aria-live="polite"><li id="c1">A file or a link</li><li id="c2">Link is secure (https) / file is a readable type and size</li><li id="c3">Who published it (we check this by hand)</li></ul>
+    <div class="dec" id="dec" hidden aria-live="polite"></div>
     <label class="f"><span>Why should we consider it? (one line)</span><textarea id="why" maxlength="400" data-mic></textarea></label>
     <div class="r2"><label class="f"><span>Your name</span><input type="text" id="nm" maxlength="80" autocomplete="name"></label><label class="f"><span>Email</span><input type="email" id="em" maxlength="120" autocomplete="email"></label></div>
     <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -93,7 +98,16 @@ body::after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:-10vh
     send().then(function(){ return fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(brief)}); })
       .then(function(r){ if(!r.ok) throw 0; b.textContent='Suggested ✓'; m.textContent='Thank you, '+nm.split(' ')[0]+'. It’s on our list for consideration. We’ll email you when it’s reviewed.'+(u?' You can add recomemo to it now, too.':''); })
       .catch(function(){ b.disabled=false; m.textContent='That didn’t go through. Try again, or email info@conceptoasis.com.'; }); });
-  check();
+
+  // quick consideration on the page: rejected, or a suggested sphere (a curator confirms later)
+  var SPH=[['sharedplaylist','Tempo',/spotify|music|song|playlist|album|band|bandcamp|soundcloud|apple\.com\/music/i],['watchthis','Reel',/youtube|youtu\.be|vimeo|film|movie|show|netflix|trailer|video/i],['deals','Snag',/deal|sale|coupon|discount|promo|% off/i],['worththeread','Page',/article|newsletter|substack|medium\.com|essay|read|book|gutenberg/i],['traveltips','Atlas',/travel|hotel|airbnb|trip|itinerary|beach|hike|trail|tripadvisor/i],['techtools','Byte',/app|software|tool|github|plugin|ai\b|extension/i],['learnthis','Sage',/course|learn|tutorial|how[- ]to|class|lesson|training|guide/i],['financials','Ledger',/budget|invest|finance|money|tax|bank|mortgage|savings/i],['designinspo','Palette',/design|interior|architecture|colour|color|font|logo|pinterest|dribbble|behance/i],['kidfriendly','Sprout',/kids?|family|children|toddler|parent/i],['gamenight','Dice',/game|board ?game|boardgame|puzzle|steam|chess/i]];
+  function consider(){ var u=$('lk').value.trim(), w=$('why').value, el=$('dec'), txt=(u+' '+w+' '+(FILE?FILE.name:''));
+    if(!FILE&&!u){ el.hidden=true; return; }
+    if($('c2').className==='no'){ el.hidden=false; el.className='dec no'; el.innerHTML='<b>Not accepted yet</b><small>'+(FILE?'This file is too big or not a type we can read.':'We only accept secure https:// links.')+' Fix it and it’s considered again.</small>'; return; }
+    var hit=null; for(var i=0;i<SPH.length;i++){ if(SPH[i][2].test(txt)){ hit=SPH[i]; break; } } if(!hit) hit=['randomdiscovery','Scout'];
+    el.hidden=false; el.className='dec'; el.innerHTML='<b>Considered: it fits '+hit[0]+'</b><small>Suggested sphere, curated by '+hit[1]+' (AI). A person confirms before it’s shared.</small><br><a id="dreco" href="'+$('reco').href+'" target="_blank" rel="noopener">Add recomemo to it &rarr;</a><a href="https://profile.recomemo.com/#'+hit[0]+'" target="_blank" rel="noopener">See '+hit[0]+' &rarr;</a>'; }
+  ['lk','why'].forEach(function(i){ $(i).addEventListener('input',consider); }); $('fi').addEventListener('change',function(){ setTimeout(consider,0); }); d.addEventListener('drop',function(){ setTimeout(consider,0); });
+  check(); consider();
 })();
 </script>
 <script src="../assets/js/coco-mic.js"></script>
