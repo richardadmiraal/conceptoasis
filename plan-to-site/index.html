@@ -143,7 +143,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
 
   <aside class="fil" aria-live="polite">
     <div class="hd"><img src="../assets/img/fil.svg" alt=""><div><b>Fil</b><small>your AI business advisor · on this form</small></div></div>
-    <div class="say" id="say">Hi, I’m Fil. I can help you fill out this form. Drop your files and CLaiRE will start reading, or tap a mic and just talk.</div>
+    <div class="say" id="say">Hi, I’m Fil. I can Fil this form out with you. Drop your files and CLaiRE will start reading, or tap a mic and just talk.</div>
     <ul class="log" id="log"></ul>
     <div class="prev" id="prev"><div class="bar" id="pbar"><i></i><span id="pnm">Your business</span></div><div class="bd"><h4 id="ph">Your business</h4><p id="pt">Your tagline here.</p></div></div>
   </aside>
@@ -184,7 +184,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
   // ---- plan or quote
   function mode(){ return pick('mode')||'plan'; }
   function setMode(){ var q=mode()==='quote', st=mode()==='site'; $('urll').firstChild.textContent=st?'Your website: we start here ':'Have a website already? '; $('urlf').style.outline=st?'3px solid #66ffd1':''; $('urlf').style.borderRadius='12px'; $('needs').hidden=!q; $('s4t').textContent=q?'You, then your quote':'You, then pay'; $('go').textContent=q?'Request my quote':'Continue to secure payment';
-    say(st?'Send me your web address and I’ll read your site first. Then we build your plan from it, and a fresh new site.':q?'Custom it is. Drop what you have and tell me what you need. We scope it together and you get a quote by email. No payment now.':'Hi, I’m Fil. I can help you fill out this form. Drop your files and CLaiRE will start reading, or tap a mic and just talk.'); }
+    say(st?'Send me your web address and I’ll read your site first. Then we build your plan from it, and a fresh new site.':q?'Custom it is. Drop what you have and tell me what you need. We scope it together and you get a quote by email. No payment now.':'Hi, I’m Fil. I can Fil this form out with you. Drop your files and CLaiRE will start reading, or tap a mic and just talk.'); }
   document.addEventListener('change',function(e){ if(e.target.name==='mode') setMode(); });
   if(/[?&]site=1/.test(location.search)){ document.querySelector('[name=mode][value=site]').checked=true; setMode(); }
   $('s2p').addEventListener('click',function(e){ e.preventDefault(); document.querySelector('[name=mode][value=site]').checked=true; setMode(); $('url').scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ $('url').focus(); },400); });
