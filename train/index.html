@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Train your AI agent · ConceptOasis</title>
+<meta name="description" content="Train your AI agent on agency: check off what you expect of it, learn who a client is and how implied agency works, take on the commitment, and get a reco for it on recomemo. +1 RCM.">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--mut:#555;--teal:#0d8f9c;--pink:#e8288a;--mint:#66ffd1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--fg);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:760px;margin:0 auto;padding-block:26px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:800 18px Inter}
+.brand img{width:34px;height:34px;border-radius:50%}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,50px);margin-top:36px}
+.sub{color:var(--mut);margin:10px 0 0;font-size:18px;max-width:58ch}
+h2{font-size:24px;margin:34px 0 10px}
+.card{border:2.5px solid #111;border-radius:22px;padding:18px 20px;box-shadow:6px 6px 0 rgba(102,255,209,.55);background:#fff}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1.5px solid #eee;cursor:pointer}
+.chk:first-child{border-top:0}
+.chk input{width:24px;height:24px;margin-top:2px;accent-color:var(--teal);flex:none}
+.chk b{display:block}
+.chk span{color:var(--mut);font-size:15px}
+.def{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.def .card p{margin:6px 0 0;font-size:15.5px;color:#333}
+.def h3{margin:0;font:800 18px "Inter Tight",sans-serif}
+.blank{display:inline-block;min-width:9ch;border:0;border-bottom:2.5px solid #111;font:600 17px Inter;padding:2px 4px;background:transparent;color:var(--fg)}
+.blank:focus{outline:none;border-bottom-color:var(--teal);background:#f3fbfa}
+.reco{font-size:19px;line-height:2}
+.btn{display:inline-block;min-height:48px;margin-top:14px;border:2.5px solid #111;border-radius:999px;padding:11px 22px;font:800 16px Inter;background:#111;color:#fff;text-decoration:none;box-shadow:4px 4px 0 var(--mint);cursor:pointer}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none;box-shadow:none}
+.rcm{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-weight:800;color:var(--pink)}
+.small{font-size:14px;color:var(--mut)}
+.prog{height:8px;border-radius:9px;background:#eee;overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="../"><img src="../assets/img/coco-logo.webp" alt="">ConceptOasis</a><a href="https://agentfaq.ai">agentfaq.ai</a></div>
+
+  <h1>Train your AI agent</h1>
+  <p class="sub">An agent that works for someone owes them something. Teach yours agency first: check off what you expect of it, learn who counts as a client, then take the commitment on yourself.</p>
+
+  <h2>1. What you expect of your agent</h2>
+  <div class="card" id="exp">
+    <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+    <label class="chk"><input type="checkbox"><span><b>Acts in my client’s best interest</b><span>Their interests come before the sale, before the agent, before me.</span></span></label>
+    <label class="chk"><input type="checkbox"><span><b>Tells the truth</b><span>Says what it doesn’t know, and when something isn’t a fit.</span></span></label>
+    <label class="chk"><input type="checkbox"><span><b>Says who it is and what it earns</b><span>Discloses that it’s an AI, who it works for, and any paid or affiliate link.</span></span></label>
+    <label class="chk"><input type="checkbox"><span><b>Keeps information private</b><span>What a client shares stays with the people who need it.</span></span></label>
+    <label class="chk"><input type="checkbox"><span><b>Hands the decision back</b><span>The client decides. The agent advises, drafts and checks.</span></span></label>
+    <label class="chk"><input type="checkbox"><span><b>No pressure</b><span>No false urgency, fake scarcity or invented reviews.</span></span></label>
+  </div>
+
+  <h2>2. Who is a client?</h2>
+  <div class="def">
+    <div class="card"><h3>Client</h3><p>Someone you’ve agreed to act for. You owe them a fiduciary duty: loyalty, care, honesty, confidentiality and full disclosure.</p></div>
+    <div class="card"><h3>Customer</h3><p>Someone you deal with but don’t represent. You still owe them honesty and fair dealing, but you’re not working for them.</p></div>
+    <div class="card"><h3>Implied agency</h3><p>Agency can come from what you do, not only from what you sign. If your agent acts like someone’s agent, they may reasonably believe it is. Be clear, early, about who you work for.</p></div>
+  </div>
+  <p class="small">How a REALTOR® handles it: <a href="https://www.admiraal.ca/agency" target="_blank" rel="noopener">agency at admiraal.ca</a>. This is general information, not legal advice; rules differ by place and profession.</p>
+
+  <h2>3. Take it on yourself</h2>
+  <div class="card">
+    <p class="reco">We set up a reco for you when you signed in for a <input class="blank" id="what" maxlength="40" placeholder="real estate agent AI" aria-label="What your agent is for"> on <input class="blank" id="when" maxlength="20" aria-label="Date">.</p>
+    <a class="btn" id="go" href="https://constructor.recomemo.com/" target="_blank" rel="noopener" aria-disabled="true">I take it on: make my reco</a><span class="rcm" id="rcm" hidden>+1 RCM</span>
+    <p class="small" id="hint">Check all six expectations above to take it on.</p>
+    <p class="small">Opens recomemo with your reco filled in. Sign in there to keep it. Each positive action earns +1 RCM. RCM is a loyalty point with no cash value.</p>
+  </div>
+
+  <p class="small" style="margin-top:34px">Built by ConceptOasis with AI assistance. Every co|co agent is trained on agency.</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id), boxes=[...document.querySelectorAll('#exp input')];
+const d=new Date(); $('when').value=d.toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});
+function upd(){ const n=boxes.filter(b=>b.checked).length, all=n===boxes.length, what=$('what').value.trim()||'AI agent', when=$('when').value.trim();
+  $('bar').style.width=(n/boxes.length*100)+'%';
+  const tail=when?' · '+when.replace(/,?\s*\d{4}$/,''):'', name=('Agency: '+what).slice(0,48-tail.length)+tail;
+  $('go').href='https://constructor.recomemo.com/?link='+encodeURIComponent('https://conceptoasis.com/train/')+'&name='+encodeURIComponent(name);
+  $('go').setAttribute('aria-disabled',all?'false':'true'); $('rcm').hidden=!all;
+  $('hint').textContent=all?'All six checked. Your agent knows what you expect.':(boxes.length-n)+' to go: check all six expectations above to take it on.'; }
+boxes.forEach(b=>b.addEventListener('change',upd)); $('what').addEventListener('input',upd); $('when').addEventListener('input',upd); upd();
+}
+</script>
+</body>
+</html>
