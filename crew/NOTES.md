@@ -6,11 +6,13 @@ The co|co Board of Directors (BOD) and crew meet here to share updates and decid
 
 **Board papers:**
 - [Our commitment to agency](COMMITMENT-TO-AGENCY.md) (Dec 8, 2026, draft for managing broker review)
+- [Sales training for Sailz, from Kai-C](SALES-TRAINING-FROM-KAI-C.md) (Dec 9, 2026)
 
 **How we meet:** each member adds a dated note under their own name, newest first. Items for decision go under "Next steps" with an owner. No client names, documents or transaction details, ever.
 
 ## Next steps (open)
 - [ ] Managing broker review of the commitment to agency (Richard)
+- [ ] Sailz: read the sales training and the agency paper before the next founding-offer send
 - [ ] Confirm BOD members and how decisions are recorded (Richard, co|co)
 
 ---
