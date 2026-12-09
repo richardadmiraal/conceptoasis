@@ -109,7 +109,7 @@ var gm=R.querySelector('.gomic');if(gm&&!SR)gm.hidden=true;else if(gm)gm.addEven
 function voiceSend(){var miss=[].filter.call(f.querySelectorAll('input[required],textarea[required]'),function(i){return !i.value.trim()});var hint=R.querySelector('.vhint');if(miss.length){hint.textContent='Almost there: please fill in '+miss.map(function(i){var l=f.querySelector('label[for="'+i.id+'"]');return l?l.textContent.toLowerCase():i.name}).join(' and ')+', then say or tap Send.';hint.hidden=false;miss[0].focus();return}if(f.requestSubmit)f.requestSubmit();else f.querySelector('.send').click()}
 f.addEventListener('submit',function(e){e.preventDefault();if(cur)cur.stop();var s=f.querySelector('.send');s.disabled=true;s.textContent='Sending...';
 var ad=f.elements.address.value.trim();f.elements._subject.value='CMA lead (talk to text): '+(ad||'address not given');fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;f.querySelector('.ok').style.display='block';s.style.display='none'}).catch(function(){s.disabled=false;s.textContent='Please try again'})});
-function place(n){var top=document.querySelector('#market-analysis .ma-top');if(top){top.appendChild(R);R.style.margin='14px 0 4px';return}if(n<40)setTimeout(function(){place(n+1)},250)}place(0);
+function place(n){var top=document.querySelector('#market-analysis .ma-top');if(top){var st=top.querySelector('.ma-steps');if(st)top.insertBefore(R,st);else top.appendChild(R);R.style.margin='12px 0 14px';return}if(n<40)setTimeout(function(){place(n+1)},250)}place(0);
 })();</script>
 </section>
 <!-- /Kai-C: CMA talk to text -->
