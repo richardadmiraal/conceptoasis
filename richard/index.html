@@ -22,12 +22,16 @@ h1{font:700 clamp(30px,5vw,48px)/1.1 Orbitron,sans-serif;margin:12px 0 6px;text-
 .sub{color:var(--mut);margin:0 0 26px;font-size:18px}
 h2{font:700 20px Orbitron,sans-serif;margin:34px 0 8px}
 p{margin:0 0 14px;max-width:64ch}
-.card{border:2.5px solid #111;border-radius:22px;padding:18px 20px;box-shadow:6px 6px 0 rgba(102,255,209,.55);margin-top:22px}
+.card{border:2.5px solid #111;border-radius:22px;padding:18px 20px;box-shadow:6px 6px 0 rgba(102,255,209,.55);margin-top:22px;background:#fff}
 .card p:last-child{margin-bottom:0}
 .facts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .facts li{padding-left:22px;position:relative}.facts li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--pink)}
 .btn{display:inline-block;margin-top:8px;border:2.5px solid #111;border-radius:999px;padding:10px 20px;font:800 15px Inter;background:#111;color:#fff;text-decoration:none;box-shadow:4px 4px 0 var(--mint)}
 .small{font-size:14px;color:var(--mut)}
+/* PAIge: the co|co feather, one faint signature behind every page */
+body{position:relative;isolation:isolate}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:-10vh -20vw;background:url(../assets/img/coco-feathers.png) 78% 40%/min(1500px,170vw) no-repeat;opacity:.11;filter:blur(1.5px) saturate(1.15);transform:rotate(-14deg)}
+@media(max-width:860px){body::after{background-size:220vw;background-position:60% 30%;opacity:.09}}
 </style>
 </head>
 <body>

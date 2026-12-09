@@ -45,6 +45,10 @@ h2{font-size:24px;margin:34px 0 10px}
 .fbtn.on{background:var(--pink);border-color:var(--pink);color:#fff}
 .heard{font-size:14px;color:var(--mut);margin-top:6px;min-height:1.4em}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* PAIge: the co|co feather, one faint signature behind every page */
+body{position:relative;isolation:isolate}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:-10vh -20vw;background:url(../assets/img/coco-feathers.png) 78% 40%/min(1500px,170vw) no-repeat;opacity:.11;filter:blur(1.5px) saturate(1.15);transform:rotate(-14deg)}
+@media(max-width:860px){body::after{background-size:220vw;background-position:60% 30%;opacity:.09}}
 </style>
 </head>
 <body>
