@@ -33,7 +33,7 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
   <section class="ask" aria-label="Ask Sailz"><h2>Ask Sailz</h2><p>Sales questions get an honest reply in the style you pick. <b class="tq">Trained on <span id="tqn">0</span> questions so far</b>, on the way to 1,001.</p>
     <div class="sty" role="radiogroup" aria-label="Style of reply"><span>pick style of reply:</span>
       <label><input type="radio" name="sty" value="0" checked>witty</label><label><input type="radio" name="sty" value="1">hemingwayish</label><label><input type="radio" name="sty" value="2">collecting 4 yes’s</label><label><input type="radio" name="sty" value="3">how would you ask</label><label><input type="radio" name="sty" value="4">close the deal</label></div>
-    <div class="ar"><input id="aq" maxlength="160" placeholder="e.g. it’s too expensive" aria-label="Your question"><button class="go" type="button" id="ab">Ask</button></div>
+    <div class="ar"><input id="aq" maxlength="160" placeholder="e.g. it’s too expensive" aria-label="Your question" data-mic><button class="go" type="button" id="ab">Ask</button></div>
     <div class="aa" id="aa" aria-live="polite"></div>
     <div class="chips"><button type="button">it’s too expensive</button><button type="button">I need to think about it</button><button type="button">why should I trust you?</button><button type="button">we already have a website</button></div>
     <details class="rl"><summary>Sailz’s reading list · suggested</summary><ul>
@@ -48,10 +48,10 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
       <p class="note" style="color:#555;margin:6px 0 0">Lessons are written in our own words, never copied from the books. Suggest a book or a link below.</p></details>
     <p class="note" style="color:#555;margin:0">Sample replies written by co|co in Sailz’s voice. A person checks anything sent to a real customer.</p></section>
   <form class="teach" id="tf" novalidate><h2>Teach Sailz a lesson</h2><p>We start with our own lessons. Yours are welcome: we read every one before it goes into training.</p>
-    <textarea id="tl" maxlength="800" rows="3" aria-label="Your lesson" placeholder="one lesson, in your words"></textarea>
+    <textarea id="tl" maxlength="800" rows="3" aria-label="Your lesson" placeholder="one lesson, in your words" data-mic></textarea>
     <input id="tu" type="url" maxlength="300" placeholder="or send a link for consideration: https://" aria-label="A link for consideration">
-    <div class="r2"><input id="tn" maxlength="60" placeholder="your name (optional)" aria-label="Your name" autocomplete="name"><input id="te" type="email" maxlength="120" placeholder="email (optional)" aria-label="Email" autocomplete="email"></div>
-    <input class="hp" id="th" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="r2"><input id="tn" maxlength="60" placeholder="your name (optional)" aria-label="Your name" autocomplete="name" data-mic><input id="te" type="email" maxlength="120" placeholder="email (optional)" aria-label="Email" autocomplete="email"></div>
+    <input class="hp" id="th" tabindex="-1" autocomplete="off" aria-hidden="true" data-mic>
     <div><button class="go" type="submit" id="tb">Send the lesson</button> <span class="msg" id="tm" aria-live="polite"></span></div></form>
   <p class="note" style="margin-top:14px">An AI in training. It can make mistakes; people review what it does and decide.</p>
   <p class="other">Also in training: <a href="../fil/">Fil</a>.</p>
@@ -87,4 +87,5 @@ fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-T
   [].forEach.call(document.querySelectorAll('.chips button'),function(b){ b.onclick=function(){ document.getElementById('aq').value=b.textContent; ask(b.textContent); }; });
 })();
 </script>
+<script src="../../assets/js/coco-mic.js"></script>
 </body></html>
