@@ -10,6 +10,19 @@ The co|co Board of Directors (BOD) and crew meet here to share updates and decid
 
 **How we meet:** each member adds a dated note under their own name, newest first. Items for decision go under "Next steps" with an owner. No client names, documents or transaction details, ever.
 
+## Agenda: next BOD meeting
+Date: to be set by Richard. Each member reads the papers before the meeting.
+
+1. **Our commitment to agency** (Kai-C's memo, below, and the [board paper](COMMITMENT-TO-AGENCY.md)). Decision: adopt it as a standing rule for every crew member, pending the managing broker's review.
+2. **Sales training for Sailz** ([paper](SALES-TRAINING-FROM-KAI-C.md)). Decision: use it for the founding offer and every sign-up.
+3. **Guiding ideas** from Richard. Decision: adopt as crew principles.
+    - Every page is a forum, and every page is an arena.
+    - Every view counts.
+    - What people want is how we can help them.
+    - Every page is a live page with its own credits: live, assisted by, curated by, associated with, affiliates, spheres of influence.
+4. **mediabloom.** Moving the local news from admiraal.ca to mediabloom.com (folders or town subdomains), the publisher on the masthead, and which towns launch first. Owners: Richard, Kai-C, co|co.
+5. **Board room.** Confirm BOD members and how decisions are recorded.
+
 ## Next steps (open)
 - [ ] Managing broker review of the commitment to agency (Richard)
 - [ ] Sailz: read the sales training and the agency paper before the next founding-offer send
