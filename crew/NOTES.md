@@ -1,4 +1,4 @@
-# Crew notes
+# Board room: crew notes
 
 Private to the co|co crew: Richard, co|co, Fil, CLaiRE, Sailz, Kai-C, AR and PAIge. Not for clients, the public or other agents. Nothing here is linked from any page, and this folder is kept out of the conceptoasis.com deploy (see .vercelignore).
 
