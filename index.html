@@ -66,7 +66,7 @@ h2{font-size:clamp(22px,3vw,32px)!important}
 .opts input{position:absolute;opacity:0}.opts label:has(input:checked){background:#effcfd;box-shadow:4px 4px 0 #111}.opts label:has(input:focus-visible){outline:3px solid #13b6c6}
 .promise{margin:10px 0 0;font:600 13px/1.6 Inter,sans-serif;letter-spacing:.04em;color:#66ffd1;border:1px solid rgba(102,255,209,.35);border-radius:14px;padding:8px 14px}
 .opts b{font-size:15px}.opts em{font-style:normal;font:800 18px Inter,sans-serif;color:#0d2a5c}.opts small{color:#555;font-size:12.5px}
-@media(max-width:720px){header.nav nav a:not(.btn){display:none}}
+@media(max-width:720px){header.nav nav:not(.u3n) a:not(.btn){display:none}}
 .kn{position:relative;overflow:hidden;background:#fff;border-top:2.5px solid #111;border-bottom:2.5px solid #111;min-height:clamp(600px,82vh,760px);display:flex;align-items:flex-end}
 .path{list-style:none;counter-reset:p;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;max-width:100%}.path li{counter-increment:p;min-width:0;flex:1 1 150px;max-width:220px;background:#fff;border:2px solid #111;border-radius:14px;padding:8px 12px;font-size:13px;color:#4b5361;line-height:1.35}.path li::before{content:"0" counter(p);display:block;font:600 11px "JetBrains Mono",monospace;color:#e8288a;letter-spacing:.15em}.path b{display:block;color:#111;font-size:15px}
 @media(max-width:759px){.knw{padding-top:400px!important}}
@@ -137,20 +137,45 @@ body[data-style] .hq,body[data-style] section.s,body[data-style] section.alt,bod
 .also{display:grid;gap:14px;align-content:start}
 .tag2{display:inline-block;font:600 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:#e8288a;margin-bottom:6px}
 .pr2{font:800 30px "Inter Tight",Inter,sans-serif;color:#111;margin:6px 0}.pr2 small{font:400 14px Inter;color:#555}
+
+/* Northern lights: the night look, aurora over the peaks */
+body[data-style=aurora]{background:#06101f!important;color:#d7e0ee}
+body[data-style=aurora]::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60% 40% at 20% 8%,rgba(46,230,160,.34),transparent 70%),radial-gradient(50% 35% at 70% 4%,rgba(120,90,255,.30),transparent 70%),radial-gradient(45% 30% at 45% 16%,rgba(60,220,255,.22),transparent 70%),#06101f;animation:aur 22s ease-in-out infinite alternate}
+@keyframes aur{0%{filter:hue-rotate(0deg);transform:translateX(0)}100%{filter:hue-rotate(25deg);transform:translateX(-3vw)}}
+body[data-style=aurora] .nav{background:rgba(6,16,31,.88)!important;border-bottom-color:#2a3a55!important}
+body[data-style=aurora] .brand{color:#e8eef8!important}
+body[data-style=aurora] .hq h1,body[data-style=aurora] section.s>.wrap>h2,body[data-style=aurora] section.s h2:not(.card h2),body[data-style=aurora] .ab h2,body[data-style=aurora] .fil h2{color:#f2f6ff!important}
+body[data-style=aurora] .hq p,body[data-style=aurora] .hq .hpr,body[data-style=aurora] .hq .hsm,body[data-style=aurora] .lead,body[data-style=aurora] .note,body[data-style=aurora] section.s>.wrap>p,body[data-style=aurora] .ab p,body[data-style=aurora] .fil>div>p,body[data-style=aurora] .fil ol li{color:#c9d4e8!important}
+body[data-style=aurora] .fil ol li b{color:#fff}
+body[data-style=aurora] .alp path{fill:#0b1a30;stroke:#cfe0ff}
+body[data-style=aurora] .alp *{stroke:#cfe0ff}
+body[data-style=aurora] .bird path{stroke:#e8eef8!important}
+body[data-style=aurora] footer{color:#c9d4e8}
+body[data-style=aurora]::after{opacity:.08}
+@media (prefers-reduced-motion:reduce){body[data-style=aurora]::before{animation:none}}
+.sw-aurora{background:radial-gradient(circle at 30% 30%,#2ee6a0,#3c6cff 60%,#06101f)}
+
+/* header as a U + 3: this page, then three links */
+.nav nav.u3n{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.u3n a{display:inline-flex;align-items:center;gap:7px;min-height:40px;border:2px solid #111;border-radius:999px;padding:3px 12px 3px 3px;background:#fff;color:#111!important;font-weight:600;font-size:14px;text-decoration:none}
+.u3n a i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 13px Inter;font-style:normal;background:#3fd0e8;color:#fff}
+.u3n a.u3u i{background:#111}
+.u3n a:hover{box-shadow:3px 3px 0 #66ffd1}
+@media(max-width:760px){.u3n a span{display:none}.u3n a{padding:3px}.u3n a.u3u span{display:none}}
+body[data-style=aurora] .u3n a{border-color:#cfe0ff}
+body[data-style=aurora] .card p,body[data-style=aurora] .incb p,body[data-style=aurora] .card .note,body[data-style=aurora] .incb .note,body[data-style=aurora] .kn .lead,body[data-style=aurora] .far p,body[data-style=aurora] .steps5 li,body[data-style=aurora] .card,body[data-style=aurora] .incb{color:#2b2f36!important}
+body[data-style=aurora] .hq .hpr small{color:#9fb0cc!important}
 </style>
 </head>
 <body>
 
 <header class="nav"><div class="wrap">
   <a class="brand" href="./"><img src="assets/img/coco-logo.webp" alt="" width="34" height="34">ConceptOasis</a>
-  <nav>
-    <a href="#platform">Platform</a>
-    <a href="#fil">Fil</a>
-    <a href="#training">Training</a>
-    <a href="#about">About</a>
-    <a href="#team">Team</a>
-    <a href="#portfolio">Portfolio</a>
-    <a class="btn btn-dark" href="plan-to-site/">Start here</a>
+  <nav class="u3n" aria-label="U + 3">
+    <a class="u3u" href="#platform" title="U: this page, and everything on it"><i>U</i><span>this page</span></a>
+    <a href="plan-to-site/"><i>1</i><span>Start here</span></a>
+    <a href="train/"><i>2</i><span>Train your agent</span></a>
+    <a href="https://profile.recomemo.com/" target="_blank" rel="noopener"><i>3</i><span>RCM profile</span></a>
   </nav>
 </div></header>
 
@@ -328,17 +353,15 @@ body[data-style] .hq,body[data-style] section.s,body[data-style] section.alt,bod
 })();
 </script>
 
-<div class="sty" id="sty"><button type="button" id="styb" aria-expanded="false" aria-controls="stypnl"><i class="sw-white" id="styi"></i><span id="styn">Style: White</span></button>
-  <div class="pnl" id="stypnl" hidden><b>Pick a style</b>
-    <button type="button" class="opt" data-s="white"><i class="sw-white"></i><span>White<small>Our canvas, two birds over the peaks</small></span></button>
-    <button type="button" class="opt" data-s="sunrise"><i class="sw-sunrise"></i><span>Sunrise<small>Sponsor spot available</small></span></button>
-    <button type="button" class="opt" data-s="sand"><i class="sw-sand"></i><span>Warm sand<small>Sponsor spot available</small></span></button>
-    <button type="button" class="opt" data-s="dusk"><i class="sw-dusk"></i><span>Alpine dusk<small>Sponsor spot available</small></span></button>
+<div class="sty" id="sty"><button type="button" id="styb" aria-expanded="false" aria-controls="stypnl"><i class="sw-white" id="styi"></i><span id="styn">Daytime</span></button>
+  <div class="pnl" id="stypnl" hidden><b>Pick a look</b>
+    <button type="button" class="opt" data-s="white"><i class="sw-white"></i><span>Daytime<small>White canvas, two birds over the peaks</small></span></button>
+    <button type="button" class="opt" data-s="aurora"><i class="sw-aurora"></i><span>Nighttime<small>Northern lights over the peaks</small></span></button>
   </div></div>
 <script>
-(function(){ var N={white:'White',sunrise:'Sunrise',sand:'Warm sand',dusk:'Alpine dusk'}, b=document.getElementById('styb'), p=document.getElementById('stypnl');
+(function(){ var N={white:'Daytime',aurora:'Nighttime'}, b=document.getElementById('styb'), p=document.getElementById('stypnl');
   function set(k,save){ if(!N[k]) k='white'; if(k==='white') document.body.removeAttribute('data-style'); else document.body.setAttribute('data-style',k);
-    document.getElementById('styi').className='sw-'+k; document.getElementById('styn').textContent='Style: '+N[k];
+    document.getElementById('styi').className='sw-'+k; document.getElementById('styn').textContent=N[k];
     [].forEach.call(p.querySelectorAll('.opt'),function(o){ o.setAttribute('aria-pressed',o.getAttribute('data-s')===k); });
     if(save){ try{ localStorage.setItem('coco_style',k); }catch(e){} } }
   try{ set(localStorage.getItem('coco_style')||'white',false); }catch(e){ set('white',false); }
