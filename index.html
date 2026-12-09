@@ -106,6 +106,13 @@ footer{background:#fff;border-top:2.5px solid #111;color:#333}
 input,select,textarea{background:#fff;color:#111;border-color:#111}
 .far{background:#fff;border:2px solid #111;color:#111}.far p{color:#111!important}.far cite{color:#0d8f9c}
 .promise{color:#0d8f9c!important;border-color:#13b6c6!important}
+.steps5{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.steps5{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.steps5{grid-template-columns:1fr}}
+.steps5 li{display:flex;flex-direction:column;gap:6px;border:2px solid #111;border-radius:18px;padding:16px;background:#fff;color:#2b2f36;font-size:15px;line-height:1.5}
+.steps5 li span{font:600 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:#0d8f9c}
+.steps5 li b{font:800 19px "Inter Tight",Inter,sans-serif;color:#111}
+.steps5 li a{margin-top:auto;padding-top:6px;font-weight:700}
+.steps5 li.on{box-shadow:6px 6px 0 #66ffd1;border-width:2.5px}
 </style>
 </head>
 <body>
@@ -144,14 +151,17 @@ input,select,textarea{background:#fff;color:#111;border-color:#111}
 </section>
 
 <section class="s" id="platform"><div class="wrap">
-  <span class="kick">One thing, done well</span>
-  <h2>Plan to site.</h2>
-  <div class="p1">
-    <div class="card u"><h3>Your business plan and an original website</h3><p><b>Drop everything you have, talk it through with Fil,</b> and get your plan as a PDF and your site live within the week.</p>
-      <ul><li>business plan report, yours to keep</li><li>an original website of up to 10 pages, or a redesign of yours</li><li>talk-to-text customer form</li><li>one recomemo coupon</li><li>two rounds of changes, right on your preview</li></ul>
-      <span class="pr">C$450 <small>+ GST · founding price, first 10 · hosting C$20/mo from go-live</small></span><a class="btn btn-dark" href="plan-to-site/">Start here &rarr;</a></div>
-  </div>
-  <p class="note" style="margin-top:12px">Prices in Canadian dollars, plus GST for Canadian customers. Need a store or something bigger? <a href="plan-to-site/?quote=1">Get a custom quote</a>.</p>
+  <span class="kick">How it works</span>
+  <h2>Start with a reco. Grow from there.</h2>
+  <p class="lead" style="max-width:60ch">One clear path from first contact to a business that runs on its own forms. Each step is optional; most clients start at 01.</p>
+  <ol class="steps5">
+    <li><span>00 · free</span><b>A reco</b>Your business on recomemo: a link, a name, a message. Free, today.<a href="https://recomemo.com" target="_blank" rel="noopener">Make a reco &rarr;</a></li>
+    <li class="on"><span>01 · C$450 + GST</span><b>Just hire us</b>Your website, a reco included. We start with a File XO sort: CLaiRE organizes everything you send.<a href="plan-to-site/">Start here &rarr;</a></li>
+    <li><span>02 · included</span><b>We suggest the rest</b>Look, pages, dialogue, and a customer-facing form so people can reach you.</li>
+    <li><span>03 · included</span><b>Incoming</b>Inquiries start arriving. We set up how you’ll handle them, and help when you need it.</li>
+    <li><span>04 · by quote</span><b>Enterprise</b>Custom projects and forms for your business, from C$1,490.<a href="plan-to-site/?quote=1">Get a quote &rarr;</a></li>
+  </ol>
+  <p class="note" style="margin-top:14px">Prices in Canadian dollars, plus GST for Canadian customers. Up to 10 pages, two rounds of changes, hosting C$20/mo from go-live. First 10 clients at this price.</p>
   <p class="promise">AI-built &middot; human-checked &middot; your files stay private &middot; your domain stays yours</p>
 </div></section>
 
