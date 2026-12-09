@@ -25,6 +25,7 @@
 .ttt .ok{display:none;background:#e5f4e4;border-radius:10px;padding:16px;font-weight:700;color:#0a1461;margin-top:16px}
 .ttt .fine{font-size:13px;color:#5b6b85;margin-top:14px}
 .ttt [hidden]{display:none!important}
+.kmic{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.3em;margin-right:.4em;flex:0 0 auto}.ttt .mic:not(.big) .kmic{margin:0;width:1.6em;height:1.6em}
 .ttt{position:relative}.ttt .ttt-min{position:absolute;top:14px;right:14px;border:1.5px solid #9aa6bf;background:#fff;color:#0a1461;border-radius:999px;padding:6px 14px;font:800 15px "League Spartan",Arial,sans-serif;cursor:pointer}.ttt.closed .ttt-min{display:none}
 .ttt .nav{background:#f3f5fa;border:2px dashed #9aa6bf;border-radius:12px;padding:12px 14px;margin:0 0 18px}.ttt.closed>.nav{display:none}
 .ttt .gomic{display:block;width:100%;border:0;border-radius:999px;background:linear-gradient(135deg,#a3acba,#5d6675 50%,#2d333d);color:#fff;font:800 20px "League Spartan",Arial,sans-serif;padding:14px;cursor:pointer}.ttt .gomic.on{background:#d61e6e}
@@ -44,7 +45,7 @@
 .ttt .coco a:hover{color:#0a1461!important}
 @media(max-width:700px){.ttt .tb-go{width:100%}.ttt .tb b{font-size:20px}}
 </style>
-<div class="tb"><div><b>Talk to Text</b><span>Send Richard a message, or just say where you’d like to go on the site.</span></div><button type="button" class="tb-go" aria-expanded="false" aria-controls="ttt-msg">🎤 Talk to Text</button></div>
+<div class="tb"><div><b>Talk to Text</b><span>Send Richard a message, or just say where you’d like to go on the site.</span></div><button type="button" class="tb-go" aria-expanded="false" aria-controls="ttt-msg"><svg class="kmic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#fff"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#0a1461"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#0a1461" stroke-width="1.7" stroke-linecap="round"/></svg>Talk to Text</button></div>
 <button type="button" class="ttt-min">− Minimize</button>
 <h2>Talk to Text</h2>
 <div class="nav"><button type="button" class="gomic">🧭 Tap and say a page</button><p class="hint">Try “price drops”, “55+ homes”, “mortgage calculator” or “what’s my home worth”.</p><p class="hint gohint" hidden style="color:#0a1461;font-weight:700"></p></div>
@@ -55,21 +56,21 @@
 <input type="hidden" name="page" value="">
 <input type="hidden" name="page_title" value="">
 <label class="l" for="ttt-msg">Your message</label>
-<button type="button" class="mic big" data-for="ttt-msg">🎤 Tap and talk</button>
+<button type="button" class="mic big" data-for="ttt-msg"><svg class="kmic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#fff"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#0a1461"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#0a1461" stroke-width="1.7" stroke-linecap="round"/></svg>Tap and talk</button>
 <p class="hint">Tip: when you are finished, just say <b>"Send to Richard"</b>.</p>
 <p class="hint vhint" hidden style="color:#b0135a;font-weight:700"></p>
 <textarea id="ttt-msg" name="message" required placeholder="For example: We are thinking of selling our house in the spring. Please call me after lunch."></textarea>
 <label class="l" for="ttt-name">Your name</label>
-<div class="row"><input type="text" id="ttt-name" name="name" required autocomplete="name"><button type="button" class="mic" data-for="ttt-name" aria-label="Talk your name">🎤</button></div>
+<div class="row"><input type="text" id="ttt-name" name="name" required autocomplete="name"><button type="button" class="mic" data-for="ttt-name" aria-label="Talk your name"><svg class="kmic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#fff"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#0a1461"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#0a1461" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
 <label class="l">How should Richard reply?</label>
 <div class="choice">
 <label><input type="radio" name="reply_by" value="Email" checked> Reply to me by email</label>
 <label><input type="radio" name="reply_by" value="Phone call"> Schedule a call with Richard</label>
 </div>
 <div data-show="Email"><label class="l" for="ttt-email">Your email</label>
-<div class="row"><input type="email" id="ttt-email" name="email" autocomplete="email"><button type="button" class="mic" data-for="ttt-email" aria-label="Talk your email">🎤</button></div></div>
+<div class="row"><input type="email" id="ttt-email" name="email" autocomplete="email"><button type="button" class="mic" data-for="ttt-email" aria-label="Talk your email"><svg class="kmic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#fff"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#0a1461"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#0a1461" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></div>
 <div data-show="Phone call" hidden><label class="l" for="ttt-phone">Your phone number</label>
-<div class="row"><input type="tel" id="ttt-phone" name="phone" autocomplete="tel"><button type="button" class="mic" data-for="ttt-phone" aria-label="Talk your phone number">🎤</button></div>
+<div class="row"><input type="tel" id="ttt-phone" name="phone" autocomplete="tel"><button type="button" class="mic" data-for="ttt-phone" aria-label="Talk your phone number"><svg class="kmic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#fff"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#0a1461"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#0a1461" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
 <label class="l" for="ttt-time">Best time to call</label>
 <select id="ttt-time" name="best_time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></div>
 <p class="hint">Please check numbers and email addresses after talking: they are the easiest to mishear.</p>
