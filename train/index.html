@@ -63,7 +63,7 @@ body::after{animation:feath 38s ease-in-out infinite}
   <p class="sub">An agent that works for someone owes them something. Teach yours agency first: check off what you expect of it, learn who counts as a client, then take the commitment on yourself.</p>
 
   <div class="fil" aria-live="polite"><img src="../assets/img/fil.svg" alt=""><div><b>Fil</b> <span class="small">AI · on this form</span>
-    <p id="fsay">I can help you fill out this form. Tap Talk and tell me what your agent is for, like “a strata assistant.” When you’ve read the six expectations, say “I agree to all six.”</p>
+    <p id="fsay">I can Fil this form out with you. Tap Talk and tell me what your agent is for, like “a strata assistant.” When you’ve read the six expectations, say “I agree to all six.”</p>
     <button class="fbtn" type="button" id="ftalk" hidden>🎙 Talk to Fil</button><div class="heard" id="fheard"></div></div></div>
 
   <h2>1. What you expect of your agent</h2>
@@ -121,7 +121,7 @@ if(SR){ ft.hidden=false; let rec=null;
     rec.onend=()=>{ rec=null; ft.classList.remove('on'); ft.textContent='🎙 Talk to Fil'; };
     rec.onerror=e=>{ if(e.error==='not-allowed') fsay('Your browser blocked the mic. You can still type, or check the boxes yourself.'); };
     try{ rec.start(); }catch(x){ rec=null; } });
-} else { $('fsay').textContent='I can help you fill out this form. Type what your agent is for, check the six expectations, then take it on.'; }
+} else { $('fsay').textContent='I can Fil this form out with you. Type what your agent is for, check the six expectations, then take it on.'; }
  $('what').addEventListener('input',upd); $('when').addEventListener('input',upd); upd();
 }
 </script>
