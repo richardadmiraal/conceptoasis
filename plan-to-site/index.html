@@ -74,14 +74,16 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
 <body>
 <div class="wrap">
   <div class="top"><a class="brand" href="../"><img src="../assets/img/coco-logo.webp" alt="">ConceptOasis</a><a href="../#order">Back to the platform</a></div>
-  <span class="kick" style="display:block;margin-top:26px">Plan to site · C$450 + GST · founding price</span>
-  <h1>Drop it here. We’ll build it.</h1>
-  <p class="lead">CLaiRE reads everything you drop and starts your business plan. Fil fills in the rest with you, by typing or talking. You pick the look, or let us decide.</p>
+  <span class="kick" style="display:block;margin-top:26px">Plan to site · C$450 + GST · introductory offer, first 10</span>
+  <h1>Together, we fill out your business plan.</h1>
+  <p class="lead">Talk to Fil or type. Send us what you have: your documents, logos, photos and your best write-ups. CLaiRE gathers it all, and we build your business plan in our form. We think you’ll find it a useful report, and it’s yours to keep. Then we suggest a website made from it: an original site, live within the week.</p>
+  <p class="lead" style="margin-top:6px"><b>Already have a website?</b> Go the other way: <a href="?site=1" id="s2p">site to plan</a>. Send us your site, and we’ll turn it into a business plan and a fresh new site.</p>
 
   <div class="grid">
   <form id="pf" novalidate>
     <div class="step" id="modebox" style="padding:14px 20px"><div class="opts" role="radiogroup" aria-label="What you need">
       <label><input type="radio" name="mode" value="plan" checked><span><b>Plan to site</b> · C$450 + GST<small>business plan + an original site, up to 10 pages</small></span></label>
+      <label><input type="radio" name="mode" value="site"><span><b>Site to plan</b> · C$450 + GST<small>start from your website: a business plan + a fresh original site</small></span></label>
       <label><input type="radio" name="mode" value="quote"><span><b>Get a custom quote</b> · from C$1,490<small>store, bookings, logins, or something bigger · no payment now</small></span></label></div>
       <div class="grp" id="needs" hidden><b>What do you need? (tick any)</b><div class="opts">
       <label><input type="checkbox" name="need" value="Online store"><span>Online store</span></label><label><input type="checkbox" name="need" value="Bookings"><span>Bookings</span></label><label><input type="checkbox" name="need" value="Member logins"><span>Member logins</span></label><label><input type="checkbox" name="need" value="More than 10 pages"><span>More than 10 pages</span></label><label><input type="checkbox" name="need" value="Not sure, advise me"><span>Not sure, advise me</span></label></div>
@@ -91,7 +93,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
       <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files or drop them here"><b>Drop files here</b><span class="hint">or tap to choose · up to 20 files, 4 MB each</span></div>
       <input type="file" id="fi" multiple hidden accept=".pdf,.doc,.docx,.txt,.md,.csv,.html,.htm,image/*">
       <div class="files" id="files"></div>
-      <label class="f"><span>Have a website already? <em id="urlst"></em></span><input type="url" id="url" placeholder="https://yourbusiness.com" autocomplete="url"></label>
+      <label class="f" id="urlf"><span id="urll">Have a website already? <em id="urlst"></em></span><input type="url" id="url" placeholder="https://yourbusiness.com" autocomplete="url"></label>
     </section>
 
     <section class="step" aria-labelledby="s2"><h2 id="s2"><span class="n">2</span>Your business, with Fil</h2>
@@ -141,7 +143,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
 
   <aside class="fil" aria-live="polite">
     <div class="hd"><img src="../assets/img/fil.svg" alt=""><div><b>Fil</b><small>your AI business advisor · on this form</small></div></div>
-    <div class="say" id="say">Hi, I’m Fil. Drop your files on the left and CLaiRE will start reading. I’ll fill in what she finds.</div>
+    <div class="say" id="say">Hi, I’m Fil. I can help you fill out this form. Drop your files and CLaiRE will start reading, or tap a mic and just talk.</div>
     <ul class="log" id="log"></ul>
     <div class="prev" id="prev"><div class="bar" id="pbar"><i></i><span id="pnm">Your business</span></div><div class="bd"><h4 id="ph">Your business</h4><p id="pt">Your tagline here.</p></div></div>
   </aside>
@@ -181,9 +183,11 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
 
   // ---- plan or quote
   function mode(){ return pick('mode')||'plan'; }
-  function setMode(){ var q=mode()==='quote'; $('needs').hidden=!q; $('s4t').textContent=q?'You, then your quote':'You, then pay'; $('go').textContent=q?'Request my quote':'Continue to secure payment';
-    say(q?'Custom it is. Drop what you have and tell me what you need. We scope it together and you get a quote by email. No payment now.':'Hi, I’m Fil. Drop your files on the left and CLaiRE will start reading. I’ll fill in what she finds.'); }
+  function setMode(){ var q=mode()==='quote', st=mode()==='site'; $('urll').firstChild.textContent=st?'Your website: we start here ':'Have a website already? '; $('urlf').style.outline=st?'3px solid #66ffd1':''; $('urlf').style.borderRadius='12px'; $('needs').hidden=!q; $('s4t').textContent=q?'You, then your quote':'You, then pay'; $('go').textContent=q?'Request my quote':'Continue to secure payment';
+    say(st?'Send me your web address and I’ll read your site first. Then we build your plan from it, and a fresh new site.':q?'Custom it is. Drop what you have and tell me what you need. We scope it together and you get a quote by email. No payment now.':'Hi, I’m Fil. I can help you fill out this form. Drop your files and CLaiRE will start reading, or tap a mic and just talk.'); }
   document.addEventListener('change',function(e){ if(e.target.name==='mode') setMode(); });
+  if(/[?&]site=1/.test(location.search)){ document.querySelector('[name=mode][value=site]').checked=true; setMode(); }
+  $('s2p').addEventListener('click',function(e){ e.preventDefault(); document.querySelector('[name=mode][value=site]').checked=true; setMode(); $('url').scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ $('url').focus(); },400); });
   if(/[?&]quote=1/.test(location.search)){ document.querySelector('[name=mode][value=quote]').checked=true; setMode(); }
 
   // ---- drop zone
@@ -243,7 +247,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
     if(!/^\S+@\S+\.\S+$/.test(em)){ m.textContent='Add your email so we can send your plan.'; $('em').focus(); return; }
     var b=$('go'); b.disabled=true; m.textContent='Sending…';
     var ex=[].map.call(document.querySelectorAll('[name=ex]:checked'),function(x){ return x.value; });
-    var Q=mode()==='quote', brief={form:Q?'Custom site: quote request':'Plan to site: order',needs:Q?[].map.call(document.querySelectorAll('[name=need]:checked'),function(x){ return x.value; }).join(', '):'',quote_note:Q?$('qnote').value.trim():'',name:who,email:em,business:nm,tagline:$('tag').value.trim(),what:$('what').value.trim(),services:$('svc').value.trim(),customers:$('cust').value.trim(),different:$('diff').value.trim(),service_area:$('area').value.trim(),phone:$('phone').value.trim(),business_email:$('bemail').value.trim(),coupon:$('coupon').value.trim(),existing_site:$('url').value.trim(),
+    var Q=mode()==='quote', brief={form:Q?'Custom site: quote request':(mode()==='site'?'Site to plan: order':'Plan to site: order'),needs:Q?[].map.call(document.querySelectorAll('[name=need]:checked'),function(x){ return x.value; }).join(', '):'',quote_note:Q?$('qnote').value.trim():'',name:who,email:em,business:nm,tagline:$('tag').value.trim(),what:$('what').value.trim(),services:$('svc').value.trim(),customers:$('cust').value.trim(),different:$('diff').value.trim(),service_area:$('area').value.trim(),phone:$('phone').value.trim(),business_email:$('bemail').value.trim(),coupon:$('coupon').value.trim(),existing_site:$('url').value.trim(),
       font:pick('font'),colours:pick('cmode')==='auto'?'let us decide':COL.join(' '),menu:pick('menu'),feel:pick('feel'),home:pick('home'),extras:ex.join(', '),prefilled:Object.keys(FOUND).join(', '),_hp:$('hp').value};
     var token='';
     var files=function(){ if(!FILES.length) return Promise.resolve(); return fetch(XB+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:who,email:em,business:nm,source:'conceptoasis.com '+(Q?'custom quote':'plan to site')})})
