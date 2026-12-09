@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suggested for consideration · ConceptOasis</title>
+<meta name="description" content="Suggest something for consideration: drop a file or paste a link. We check it, make it a reco on recomemo for your approval, and put it on the agenda.">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--mut:#555;--teal:#0d8f9c;--pink:#e8288a;--mint:#66ffd1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--fg);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:720px;margin:0 auto;padding-block:26px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:800 18px Inter}
+.brand img{width:34px;height:34px;border-radius:50%}
+h1{font:800 clamp(32px,6vw,50px)/1.08 "Inter Tight",Inter,sans-serif;margin:34px 0 0;text-wrap:balance}
+.sub{color:var(--mut);margin:10px 0 0;font-size:18px}
+.card{border:2.5px solid #111;border-radius:22px;padding:20px;box-shadow:6px 6px 0 rgba(102,255,209,.55);background:#fff;margin-top:22px}
+.drop{position:relative;display:grid;place-items:center;text-align:center;min-height:150px;border:2.5px dashed #111;border-radius:18px;padding:16px;cursor:pointer;background:radial-gradient(circle,rgba(13,143,156,.25) 1.2px,transparent 1.7px) 0 0/12px 12px,#fff}
+.drop.over{border-color:var(--teal);box-shadow:0 0 0 5px var(--mint)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop b{font:800 20px "Inter Tight",sans-serif}.drop span{color:var(--mut);font-size:14px}
+.or{text-align:center;color:var(--mut);margin:12px 0;font-weight:600}
+.f{display:block;margin:12px 0}.f>span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input[type=url],input[type=text],input[type=email],textarea{width:100%;min-height:46px;border:2px solid #111;border-radius:14px;padding:10px 12px;font:16px Inter;background:#fff;color:#111}
+textarea{min-height:80px;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.r2{grid-template-columns:1fr}}
+.chk{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.chk li::before{content:"○ ";color:var(--mut)}.chk li.ok::before{content:"✓ ";color:var(--teal);font-weight:800}.chk li.no::before{content:"! ";color:var(--pink);font-weight:800}
+.btn{display:inline-flex;align-items:center;min-height:50px;margin-top:12px;border:2.5px solid #111;border-radius:999px;padding:10px 22px;font:800 16px Inter;background:#111;color:#fff;box-shadow:4px 4px 0 var(--mint);cursor:pointer;text-decoration:none}
+.btn.l{background:#fff;color:#111}
+.btn[disabled]{opacity:.5}
+.small{font-size:14px;color:var(--mut)}
+.msg{display:block;margin-top:10px;font-weight:600}
+.hp{position:absolute;left:-9999px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
+@media(max-width:600px){.steps{grid-template-columns:1fr 1fr}}
+.steps li{counter-increment:s;border:2px solid #111;border-radius:14px;padding:8px 10px;font-size:14px}.steps li::before{content:counter(s);display:block;font:800 13px Inter;color:var(--pink)}
+body{position:relative;isolation:isolate}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:-10vh -20vw;background:url(../assets/img/coco-feathers.png) 78% 40%/min(1500px,170vw) no-repeat;opacity:.18;filter:blur(1px) saturate(1.35) brightness(1.05);transform:rotate(-14deg)}
+@media(max-width:860px){body::after{background-size:220vw;background-position:60% 30%;opacity:.16}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="../"><img src="../assets/img/coco-logo.webp" alt="">ConceptOasis</a><span class="small">Suggested for consideration</span></div>
+  <h1>Suggest it. That simple.</h1>
+  <p class="sub">A file or a link. We check it, make it a reco on recomemo for your approval, and put it on the agenda.</p>
+  <ol class="steps"><li>Drop a file or paste a link</li><li>We check it</li><li>Add recomemo: your reco, your yes</li><li>On the agenda for consideration</li></ol>
+
+  <form class="card" id="sf" novalidate>
+    <label class="drop" id="drop"><input type="file" id="fi"><b>Drop a file</b><span id="fst">PDF, Word, image or text · up to 4 MB</span></label>
+    <div class="or">or</div>
+    <label class="f"><span>Paste a link</span><input type="url" id="lk" maxlength="500" placeholder="https://" data-mic></label>
+    <ul class="chk" id="chk" aria-live="polite"><li id="c1">A file or a link</li><li id="c2">Link is secure (https) / file is a readable type and size</li><li id="c3">Who published it (we check this by hand)</li></ul>
+    <label class="f"><span>Why should we consider it? (one line)</span><textarea id="why" maxlength="400" data-mic></textarea></label>
+    <div class="r2"><label class="f"><span>Your name</span><input type="text" id="nm" maxlength="80" autocomplete="name"></label><label class="f"><span>Email</span><input type="email" id="em" maxlength="120" autocomplete="email"></label></div>
+    <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit" id="go">Suggest it</button> <a class="btn l" id="reco" href="https://constructor.recomemo.com/" target="_blank" rel="noopener">Add recomemo to it</a>
+    <span class="msg" id="msg" role="status"></span>
+    <p class="small">Nothing is published until you and the curator say yes. Our xo-ai (an AI) reads it first; a person reviews it. Files go to File XO and are kept private. <a href="../terms/">Terms</a></p>
+  </form>
+</div>
+<script>
+(function(){
+  var FORM='https://profile.recomemo.com/api/form', XB='https://file-xo.com/send', $=function(i){ return document.getElementById(i); }, FILE=null;
+  var OK=/\.(pdf|docx?|txt|md|csv|png|jpe?g|webp|gif)$/i;
+  function mark(id,st){ $(id).className=st||''; }
+  function check(){ var u=$('lk').value.trim(), has=!!FILE||!!u; mark('c1',has?'ok':'');
+    if(FILE) mark('c2',(OK.test(FILE.name)&&FILE.size<=4*1024*1024)?'ok':'no'); else if(u) mark('c2',/^https:\/\/[^\s.]+\.\S+$/.test(u)?'ok':'no'); else mark('c2','');
+    $('reco').href='https://constructor.recomemo.com/'+(/^https:\/\/\S+$/.test(u)?'?link='+encodeURIComponent(u)+($('why').value.trim()?'&msg='+encodeURIComponent($('why').value.trim()):''):''); }
+  function setFile(f){ FILE=f||null; $('fst').textContent=FILE?FILE.name+' · '+Math.round(FILE.size/1024)+' KB':'PDF, Word, image or text · up to 4 MB'; check(); }
+  $('fi').addEventListener('change',function(e){ setFile(e.target.files[0]); });
+  var d=$('drop'); ['dragenter','dragover'].forEach(function(t){ d.addEventListener(t,function(e){ e.preventDefault(); d.classList.add('over'); }); });
+  ['dragleave','drop'].forEach(function(t){ d.addEventListener(t,function(e){ e.preventDefault(); d.classList.remove('over'); }); });
+  d.addEventListener('drop',function(e){ if(e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
+  ['lk','why'].forEach(function(i){ $(i).addEventListener('input',check); });
+  $('sf').addEventListener('submit',function(e){ e.preventDefault(); var m=$('msg'), u=$('lk').value.trim(), nm=$('nm').value.trim(), em=$('em').value.trim();
+    if(!FILE&&!u){ m.textContent='Drop a file or paste a link.'; return; }
+    if($('c2').className==='no'){ m.textContent=FILE?'That file is too big or not a type we can read.':'Use a full https:// link.'; return; }
+    if(!nm){ m.textContent='Add your name.'; $('nm').focus(); return; }
+    if(!/^\S+@\S+\.\S+$/.test(em)){ m.textContent='Add your email so we can reply.'; $('em').focus(); return; }
+    var b=$('go'); b.disabled=true; m.textContent='Sending…';
+    var brief={form:'Suggested for consideration',name:nm,email:em,link:u,why:$('why').value.trim(),file_name:FILE?FILE.name:'',_hp:$('hp').value};
+    var send=function(){ if(!FILE) return Promise.resolve(); return fetch(XB+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,email:em,business:'',source:'conceptoasis.com suggested for consideration'})})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok||!j.token) throw j; return j; }); })
+      .then(function(j){ brief.file_xo=j.url; var fd=new FormData(); fd.append('file',FILE); return fetch(XB+'/'+j.token+'/file',{method:'POST',body:fd}); })
+      .catch(function(){ brief.file_note='The file could not reach File XO; ask them to resend.'; }); };
+    send().then(function(){ return fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(brief)}); })
+      .then(function(r){ if(!r.ok) throw 0; b.textContent='Suggested ✓'; m.textContent='Thank you, '+nm.split(' ')[0]+'. It’s on our list for consideration. We’ll email you when it’s reviewed.'+(u?' You can add recomemo to it now, too.':''); })
+      .catch(function(){ b.disabled=false; m.textContent='That didn’t go through. Try again, or email info@conceptoasis.com.'; }); });
+  check();
+})();
+</script>
+<script src="../assets/js/coco-mic.js"></script>
+</body>
+</html>
