@@ -68,13 +68,15 @@
 <div class="choice">
 <label><input type="radio" name="reply_by" value="Email" checked> Reply to me by email</label>
 <label><input type="radio" name="reply_by" value="Phone call"> Schedule a call with Richard</label>
+<label><input type="radio" name="reply_by" value="Walk-through"> Schedule a walk-through with a real estate agent attending</label>
 </div>
 <div data-show="Email"><label class="l" for="ttt-email">Your email</label>
 <div class="row"><input type="email" id="ttt-email" name="email" autocomplete="email"><button type="button" class="mic" data-for="ttt-email" aria-label="Talk your email"><svg class="kmic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#fff"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#0a1461"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#0a1461" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></div>
-<div data-show="Phone call" hidden><label class="l" for="ttt-phone">Your phone number</label>
+<div data-show="Phone call|Walk-through" hidden><label class="l" for="ttt-phone">Your phone number</label>
 <div class="row"><input type="tel" id="ttt-phone" name="phone" autocomplete="tel"><button type="button" class="mic" data-for="ttt-phone" aria-label="Talk your phone number"><svg class="kmic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#fff"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#0a1461"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#0a1461" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
 <label class="l" for="ttt-time">Best time to call</label>
 <select id="ttt-time" name="best_time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></div>
+<p class="note" data-show="Walk-through" hidden style="border-left-color:#12a150;background:#f0faf3"><b>Meeting in person?</b> Please have your identification documents in hand when we meet, so your identity can be established. When you sell your property, listing agents are required to identify the title holders.</p>
 <p class="hint">Please check numbers and email addresses after talking: they are the easiest to mishear.</p>
 <p class="note">Please note: Richard will receive your talk-to-text message as an email. Please allow time for him to receive and review your request.</p>
 <button type="submit" class="send">Send to Richard</button>
@@ -87,7 +89,7 @@ var tg=R.querySelector('.tb-go');function open(){R.classList.remove('closed');if
 window.kxTalk=function(){if(R.classList.contains('closed'))open();else shut()};if(tg)tg.addEventListener('click',open);R.querySelector('.ttt-min').addEventListener('click',shut);if(location.hash==='#talk-to-richard')open();
 var f=R.querySelector('form'),SR=window.SpeechRecognition||window.webkitSpeechRecognition,cur=null;
 f.elements.page.value=location.href;var pt=(document.title||'').split('|')[0].trim();f.elements.page_title.value=pt;f.elements._subject.value='Talk to text: '+(pt||location.pathname);
-[].forEach.call(f.querySelectorAll('input[name=reply_by]'),function(r){r.addEventListener('change',function(){[].forEach.call(f.querySelectorAll('[data-show]'),function(d){var on=d.getAttribute('data-show')===r.value;d.hidden=!on;[].forEach.call(d.querySelectorAll('input'),function(i){i.required=on})})})});
+[].forEach.call(f.querySelectorAll('input[name=reply_by]'),function(r){r.addEventListener('change',function(){[].forEach.call(f.querySelectorAll('[data-show]'),function(d){var on=d.getAttribute('data-show').split('|').indexOf(r.value)>=0;d.hidden=!on;[].forEach.call(d.querySelectorAll('input'),function(i){i.required=on})})})});
 f.querySelector('#ttt-email').required=true;
 if(!SR){[].forEach.call(R.querySelectorAll('.mic'),function(b){b.hidden=true});R.querySelector('.nomic').hidden=false}
 else{[].forEach.call(R.querySelectorAll('.mic'),function(b){var lab=b.innerHTML;b.addEventListener('click',function(){
