@@ -113,6 +113,21 @@ input,select,textarea{background:#fff;color:#111;border-color:#111}
 .steps5 li b{font:800 19px "Inter Tight",Inter,sans-serif;color:#111}
 .steps5 li a{margin-top:auto;padding-top:6px;font-weight:700}
 .steps5 li.on{box-shadow:6px 6px 0 #66ffd1;border-width:2.5px}
+
+/* four decorative styles: the site opens on white; visitors pick a warmer one (each a sponsor spot) */
+body[data-style=sunrise]{background:linear-gradient(180deg,#fff3e6 0%,#ffe6ee 60%,#fff 100%) fixed!important}
+body[data-style=sand]{background:linear-gradient(180deg,#fbf4e6 0%,#f4e9d4 70%,#fbf7ef 100%) fixed!important}
+body[data-style=dusk]{background:linear-gradient(180deg,#eef0ff 0%,#e4f4f7 70%,#f6f7ff 100%) fixed!important}
+body[data-style] .hq,body[data-style] section.s,body[data-style] section.alt,body[data-style] footer{background:transparent!important}
+.sty{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:60;font:600 14px Inter,system-ui,sans-serif}
+.sty>button{min-height:44px;border:2px solid #111;border-radius:999px;background:#fff;padding:6px 14px 6px 8px;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:3px 3px 0 #66ffd1;font:inherit;color:#111}
+.sty i{width:26px;height:26px;border-radius:50%;border:1.5px solid #111;display:block}
+.sty .pnl{position:absolute;left:0;bottom:54px;width:min(300px,calc(100vw - 28px));background:#fff;border:2px solid #111;border-radius:18px;padding:10px;box-shadow:6px 6px 0 #66ffd1}
+.sty .pnl b{display:block;padding:4px 6px 8px}
+.sty .opt{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:12px;background:none;padding:6px;cursor:pointer;text-align:left;font:inherit;color:#111}
+.sty .opt:hover,.sty .opt[aria-pressed=true]{background:#f3fbfa}
+.sty .opt small{display:block;font-weight:400;color:#666;font-size:12.5px}
+.sw-white{background:#fff}.sw-sunrise{background:linear-gradient(135deg,#ffd9b8,#ffc7da)}.sw-sand{background:linear-gradient(135deg,#f4e3c1,#e7d2ab)}.sw-dusk{background:linear-gradient(135deg,#d9dcff,#c9eef3)}
 </style>
 </head>
 <body>
@@ -286,6 +301,26 @@ input,select,textarea{background:#fff;color:#111;border-color:#111}
   size(); addEventListener('resize',function(){ size(); if(red) requestAnimationFrame(frame); });
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){ var was=run; run=e[0].isIntersecting; if(run&&!was&&!red) requestAnimationFrame(frame); }).observe(c);
   requestAnimationFrame(frame);
+})();
+</script>
+
+<div class="sty" id="sty"><button type="button" id="styb" aria-expanded="false" aria-controls="stypnl"><i class="sw-white" id="styi"></i><span id="styn">Style: White</span></button>
+  <div class="pnl" id="stypnl" hidden><b>Pick a style</b>
+    <button type="button" class="opt" data-s="white"><i class="sw-white"></i><span>White<small>Our canvas, two birds over the peaks</small></span></button>
+    <button type="button" class="opt" data-s="sunrise"><i class="sw-sunrise"></i><span>Sunrise<small>Sponsor spot available</small></span></button>
+    <button type="button" class="opt" data-s="sand"><i class="sw-sand"></i><span>Warm sand<small>Sponsor spot available</small></span></button>
+    <button type="button" class="opt" data-s="dusk"><i class="sw-dusk"></i><span>Alpine dusk<small>Sponsor spot available</small></span></button>
+  </div></div>
+<script>
+(function(){ var N={white:'White',sunrise:'Sunrise',sand:'Warm sand',dusk:'Alpine dusk'}, b=document.getElementById('styb'), p=document.getElementById('stypnl');
+  function set(k,save){ if(!N[k]) k='white'; if(k==='white') document.body.removeAttribute('data-style'); else document.body.setAttribute('data-style',k);
+    document.getElementById('styi').className='sw-'+k; document.getElementById('styn').textContent='Style: '+N[k];
+    [].forEach.call(p.querySelectorAll('.opt'),function(o){ o.setAttribute('aria-pressed',o.getAttribute('data-s')===k); });
+    if(save){ try{ localStorage.setItem('coco_style',k); }catch(e){} } }
+  try{ set(localStorage.getItem('coco_style')||'white',false); }catch(e){ set('white',false); }
+  b.addEventListener('click',function(){ var o=p.hidden; p.hidden=!o; b.setAttribute('aria-expanded',o); });
+  p.addEventListener('click',function(e){ var o=e.target.closest('.opt'); if(!o) return; set(o.getAttribute('data-s'),true); p.hidden=true; b.setAttribute('aria-expanded','false'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!p.hidden){ p.hidden=true; b.setAttribute('aria-expanded','false'); b.focus(); } });
 })();
 </script>
 </body>
