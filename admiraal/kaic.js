@@ -13,6 +13,15 @@
   // The host may forward conceptoasis.com to www (or back), and browsers block a fetch across
   // that forward. If the first address fails, try the other one.
   var ALT = /\/\/www\./.test(BASE) ? BASE.replace('//www.', '//') : BASE.replace('//', '//www.');
+  // Ask Kai-C site-wide (talk to text, Help me search | Message Richard, form helper):
+  // load assist.js once per page, whatever number of blocks the page carries.
+  if (!window.kxAssistQueued && !/\/manage(\/|$)/.test(location.pathname)) {
+    window.kxAssistQueued = 1;
+    var as = document.createElement('script');
+    as.src = SRC.replace(/kaic\.js.*$/, 'assist.js'); as.defer = true;
+    as.onerror = function () { var b = document.createElement('script'); b.src = as.src.replace(/\/\/(www\.)?/, function (m, w) { return w ? '//' : '//www.'; }); b.defer = true; document.head.appendChild(b); };
+    (document.head || document.documentElement).appendChild(as);
+  }
   function get(url) {
     return fetch(url, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error(r.status); return r.text();
