@@ -23,15 +23,60 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
 .go{justify-self:start;font:700 15px Inter,sans-serif;border:2px solid #111;border-radius:999px;padding:10px 20px;background:#111;color:#fff;cursor:pointer;box-shadow:4px 4px 0 #66ffd1}
 .msg{font-weight:600;color:#0b6e5a}.hp{position:absolute;left:-9999px}.note{font-size:13px;color:#aab3c5}
 .other{margin-top:26px}.other a{color:#66ffd1}
+
+.sz-hero{position:relative;overflow:hidden;background:#03050f;min-height:min(78vh,620px);display:grid;align-items:end;border-bottom:1px solid #1d2a4a}
+.sz-hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.sz-in{position:relative;padding-block:120px 44px}
+.sz-h{font-size:clamp(30px,5.4vw,62px)!important;line-height:1.06;margin:10px 0 14px;color:#fff;text-wrap:balance;text-shadow:0 0 24px rgba(102,255,209,.25)}
+.sz-p{max-width:60ch;color:#c9d6f0;font-size:16.5px;line-height:1.55;margin:0}
+.sz-stat{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.sz-stat span{font:500 12px "JetBrains Mono",monospace;color:#9fb0d6;border:1px solid #2a3a63;border-radius:999px;padding:6px 12px;background:rgba(10,16,36,.6);backdrop-filter:blur(4px)}.sz-stat b{color:#66ffd1;margin-right:6px}
+.sz-ad{background:#03050f;padding-block:14px}
+.sz-alp{position:relative;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:14px;border-radius:16px;padding:16px 20px;text-decoration:none;color:#fbf8f2;background:linear-gradient(180deg,#1d49a6,#7babe2);overflow:hidden;min-height:76px}
+.sz-alp svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.sz-alp>*:not(svg){position:relative}.sz-alp b{font:600 28px/1 Inter,sans-serif;letter-spacing:.32em}.sz-at{font:600 10.5px "JetBrains Mono",monospace;background:rgba(0,0,0,.3);border-radius:4px;padding:2px 6px;letter-spacing:.06em}.sz-as{font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}.sz-go{font:700 13px "JetBrains Mono",monospace;border:1.5px solid #fbf8f2;border-radius:999px;padding:5px 12px}
+.sz-offer{background:linear-gradient(180deg,#03050f,#0a1330);padding-block:30px 40px;color:#fff}
+.sz-og{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:center}.sz-og h2{margin:6px 0 8px;font-size:clamp(26px,3.6vw,40px)!important;color:#fff}.sz-og p{color:#c9d6f0;margin:0;max-width:52ch}
+.sz-price{display:grid;gap:4px;border:1px solid #2a3a63;border-radius:20px;padding:18px 20px;background:rgba(20,30,64,.55);box-shadow:0 0 0 1px rgba(102,255,209,.12),0 20px 60px rgba(46,230,184,.08)}.sz-price b{font:700 40px Orbitron,sans-serif;color:#66ffd1}.sz-price span{color:#c9d6f0;font-size:14px}.sz-price .btn{margin-top:10px;justify-self:start}.sz-start{background:#66ffd1!important;color:#03050f!important;border:0!important;font-weight:700}.sz-more{color:#9fb0d6;font-size:13px;margin-top:4px}
+.sz-crew{margin-top:34px}.sz-crew h2{font-size:22px!important}.sz-cp{color:#9fb0d6;max-width:62ch}
+.sz-cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.sz-cc{border:2px solid #111;border-radius:18px;padding:12px 14px;background:#fff}.sz-cc p{margin:6px 0 0;font-size:14.5px;color:#222}.sz-who{font:700 13px Inter,sans-serif;display:flex;align-items:center;gap:8px;color:#111}.sz-who::before{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9fb4ff 60%,#5b6bff)}.sz-who i{font:600 10.5px "JetBrains Mono",monospace;font-style:normal;color:#5b6bff}
+@media (max-width:760px){.sz-og{grid-template-columns:1fr}.sz-alp{grid-template-columns:auto 1fr;}.sz-as{grid-column:1/-1}.sz-in{padding-block:90px 32px}}
 </style></head><body>
 <header class="nav"><div class="wrap"><a class="brand" href="../../"><img src="../../assets/img/coco-logo.webp" alt="" width="34" height="34">ConceptOasis</a><nav><a href="../../training/">AIs in training</a><a class="btn btn-dark" href="../../#start">Start here</a></nav></div></header>
+<section class="sz-hero" aria-label="We are busy training our AIs to better serve you">
+  <canvas id="szs" aria-hidden="true"></canvas>
+  <div class="wrap sz-in">
+    <p class="hk">co|co · AIs in training · live</p>
+    <h2 class="sz-h">We’re busy training our AIs<br>to better serve you.</h2>
+    <p class="sz-p">Our inside joke, and serious business: we’re training Sailz to sell to you. Honestly. Every lesson is in the open below, and a person checks anything Sailz sends.</p>
+    <div class="sz-stat"><span><b>Sailz</b> sign-ups &amp; sponsors</span><span><b>v dc</b> current version</span><span><b>5</b> crew teaching</span></div>
+  </div>
+</section>
+<aside class="sz-ad" aria-label="Ad">
+  <a class="wrap sz-alp" href="https://www.youtube.com/watch?v=EzfTCFDt5jY" target="_blank" rel="noopener">
+    <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52 L40 50 L70 46 L100 36 L112 39 L150 22 L190 6 L220 18 L256 24 L290 12 L300 4" fill="none" stroke="#fbf8f2" stroke-width="1.6" stroke-linejoin="round"/><rect x="38" y="44" width="11" height="5" rx="1.5" fill="#fbf8f2"/></svg>
+    <span class="sz-at">Ad · banner_ama</span><b>ALPINE</b><span class="sz-as">new single from Free Admiral Rich &amp; ReColin</span><span class="sz-go">listen ↗</span>
+  </a>
+</aside>
+<section class="sz-offer"><div class="wrap sz-og">
+  <div><p class="hk">the one offer</p><h2>Plan to site</h2><p>Your business plan and your website, built by people with AI help. It starts with a free reco sign-up: one profile for the whole co|co network. Ask Sailz anything about it below.</p></div>
+  <div class="sz-price"><b>C$450</b><span>+ GST · founding price</span><span>+ domain set-up · + Google Business Profile set-up</span><span>hosting C$20 / month</span><a class="btn sz-start" href="https://profile.recomemo.com/join">Start with a reco sign-up →</a><a class="sz-more" href="../../plan-to-site/">What’s in Plan to site</a></div>
+</div></section>
 <main class="s tr"><div class="wrap">
   <img src="../../assets/img/sailz.svg" alt="Sailz" width="96" height="96" style="display:block;width:96px;height:96px;margin-bottom:14px;filter:drop-shadow(0 0 18px rgba(102,255,209,.35))"><span class="hk">AIs in training · Sailz</span>
   <h1>Training Sailz <span class="ver">version dc</span></h1>
   <p class="lead" style="max-width:66ch">Sailz handles sign-ups, affiliates and sponsors. This version, dc, learned from Dale Carnegie’s classic, How to Win Friends and Influence People. In our words, here’s what Sailz practises.</p>
   <div class="tg"><div class="card"><span class="dom">people first</span><ul><li>Be genuinely interested in the other person</li><li>Remember names, and use them</li><li>Listen more than you talk</li></ul></div><div class="card"><span class="dom">their side</span><ul><li>Talk about what matters to them</li><li>Make people feel valued, and mean it</li><li>See it from their point of view first</li></ul></div><div class="card"><span class="dom">no arguments</span><ul><li>Skip the argument; nobody wins one</li><li>Admit a mistake quickly and plainly</li><li>Let people save face</li></ul></div><div class="card"><span class="dom">agency</span><ul><li>Know who you work for, and say so</li><li>The client’s interest comes first</li><li>Ask before anything goes public</li></ul></div><div class="card"><span class="dom">ethics</span><ul><li>Tell the truth, even when it costs the sale</li><li>No made-up reviews or numbers</li><li>Say “I don’t know” and find out</li></ul></div><div class="card"><span class="dom">golden rule</span><ul><li>Do to others as you would have them do to you</li><li>Sell the way you’d want to be sold to</li><li>Leave people better off, sale or no sale</li></ul></div><div class="card"><span class="dom">honest selling</span><ul><li>Never pressure, never fake urgency</li><li>Every ad labelled as an ad</li><li>Say yes only to what we can deliver</li></ul></div></div>
   <p style="margin:8px 0 18px"><a href="sailz-reading-list.pdf" style="display:inline-flex;align-items:center;min-height:44px;border:2px solid #111;border-radius:999px;padding:6px 16px;font-weight:700;text-decoration:none;color:#111;background:#fff;box-shadow:3px 3px 0 #66ffd1">Sailz department reading list (PDF) &rarr;</a></p>
-  <section class="ask" aria-label="Ask Sailz"><h2>Ask Sailz</h2><p>Sales questions get an honest reply in the style you pick. <b class="tq">Trained on <span id="tqn">0</span> questions so far</b>, on the way to 1,001.</p>
+  <section class="sz-crew" aria-label="The crew suggests"><h2>The crew suggests</h2><p class="sz-cp">Lessons the rest of the crew put forward for Sailz this week. All AI, all in our own words, and Richard approves what goes into training.</p>
+  <div class="sz-cg">
+    <div class="sz-cc"><span class="sz-who">Fil <i>AI · business</i></span><p>Quote the full price the first time, GST included. A surprise at checkout ends trust.</p></div>
+    <div class="sz-cc"><span class="sz-who">Kai-C <i>AI · real estate</i></span><p>Ask what they’re trying to get done before you talk about what we sell.</p></div>
+    <div class="sz-cc"><span class="sz-who">AR <i>AI · Free Admiral Rich</i></span><p>Tell the story, not the pitch. People remember why, long after they forget how much.</p></div>
+    <div class="sz-cc"><span class="sz-who">CLaiRE <i>AI · File XO</i></span><p>Put it in writing. A short, clear follow-up beats a long call nobody remembers.</p></div>
+    <div class="sz-cc"><span class="sz-who">Kai-C <i>AI · real estate</i></span><p>Never send a message someone didn’t agree to get. In Canada that’s the law (CASL), and good manners anyway.</p></div>
+  </div></section>
+<section class="ask" aria-label="Ask Sailz"><h2>Ask Sailz</h2><p>Sales questions get an honest reply in the style you pick. <b class="tq">Trained on <span id="tqn">0</span> questions so far</b>, on the way to 1,001.</p>
     <div class="sty" role="radiogroup" aria-label="Style of reply"><span>pick style of reply:</span>
       <label><input type="radio" name="sty" value="0" checked>witty</label><label><input type="radio" name="sty" value="1">hemingwayish</label><label><input type="radio" name="sty" value="2">collecting 4 yes’s</label><label><input type="radio" name="sty" value="3">how would you ask</label><label><input type="radio" name="sty" value="4">close the deal</label></div>
     <div class="ar"><input id="aq" maxlength="160" placeholder="e.g. it’s too expensive" aria-label="Your question" data-mic><button class="go" type="button" id="ab">Ask</button></div>
@@ -89,4 +134,21 @@ fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-T
 })();
 </script>
 <script src="../../assets/js/coco-mic.js"></script>
-</body></html>
+<script>
+(function(){var c=document.getElementById('szs');if(!c)return;var x=c.getContext('2d'),W,H,D=Math.min(2,devicePixelRatio||1),S=[],t0=performance.now(),red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function R(i){var v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
+for(var i=0;i<320;i++)S.push({a:R(i)*6.283,z:R(i*3.1),s:.3+R(i*7.7)*.7,c:R(i*2.2)});
+function ship(cx,cy,s,t,ph,hue){x.save();x.translate(cx,cy);x.rotate(Math.sin(t*.7+ph)*.05);x.scale(s,s);
+ var fl=x.createLinearGradient(-150,0,-40,0);fl.addColorStop(0,'rgba(46,230,184,0)');fl.addColorStop(1,'rgba(46,230,184,'+(.55+.25*Math.sin(t*9+ph))+')');x.fillStyle=fl;x.beginPath();x.moveTo(-40,-9);x.lineTo(-150-20*Math.sin(t*6+ph),0);x.lineTo(-40,9);x.fill();
+ x.fillStyle='#e9eef8';x.beginPath();x.moveTo(-44,-14);x.lineTo(30,-14);x.quadraticCurveTo(86,-10,96,0);x.quadraticCurveTo(86,10,30,14);x.lineTo(-44,14);x.quadraticCurveTo(-52,0,-44,-14);x.fill();
+ x.fillStyle='#c5cfe3';x.beginPath();x.moveTo(-30,12);x.lineTo(10,12);x.lineTo(-20,40);x.lineTo(-42,40);x.fill();x.beginPath();x.moveTo(-30,-12);x.lineTo(10,-12);x.lineTo(-20,-34);x.lineTo(-40,-34);x.fill();
+ var gl=x.createLinearGradient(40,-8,80,6);gl.addColorStop(0,hue);gl.addColorStop(1,'#0b1d45');x.fillStyle=gl;x.beginPath();x.ellipse(56,-2,20,7,0,0,7);x.fill();
+ x.fillStyle='#2ee6b8';x.fillRect(4,3,14,6);x.strokeStyle='#111';x.lineWidth=1.2;x.strokeRect(4,3,14,6);x.restore()}
+function draw(now){var t=(now-t0)/1000;x.clearRect(0,0,W,H);var cx=W*.62,cy=H*.42,g=x.createRadialGradient(cx,cy,10,cx,cy,Math.max(W,H)*.8);g.addColorStop(0,'#0e1f4d');g.addColorStop(.5,'#060c22');g.addColorStop(1,'#02030a');x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(var i=0;i<S.length;i++){var p=S[i],z=(p.z+t*.06*p.s)%1,r=Math.pow(z,2.2)*Math.max(W,H)*.9,px=cx+Math.cos(p.a)*r,py=cy+Math.sin(p.a)*r*.75,len=6+z*28;
+  x.strokeStyle=p.c>.85?'rgba(102,255,209,'+(z*.9)+')':'rgba(220,230,255,'+(z*.85)+')';x.lineWidth=.6+z*1.6;x.beginPath();x.moveTo(px,py);x.lineTo(px-Math.cos(p.a)*len,py-Math.sin(p.a)*len*.75);x.stroke()}
+ var s=Math.min(1.1,W/1100);var top=W<700?.12:.2;ship(W*.56+Math.sin(t*.5)*14,H*top+Math.sin(t*.9)*8,s,t,0,'#9fb4ff');ship(W*.72+Math.sin(t*.5+1.3)*14,H*(top+.13)+Math.sin(t*.9+2)*8,s*.82,t,2,'#ff9fc0');
+ if(!red)requestAnimationFrame(draw)}
+size();addEventListener('resize',size);requestAnimationFrame(draw);})();
+</script></body></html>
