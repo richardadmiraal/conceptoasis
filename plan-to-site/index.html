@@ -188,6 +188,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
   document.addEventListener('change',function(e){ if(e.target.name==='mode') setMode(); });
   if(/[?&]site=1/.test(location.search)){ document.querySelector('[name=mode][value=site]').checked=true; setMode(); }
   $('s2p').addEventListener('click',function(e){ e.preventDefault(); document.querySelector('[name=mode][value=site]').checked=true; setMode(); $('url').scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ $('url').focus(); },400); });
+  (function(){ var m=location.search.match(/[?&]about=([^&]*)/); if(m){ try{ var v=decodeURIComponent(m[1].replace(/\+/g,' ')).slice(0,1500); if(v&&!$('what').value){ $('what').value=v; } }catch(e){} } })();
   if(/[?&]quote=1/.test(location.search)){ document.querySelector('[name=mode][value=quote]').checked=true; setMode(); }
 
   // ---- drop zone
