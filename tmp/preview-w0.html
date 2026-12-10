@@ -64,7 +64,7 @@
 </div>
 </div>
 </div></section>
-<!-- Kai-C: listings first, v16b (Dec 10, 2026, form helper hook; v15b Dec 8). Order: title bar, banner ad, newest listings, search hub, weather, stats, about, the rest, videos last. -->
+<!-- Kai-C: listings first, v16c (Dec 10, 2026, gold 55+ fixed, silver tools rotate; form helper hook; v15b Dec 8). Order: title bar, banner ad, newest listings, search hub, weather, stats, about, the rest, videos last. -->
 <style>/* v16 light, airy, sparse (Dec 10, 2026): white starry title, no navy swaths */
 #kc-hero .desc{background-color:#fff!important;background-image:radial-gradient(1.2px 1.2px at 12% 30%,#c9d1e3 50%,transparent 51%),radial-gradient(1px 1px at 38% 70%,#d5dbe5 50%,transparent 51%),radial-gradient(1.4px 1.4px at 63% 22%,#c9d1e3 50%,transparent 51%),radial-gradient(1px 1px at 82% 64%,#d5dbe5 50%,transparent 51%),radial-gradient(1.2px 1.2px at 92% 18%,#c9d1e3 50%,transparent 51%)!important;color:#111!important;border:1px solid #e3e7ef!important;padding:20px 24px 16px!important}
 #kc-hero .desc i{color:#5b6b85!important}
@@ -80,6 +80,7 @@
 .kx-ad.kx-ad-55,.kx-ad.kx-ad-sr{box-shadow:none!important}
 .kx-ad.kx-ad-sr{background:linear-gradient(120deg,#f7dc8c,#e2b04a 55%,#c98f2a)!important;border-left:6px solid #8a5a12!important}
 .kx-ad.kx-ad-sr .kx-ad-k{color:#6b3f00!important}.kx-ad.kx-ad-sr b{color:#0a1461!important}.kx-ad.kx-ad-sr .kx-ad-t{color:#2b2a3f!important}
+.kx-gold{display:grid}.kx-gold>.kx-ad{height:100%}
 </style>
 <script>(function(){
 function sec(e){return e&&e.closest?e.closest('section.content-section')||e:null}
@@ -182,15 +183,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});wi
 })();
 var kbn=document.querySelector('.kbn');if(kbn&&kbn.parentNode)kbn.parentNode.removeChild(kbn);
 var ads=document.createElement('div');ads.className='kx-ads';
-ads.innerHTML='<div class="kx-ad kx-ad-pd"><span class="kx-ad-k">New on admiraal.ca</span><b>\u2193 Price drops: biggest reductions first</b><span class="kx-ad-p"><a class="on" href="/chilliwack-price-drops">Chilliwack</a><a href="/sardis-price-drops">Sardis</a><a href="/abbotsford-east-price-drops">Abbotsford East</a></span></div>'+
-'<div class="kx-rot" aria-roledescription="carousel" aria-label="Featured pages"></div>'+
-'<p class="kx-ad-f">MLS\u00ae data from the Chilliwack and District and Fraser Valley Real Estate Boards. Richard Admiraal, REALTOR\u00ae \u00b7 Admiraal Real Estate \u00b7 Advantage Property Management, Real Estate Division. Not meant to solicit existing agency relationships.</p>';
+ads.innerHTML='<div class="kx-rot" aria-roledescription="carousel" aria-label="Real estate tools"></div><div class="kx-gold"></div>'+'<p class="kx-ad-f">MLS\u00ae data from the Chilliwack and District and Fraser Valley Real Estate Boards. Richard Admiraal, REALTOR\u00ae \u00b7 Admiraal Real Estate \u00b7 Advantage Property Management, Real Estate Division. Not meant to solicit existing agency relationships.</p>';
 mls.parentNode.insertBefore(ads,mls);
 var SL={a55:'<a class="kx-ad kx-ad-55" href="/chilliwack-sardis-age-55-gated-communities"><span class="kx-ad-k">55+ and gated communities</span><b>Every 55+ home for sale in Chilliwack and Sardis</b><span class="kx-ad-t">Plus 26 communities with fees, pet and rental rules.</span><span class="kx-ad-go">See 55+ homes →</span></a>',
 ftb:'<a class="kx-ad kx-ad-ft" href="/mortgagecalculator"><span class="kx-ad-k">First-time buyers</span><b>Can I afford it? Run the numbers</b><span class="kx-ad-t">Monthly payment and down payment in one easy calculator.</span><span class="kx-ad-go">Open the calculator →</span></a>',
 sres:'<a class="kx-ad kx-ad-sr" href="/seniors-real-estate-specialist"><span class="kx-ad-k">Seniors Real Estate Specialist®</span><b>Moving from the family home? Let’s make it easy</b><span class="kx-ad-t">A plan, a checklist and a steady hand from start to keys.</span><span class="kx-ad-go">How Richard helps →</span></a>'};
-var rotEl=ads.querySelector('.kx-rot'),pick=/age-55|senior/i.test(location.pathname)?['sres','ftb']:['a55','ftb'];
-rotEl.innerHTML=pick.map(function(k){return SL[k]}).join('');
+SL.pd='<div class="kx-ad kx-ad-pd"><span class="kx-ad-k">New on admiraal.ca</span><b>\u2193 Price drops: biggest reductions first</b><span class="kx-ad-p"><a class="on" href="/chilliwack-price-drops">Chilliwack</a><a href="/sardis-price-drops">Sardis</a><a href="/abbotsford-east-price-drops">Abbotsford East</a></span></div>';
+SL.cma='<a class="kx-ad kx-ad-ft" href="/CMAreport"><span class="kx-ad-k">CMA Report</span><b>What\u2019s your home worth?</b><span class="kx-ad-t">A free, no-obligation CMA Report on your home, prepared by Richard Admiraal.</span><span class="kx-ad-go">Get my CMA Report \u2192</span></a>';
+var rotEl=ads.querySelector('.kx-rot');rotEl.innerHTML=['pd','ftb','cma'].map(function(k){return SL[k]}).join('');
+ads.querySelector('.kx-gold').innerHTML=/age-55|senior/i.test(location.pathname)?SL.sres:SL.a55;
 var slides=rotEl.querySelectorAll('.kx-ad'),cur=0,dots=document.createElement('div');dots.className='kx-dots';
 function show(n){cur=(n+slides.length)%slides.length;[].forEach.call(slides,function(a,i){a.classList.toggle('cur',i===cur);a.setAttribute('aria-hidden',i===cur?'false':'true');a.tabIndex=i===cur?0:-1});[].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===cur)})}
 [].forEach.call(slides,function(a,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Show ad '+(i+1)+' of '+slides.length);d.addEventListener('click',function(e){e.preventDefault();show(i)});dots.appendChild(d)});
