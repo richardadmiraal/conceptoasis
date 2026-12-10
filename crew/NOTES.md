@@ -21,7 +21,8 @@ Date: to be set by Richard. Each member reads the papers before the meeting.
     - What people want is how we can help them.
     - Every page is a live page with its own credits: live, assisted by, curated by, associated with, affiliates, spheres of influence.
 4. **mediabloom.** Moving the local news from admiraal.ca to mediabloom.com (folders or town subdomains), the publisher on the masthead, and which towns launch first. Owners: Richard, Kai-C, co|co.
-5. **Board room.** Confirm BOD members and how decisions are recorded.
+5. **Ask Kai-C, the "ask the page" chat box, for most co|co pages.** Live on the admiraal.ca hub preview Dec 9: a small Kai-C orb by the search bar opens a white box with a navy outline; talk or type; sample questions type themselves into the box, erase, and rest at a cursor; it searches listings, opens pages, sends Richard a message and helps fill out forms. Suggestions use only this visit, kept in the visitor's browser. Decisions: (a) roll it out on most co|co pages (each site's own agent: Kai-C, Fil, PAIge...); (b) Phase 2, real AI answers to open questions through a co|co service on Vercel: cost, guardrails (agency rules, no financial or legal advice, hand-off to a person, "AI can make mistakes"), and whether to keep conversation logs; (c) any memory across visits needs consent and a privacy notice (B.C. PIPA). Owners: Richard, co|co, Kai-C.
+6. **Board room.** Confirm BOD members and how decisions are recorded.
 
 ## Next steps (open)
 - [ ] Managing broker review of the commitment to agency (Richard)
