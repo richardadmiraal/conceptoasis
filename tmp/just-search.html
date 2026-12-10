@@ -53,7 +53,7 @@ if(q.get('address'))lab='Results for \u201c'+q.get('address')+'\u201d';
 else{Object.keys(B).forEach(function(k){if(!lab&&areas.length===B[k].length&&B[k].every(function(x){return areas.indexOf(x)>=0}))lab='Every active listing: '+NM[k]});
 if(!lab&&areas.length)lab='Results for '+areas.slice(0,4).map(function(x){return x.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()})}).join(', ')+(areas.length>4?' and more':'')}
 if(lab){e.textContent=lab;var n=document.createElement('a');n.href=path;n.textContent='New search';e.appendChild(n);e.hidden=false}}
-/* quiet the page: hide the old banner text, the empty widget and the duplicate area search */
+function rest(){/* quiet the page: hide the old banner text, the empty widget and the duplicate area search */
 var sec=S.closest('section[id^=rn-]')||S.parentNode,el=sec.nextElementSibling,seenMls=false;
 while(el&&!/footer/.test(el.className)){if(/section-mls-search/.test(el.className))seenMls=true;else if(/section-1-col|section-quick-mls-search/.test(el.className))el.style.display='none';el=el.nextElementSibling}
 /* phones: filters fold under a Filters button */
@@ -61,6 +61,8 @@ var f=document.querySelector('form[name=mls-search-form], form.mls-search-form')
 /* footer: no pitch here; fold the long MLS disclaimer */
 var ft=document.querySelector('.footer-section');if(ft){[].forEach.call(ft.querySelectorAll('h3'),function(h){if(/Be Our Next Best Seller|I can be your agent/i.test(h.textContent)){var w=h.closest('a')||h;w.style.display='none'}});
 [].forEach.call(ft.querySelectorAll('p,div'),function(p){if(p.children.length<6&&p.textContent.length>500&&/IDX|Reciprocity|MLS/.test(p.textContent)&&!p.closest('details')){var d=document.createElement('details');d.className='kjs-dis';d.innerHTML='<summary>Read the full MLS\u00ae disclaimer</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p)}})}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rest);else rest();
 })();
 </script>
 <!-- /Kai-C: Just search -->
