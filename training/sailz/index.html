@@ -80,6 +80,16 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
 .ml-cv.hit{filter:drop-shadow(0 0 30px rgba(102,255,209,.8))}
 .ml-lw{width:100%;max-width:440px}.ml-lt{display:block;font:600 10.5px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#7f8fb6;margin-bottom:6px}
 .ml-log{max-width:none!important;height:128px;overflow:hidden}
+
+.ml-pv{display:grid;gap:6px}.ml-pvl{font:600 10.5px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#7f8fb6}
+.ml-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;background:#fff;color:#111;border:2.5px solid #111;border-radius:26px;padding:10px 16px 10px 10px;box-shadow:4px 4px 0 #66ffd1;transition:transform 1.1s cubic-bezier(.6,0,.3,1),opacity 1.1s}
+.ml-card b{display:block;font:700 15px "JetBrains Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ml-card small{display:block;font:600 11px "JetBrains Mono",monospace;color:#0d8f9c}.ml-card p{margin:3px 0 0;font:13px Inter,sans-serif;color:#444}.ml-card p:empty{display:none}
+.hz{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:90;width:min(340px,calc(100% - 32px));background:#03050f;color:#fff;border:1.5px solid #66ffd1;border-radius:20px;padding:16px;box-shadow:0 0 0 1px rgba(102,255,209,.2),0 20px 60px rgba(0,0,0,.6),0 0 60px rgba(102,255,209,.2);display:grid;gap:8px;animation:hzin .5s ease-out}
+.hz[hidden]{display:none}@keyframes hzin{from{transform:translateY(20px);opacity:0}}
+.hzx{position:absolute;right:10px;top:8px;border:0;background:none;color:#9fb0d6;font:700 20px monospace;cursor:pointer}
+.hzk{font:600 10px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#66ffd1}.hz b{font:700 20px Orbitron,sans-serif}.hz p{margin:0;color:#c9d6f0;font-size:14px}
+.hzc{display:flex;flex-wrap:wrap;gap:6px}.hzc button{border:1px solid #2a3a63;background:rgba(20,30,64,.7);color:#c9d6f0;border-radius:999px;padding:5px 10px;font:12px Inter,sans-serif;cursor:pointer}.hzc button:hover{border-color:#66ffd1;color:#fff}
+.hzf{display:flex;gap:6px}.hzf input{flex:1;min-width:0;border:1.5px solid #2a3a63!important;background:rgba(10,16,36,.8)!important;color:#fff!important;border-radius:999px;padding:8px 12px;font:14px Inter,sans-serif}.hzf button{border:0;background:#66ffd1;color:#03050f;border-radius:999px;padding:8px 14px;font:700 13px "JetBrains Mono",monospace;cursor:pointer}
 </style></head><body>
 <header class="nav"><div class="wrap"><a class="brand" href="../../"><img src="../../assets/img/coco-logo.webp" alt="" width="34" height="34">ConceptOasis</a><nav><a href="../../training/">AIs in training</a><a class="btn btn-dark" href="../../#start">Start here</a></nav></div></header>
 <section class="sz-hero" aria-label="We’re busy training our AIs to better serve you. Sailz, a sphere being crafted from recos.">
@@ -115,7 +125,8 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
       <input id="mlu" type="url" maxlength="300" placeholder="a link, if there is one: https://" aria-label="A link">
       <input id="mlby" maxlength="60" placeholder="your name (optional)" aria-label="Your name" autocomplete="name">
       <input class="hp" id="mlh2" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="ml-go"><button type="submit" id="mlb">fly it to Sailz ➜</button><span id="mlm" aria-live="polite"></span></div>
+      <div class="ml-pv" aria-live="polite"><span class="ml-pvl">preview</span><div class="ml-card" id="mlcard"><span class="ml-av" aria-hidden="true"></span><div><b id="mlpn">your must-learn</b><small id="mlpd">book · linkshare reco</small><p id="mlpw"></p></div><span class="ml-rb" aria-hidden="true"></span></div></div>
+      <div class="ml-go"><button type="submit" id="mlb">send it to the queue ➜</button><span id="mlm" aria-live="polite"></span></div>
     </form>
   </div>
   <div class="ml-r" aria-hidden="true">
@@ -163,6 +174,10 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
   <p class="note" style="margin-top:14px">An AI in training. It can make mistakes; people review what it does and decide.</p>
   <p class="other">Also in training: <a href="../fil/">Fil</a>.</p>
 </div></main>
+<aside class="hz" id="hz" hidden role="dialog" aria-labelledby="hzt"><button type="button" class="hzx" id="hzx" aria-label="close">×</button>
+  <span class="hzk">sailz.dePt</span><b id="hzt">howz Sailz doing?</b><p>Ask him a sales question and see how he answers.</p>
+  <div class="hzc"><button type="button">it’s too expensive</button><button type="button">I need to think about it</button><button type="button">why should I trust you?</button><button type="button">we already have a website</button></div>
+  <form id="hzf" class="hzf"><input id="hzq" maxlength="160" placeholder="your sales question" aria-label="Your sales question"><button type="submit">ask</button></form></aside>
 <footer><div class="wrap"><a class="brand" href="../../"><img src="../../assets/img/coco-logo.webp" alt="" width="30" height="30">ConceptOasis</a><span class="cocobar">workflow forms by co | co</span><span><a href="mailto:info@conceptoasis.com">info@conceptoasis.com</a> · &copy; 2026 ConceptOasis, an ideas company</span></div></footer>
 <script>
 document.getElementById('tf').onsubmit=function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim()},m=document.getElementById('tm'),b=document.getElementById('tb');
@@ -232,20 +247,23 @@ size();addEventListener('resize',size);requestAnimationFrame(draw);})();
 </script><script>
 (function(){var f=document.getElementById('mlf');if(!f)return;var $=function(i){return document.getElementById(i)},log=$('mllog');
 function line(t){if(window.__mlLine)return window.__mlLine(t);log.textContent+='\n> '+t;}
-f.onsubmit=function(e){e.preventDefault();var n=$('mln').value.trim(),w=$('mlw').value.trim(),u=$('mlu').value.trim(),k=(f.querySelector('[name=mlk]:checked')||{}).value||'book';
+function pv(){var n=$('mln').value.trim(),w=$('mlw').value.trim(),u=$('mlu').value.trim(),k=(f.querySelector('[name=mlk]:checked')||{}).value||'book',d='';try{d=u?new URL(u).hostname.replace(/^www\./,''):''}catch(e){}
+ $('mlpn').textContent=n||'your must-learn';$('mlpd').textContent=k+(d?' · '+d:'')+' · linkshare reco';$('mlpw').textContent=w;}
+ ['mln','mlw','mlu'].forEach(function(i){$(i).addEventListener('input',pv);});[].forEach.call(f.querySelectorAll('[name=mlk]'),function(r){r.addEventListener('change',pv);});
+ f.onsubmit=function(e){e.preventDefault();var n=$('mln').value.trim(),w=$('mlw').value.trim(),u=$('mlu').value.trim(),k=(f.querySelector('[name=mlk]:checked')||{}).value||'book';
  if(!n){$('mlm').textContent='Name your must-learn first.';$('mln').focus();return;}
  $('mlb').disabled=true;$('mlm').textContent='';line('new '+k+' reco: '+n.slice(0,40));
- var src=$('mlp'),r=src.getBoundingClientRect(),sp=$('mlsp').getBoundingClientRect(),g=src.cloneNode(true);g.classList.add('ml-fly');g.style.left=r.left+'px';g.style.top=r.top+'px';g.style.width=r.width+'px';g.querySelector('input').value=n;document.body.appendChild(g);
+ var src=$('mlcard'),r=src.getBoundingClientRect(),sp=$('mlsp').getBoundingClientRect(),g=src.cloneNode(true);g.classList.add('ml-fly');g.style.left=r.left+'px';g.style.top=r.top+'px';g.style.width=r.width+'px';document.body.appendChild(g);
  requestAnimationFrame(function(){var dx=sp.left+sp.width/2-(r.left+r.width/2),dy=sp.top+sp.height/2-(r.top+r.height/2);g.style.transform='translate('+dx+'px,'+dy+'px) scale(.15) rotate(-12deg)';g.style.opacity='0';});
  setTimeout(function(){g.remove();$('mlsp').classList.add('hit');setTimeout(function(){$('mlsp').classList.remove('hit');},900);},1100);
- line('flying to sailz.dePt …');
+ line('queued → sailz.dePt');
  fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'Training Sailz: lesson',lesson:'Must-learn ('+k+'): '+n+(w?' | why: '+w:''),link:u,name:$('mlby').value.trim(),email:'lessons@conceptoasis.com',_hp:$('mlh2').value})})
- .then(function(x){return x.ok}).catch(function(){return false}).then(function(ok){setTimeout(function(){ if(ok){line('received · waiting for a person to review');$('mlm').textContent='Landed. Thank you: a person reads it before Sailz learns it.';$('mln').value='';$('mlw').value='';$('mlu').value='';} else {line('uplink failed · try again');$('mlm').textContent='That didn’t go through. Try again in a minute.';} $('mlb').disabled=false;},1200);});};})();
+ .then(function(x){return x.ok}).catch(function(){return false}).then(function(ok){setTimeout(function(){ if(ok){line('received · waiting for a person to review');$('mlm').textContent='Landed. Thank you: a person reads it before Sailz learns it.';$('mln').value='';$('mlw').value='';$('mlu').value='';pv();} else {line('uplink failed · try again');$('mlm').textContent='That didn’t go through. Try again in a minute.';} $('mlb').disabled=false;},1200);});};})();
 </script><script>
 (function(){var c=document.getElementById('mlc');if(!c)return;var x=c.getContext('2d'),W,H,D=Math.min(2,devicePixelRatio||1),t0=performance.now(),red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}size();addEventListener('resize',size);
 var SRC=[{n:'crew',a:-2.5,c:'#9fb4ff'},{n:'books',a:-1.3,c:'#ffd93b'},{n:'your recos',a:-.6,c:'#66ffd1'},{n:'Ask Sailz',a:1.05,c:'#ff9fc0'},{n:'lessons',a:2.2,c:'#c9d6f0'}];
-var PK=[];for(var i=0;i<26;i++)PK.push({s:i%5,o:(i*0.137)%1,sp:.18+((i*7)%5)*.04});
+var PK=[];for(var i=0;i<64;i++)PK.push({s:i%5,o:(i*0.1371)%1,sp:.26+((i*7)%9)*.03});
 function draw(now){var t=(now-t0)/1000;x.clearRect(0,0,W,H);var cx=W/2,cy=H*.5,r=Math.min(W,H)*.22,R2=Math.min(W,H)*.4;
  // HUD: grid, corner brackets, tick rings, radar sweep, waveform
  x.strokeStyle='rgba(102,255,209,.06)';x.lineWidth=1;for(var gx=(t*6)%24;gx<W;gx+=24){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke();}for(var gy=0;gy<H;gy+=24){x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke();}
@@ -277,8 +295,15 @@ function draw(now){var t=(now-t0)/1000;x.clearRect(0,0,W,H);var cx=W/2,cy=H*.5,r
  x.font='700 '+Math.max(11,r*.16)+'px "JetBrains Mono",monospace';x.textAlign='center';x.fillStyle='#0b1d45';x.fillText('SAILZ',cx,cy+r*.06);
  x.font='600 10px "JetBrains Mono",monospace';x.fillStyle='#66ffd1';x.fillText('dePt · in training',cx,cy+r+22);
  if(!red)requestAnimationFrame(draw)}requestAnimationFrame(draw);
- var log=document.getElementById('mllog'),L=['crew → lesson from Fil: quote the full price, GST in','books → reading The Go-Giver, in our own words','your recos → must-learns land in the review queue','review → a person reads it before Sailz learns it','Ask Sailz → questions you ask become practice','rules → CASL: no message without a yes','lessons → Kai-C: ask what they need first','version → dc, Dale Carnegie, read','books → next on the list: Influence','review → nothing goes public without a yes'],li=0;
+ var log=document.getElementById('mllog'),L=['queue → new reco from the crew','crew → lesson from Fil: quote the full price, GST in','queue → a must-learn from a visitor','queue → a question from Ask Sailz','books → reading The Go-Giver, in our own words','your recos → must-learns land in the review queue','review → a person reads it before Sailz learns it','Ask Sailz → questions you ask become practice','rules → CASL: no message without a yes','lessons → Kai-C: ask what they need first','version → dc, Dale Carnegie, read','books → next on the list: Influence','review → nothing goes public without a yes'],li=0;
  function feed(){if(!log)return;var cur=log.textContent?log.textContent.split('\n'):[];cur.push('> '+L[li%L.length]);li++;log.textContent=cur.slice(-6).join('\n');}
- for(var q=0;q<4;q++)feed();if(!red)setInterval(feed,1800);
+ for(var q=0;q<4;q++)feed();if(!red)setInterval(feed,1100);
  window.__mlLine=function(t){var cur=log.textContent.split('\n');cur.push('> '+t);log.textContent=cur.slice(-6).join('\n');};})();
+</script><script>
+(function(){var z=document.getElementById('hz');if(!z)return;var seen=false;try{seen=sessionStorage.getItem('hz')==='1'}catch(e){}
+ function go(q){if(!q)return;z.hidden=true;try{sessionStorage.setItem('hz','1')}catch(e){}var a=document.getElementById('aq'),b=document.getElementById('ab'),sec=document.querySelector('.ask');if(!a||!b)return;a.value=q;if(sec)sec.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){b.click();},500);}
+ if(!seen)setTimeout(function(){z.hidden=false;},7000);
+ document.getElementById('hzx').onclick=function(){z.hidden=true;try{sessionStorage.setItem('hz','1')}catch(e){}};
+ [].forEach.call(z.querySelectorAll('.hzc button'),function(b){b.onclick=function(){go(b.textContent);};});
+ document.getElementById('hzf').onsubmit=function(e){e.preventDefault();go(document.getElementById('hzq').value.trim());};})();
 </script></body></html>
