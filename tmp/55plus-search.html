@@ -1,0 +1,139 @@
+<!-- Kai-C: 55+ search and community directory (Chilliwack and Sardis), Dec 10, 2026 -->
+<style>
+#s55{max-width:1180px;margin:22px auto 30px;padding:0 15px;font-family:Arial,sans-serif;color:#111}
+#s55 [hidden]{display:none!important}
+#s55 *{box-sizing:border-box}
+#s55 .top{position:relative;border:1px solid #e3e7ef;border-radius:18px;padding:22px 24px;background-color:#fff;background-image:radial-gradient(1.2px 1.2px at 10% 24%,#c9d1e3 50%,transparent 51%),radial-gradient(1px 1px at 34% 70%,#d5dbe5 50%,transparent 51%),radial-gradient(1.3px 1.3px at 62% 20%,#c9d1e3 50%,transparent 51%),radial-gradient(1px 1px at 86% 64%,#d5dbe5 50%,transparent 51%);border-left:6px solid #e2b04a}
+#s55 .k{font:800 12px "League Spartan",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6b3f00}
+#s55 h2{margin:6px 0 6px;font:900 32px/1.1 "League Spartan",Arial,sans-serif;color:#0a1461;text-transform:none;letter-spacing:normal}
+#s55 h3{margin:26px 0 4px;font:900 26px/1.15 "League Spartan",Arial,sans-serif;color:#0a1461;text-transform:none;letter-spacing:normal}
+#s55 .lead{margin:0 0 14px;font-size:17px;line-height:1.5;color:#222}
+#s55 .f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
+#s55 label{display:block;font:700 13px "League Spartan",Arial,sans-serif;color:#5b6b85;letter-spacing:.04em;text-transform:uppercase;margin:0 0 4px}
+#s55 select{width:100%;border:1.5px solid #c9d1e3;border-radius:10px;padding:11px 12px;font:400 16px Arial,sans-serif;background:#fff;color:#111;height:auto}
+#s55 .go{border:0;border-radius:999px;background:#12a150;color:#fff;font:800 17px "League Spartan",Arial,sans-serif;padding:13px 22px;cursor:pointer;white-space:nowrap}
+#s55 .go:hover{background:#0e8a44}
+#s55 .chk{display:flex;align-items:center;gap:8px;margin:12px 0 0;font:400 15px Arial,sans-serif;color:#222;text-transform:none;letter-spacing:normal}
+#s55 .chk input{width:18px;height:18px;accent-color:#12a150}
+#s55 .st{margin:14px 0 0;font:600 15px "League Spartan",Arial,sans-serif;color:#0a1461}
+#s55 .bar{height:4px;background:#eef1f5;border-radius:4px;overflow:hidden;margin-top:6px}#s55 .bar i{display:block;height:100%;width:0;background:#e2b04a;transition:width .3s}
+#s55 .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}
+#s55 .card{display:flex;flex-direction:column;border:1px solid #e3e7ef;border-radius:14px;overflow:hidden;background:#fff;text-decoration:none!important;color:#111!important;transition:transform .15s,box-shadow .15s}
+#s55 .card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(10,20,97,.14)}
+#s55 .ph{aspect-ratio:4/3;background:#eef1f5 center/cover no-repeat;position:relative}
+#s55 .ph b{position:absolute;left:10px;top:10px;background:#fff;color:#6b3f00;border:1.5px solid #e2b04a;border-radius:999px;padding:2px 9px;font:800 11px "League Spartan",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#s55 .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
+#s55 .pr{font:900 21px "League Spartan",Arial,sans-serif;color:#0a1461}
+#s55 .ad{font:700 15px "League Spartan",Arial,sans-serif;color:#111}
+#s55 .mt{font-size:14px;color:#333}
+#s55 .cm{font:700 13px "League Spartan",Arial,sans-serif;color:#6b3f00}
+#s55 .br{font-size:11px;color:#5b6b85;margin-top:4px}
+#s55 .none{border:1.5px dashed #c9d1e3;border-radius:14px;padding:18px;text-align:center;color:#333;margin-top:14px}
+#s55 .more{display:block;margin:14px auto 0;border:1.5px solid #0a1461;background:#fff;color:#0a1461;border-radius:999px;padding:10px 20px;font:800 15px "League Spartan",Arial,sans-serif;cursor:pointer}
+#s55 .dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:12px}
+#s55 .dc{display:block;border:1px solid #e3e7ef;border-radius:12px;padding:10px 12px;text-decoration:none!important;color:#111!important;background:#fff}
+#s55 .dc:hover{border-color:#e2b04a}
+#s55 .dc b{display:block;font:800 16px "League Spartan",Arial,sans-serif;color:#0a1461}
+#s55 .dc span{display:block;font-size:13px;color:#333}
+#s55 .dc em{display:inline-block;margin-top:5px;font-style:normal;font:700 12px "League Spartan",Arial,sans-serif;color:#6b3f00;border:1px solid #e2b04a;border-radius:999px;padding:1px 8px}
+#s55 .dc em.n{color:#5b6b85;border-color:#c9d1e3}
+#s55 .dc em.on{color:#fff;background:#12a150;border-color:#12a150}
+#s55 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#s55 .chips button{border:1.5px solid #c9d1e3;background:#fff;color:#0a1461;border-radius:999px;padding:6px 13px;font:700 14px "League Spartan",Arial,sans-serif;cursor:pointer}
+#s55 .chips button.on{background:#0a1461;border-color:#0a1461;color:#fff}
+#s55 .fine{margin:16px 0 0;font-size:12px;line-height:1.5;color:#5b6b85}
+@media(max-width:860px){#s55 .f{grid-template-columns:1fr 1fr}#s55 .go{grid-column:1/-1}#s55 h2{font-size:26px}}
+</style>
+<section id="s55">
+<div class="top">
+<div class="k">Golden years · 55+ search</div>
+<h2>Search only 55+ homes in Chilliwack and Sardis</h2>
+<p class="lead">Every result is in a community that is 55+ or listed as a retirement community, pulled live from the MLS®. No sorting through family homes.</p>
+<div class="f">
+<div><label for="s55-ar">Area</label><select id="s55-ar"><option value="">Chilliwack and Sardis</option><option>Chilliwack</option><option>Sardis</option></select></div>
+<div><label for="s55-ty">Home type</label><select id="s55-ty"><option value="">Any</option><option value="condo">Condo</option><option value="town">Townhouse or duplex</option><option value="house">House or rancher</option></select></div>
+<div><label for="s55-pr">Up to</label><select id="s55-pr"><option value="">Any price</option><option>400000</option><option>500000</option><option>600000</option><option>700000</option><option>800000</option><option>1000000</option></select></div>
+<div><label for="s55-bd">Bedrooms</label><select id="s55-bd"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></div>
+<button type="button" class="go" id="s55-go">Search 55+ homes</button>
+</div>
+<label class="chk"><input type="checkbox" id="s55-gt"> Also show gated communities with no age limit</label>
+<div id="s55-st" class="st" hidden></div><div class="bar" id="s55-bar" hidden><i></i></div>
+</div>
+<div id="s55-res" class="res"></div>
+<button type="button" class="more" id="s55-more" hidden>Show more</button>
+<h3 id="directory">The 55+ community directory</h3>
+<p class="lead" style="font-size:16px">Communities across Chilliwack and Sardis, with how many homes are for sale in each today. Tap one to see its listings.</p>
+<div class="chips" id="s55-chips"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="a55">55+</button><button type="button" data-f="ret">Retirement</button><button type="button" data-f="gated">Gated, all ages</button><button type="button" data-f="Chilliwack">Chilliwack</button><button type="button" data-f="Sardis">Sardis</button></div>
+<div class="dir" id="s55-dir"></div>
+<p class="fine">Listings are from the Chilliwack and District Real Estate Board MLS® System and show the listing brokerage on each card. Age restrictions are as the MLS® listing or strata describes them; bylaws can change, so always confirm with the strata documents before you buy. Cynthia Admiraal is a Seniors Real Estate Specialist® and can walk you through the bylaws. Richard Admiraal and Cynthia Admiraal, REALTORS®, Admiraal Real Estate, Advantage Property Management, Real Estate Division.</p>
+</section>
+<script>
+(function(){var R=document.getElementById('s55');if(!R||R.getAttribute('data-done'))return;R.setAttribute('data-done','1');
+/* c = MLS wording: a55 = 55+ bylaw, ret = listed as a retirement community, gated = gated, no age limit */
+var B=[
+{id:26444,n:"Dogwood Crossing",ad:"6540 Dogwood Dr",ar:"Sardis",c:"a55"},{id:26424,n:"Thomas Crossing",ad:"46110 Thomas Rd",ar:"Sardis",c:"a55"},
+{id:26419,n:"Willowbrook Estates",ad:"46485 Airport Rd",ar:"Chilliwack",c:"a55"},{id:36231,n:"Beacon Downes",ad:"8533 Broadway St",ar:"Chilliwack",c:"a55"},
+{id:36236,n:"Hamley Estates",ad:"46350 Cessna Dr",ar:"Chilliwack",c:"a55"},{id:36301,n:"Edenbank",ad:"7001 Eden Dr",ar:"Sardis",c:"a55"},
+{id:36304,n:"Englewood Courtyard",ad:"45746 Keith Wilson Rd",ar:"Sardis",c:"a55"},{id:36286,n:"Knight Lodge",ad:"45660 Knight Rd",ar:"Sardis",c:"a55"},
+{id:36272,n:"Sapphire",ad:"7685 Amber Dr",ar:"Sardis",c:"a55"},{id:36280,n:"The Auburn Retirement Residences",ad:"8531 Young Rd",ar:"Chilliwack",c:"a55"},
+{id:28538,n:"Elmwood Terrace",ad:"8725 Elm Dr",ar:"Chilliwack",c:"a55"},{id:36262,n:"Carrington Court",ad:"8985 Mary St",ar:"Chilliwack",c:"a55"},
+{id:36292,n:"Hodgins Manor",ad:"9080 Mary St",ar:"Chilliwack",c:"a55"},{id:36283,n:"Lombardy Lane",ad:"9175 Edward St",ar:"Chilliwack",c:"a55"},
+{id:36266,n:"Rosewood Gardens",ad:"9186 Edward St",ar:"Chilliwack",c:"a55"},{id:27410,n:"Ivy Green",ad:"45775 Spadina Ave",ar:"Chilliwack",c:"a55"},
+{id:36285,n:"Spadina Regency",ad:"45765 Spadina Ave",ar:"Chilliwack",c:"a55"},{id:36275,n:"The Royal Oak",ad:"45734 Patten Ave",ar:"Chilliwack",c:"a55"},
+{id:36268,n:"The Wellington",ad:"9400 Cook St",ar:"Chilliwack",c:"a55"},{id:36264,n:"Mountview Apartments",ad:"46374 Margaret Ave",ar:"Chilliwack",c:"a55"},
+{id:36289,n:"Mountain View Estates",ad:"46966 Yale Rd",ar:"Chilliwack",c:"a55"},
+{id:26423,n:"Stevenson Villas",ad:"45824 Stevenson Rd",ar:"Sardis",c:"gated"},{id:26445,n:"Higginson Villas",ad:"45752 Stevenson Rd",ar:"Sardis",c:"gated"},
+{id:26446,n:"Villas at Sardis Park",ad:"45819 Stevenson Rd",ar:"Sardis",c:"gated"},{id:26425,n:"Thom Creek Ranch",ad:"5700 Jinkerson Rd",ar:"Sardis",c:"gated"},
+{id:26418,n:"Hazelwood Grove",ad:"8485 Young Rd",ar:"Chilliwack",c:"gated"},
+/* added Dec 10, 2026 from the Dec 8 listing scan: MLS listings say 55+ or Retirement Community */
+{q:"7455 Huron",ad:"7455 Huron St",ar:"Sardis",c:"a55"},{q:"6035 Vedder",ad:"6035 Vedder Rd",ar:"Sardis",c:"a55"},
+{q:"7610 Evans",ad:"7610 Evans Rd",ar:"Sardis",c:"a55"},{q:"9175 Mary",ad:"9175 Mary St",ar:"Chilliwack",c:"a55"},
+{q:"6336 Tyson",ad:"6336 Tyson Rd",ar:"Sardis",c:"a55"},
+{q:"6001 Promontory",ad:"6001 Promontory Rd",ar:"Sardis",c:"ret"},{q:"45918 Knight",ad:"45918 Knight Rd",ar:"Sardis",c:"ret"},
+{q:"46000 Thomas",ad:"46000 Thomas Rd",ar:"Sardis",c:"ret"},{q:"6338 Vedder",ad:"6338 Vedder Rd",ar:"Sardis",c:"ret"},
+{q:"9055 Ashwell",ad:"9055 Ashwell Rd",ar:"Chilliwack",c:"ret"},{q:"43875 Chilliwack Mountain",ad:"43875 Chilliwack Mountain Rd",ar:"Chilliwack",c:"ret"},
+{q:"8500 Young",ad:"8500 Young Rd",ar:"Chilliwack",c:"ret"},{q:"46195 Cleveland",ad:"46195 Cleveland Ave",ar:"Chilliwack",c:"ret"},
+{q:"9515 Woodbine",ad:"9515 Woodbine St",ar:"Chilliwack",c:"ret"},{q:"45640 Watson",ad:"45640 Watson Rd",ar:"Sardis",c:"ret"}];
+var CL={a55:'55+',ret:'Retirement',gated:'Gated, all ages'};
+function url(b){return b.id?'/buildings/view/'+b.id:'/quick-mls-search-results?address='+encodeURIComponent(b.q)+'&status=A&t=-1&i=-1&order=listdate-desc&view=grid&search=1'}
+function nm(b){return b.n||b.ad}
+var CK='s55v1',C={};try{var c=JSON.parse(sessionStorage.getItem(CK)||'null');if(c&&Date.now()-c.t<30*60e3)C=c.d}catch(e){}
+function parse(h,b){var d=new DOMParser().parseFromString(h,'text/html'),out=[];
+[].forEach.call(d.querySelectorAll('.listing-grid'),function(g){var a=g.closest('a'),href=a&&a.getAttribute('href')||'';var m=href.match(/\/listings\/mls\/([A-Z0-9]+)/);if(!m)return;
+var q=function(s){var e=g.querySelector(s);return e?e.textContent.replace(/\s+/g,' ').trim():''};
+var price=+(q('.listing-grid-info-price').replace(/[^0-9]/g,''))||0,ty=q('.listing-grid-info-property-type').replace(/^\|\s*/,''),sec=(g.querySelector('.listing-grid-info-secondary')||{}).innerHTML||'';
+var parts=sec.split(/<br\s*\/?>/i).map(function(x){return x.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()});
+var img=g.querySelector('img[src*="realtyninja"]:not(.mls_logo_url_click)');
+out.push({mls:m[1],href:href,price:price,ty:ty,ad:q('h4'),loc:parts[0]||'',meta:parts[1]||'',beds:+((parts[1]||'').match(/(\d+)\s*Bed/)||[0,0])[1],pic:img?img.getAttribute('src'):'',br:q('.listing-grid-brokerage'),c:b.c,cn:nm(b),ar:b.ar})});return out}
+function key(b){return b.id?'b'+b.id:'q'+b.q}
+function fetchOne(b){if(C[key(b)])return Promise.resolve(C[key(b)]);return fetch(url(b),{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){var L=parse(h,b);if(b.q){var num=b.q.split(' ')[0];L=L.filter(function(x){return x.ad.indexOf(num)>=0})}C[key(b)]=L;return L}).catch(function(){return []})}
+function saveC(){try{sessionStorage.setItem(CK,JSON.stringify({t:Date.now(),d:C}))}catch(e){}}
+var ALL=null,loading=null;
+function loadAll(prog){if(ALL)return Promise.resolve(ALL);if(loading)return loading;var done=0,list=B.slice(),res=[];
+loading=new Promise(function(ok){var i=0,run=0;function next(){if(i>=list.length&&run===0){saveC();var seen={};ALL=res.filter(function(x){if(seen[x.mls])return false;seen[x.mls]=1;return true});ok(ALL);return}
+while(run<6&&i<list.length){(function(b){run++;fetchOne(b).then(function(L){res=res.concat(L);b.cnt=L.length;run--;done++;prog&&prog(done,list.length);dirCount(b);next()})})(list[i++])}}next()});return loading}
+function tyk(t){t=t.toLowerCase();if(/apartment|condo/.test(t))return 'condo';if(/town|duplex|row/.test(t))return 'town';return 'house'}
+var st=document.getElementById('s55-st'),bar=document.getElementById('s55-bar'),resEl=document.getElementById('s55-res'),more=document.getElementById('s55-more'),shown=12,last=[];
+function money(n){return '$'+n.toLocaleString('en-CA')}
+function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML}
+function render(){resEl.innerHTML=last.slice(0,shown).map(function(x){return '<a class="card" href="'+esc(x.href)+'" target="_blank" rel="noopener"><div class="ph" style="'+(x.pic?'background-image:url('+esc(x.pic)+')':'')+'"><b>'+esc(CL[x.c])+'</b></div><div class="bd"><span class="pr">'+(x.price?money(x.price):'')+'</span><span class="ad">'+esc(x.ad)+'</span><span class="mt">'+esc(x.ty)+' · '+esc(x.meta)+'</span><span class="cm">'+esc(x.cn)+' · '+esc(x.loc)+'</span><span class="br">MLS® '+esc(x.mls)+' · '+esc(x.br.replace(/\s*\([A-Z0-9]+\)\s*$/,''))+'</span></div></a>'}).join('');
+more.hidden=last.length<=shown;if(!last.length)resEl.innerHTML='<div class="none" style="grid-column:1/-1">No 55+ homes match those choices today. Try a higher price or any home type, or <a href="/CMAreport" target="_blank" rel="noopener">ask us to watch for one</a>.</div>'}
+function search(){var ar=document.getElementById('s55-ar').value,ty=document.getElementById('s55-ty').value,pr=+document.getElementById('s55-pr').value||0,bd=+document.getElementById('s55-bd').value||0,gt=document.getElementById('s55-gt').checked;
+st.hidden=false;bar.hidden=false;st.textContent='Checking the 55+ communities…';
+loadAll(function(d,n){bar.firstChild.style.width=Math.round(100*d/n)+'%';st.textContent='Checking the 55+ communities… '+d+' of '+n}).then(function(L){bar.hidden=true;
+last=L.filter(function(x){return (gt||x.c!=='gated')&&(!ar||x.ar===ar||x.loc.indexOf(ar)>=0)&&(!ty||tyk(x.ty)===ty)&&(!pr||x.price<=pr)&&(!bd||x.beds>=bd)}).sort(function(a,b){return a.price-b.price});shown=12;
+st.textContent=last.length+' '+(last.length===1?'home':'homes')+' for sale'+(ar?' in '+ar:' in Chilliwack and Sardis')+', lowest price first';render()})}
+document.getElementById('s55-go').addEventListener('click',search);more.addEventListener('click',function(){shown+=12;render()});
+/* price list labels */
+[].forEach.call(document.querySelectorAll('#s55-pr option'),function(o){if(o.value)o.textContent='$'+(+o.value).toLocaleString('en-CA')});
+/* directory */
+var dir=document.getElementById('s55-dir');
+dir.innerHTML=B.map(function(b){return '<a class="dc" data-k="'+key(b)+'" data-c="'+b.c+'" data-ar="'+b.ar+'" href="'+url(b)+'" target="_blank" rel="noopener"><b>'+esc(nm(b))+'</b><span>'+(b.n?esc(b.ad)+' · ':'')+esc(b.ar)+'</span><em class="cl">'+CL[b.c]+'</em> <em class="n">…</em></a>'}).join('');
+function dirCount(b){var e=dir.querySelector('[data-k="'+key(b)+'"] em.n');if(!e)return;var n=(C[key(b)]||[]).length;e.textContent=n?n+' for sale':'None for sale today';e.className=n?'n on':'n'}
+[].forEach.call(R.querySelectorAll('#s55-chips button'),function(btn){btn.addEventListener('click',function(){var f=btn.getAttribute('data-f');[].forEach.call(R.querySelectorAll('#s55-chips button'),function(x){x.classList.toggle('on',x===btn)});[].forEach.call(dir.children,function(c){c.style.display=f==='all'||c.getAttribute('data-c')===f||c.getAttribute('data-ar')===f?'':'none'})})});
+/* fill the directory counts when it scrolls into view; the search reuses the same data */
+var started=false;function startCounts(){if(started)return;started=true;loadAll(null)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();startCounts()}},{rootMargin:'300px'});io.observe(dir)}else startCounts();
+})();
+</script>
+<!-- /Kai-C: 55+ search and community directory -->
