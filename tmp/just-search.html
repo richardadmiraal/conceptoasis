@@ -1,4 +1,4 @@
-<!-- Kai-C: Just search (quick MLS search results page), Dec 9, 2026 -->
+<!-- Kai-C: Just search (quick MLS search results page), Dec 9, 2026; house ads Dec 10 -->
 <style>
 .kjs [hidden]{display:none!important}.section-mls-search,.section-mls-search .container,.section-mls-search>div{background:#fff!important;background-image:none!important}.section-mls-search{border-top:1px solid #eef1f6;border-bottom:1px solid #eef1f6}.kjs{max-width:1180px;margin:18px auto 6px;padding:0 15px;font-family:Arial,sans-serif}
 .kjs .bar{position:relative;overflow:hidden;background-color:#fff;background-image:radial-gradient(1.2px 1.2px at 12% 30%,#c9d1e3 50%,transparent 51%),radial-gradient(1px 1px at 38% 70%,#d5dbe5 50%,transparent 51%),radial-gradient(1.4px 1.4px at 63% 22%,#c9d1e3 50%,transparent 51%),radial-gradient(1px 1px at 82% 64%,#d5dbe5 50%,transparent 51%),radial-gradient(1.2px 1.2px at 92% 18%,#c9d1e3 50%,transparent 51%),radial-gradient(1px 1px at 25% 85%,#d5dbe5 50%,transparent 51%);color:#111;border:1px solid #e3e7ef;border-radius:16px;padding:18px 24px 16px}
@@ -21,6 +21,20 @@
 .section-mls-search .search_by_mls_submit:hover{background:#0e8a44!important}
 .kjs-ft{margin:6px 0 10px;border:1.5px solid #c9d1e3;background:#fff;color:#0a1461;border-radius:999px;padding:8px 16px;font:800 14px "League Spartan",Arial,sans-serif;cursor:pointer}
 .kjs-ft{display:inline-block}form.kjs-fold .kjs-x{display:none!important}@media(max-width:700px){.kjs h1{font-size:25px}.kjs .boards{grid-template-columns:1fr}}
+.kad{position:relative;overflow:hidden;display:block;text-decoration:none!important;background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:12px 16px 10px 22px;color:#111!important;transition:transform .15s,box-shadow .15s}
+.kad:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(10,20,97,.14)}
+.kad:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#a3acba,#5d6675 55%,#2d333d)}
+.kad.g:before{background:linear-gradient(180deg,#f7dc8c,#e2b04a 55%,#c98f2a)}
+.kad:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:kjsShine 6s ease-in-out infinite;pointer-events:none}
+.kad i{position:absolute;top:8px;right:12px;font:700 10px Arial,sans-serif;font-style:normal;color:#8a94a6;border:1px solid #d5dbe5;border-radius:4px;padding:1px 5px}
+.kad .kk{font:800 11px "League Spartan",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b6b85}.kad.g .kk{color:#6b3f00}
+.kad b{display:block;margin:3px 0 2px;font:900 19px/1.15 "League Spartan",Arial,sans-serif;color:#0a1461}
+.kad span{display:block;font:400 14px/1.4 Arial,sans-serif;color:#222}
+.kad em{display:inline-block;margin-top:8px;font:800 13px "League Spartan",Arial,sans-serif;font-style:normal;color:#fff;background:#12a150;border-radius:999px;padding:5px 12px}
+.kad small{display:block;margin-top:8px;font:400 11px Arial,sans-serif;color:#5b6b85}
+.kjs .kad{margin:12px 0 2px;max-width:560px}
+.kad-tile{margin-bottom:30px}.kad-tile .kad{height:100%;min-height:250px;display:flex;flex-direction:column;justify-content:center}
+@media(prefers-reduced-motion:reduce){.kad:after{display:none}}
 details.kjs-dis{margin:8px 0;font:400 12px/1.5 Arial,sans-serif}details.kjs-dis summary{cursor:pointer;font-weight:700}
 </style>
 <section class="kjs" id="just-search">
@@ -35,6 +49,7 @@ details.kjs-dis{margin:8px 0;font:400 12px/1.5 Arial,sans-serif}details.kjs-dis 
 <a data-b="F" href="#"><b>Fraser Valley</b><span>Abbotsford, Mission, Langley, Surrey, White Rock, North Delta. FVREB.</span><em>Search →</em></a>
 <a data-b="V" href="#"><b>Greater Vancouver</b><span>Vancouver, Burnaby, Richmond, the North Shore, Tri-Cities, Maple Ridge and more. GVR.</span><em>Search →</em></a>
 </div>
+<div class="kad-slot" hidden></div>
 <p class="hint" hidden>Or search by area, street, address or MLS® number in the search box above.</p>
 </section>
 <script>
@@ -46,8 +61,14 @@ var NM={C:'Chilliwack and District',F:'Fraser Valley',V:'Greater Vancouver'};
 var tail='&status=A&t=-1&i=-1&order=listdate-desc&view=grid&search=1',path=location.pathname;
 function url(k){return path+'?'+B[k].map(function(a){return 'a='+encodeURIComponent('*'+a)}).join('&')+tail}
 [].forEach.call(S.querySelectorAll('.boards a'),function(a){a.href=url(a.getAttribute('data-b'))});
+var ADS={cma:{c:'',k:'Thinking of selling?',b:'What\u2019s your home worth?',t:'A free, no-obligation CMA Report on your home, prepared by Richard Admiraal.',e:'Get my CMA Report',h:'/CMAreport'},
+calc:{c:'',k:'RE Tools',b:'Mortgage calculator',t:'See the monthly payment before you fall in love with a listing.',e:'Run the numbers',h:'/mortgagecalculator'},
+g55:{c:'g',k:'Golden years',b:'Age 55+ homes',t:'Gated 55+ communities in Chilliwack and Sardis, all in one place.',e:'See 55+ homes',h:'/chilliwack-sardis-age-55-gated-communities'}};
+function ad(id){var d=ADS[id],a=document.createElement('a');a.className='kad'+(d.c?' '+d.c:'');a.href=d.h;a.target='_blank';a.rel='noopener';
+a.innerHTML='<i>Ad</i><div class="kk"></div><b></b><span></span><em></em><small>Richard Admiraal, REALTOR\u00ae \u00b7 Advantage Property Management, Real Estate Division</small>';
+a.querySelector('.kk').textContent=d.k;a.querySelector('b').textContent=d.b;a.querySelector('span').textContent=d.t;a.querySelector('em').textContent=d.e+' \u2192';return a}
 var q=new URLSearchParams(location.search),searched=q.has('search')||q.has('a')||q.has('address');
-if(!searched){S.querySelector('.boards').hidden=false;S.querySelector('.hint').hidden=false}
+if(!searched){S.querySelector('.boards').hidden=false;S.querySelector('.hint').hidden=false;var sl=S.querySelector('.kad-slot');sl.appendChild(ad('cma'));sl.hidden=false}
 else{var e=S.querySelector('.echo'),areas=q.getAll('a').map(function(x){return x.replace(/^\*/,'')}),lab='';
 if(q.get('address'))lab='Results for \u201c'+q.get('address')+'\u201d';
 else{Object.keys(B).forEach(function(k){if(!lab&&areas.length===B[k].length&&B[k].every(function(x){return areas.indexOf(x)>=0}))lab='Every active listing: '+NM[k]});
@@ -58,6 +79,8 @@ var sec=S.closest('section[id^=rn-]')||S.parentNode,el=sec.nextElementSibling,se
 while(el&&!/footer/.test(el.className)){if(/section-mls-search/.test(el.className))seenMls=true;else if(/section-1-col|section-quick-mls-search/.test(el.className))el.style.display='none';el=el.nextElementSibling}
 /* phones: filters fold under a Filters button */
 var f=document.querySelector('form[name=mls-search-form], form.mls-search-form');if(f){var cols=[].filter.call(f.querySelectorAll('[class*="col-lg-4"]'),function(c){return !c.parentElement.closest('[class*="col-lg-4"]')});if(cols.length>1){cols.slice(1).forEach(function(c){c.classList.add('kjs-x')});f.classList.add('kjs-fold');var tb=document.createElement('button');tb.type='button';tb.className='kjs-ft';tb.textContent='Filters: price, beds, baths, size \u25BE';tb.addEventListener('click',function(){var o=f.classList.toggle('kjs-fold');tb.textContent=o?'Filters: price, beds, baths, size \u25BE':'Hide filters \u25B4'});cols[0].appendChild(tb)}}
+/* our own ad as one tile partway down the grid results */
+if(searched){var pr=document.querySelector('.search-results-grid-view-wrapper .row');if(pr){var tiles=[].filter.call(pr.children,function(c){return /col-lg-4/.test(c.className)});if(tiles.length>=4){var ar=q.getAll('a').map(function(x){return x.replace(/^\*/,'')}),cad=ar.some(function(x){return B.C.indexOf(x)>=0})||/chilliwack|sardis|vedder|promontory|agassiz|yarrow/i.test(q.get('address')||''),pool=cad?['g55','cma','calc']:['cma','calc'],w=document.createElement('div');w.className='col-lg-4 col-md-4 col-sm-6 col-xs-12 kad-tile';w.appendChild(ad(pool[Math.floor(Math.random()*pool.length)]));pr.insertBefore(w,tiles[Math.min(5,tiles.length-1)].nextSibling)}}}
 /* footer: no pitch here; fold the long MLS disclaimer */
 var ft=document.querySelector('.footer-section');if(ft){[].forEach.call(ft.querySelectorAll('h3'),function(h){if(/Be Our Next Best Seller|I can be your agent/i.test(h.textContent)){var w=h.closest('a')||h;w.style.display='none'}});
 [].forEach.call(ft.querySelectorAll('p,div'),function(p){if(p.children.length<6&&p.textContent.length>500&&/IDX|Reciprocity|MLS/.test(p.textContent)&&!p.closest('details')){var d=document.createElement('details');d.className='kjs-dis';d.innerHTML='<summary>Read the full MLS\u00ae disclaimer</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p)}})}
