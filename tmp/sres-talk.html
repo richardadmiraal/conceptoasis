@@ -1,0 +1,101 @@
+<!-- Kai-C: SRES Talk to Text (large form, message Cynthia or Richard), Dec 10, 2026 -->
+<style>
+.srt{max-width:860px;margin:26px auto;padding:0 15px;font-family:Arial,sans-serif;color:#111}
+.srt [hidden]{display:none!important}
+.srt .box{position:relative;background-color:#fff;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#c9d1e3 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#d5dbe5 50%,transparent 51%),radial-gradient(1.3px 1.3px at 90% 46%,#c9d1e3 50%,transparent 51%);border:2px solid #0a1461;border-radius:18px;padding:24px 26px 18px}
+.srt .k{font:800 12px "League Spartan",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6b3f00}
+.srt h2{margin:6px 0 8px;font:900 34px/1.1 "League Spartan",Arial,sans-serif;color:#0a1461}
+.srt .lead{margin:0 0 18px;font:400 20px/1.45 Arial,sans-serif;color:#222}
+.srt .who{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.srt .who span{font:700 19px Arial,sans-serif;align-self:center;margin-right:4px}
+.srt .who button{border:2px solid #c9d1e3;background:#fff;color:#0a1461;border-radius:999px;padding:12px 22px;font:800 20px "League Spartan",Arial,sans-serif;cursor:pointer}
+.srt .who button[aria-pressed=true]{background:#0a1461;border-color:#0a1461;color:#fff}
+.srt .talk{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:0;border-radius:999px;background:#0a1461;color:#fff;font:800 24px "League Spartan",Arial,sans-serif;padding:18px;cursor:pointer}
+.srt .talk.on{background:#d61e6e}
+.srt .talk svg{width:42px;height:42px}
+.srt .talk.on svg{animation:srtP 1.2s ease-in-out infinite}
+@keyframes srtP{50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.srt .talk.on svg{animation:none}}
+.srt label{display:block;margin:18px 0 6px;font:700 19px Arial,sans-serif;color:#111}
+.srt textarea,.srt input[type=text],.srt input[type=tel],.srt input[type=email],.srt select{width:100%;box-sizing:border-box;border:2px solid #9aa6bf;border-radius:12px;padding:14px 16px;font:400 21px/1.45 Arial,sans-serif;color:#111;background:#fff}
+.srt textarea{min-height:200px;resize:vertical}
+.srt textarea:focus,.srt input:focus,.srt select:focus{outline:3px solid #12a150;outline-offset:1px;border-color:#12a150}
+.srt .row{display:flex;gap:8px}.srt .row input{flex:1}
+.srt .mic{flex:0 0 auto;width:58px;border:2px solid #0a1461;background:#fff;border-radius:12px;cursor:pointer;padding:0}
+.srt .mic svg{width:34px;height:34px;vertical-align:middle}.srt .mic.on{background:#d61e6e;border-color:#d61e6e}
+.srt .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.srt .help{margin:10px 0 0;font:400 16px/1.45 Arial,sans-serif;color:#5b6b85}
+.srt .note{margin:18px 0 0;font:400 17px/1.45 Arial,sans-serif;color:#222}
+.srt .send{display:block;width:100%;margin-top:18px;border:0;border-radius:999px;background:#12a150;color:#fff;font:800 24px "League Spartan",Arial,sans-serif;padding:18px;cursor:pointer}
+.srt .send:hover{background:#0e8a44}.srt .send[disabled]{opacity:.6;cursor:wait}
+.srt .ok{margin-top:18px;background:#e5f4e4;border-radius:12px;padding:18px;font:700 20px/1.4 Arial,sans-serif;color:#0a1461}
+.srt .err{margin-top:12px;color:#b3122e;font:700 17px Arial,sans-serif}
+.srt .fine{margin:16px 0 0;font:400 13px/1.5 Arial,sans-serif;color:#5b6b85}
+.srt .coco{margin:8px 0 0;text-align:right}.srt .coco a{font:800 12px "League Spartan",Arial,sans-serif;color:#5b6b85;text-decoration:none}
+@media(max-width:640px){.srt .box{padding:18px 16px}.srt h2{font-size:27px}.srt .lead{font-size:18px}.srt .two{grid-template-columns:1fr}.srt .talk{font-size:21px}}
+</style>
+<section class="srt" id="talk-to-cynthia">
+<div class="box">
+<div class="k">Seniors Real Estate Specialist® · Talk to Text</div>
+<h2>Just tell us, in your own words</h2>
+<p class="lead">Tap the big button and talk. Your words appear in the box, so you can read them over before you send. Prefer to type? That works too.</p>
+<form action="https://formspree.io/f/xbggejnn" method="POST" novalidate>
+<input type="hidden" name="_subject" value="SRES message for Cynthia (talk to text)">
+<input type="hidden" name="form" value="SRES page: talk to text">
+<input type="hidden" name="for" value="Cynthia">
+<input type="hidden" name="page" value="">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+<div class="who" role="group" aria-label="Who is this message for?"><span>Message for:</span>
+<button type="button" data-who="Cynthia" aria-pressed="true">Cynthia</button>
+<button type="button" data-who="Richard" aria-pressed="false">Richard</button>
+<button type="button" data-who="Cynthia and Richard" aria-pressed="false">Both of us</button>
+</div>
+<button type="button" class="talk mic-main" data-for="srt-msg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#fff"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#0a1461"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#0a1461" stroke-width="1.7" stroke-linecap="round"/></svg><span>Tap to talk</span></button>
+<p class="help nomic" hidden>Talk to text isn't available in this browser. You can type your message instead, or try Chrome or Edge.</p>
+<label for="srt-msg">Your message</label>
+<textarea id="srt-msg" name="message" required placeholder="For example: We're thinking about moving to something smaller in the next year and would like to talk about where to start."></textarea>
+<p class="help">Kai-C (AI), on site: talk naturally and take your time. I'll put your words in the box. Please check names and numbers before you send. AI can make mistakes.</p>
+<div class="two">
+<div><label for="srt-name">Your name</label><div class="row"><input type="text" id="srt-name" name="name" required autocomplete="name"><button type="button" class="mic" data-for="srt-name" aria-label="Talk your name"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#0a1461"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#fff"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></div>
+<div><label for="srt-phone">Phone number</label><div class="row"><input type="tel" id="srt-phone" name="phone" autocomplete="tel"><button type="button" class="mic" data-for="srt-phone" aria-label="Talk your phone number"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#0a1461"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#fff"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></div>
+<div><label for="srt-email">Email (optional)</label><input type="email" id="srt-email" name="email" autocomplete="email"></div>
+<div><label for="srt-when">Best time to call</label><select id="srt-when" name="best_time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+</div>
+<p class="note">Your message comes to our office inbox, marked for <b class="whoname">Cynthia</b>. Please allow time for it to be received and reviewed. Please don't include bank, account or ID numbers.</p>
+<button type="submit" class="send">Send to Cynthia</button>
+<p class="err" hidden></p>
+<div class="ok" hidden>Thank you! Your message is on its way. We'll be in touch soon.</div>
+<p class="fine">Talk to text uses your browser's own speech service (in Chrome, the speech is processed by Google). Nothing is sent until you tap Send. Cynthia Admiraal and Richard Admiraal, REALTOR®, Admiraal Real Estate, Advantage Property Management, Real Estate Division.</p>
+<p class="coco"><a href="https://conceptoasis.com" target="_blank" rel="noopener">co|co forms</a></p>
+</form>
+</div>
+</section>
+<script>
+(function(){var R=document.getElementById('talk-to-cynthia');if(!R||R.getAttribute('data-done'))return;R.setAttribute('data-done','1');
+var f=R.querySelector('form'),SR=window.SpeechRecognition||window.webkitSpeechRecognition,cur=null,curBtn=null;
+f.elements.page.value=location.href;
+var sendBtn=f.querySelector('.send'),whoName=R.querySelector('.whoname');
+[].forEach.call(R.querySelectorAll('.who button'),function(b){b.addEventListener('click',function(){[].forEach.call(R.querySelectorAll('.who button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+var w=b.getAttribute('data-who');f.elements['for'].value=w;f.elements._subject.value='SRES message for '+w+' (talk to text)';whoName.textContent=w;sendBtn.textContent=w==='Cynthia and Richard'?'Send to both of us':'Send to '+w})});
+function stop(){if(cur){try{cur.stop()}catch(e){}}}
+function setOn(b,on){b.classList.toggle('on',on);var s=b.querySelector('span');if(s)s.textContent=on?'Listening… tap to stop':'Tap to talk'}
+if(!SR){[].forEach.call(R.querySelectorAll('.mic,.mic-main'),function(b){b.hidden=true});R.querySelector('.nomic').hidden=false}
+else{[].forEach.call(R.querySelectorAll('.mic,.mic-main'),function(b){b.addEventListener('click',function(){
+if(cur){var same=curBtn===b;stop();if(same)return}
+var el=document.getElementById(b.getAttribute('data-for')),rec=new SR(),base=el.value?el.value.replace(/\s*$/,' '):'';
+rec.lang='en-CA';rec.interimResults=true;rec.continuous=el.tagName==='TEXTAREA';
+rec.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
+if(el.type==='tel')t=t.replace(/[^0-9+]/g,'');
+if(el.tagName==='TEXTAREA'&&!base)t=t.charAt(0).toUpperCase()+t.slice(1);
+el.value=(el.type==='tel'?'':base)+t};
+rec.onend=function(){setOn(b,false);cur=null;curBtn=null};rec.onerror=rec.onend;
+cur=rec;curBtn=b;setOn(b,true);el.focus();try{rec.start()}catch(e){rec.onend()}})})}
+f.addEventListener('submit',function(ev){ev.preventDefault();stop();var er=R.querySelector('.err');er.hidden=true;
+if(!f.elements.message.value.trim()){er.textContent='Please add your message first.';er.hidden=false;f.elements.message.focus();return}
+if(!f.elements.name.value.trim()){er.textContent='Please add your name.';er.hidden=false;f.elements.name.focus();return}
+if(!f.elements.phone.value.trim()&&!f.elements.email.value.trim()){er.textContent='Please add a phone number or an email, so we can reply.';er.hidden=false;f.elements.phone.focus();return}
+sendBtn.disabled=true;sendBtn.textContent='Sending…';
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.querySelector('.ok').hidden=false;sendBtn.hidden=true;R.querySelector('.ok').scrollIntoView({block:'center',behavior:'smooth'})}).catch(function(){sendBtn.disabled=false;sendBtn.textContent='Send';er.textContent='Sorry, that didn’t go through. Please try again, or call 604-701-2955.';er.hidden=false})});
+})();
+</script>
+<!-- /Kai-C: SRES Talk to Text -->
