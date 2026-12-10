@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sponsor a spot · Banner_ama</title>
+<meta name="description" content="Put your business in a Banner_ama spot on admiraal.ca and recomemo: a folder with your reco inside. Pick a spot, tell us about you, we set it up.">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0f24;--mut:#5b6275;--c1:#0d2a5c;--c2:#13b6c6;--c3:#d4af37;--c4:#e8288a;--bg:#fbfbf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.w{max-width:900px;margin:0 auto;padding-block:28px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--c1)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 14px Inter}.top a{text-decoration:none;color:var(--ink)}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Inter;margin:26px 0 8px;text-wrap:balance}.lead{color:var(--mut);max-width:60ch;margin:0}
+.kick{font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--c4)}
+.spots{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:26px}
+.spot{position:relative;border:1.5px solid var(--ink);border-radius:16px;padding:14px;background:#fff;cursor:pointer;display:grid;gap:4px}
+.spot input{position:absolute;opacity:0}.spot:has(input:checked){box-shadow:4px 4px 0 var(--ink);background:#effcfd}.spot:has(input:focus-visible){outline:3px solid var(--c2);outline-offset:2px}
+.spot b{font:800 15px Inter}.spot em{font-style:normal;font:800 22px Inter;color:var(--c1)}.spot small{color:var(--mut)}
+.spot .sz{font:500 11.5px "JetBrains Mono",monospace;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+form{margin-top:30px;border:1.5px solid var(--ink);border-radius:20px;padding:20px;background:#fff;display:grid;gap:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.g2{grid-template-columns:1fr}}
+label{display:grid;gap:4px;font:600 13.5px Inter;min-width:0}label small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;border:1.5px solid #c9ccd6;border-radius:10px;padding:10px 12px;font:15px Inter;color:var(--ink);background:#fff;min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--c2)}
+.u3{display:grid;gap:8px}.u3 .r{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:8px}
+.terms{border:1.5px dashed #c9ccd6;border-radius:14px;padding:12px 14px;font-size:14px}.terms ul{margin:6px 0 0;padding-left:20px}.terms li{margin:3px 0}
+.agree{display:flex;gap:10px;align-items:flex-start;font:500 14px Inter}.agree input{margin-top:4px;width:18px;height:18px;flex:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:700 15px Inter;border-radius:999px;padding:11px 20px;border:1.5px solid var(--ink);cursor:pointer;background:var(--ink);color:#fff}.btn:disabled{opacity:.6}
+.msg{font-weight:600;color:#0b6e5a}.msg.bad{color:#c0164f}
+.hp{position:absolute;left:-9999px}
+.done{display:grid;gap:8px}.done h2{margin:0;font:800 24px Inter}
+</style>
+</head>
+<body><div class="w">
+<div class="top"><a href="../">ConceptOasis</a><a href="../banner_ama/">see the Banner_ama ads ↗</a></div>
+<span class="kick" style="display:block;margin-top:26px">Banner_ama · sponsor a spot</span>
+<h1>Your business, in a folder people open.</h1>
+<p class="lead">A Banner_ama ad is a folder with your reco inside: your name, your link and three more that back you up (U + 3). It runs on admiraal.ca and across recomemo. Pick a spot, tell us about you; Sailz sets it up and sends it to you to approve before anything runs.</p>
+
+<div class="spots" role="radiogroup" aria-label="Pick a spot" id="spots"></div>
+<p class="note">Proposed prices, for Richard to set. Monthly, cancel any time. Every ad is labelled “Ad”.</p>
+
+<form id="f" novalidate>
+  <div class="g2">
+    <label>Business name<input type="text" id="biz" maxlength="80" required autocomplete="organization"></label>
+    <label>Your name<input type="text" id="who" maxlength="60" required autocomplete="name"></label>
+    <label>Email<input type="email" id="em" maxlength="120" required autocomplete="email"></label>
+    <label>Phone <small>(optional)</small><input type="text" id="ph" maxlength="30" autocomplete="tel"></label>
+  </div>
+  <label>Your offer, in one line <small>what the folder says on the front, e.g. “20% off your first visit”</small><input type="text" id="offer" maxlength="90"></label>
+  <div class="u3"><span style="font:600 13.5px Inter">U + 3: your link and three that back you up <small style="font-weight:400;color:var(--mut)">(reviews, Google Business page, a feature)</small></span>
+    <div class="r"><input type="text" id="l0" maxlength="30" placeholder="U: you" aria-label="Your link label"><input type="url" id="u0" maxlength="300" placeholder="https://your site" aria-label="Your link"></div>
+    <div class="r"><input type="text" id="l1" maxlength="30" placeholder="1" aria-label="Link 1 label"><input type="url" id="u1" maxlength="300" placeholder="https://" aria-label="Link 1"></div>
+    <div class="r"><input type="text" id="l2" maxlength="30" placeholder="2" aria-label="Link 2 label"><input type="url" id="u2" maxlength="300" placeholder="https://" aria-label="Link 2"></div>
+    <div class="r"><input type="text" id="l3" maxlength="30" placeholder="3" aria-label="Link 3 label"><input type="url" id="u3" maxlength="300" placeholder="https://" aria-label="Link 3"></div>
+  </div>
+  <div class="g2">
+    <label>Start month<select id="mo"></select></label>
+    <label>Anything else? <small>(optional)</small><input type="text" id="note" maxlength="300"></label>
+  </div>
+  <div class="terms"><b>The sponsor agreement, in short</b> <small style="color:var(--mut)">(draft for Richard to review; not legal advice)</small><ul>
+    <li>You’re a real business and the offer is honest. Your ad is labelled “Ad” and links to you.</li>
+    <li>No property listings or claims about real estate deals in sponsor spots on admiraal.ca.</li>
+    <li>We send you the ad to approve before it runs. We can decline or pull an ad that breaks these terms.</li>
+    <li>Monthly, cancel any time; the spot runs to the end of the paid month.</li></ul></div>
+  <label class="agree"><input type="checkbox" id="ok"> I agree to the sponsor terms above.</label>
+  <input class="hp" type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="acts"><button class="btn" type="submit" id="go">Reserve my spot</button><span class="msg" id="msg" aria-live="polite"></span></div>
+</form>
+</div>
+<script>
+(function(){
+  var $=function(i){ return document.getElementById(i); };
+  // spots and proposed prices; PAY holds Stripe Payment Links once Richard makes them (no keys in this page)
+  var SPOTS=[['box','Box','300 × 250 · mobile 320 × 100','admiraal.ca, beside the news',49],['leader','Leaderboard','728 × 90','top of admiraal.ca pages',99],['billboard','Billboard','970 × 250','admiraal.ca home, big and first',149],['network','recomemo network','tower 300 × 600 + box','across recomemo spheres',199]];
+  var PAY={box:'',leader:'',billboard:'',network:''};
+  $('spots').innerHTML=SPOTS.map(function(s,i){ return '<label class="spot"><input type="radio" name="spot" value="'+s[0]+'"'+(i===1?' checked':'')+'><b>'+s[1]+'</b><span class="sz">'+s[2]+'</span><em>C$'+s[4]+'<small>/mo</small></em><small>'+s[3]+'</small></label>'; }).join('');
+  var d=new Date(); for(var i=0;i<4;i++){ var m=new Date(d.getFullYear(),d.getMonth()+i+1,1); $('mo').insertAdjacentHTML('beforeend','<option>'+m.toLocaleDateString('en-CA',{month:'long',year:'numeric'})+'</option>'); }
+  var q=new URLSearchParams(location.search); if(q.get('spot')){ var r=document.querySelector('input[name=spot][value="'+q.get('spot')+'"]'); if(r) r.checked=true; }
+  function v(i){ return $(i).value.trim(); }
+  function ok(u){ return /^https:\/\/[^\s.]+\.[^\s]{2,}$/i.test(u); }
+  function bad(t,el){ $('msg').textContent=t; $('msg').className='msg bad'; if(el) $(el).focus(); }
+  $('f').addEventListener('submit',function(e){ e.preventDefault();
+    if(!v('biz')) return bad('Add your business name.','biz'); if(!v('who')) return bad('Add your name.','who');
+    if(!/^\S+@\S+\.\S+$/.test(v('em'))) return bad('Add your email.','em'); if(!ok(v('u0'))) return bad('Add your link: it starts with https://','u0');
+    if(!$('ok').checked) return bad('Tick that you agree to the sponsor terms.','ok');
+    var spot=document.querySelector('input[name=spot]:checked').value, S=SPOTS.filter(function(s){ return s[0]===spot; })[0];
+    var body={form:'Banner_ama: sponsor intake',_hp:v('hp'),name:v('who'),email:v('em'),business:v('biz'),phone:v('ph'),spot:S[1]+' ('+S[2]+') C$'+S[4]+'/mo proposed',start:$('mo').value,offer:v('offer'),note:v('note'),agreed:'yes, '+new Date().toISOString()};
+    [0,1,2,3].forEach(function(i){ var u=v('u'+i); if(ok(u)) body[i?'link'+i:'U']=(v('l'+i)?v('l'+i)+' ':'')+u; });
+    var b=$('go'); b.disabled=true; $('msg').className='msg'; $('msg').textContent='Sending…';
+    fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw j; }); })
+    .then(function(){ var pay=PAY[spot]; $('f').innerHTML='<div class="done"><h2>Your spot is reserved ✓</h2><p style="margin:0">Sailz has it. We’ll build your folder ad and email it to <b>'+v('em').replace(/[<>&"]/g,'')+'</b> to approve. '+(pay?'You can pay for the first month now:':'Payment comes after you approve it.')+'</p>'+(pay?'<p><a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="'+pay+'?prefilled_email='+encodeURIComponent(v('em'))+'">Pay C$'+S[4]+' for the first month</a></p>':'')+'</div>'; })
+    .catch(function(j){ b.disabled=false; bad((j&&j.error)||'That didn’t go through. Email info@conceptoasis.com.'); }); });
+})();
+</script>
+</body>
+</html>
