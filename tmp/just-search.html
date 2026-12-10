@@ -33,7 +33,7 @@
 .kad em{display:inline-block;margin-top:8px;font:800 13px "League Spartan",Arial,sans-serif;font-style:normal;color:#fff;background:#12a150;border-radius:999px;padding:5px 12px}
 .kad small{display:block;margin-top:8px;font:400 11px Arial,sans-serif;color:#5b6b85}
 .kjs .kad{margin:12px 0 2px;max-width:560px}
-.kad-tile{margin-bottom:30px}.kad-tile .kad{height:100%;min-height:250px;display:flex;flex-direction:column;justify-content:center}
+.kad-tile{margin-bottom:30px}.kad-tile .kad{min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 @media(prefers-reduced-motion:reduce){.kad:after{display:none}}
 details.kjs-dis{margin:8px 0;font:400 12px/1.5 Arial,sans-serif}details.kjs-dis summary{cursor:pointer;font-weight:700}
 </style>
@@ -50,7 +50,7 @@ details.kjs-dis{margin:8px 0;font:400 12px/1.5 Arial,sans-serif}details.kjs-dis 
 <a data-b="V" href="#"><b>Greater Vancouver</b><span>Vancouver, Burnaby, Richmond, the North Shore, Tri-Cities, Maple Ridge and more. GVR.</span><em>Search →</em></a>
 </div>
 <div class="kad-slot" hidden></div>
-<p class="hint" hidden>Or search by area, street, address or MLS® number in the search box above.</p>
+<p class="hint" hidden>Or search by area, street, address or MLS® number with the search box.</p>
 </section>
 <script>
 (function(){var S=document.getElementById('just-search');if(!S||S.getAttribute('data-done'))return;S.setAttribute('data-done','1');
@@ -80,7 +80,7 @@ while(el&&!/footer/.test(el.className)){if(/section-mls-search/.test(el.classNam
 /* phones: filters fold under a Filters button */
 var f=document.querySelector('form[name=mls-search-form], form.mls-search-form');if(f){var cols=[].filter.call(f.querySelectorAll('[class*="col-lg-4"]'),function(c){return !c.parentElement.closest('[class*="col-lg-4"]')});if(cols.length>1){cols.slice(1).forEach(function(c){c.classList.add('kjs-x')});f.classList.add('kjs-fold');var tb=document.createElement('button');tb.type='button';tb.className='kjs-ft';tb.textContent='Filters: price, beds, baths, size \u25BE';tb.addEventListener('click',function(){var o=f.classList.toggle('kjs-fold');tb.textContent=o?'Filters: price, beds, baths, size \u25BE':'Hide filters \u25B4'});cols[0].appendChild(tb)}}
 /* our own ad as one tile partway down the grid results */
-if(searched){var pr=document.querySelector('.search-results-grid-view-wrapper .row');if(pr){var tiles=[].filter.call(pr.children,function(c){return /col-lg-4/.test(c.className)});if(tiles.length>=4){var ar=q.getAll('a').map(function(x){return x.replace(/^\*/,'')}),cad=ar.some(function(x){return B.C.indexOf(x)>=0})||/chilliwack|sardis|vedder|promontory|agassiz|yarrow/i.test(q.get('address')||''),pool=cad?['g55','cma','calc']:['cma','calc'],w=document.createElement('div');w.className='col-lg-4 col-md-4 col-sm-6 col-xs-12 kad-tile';w.appendChild(ad(pool[Math.floor(Math.random()*pool.length)]));pr.insertBefore(w,tiles[Math.min(5,tiles.length-1)].nextSibling)}}}
+if(searched){var pr=document.querySelector('.search-results-grid-view-wrapper .row');if(pr){var tiles=[].filter.call(pr.children,function(c){return /col-lg-4/.test(c.className)});if(tiles.length>=4){var ar=q.getAll('a').map(function(x){return x.replace(/^\*/,'')}),cad=ar.some(function(x){return B.C.indexOf(x)>=0})||/chilliwack|sardis|vedder|promontory|agassiz|yarrow/i.test(q.get('address')||''),pool=cad?['g55','cma','calc']:['cma','calc'],w=document.createElement('div');w.className='col-lg-4 col-md-4 col-sm-6 col-xs-12 kad-tile';w.appendChild(ad(pool[Math.floor(Math.random()*pool.length)]));pr.insertBefore(w,tiles[Math.min(5,tiles.length-1)].nextSibling);var lg=tiles[0].querySelector('.listing-grid');function fitH(){if(lg&&lg.offsetHeight>200)w.firstChild.style.height=lg.offsetHeight+'px'}fitH();window.addEventListener('load',fitH);window.addEventListener('resize',fitH)}}}
 /* footer: no pitch here; fold the long MLS disclaimer */
 var ft=document.querySelector('.footer-section');if(ft){[].forEach.call(ft.querySelectorAll('h3'),function(h){if(/Be Our Next Best Seller|I can be your agent/i.test(h.textContent)){var w=h.closest('a')||h;w.style.display='none'}});
 [].forEach.call(ft.querySelectorAll('p,div'),function(p){if(p.children.length<6&&p.textContent.length>500&&/IDX|Reciprocity|MLS/.test(p.textContent)&&!p.closest('details')){var d=document.createElement('details');d.className='kjs-dis';d.innerHTML='<summary>Read the full MLS\u00ae disclaimer</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p)}})}
