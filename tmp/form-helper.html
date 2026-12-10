@@ -85,6 +85,7 @@ var L=fields(f);if(L.length<2)return true;if(L.some(function(e){return e.type===
 function scan(){[].forEach.call(document.querySelectorAll('form'),function(f){if(f.getAttribute('data-kxf')||skip(f))return;f.setAttribute('data-kxf','1');
 var bar=document.createElement('div');bar.className='kxf-bar';bar.innerHTML='<img src="'+ORB+'" alt=""><span>'+(SRc?'Kai-C (AI), on site: I can help you fill out this form with talk to text.':'Kai-C (AI), on site: talk to text works in Chrome and Edge. You can still type here.')+'</span>'+(SRc?'<button type="button">Help me fill it out</button>':'');
 f.insertBefore(bar,f.firstChild);var b=bar.querySelector('button');if(b)b.addEventListener('click',function(){if(active===f)end();else begin(f,b)})})}
+window.kxFormSay=function(t){if(fld&&active){apply(fld,String(t||''),true);return true}return false};
 window.kxFormHelp=function(f){if(!SRc)return false;scan();f=f||[].filter.call(document.querySelectorAll('form[data-kxf]'),function(x){var r=x.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight})[0]||document.querySelector('form[data-kxf]');if(!f)return false;var b=f.querySelector('.kxf-bar button');begin(f,b);return true};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();window.addEventListener('load',scan);
 })();
