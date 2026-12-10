@@ -78,6 +78,12 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
 .hero .pill img{width:44px;height:44px;border-radius:50%;border:2px solid #111}.hero .pill .pt{display:grid;text-align:left;gap:2px}.hero .pill .pt>span{font:700 clamp(19px,2.8vw,28px) "JetBrains Mono",monospace;line-height:1.05}.hero .pill small{font:600 clamp(10px,1.3vw,12px) "JetBrains Mono",monospace;color:#0d8f9c;max-width:34ch}
 .hero .pill i{width:26px;height:12px;border-radius:2px;background:#2ee6b8;box-shadow:0 0 0 2px #111;flex:none}
 .hero .inc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:760px}.hero .inc li{font:13px Inter,sans-serif;color:#c9d6f0;background:rgba(3,5,15,.7);border:1px solid #2a3a63;border-radius:999px;padding:5px 12px}.hero .inc b{color:#fff;margin-right:4px}
+
+.walk{display:grid;gap:8px;margin:10px 0}.wgo{border:0;border-radius:999px;background:#66ffd1;color:#03050f;font:700 14px "JetBrains Mono",monospace;padding:11px 16px;cursor:pointer;box-shadow:0 0 30px rgba(102,255,209,.3)}
+.wgo.on{background:#e0458f;color:#fff}.wctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:#c9d6f0}.wctl[hidden]{display:none}
+.wctl button{border:1px solid #2a3a63;background:transparent;color:#c9d6f0;border-radius:999px;padding:4px 12px;cursor:pointer;font:600 12px Inter,sans-serif}
+.wheard{font:italic 13px Inter,sans-serif;color:#9fb0d6;min-height:1em}
+.fil-now{outline:3px solid #66ffd1!important;outline-offset:3px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -157,7 +163,8 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
 
   <aside class="fil" aria-live="polite">
     <div class="hd"><img src="../assets/img/fil-owl.svg" alt=""><div><b>Fil</b><small>your AI business advisor · on this form</small></div></div>
-    <div class="say" id="say">Hi, I’m Fil. I can Fil this form out with you. Drop your files and CLaiRE will start reading, or tap a mic and just talk.</div>
+    <div class="say" id="say">Hi, I’m Fil. I can Fil this form out with you. Drop your files and CLaiRE will start reading, or let’s talk it through: I ask, you answer, and I fill in the form.</div>
+    <div class="walk"><button type="button" class="wgo" id="fwalk">🎙 Talk it through with Fil</button><div class="wctl" id="wctl" hidden><button type="button" id="wskip">skip</button><button type="button" id="wstop">stop</button><label><input type="checkbox" id="wread"> Fil reads the questions aloud</label></div><div class="wheard" id="wheard" aria-live="polite"></div></div>
     <ul class="log" id="log"></ul>
     <div class="prev" id="prev"><div class="bar" id="pbar"><i></i><span id="pnm">Your business</span></div><div class="bd"><h4 id="ph">Your business</h4><p id="pt">Your tagline here.</p></div></div>
   </aside>
@@ -289,5 +296,24 @@ function f(now){var t=(now-t0)/1000,g=x.createRadialGradient(W/2,H/2,10,W/2,H/2,
  S.forEach(function(s){var px=((s.x-t*.01*(.3+s.z))%1+1)%1*W,py=s.y*H;x.fillStyle='rgba(220,230,255,'+(.25+s.z*.6)+')';x.fillRect(px,py,1+s.z*1.3,1+s.z*1.3);});
  var sc=Math.min(.8,W/1300),lap=(t*.05+.3)%1,sx=-W*.3+lap*W*1.6;ship(sx,H*.18+Math.sin(t*.9)*6,sc,t,0,'#9fb4ff');ship(sx-W*.14,H*.3+Math.sin(t*.9+2)*6,sc*.8,t,2,'#ff9fc0');
  if(!red)requestAnimationFrame(f)}requestAnimationFrame(f);})();
+</script><script>
+// Fil walks you through the form: he asks, you talk (or type), he fills it in
+(function(){var $=function(i){return document.getElementById(i)};var Q=[['name','What’s your business called?'],['tag','Give me a short tagline: what would you put under your name?'],['what','In a sentence or two, what do you do?'],['svc','What services or products do you offer? Name a few.'],['cust','Who are your customers?'],['what_diff','What makes you different from others who do this?'],['area','Where do you serve? Your town, region or online.'],['coupon','Would you like a coupon offer on your site? Say it, or say skip.']];
+ Q.forEach(function(q){if(q[0]==='what_diff')q[0]='diff'});
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('fwalk'),i=-1,rec=null,on=false;if(!b)return;if(!SR)b.textContent='✎ Fill it in with Fil';
+ function say(t){$('say').textContent=t;if($('wread').checked&&window.speechSynthesis){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);speechSynthesis.speak(u)}catch(e){}}}
+ function mark(el){document.querySelectorAll('.fil-now').forEach(function(x){x.classList.remove('fil-now')});if(el){el.classList.add('fil-now');el.scrollIntoView({behavior:'smooth',block:'center'})}}
+ function stop(msg){on=false;if(rec){try{rec.abort()}catch(e){}rec=null}b.classList.remove('on');b.textContent=SR?'🎙 Talk it through with Fil':'✎ Fill it in with Fil';$('wctl').hidden=true;$('wheard').textContent='';mark(null);if(msg)say(msg)}
+ function next(){i++;while(i<Q.length&&$(Q[i][0])&&$(Q[i][0]).value.trim())i++;if(i>=Q.length){stop('That’s the plan’s core, thank you. Check what I wrote, fix anything, then pick the look below.');return}
+  var el=$(Q[i][0]);mark(el);say(Q[i][1]);if(!SR){el.focus();return}
+  setTimeout(listen,$('wread').checked?1800:400)}
+ function listen(){if(!on)return;try{rec=new SR()}catch(e){stop();return}rec.lang=navigator.language||'en-CA';rec.interimResults=true;rec.continuous=false;var got='';
+  rec.onresult=function(e){var t='',fin='';for(var k=0;k<e.results.length;k++){if(e.results[k].isFinal)fin+=e.results[k][0].transcript;else t+=e.results[k][0].transcript}$('wheard').textContent=(fin||t)?'“'+(fin||t)+'”':'';if(fin)got=fin.trim()};
+  rec.onerror=function(){};rec.onend=function(){rec=null;if(!on)return;var el=$(Q[i][0]);if(got){if(/^(skip|pass|no thanks?)\.?$/i.test(got)){next();return}el.value=(el.value?el.value+' ':'')+got.replace(/^./,function(c){return c.toUpperCase()});el.dispatchEvent(new Event('input',{bubbles:true}));$('wheard').textContent='';say('Got it.');setTimeout(next,700)}else{say(Q[i][1]+' (I’m listening. Or tap skip.)');setTimeout(listen,300)}};
+  try{rec.start()}catch(e){}}
+ b.onclick=function(){if(on){stop('Stopped. Tap again any time.');return}on=true;i=-1;b.classList.add('on');b.textContent='■ Talking with Fil… (tap to stop)';$('wctl').hidden=!SR;next()};
+ $('wskip').onclick=function(){if(rec){try{rec.abort()}catch(e){}}rec=null;next()};$('wstop').onclick=function(){stop('Stopped. Tap again any time.')};
+ if(!SR){document.addEventListener('keydown',function(e){if(on&&e.key==='Enter'&&e.target&&Q[i]&&e.target.id===Q[i][0]&&e.target.tagName==='INPUT'){e.preventDefault();next()}})}
+})();
 </script></body>
 </html>
