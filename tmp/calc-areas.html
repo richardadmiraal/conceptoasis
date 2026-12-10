@@ -30,7 +30,7 @@
 </section>
 <script>
 (function(){var R=document.getElementById('calc-areas');if(!R||R.getAttribute('data-done'))return;R.setAttribute('data-done','1');
-function priceBox(){return [].filter.call(document.querySelectorAll('input[type=text]'),function(i){return i.offsetParent&&!R.contains(i)&&+String(i.value).replace(/[^0-9]/g,'')>=50000})[0]}
+function priceBox(){return [].filter.call(document.querySelectorAll('input'),function(i){return (i.type==='text'||i.type==='tel'||i.type==='number')&&i.offsetParent&&!R.contains(i)&&+String(i.value).replace(/[^0-9]/g,'')>=50000})[0]}
 function setP(a,scroll){var p=+a.getAttribute('data-p'),i=priceBox();[].forEach.call(R.querySelectorAll('.ar a'),function(x){x.classList.toggle('on',x===a)});
 var m=R.querySelector('.msg');if(!i){m.hidden=false;m.textContent='Enter '+a.querySelector('span').textContent+' as the home price below.';return}
 i.value=p.toLocaleString('en-CA');['input','change','keyup','blur'].forEach(function(t){i.dispatchEvent(new Event(t,{bubbles:true}))});
