@@ -41,14 +41,25 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
 .sz-cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
 .sz-cc{border:2px solid #111;border-radius:18px;padding:12px 14px;background:#fff}.sz-cc p{margin:6px 0 0;font-size:14.5px;color:#222}.sz-who{font:700 13px Inter,sans-serif;display:flex;align-items:center;gap:8px;color:#111}.sz-who::before{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9fb4ff 60%,#5b6bff)}.sz-who i{font:600 10.5px "JetBrains Mono",monospace;font-style:normal;color:#5b6bff}
 @media (max-width:760px){.sz-og{grid-template-columns:1fr}.sz-alp{grid-template-columns:auto 1fr;}.sz-as{grid-column:1/-1}.sz-in{padding-block:90px 32px}}
+
+.sz-one{display:grid;justify-items:center;text-align:center;gap:12px}
+.sz-reco{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:#111}
+.sz-plus{font:700 44px/1 Orbitron,sans-serif;color:#66ffd1}
+.sz-pill{display:inline-flex;align-items:center;gap:14px;background:#fff;border:3px solid #111;border-radius:999px;padding:8px 26px 8px 8px;box-shadow:6px 6px 0 #66ffd1,0 0 60px rgba(102,255,209,.25);transition:transform .15s}
+.sz-reco:hover .sz-pill{transform:translate(-2px,-2px)}
+.sz-av{width:52px;height:52px;border-radius:50%;border:2.5px solid #111;overflow:hidden;background:#fff;display:grid;place-items:center}.sz-av img{width:44px;height:44px}
+.sz-nm{font:700 clamp(20px,3vw,30px) "JetBrains Mono",monospace;letter-spacing:.04em}
+.sz-rb{width:28px;height:13px;border-radius:3px;background:#2ee6b8;box-shadow:0 0 0 2px #111}
+.sz-pr{font:600 14px "JetBrains Mono",monospace;color:#66ffd1;margin:4px 0 0}
+.sz-sub{color:#c9d6f0;max-width:56ch;margin:0}
 </style></head><body>
 <header class="nav"><div class="wrap"><a class="brand" href="../../"><img src="../../assets/img/coco-logo.webp" alt="" width="34" height="34">ConceptOasis</a><nav><a href="../../training/">AIs in training</a><a class="btn btn-dark" href="../../#start">Start here</a></nav></div></header>
-<section class="sz-hero" aria-label="We are busy training our AIs to better serve you">
+<section class="sz-hero" aria-label="We’re busy training our AIs to better serve you. Sailz, a sphere being crafted from recos.">
   <canvas id="szs" aria-hidden="true"></canvas>
   <div class="wrap sz-in">
     <p class="hk">co|co · AIs in training · live</p>
     <h2 class="sz-h">We’re busy training our AIs<br>to better serve you.</h2>
-    <p class="sz-p">Our inside joke, and serious business: we’re training Sailz to sell to you. Honestly. Every lesson is in the open below, and a person checks anything Sailz sends.</p>
+    <p class="sz-p">Sailz is a sphere in the making, learning from many reco sources: the crew’s lessons, the books on his list, and the questions you ask him. Every lesson is in the open below, and a person checks anything Sailz sends.</p>
     <div class="sz-stat"><span><b>Sailz</b> sign-ups &amp; sponsors</span><span><b>v dc</b> current version</span><span><b>5</b> crew teaching</span></div>
   </div>
 </section>
@@ -58,9 +69,11 @@ h1,h2,.hk{font-family:Orbitron,"Inter Tight",Inter,sans-serif!important;letter-s
     <span class="sz-at">Ad · banner_ama</span><b>ALPINE</b><span class="sz-as">new single from Free Admiral Rich &amp; ReColin</span><span class="sz-go">listen ↗</span>
   </a>
 </aside>
-<section class="sz-offer"><div class="wrap sz-og">
-  <div><p class="hk">the one offer</p><h2>Plan to site</h2><p>Your business plan and your website, built by people with AI help. It starts with a free reco sign-up: one profile for the whole co|co network. Ask Sailz anything about it below.</p></div>
-  <div class="sz-price"><b>C$450</b><span>+ GST · founding price</span><span>+ domain set-up · + Google Business Profile set-up</span><span>hosting C$20 / month</span><a class="btn sz-start" href="https://profile.recomemo.com/join">Start with a reco sign-up →</a><a class="sz-more" href="../../plan-to-site/">What’s in Plan to site</a></div>
+<section class="sz-offer"><div class="wrap sz-one">
+  <p class="hk">the one offer</p>
+  <a class="sz-reco" href="../../plan-to-site/#s1" aria-label="Plan to site: open CLaiRE’s drop zone and start"><b class="sz-plus">+</b><span class="sz-pill"><span class="sz-av"><img src="../../assets/img/coco-logo.webp" alt=""></span><span class="sz-nm">plan to site</span><span class="sz-rb"></span></span></a>
+  <p class="sz-pr">C$450 + GST · + domain · + Google Business Profile · hosting C$20 / month</p>
+  <p class="sz-sub">Tap the reco: drop in everything you have, and CLaiRE (AI) reads it to start your plan and your site.</p><a class="sz-more" href="https://profile.recomemo.com/join">New here? Start with a free reco sign-up</a>
 </div></section>
 <main class="s tr"><div class="wrap">
   <img src="../../assets/img/sailz.svg" alt="Sailz" width="96" height="96" style="display:block;width:96px;height:96px;margin-bottom:14px;filter:drop-shadow(0 0 18px rgba(102,255,209,.35))"><span class="hk">AIs in training · Sailz</span>
@@ -145,10 +158,26 @@ function ship(cx,cy,s,t,ph,hue){x.save();x.translate(cx,cy);x.rotate(Math.sin(t*
  x.fillStyle='#c5cfe3';x.beginPath();x.moveTo(-30,12);x.lineTo(10,12);x.lineTo(-20,40);x.lineTo(-42,40);x.fill();x.beginPath();x.moveTo(-30,-12);x.lineTo(10,-12);x.lineTo(-20,-34);x.lineTo(-40,-34);x.fill();
  var gl=x.createLinearGradient(40,-8,80,6);gl.addColorStop(0,hue);gl.addColorStop(1,'#0b1d45');x.fillStyle=gl;x.beginPath();x.ellipse(56,-2,20,7,0,0,7);x.fill();
  x.fillStyle='#2ee6b8';x.fillRect(4,3,14,6);x.strokeStyle='#111';x.lineWidth=1.2;x.strokeRect(4,3,14,6);x.restore()}
-function draw(now){var t=(now-t0)/1000;x.clearRect(0,0,W,H);var cx=W*.62,cy=H*.42,g=x.createRadialGradient(cx,cy,10,cx,cy,Math.max(W,H)*.8);g.addColorStop(0,'#0e1f4d');g.addColorStop(.5,'#060c22');g.addColorStop(1,'#02030a');x.fillStyle=g;x.fillRect(0,0,W,H);
+var P=[];for(var j=0;j<16;j++)P.push({a:R(j*5.3)*6.283,sp:.08+R(j*9.1)*.08,o:R(j*4.7),h:R(j*1.9)});
+var LB=['crew','books','your questions','reco','reco','lesson'];
+function sphere(cx,cy,r,t){var prog=(Math.sin(t*.25)*.5+.5)*.55+.45;
+ var gl=x.createRadialGradient(cx,cy,r*.2,cx,cy,r*1.9);gl.addColorStop(0,'rgba(102,255,209,.22)');gl.addColorStop(1,'rgba(102,255,209,0)');x.fillStyle=gl;x.beginPath();x.arc(cx,cy,r*1.9,0,7);x.fill();
+ var b=x.createRadialGradient(cx-r*.35,cy-r*.4,r*.1,cx,cy,r);b.addColorStop(0,'rgba(255,255,255,.95)');b.addColorStop(.55,'rgba(200,225,255,.35)');b.addColorStop(1,'rgba(91,107,255,.25)');
+ x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();x.fillStyle=b;x.fillRect(cx-r,cy+r-2*r*prog,2*r,2*r*prog);x.restore();
+ x.strokeStyle='rgba(102,255,209,.75)';x.lineWidth=1.2;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();
+ for(var k=1;k<6;k++){var yy=cy-r+k*r/3,w=Math.sqrt(Math.max(0,r*r-(yy-cy)*(yy-cy)));x.strokeStyle='rgba(159,180,255,'+(yy>cy+r-2*r*prog?.55:.15)+')';x.beginPath();x.ellipse(cx,yy,w,w*.18,0,0,7);x.stroke();}
+ for(var m=0;m<6;m++){var ph=m/6*3.1416+t*.15;x.strokeStyle='rgba(159,180,255,.28)';x.beginPath();x.ellipse(cx,cy,Math.abs(Math.cos(ph))*r,r,0,0,7);x.stroke();}
+ x.fillStyle='#2ee6b8';x.fillRect(cx+r*.15,cy+r*.35,r*.22,r*.1);
+ x.font='600 '+Math.max(10,r*.13)+'px "JetBrains Mono",monospace';x.fillStyle='#66ffd1';x.textAlign='center';x.fillText('SAILZ · IN TRAINING',cx,cy+r+r*.32);x.fillStyle='rgba(201,214,240,.8)';x.fillText('version dc',cx,cy+r+r*.55);
+ for(var i=0;i<P.length;i++){var q=P[i],u=(q.o+t*q.sp)%1,d=r*(1+3.2*(1-u)),px=cx+Math.cos(q.a+u*.9)*d,py=cy+Math.sin(q.a+u*.9)*d*.7,al=Math.min(1,(1-u)*3)*Math.min(1,u*6),s=Math.max(.35,r/150);
+  x.save();x.globalAlpha=al;x.translate(px,py);x.rotate(q.a+u*.9+3.1416);x.scale(s,s);x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=1.5;x.beginPath();if(x.roundRect)x.roundRect(-16,-6,32,12,6);else x.rect(-16,-6,32,12);x.fill();x.stroke();x.fillStyle='#2ee6b8';x.fillRect(2,0,6,3);
+  if(q.h>.6){x.rotate(-(q.a+u*.9+3.1416));x.font='500 10px "JetBrains Mono",monospace';x.fillStyle='rgba(201,214,240,.85)';x.textAlign='center';x.fillText(LB[i%LB.length],0,-12);}x.restore();
+  if(u>.97){x.fillStyle='rgba(102,255,209,.5)';x.beginPath();x.arc(cx+Math.cos(q.a+.9)*r,cy+Math.sin(q.a+.9)*r*.7,6,0,7);x.fill();}}}
+function draw(now){var t=(now-t0)/1000;x.clearRect(0,0,W,H);var mob=W<700,cx=mob?W*.66:W*.8,cy=mob?H*.2:H*.27,g=x.createRadialGradient(cx,cy,10,cx,cy,Math.max(W,H)*.8);g.addColorStop(0,'#0e1f4d');g.addColorStop(.5,'#060c22');g.addColorStop(1,'#02030a');x.fillStyle=g;x.fillRect(0,0,W,H);
  for(var i=0;i<S.length;i++){var p=S[i],z=(p.z+t*.06*p.s)%1,r=Math.pow(z,2.2)*Math.max(W,H)*.9,px=cx+Math.cos(p.a)*r,py=cy+Math.sin(p.a)*r*.75,len=6+z*28;
   x.strokeStyle=p.c>.85?'rgba(102,255,209,'+(z*.9)+')':'rgba(220,230,255,'+(z*.85)+')';x.lineWidth=.6+z*1.6;x.beginPath();x.moveTo(px,py);x.lineTo(px-Math.cos(p.a)*len,py-Math.sin(p.a)*len*.75);x.stroke()}
- var s=Math.min(1.1,W/1100);var top=W<700?.12:.2;ship(W*.56+Math.sin(t*.5)*14,H*top+Math.sin(t*.9)*8,s,t,0,'#9fb4ff');ship(W*.72+Math.sin(t*.5+1.3)*14,H*(top+.13)+Math.sin(t*.9+2)*8,s*.82,t,2,'#ff9fc0');
+ sphere(cx,cy,mob?Math.min(W,H)*.15:Math.min(W,H)*.16,t);
+ var s=Math.min(1.1,W/1100),top=mob?.08:.14;ship(W*(mob?.22:.36)+Math.sin(t*.5)*14,H*top+Math.sin(t*.9)*8,s,t,0,'#9fb4ff');ship(W*(mob?.3:.48)+Math.sin(t*.5+1.3)*14,H*(top+.12)+Math.sin(t*.9+2)*8,s*.82,t,2,'#ff9fc0');
  if(!red)requestAnimationFrame(draw)}
 size();addEventListener('resize',size);requestAnimationFrame(draw);})();
 </script></body></html>
