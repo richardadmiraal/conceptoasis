@@ -228,3 +228,97 @@ if(videos){var all=[].filter.call(document.querySelectorAll('section.content-sec
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();</script>
 <!-- /Kai-C: listings first -->
+
+<!-- Kai-C: form helper ("I can help you fill out this form"), talk to text on every form, Dec 10, 2026 -->
+<script>
+(function(){if(window.kxFormHelp)return;
+var SRc=window.SpeechRecognition||window.webkitSpeechRecognition,ORB='https://conceptoasis.com/admiraal/kai-c.png';
+var BIG=/seniors-real-estate-specialist|55|golden/i.test(location.pathname);
+var MIC='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#12a150"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#fff"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>';
+var st=document.createElement('style');st.textContent=
+'.kxf-bar{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px!important;padding:8px 12px!important;background:#fff!important;border:1px solid #e3e7ef!important;border-radius:999px!important;font:600 15px/1.3 "League Spartan",Arial,sans-serif!important;color:#0a1461!important;text-transform:none!important;letter-spacing:normal!important;grid-column:1/-1}'+
+'.kxf-bar img{width:34px;height:34px;border-radius:50%;background:#fff;flex:none}.kxf-bar span{flex:1;min-width:160px}'+
+'.kxf-bar button{border:1.5px solid #0a1461!important;background:#fff!important;color:#0a1461!important;border-radius:999px!important;padding:7px 14px!important;font:800 14px "League Spartan",Arial,sans-serif!important;cursor:pointer;text-transform:none!important;height:auto!important;box-shadow:none!important;width:auto!important}'+
+'.kxf-bar button.on{background:#0a1461!important;color:#fff!important}'+
+'.kxf-orb{position:absolute;z-index:9998;width:46px;height:46px;border:0;padding:0;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(10,20,97,.28);cursor:pointer;transition:top .25s ease,left .25s ease}'+
+'.kxf-orb img{width:100%;height:100%;border-radius:50%}.kxf-orb svg{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px}'+
+'.kxf-orb.on{box-shadow:0 0 0 4px rgba(214,30,110,.35),0 4px 14px rgba(10,20,97,.28);animation:kxfP 1.2s ease-in-out infinite}@keyframes kxfP{50%{transform:scale(1.08)}}'+
+'.kxf-tip{position:absolute;z-index:9998;max-width:300px;background:#fff;border:2px solid #0a1461;border-radius:14px;padding:10px 12px;font:400 14px/1.4 Arial,sans-serif;color:#111;box-shadow:0 8px 22px rgba(10,20,97,.18)}'+
+'.kxf-tip b{display:block;color:#0a1461;font:800 15px "League Spartan",Arial,sans-serif;margin-bottom:3px}.kxf-tip .ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}'+
+'.kxf-tip .ch span{border:1px solid #c9d1e3;border-radius:999px;padding:2px 9px;font:600 13px Arial,sans-serif;color:#0a1461}.kxf-tip small{display:block;margin-top:6px;color:#5b6b85;font-size:12px}'+
+'.kxf-big .kxf-bar{font-size:19px!important;padding:12px 16px!important}.kxf-big .kxf-bar button{font-size:18px!important;padding:10px 18px!important}.kxf-big .kxf-orb{width:60px;height:60px}.kxf-big .kxf-tip{max-width:380px;font-size:18px}.kxf-big .kxf-tip b{font-size:19px}.kxf-big .kxf-tip .ch span{font-size:16px;padding:4px 12px}'+
+'.kxf-hit{outline:3px solid #12a150!important;outline-offset:2px}body.kxf-active .kxsp{display:none!important}'+
+'@media(prefers-reduced-motion:reduce){.kxf-orb,.kxf-orb.on{transition:none;animation:none}}';
+document.head.appendChild(st);if(BIG)document.documentElement.classList.add('kxf-big');
+var orb=null,tip=null,active=null,rec=null,fld=null;
+var NUM={zero:0,none:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
+function norm(t){return String(t||'').toLowerCase().replace(/&/g,' and ').replace(/\b(zero|none|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g,function(w){return NUM[w]}).replace(/[^a-z0-9+$ ]+/g,' ').replace(/\s+/g,' ').trim()}
+function vis(e){return !!(e.offsetWidth||e.offsetHeight||e.getClientRects().length)}
+var SENS=/password|passw|sin\b|social.?insur|bank|account.?n|routing|transit|card.?num|credit|cvv|licen[cs]e.?num|passport|driver/i;
+function fields(f){return [].filter.call(f.elements,function(e){var t=(e.type||'').toLowerCase();return vis(e)&&!e.disabled&&!e.readOnly&&/^(text|email|tel|number|search|url|textarea|select-one|select-multiple|radio|checkbox|date)$/.test(t)&&e.name!=='_gotcha'})}
+function labelOf(e){var l='';if(e.id){var x=document.querySelector('label[for="'+e.id+'"]');if(x)l=x.textContent}
+if(!l&&e.closest('label'))l=e.closest('label').textContent;if(!l)l=e.getAttribute('aria-label')||e.placeholder||'';
+if(!l&&(e.type==='radio'||e.type==='checkbox')){var fs=e.closest('fieldset');if(fs&&fs.querySelector('legend'))l=fs.querySelector('legend').textContent}
+if(!l){var p=e.parentElement,i=0;while(p&&i<3&&!l){var c=[].filter.call(p.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}).map(function(n){return n.textContent.trim()})[0];if(c)l=c;p=p.parentElement;i++}}
+return (l||e.name||'this box').replace(/\s+/g,' ').replace(/\*/g,'').trim().slice(0,70)}
+function groupOf(e){if(e.type!=='radio'&&e.type!=='checkbox')return null;var f=e.form;return [].filter.call(f.elements,function(x){return x.type===e.type&&x.name===e.name&&vis(x)})}
+function optText(x){var l=x.id&&document.querySelector('label[for="'+x.id+'"]');return ((l&&l.textContent)||(x.closest('label')&&x.closest('label').textContent)||x.value||'').replace(/\s+/g,' ').trim()}
+function choices(e){if(e.tagName==='SELECT')return [].filter.call(e.options,function(o){return o.value!==''||o.text.trim()}).map(function(o){return o.text.trim()}).filter(function(t){return t&&!/^(select|choose|--)/i.test(t)});var g=groupOf(e);return g&&g.length>1?g.map(optText):null}
+function groupLabel(e){var g=groupOf(e);if(!g||g.length<2)return labelOf(e);var fs=e.closest('fieldset');if(fs&&fs.querySelector('legend'))return fs.querySelector('legend').textContent.trim();var p=e.parentElement,i=0;while(p&&i<4){var lb=p.querySelector('legend, .l, h4, strong, b, label:not([for])');if(lb&&!lb.contains(e))return lb.textContent.trim().slice(0,70);p=p.parentElement;i++}return e.name.replace(/[_-]/g,' ')}
+function best(said,opts){var s=norm(said),bi=-1,bs=0;opts.forEach(function(o,i){var n=norm(o);if(!n)return;var sc=0;if(s===n)sc=100;else if(s.indexOf(n)>=0)sc=60+n.length;else if(n.indexOf(s)>=0&&s.length>2)sc=50+s.length;else{var w=s.split(' '),hit=n.split(' ').filter(function(x){return x.length>1&&w.indexOf(x)>=0}).length;sc=hit?20*hit/n.split(' ').length:0}if(sc>bs){bs=sc;bi=i}});return bs>=10?bi:-1}
+function place(){if(!orb||!fld)return;var r=fld.getBoundingClientRect(),sx=window.pageXOffset,sy=window.pageYOffset,W=document.documentElement.clientWidth,ow=orb.offsetWidth;
+var x=r.right+10+ow<W?r.right+10:r.right-ow-6,y=r.top+Math.max(0,(Math.min(r.height,60)-ow)/2);orb.style.left=(x+sx)+'px';orb.style.top=(y+sy)+'px';
+if(tip&&!tip.hidden){var tw=tip.offsetWidth,tx=Math.min(Math.max(8,x+ow-tw),W-tw-8);tip.style.left=(tx+sx)+'px';tip.style.top=(y+sy+ow+8)+'px'}}
+function show(html){if(!tip)return;tip.innerHTML=html;tip.hidden=false;place()}
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function prompt(e){var ch=choices(e),lab=ch?groupLabel(e):labelOf(e),h='<b>'+esc(lab)+'</b>';
+if(SENS.test(lab+' '+e.name)){show(h+'Please type this one yourself. For your privacy, Kai-C doesn’t fill in account or ID numbers.');return}
+if(ch)h+='Tap me and say one of:<div class="ch">'+ch.slice(0,10).map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>';
+else if(e.type==='checkbox')h+='Tap me and say “yes” or “no”.';
+else if(e.type==='email')h+='Tap me and say your email, like “jane at gmail dot com”.';
+else if(e.type==='tel')h+='Tap me and say your phone number.';
+else if(e.tagName==='TEXTAREA')h+='Tap me and tell me in your own words. Tap again when you’re done.';
+else h+='Tap me and say it.';
+h+='<small>Say “next” or “back” to move. Nothing is sent until you tap Send. AI can make mistakes.</small>';show(h)}
+function list(){return active?fields(active):[]}
+function move(d){var L=list(),cur=fld;if(cur&&(cur.type==='radio'||cur.type==='checkbox')){var g=groupOf(cur);if(g&&g.length>1)cur=d>0?g[g.length-1]:g[0]}var i=L.indexOf(cur)+d;while(L[i]&&L[i].type==='radio'&&L[i-d]&&L[i-d].name===L[i].name&&d<0)i+=d;
+if(L[i]){L[i].focus();L[i].scrollIntoView({block:'center',behavior:'smooth'});setTimeout(place,350)}else{var sb=active.querySelector('[type=submit], button:not([type=button])');if(sb){sb.scrollIntoView({block:'center',behavior:'smooth'});fld=sb;show('<b>All done?</b>Read it over, then tap '+esc((sb.textContent||sb.value||'Send').trim())+' yourself when you’re ready.');setTimeout(place,350)}}}
+function flash(e){e.classList.add('kxf-hit');setTimeout(function(){e.classList.remove('kxf-hit')},900)}
+function apply(e,said,final){var t=said.trim(),n=norm(t);if(!t)return;
+if(final&&/^(next|skip|next one|next box)$/.test(n)){move(1);return}if(final&&/^(back|go back|previous)$/.test(n)){move(-1);return}
+if(final&&/^(done|i m done|that s it|send|send it)$/.test(n)){move(99);return}
+var ch=choices(e);
+if(e.tagName==='SELECT'){if(!final)return;var opts=[].slice.call(e.options),i=best(t,opts.map(function(o){return o.text}));if(i<0){show('<b>'+esc(groupLabel(e))+'</b>Sorry, I heard “'+esc(t)+'”. Please say one of the choices shown, or pick it yourself.');return}e.value=opts[i].value;e.dispatchEvent(new Event('change',{bubbles:true}));flash(e);setTimeout(function(){move(1)},700);return}
+if(ch&&e.type==='radio'){if(!final)return;var g=groupOf(e),j=best(t,g.map(optText));if(j<0){show('<b>'+esc(groupLabel(e))+'</b>I heard “'+esc(t)+'”. Please say one of the choices shown.');return}g[j].checked=true;g[j].dispatchEvent(new Event('change',{bubbles:true}));g[j].focus();flash(g[j].closest('label')||g[j]);setTimeout(function(){move(1)},700);return}
+if(ch&&e.type==='checkbox'){if(!final)return;var g2=groupOf(e),k=best(t,g2.map(optText));if(k<0){show('<b>'+esc(groupLabel(e))+'</b>I heard “'+esc(t)+'”. Say a choice, or “next”.');return}g2[k].checked=!/\b(no|not|uncheck|remove)\b/.test(n);g2[k].dispatchEvent(new Event('change',{bubbles:true}));flash(g2[k].closest('label')||g2[k]);prompt(e);return}
+if(e.type==='checkbox'){if(!final)return;e.checked=!/^(no|nope|uncheck|not)/.test(n);e.dispatchEvent(new Event('change',{bubbles:true}));flash(e.closest('label')||e);setTimeout(function(){move(1)},700);return}
+if(e.type==='email')t=t.toLowerCase().replace(/\s+at\s+/g,'@').replace(/\s+dot\s+/g,'.').replace(/\s/g,'');
+else if(e.type==='tel')t=norm(t.replace(/\boh\b/gi,'0').replace(/\bdouble\s+(\w+)/gi,'$1 $1')).replace(/[^0-9+]/g,'');
+else if(e.type==='number')t=(norm(t).match(/[0-9.]+/)||[''])[0];
+else if(e.tagName==='TEXTAREA'){t=t.charAt(0).toUpperCase()+t.slice(1)}
+e.value=(e.tagName==='TEXTAREA'&&e.getAttribute('data-kxf-base')?e.getAttribute('data-kxf-base'):'')+t;e.dispatchEvent(new Event('input',{bubbles:true}));
+if(final){e.dispatchEvent(new Event('change',{bubbles:true}));flash(e);if(e.tagName!=='TEXTAREA')setTimeout(function(){move(1)},800)}}
+function stop(){if(rec){try{rec.stop()}catch(x){}}}
+function listen(){if(!fld||!SRc)return;if(rec){stop();return}var e=fld;if(SENS.test(labelOf(e)+' '+e.name)){prompt(e);return}
+if(e.tagName==='TEXTAREA')e.setAttribute('data-kxf-base',e.value?e.value.replace(/\s*$/,' '):'');
+rec=new SRc();rec.lang='en-CA';rec.interimResults=true;rec.continuous=e.tagName==='TEXTAREA';
+var prev=e.value;rec.onresult=function(ev){var t='',fin=false;for(var i=0;i<ev.results.length;i++){t+=ev.results[i][0].transcript;fin=ev.results[i].isFinal}if(e.tagName==='TEXTAREA'||!/^\s*(next|skip|back|go back|previous|done|send)\s*$/i.test(t))apply(e,t,false);if(fin)rec._done=t};
+rec.onend=function(){orb.classList.remove('on');var r=rec;rec=null;if(e.tagName==='TEXTAREA'){e.removeAttribute('data-kxf-base');var v=e.value.trim();if(/[\s,.]*\bnext( box)?[.!]?$/i.test(v)){e.value=v.replace(/[\s,.]*\bnext( box)?[.!]?$/i,'');move(1)}else{flash(e);prompt(e)}}else if(r&&r._done){if(/^\s*(next|skip|back|go back|previous|done|send)\s*$/i.test(r._done))e.value=prev;apply(e,r._done,true)}else prompt(e)};
+rec.onerror=function(){};orb.classList.add('on');show('<b>Listening…</b>Go ahead. Tap me to stop.');try{rec.start()}catch(x){rec=null;orb.classList.remove('on')}}
+function begin(f,btn){if(active&&active!==f)end();active=f;document.body.classList.add('kxf-active');[].forEach.call(document.querySelectorAll('.kxf-bar button'),function(b){b.classList.toggle('on',b===btn);b.textContent=b===btn?'Stop helping':'Help me fill it out'});
+if(!orb){orb=document.createElement('button');orb.type='button';orb.className='kxf-orb';orb.setAttribute('aria-label','Kai-C: tap to talk into this box');orb.innerHTML='<img src="'+ORB+'" alt="">'+MIC;document.body.appendChild(orb);orb.addEventListener('mousedown',function(ev){ev.preventDefault()});orb.addEventListener('click',listen);
+tip=document.createElement('div');tip.className='kxf-tip';tip.setAttribute('aria-live','polite');tip.hidden=true;document.body.appendChild(tip);window.addEventListener('resize',place)}
+orb.hidden=false;var L=fields(f);if(L[0]){L[0].focus({preventScroll:true});f.scrollIntoView({block:'start',behavior:'smooth'});setTimeout(function(){fld=L[0];prompt(L[0]);place()},400)}}
+function end(){stop();active=null;fld=null;document.body.classList.remove('kxf-active');if(orb)orb.hidden=true;if(tip)tip.hidden=true;[].forEach.call(document.querySelectorAll('.kxf-bar button'),function(b){b.classList.remove('on');b.textContent='Help me fill it out'})}
+document.addEventListener('focusin',function(ev){var e=ev.target;if(!active||!active.contains(e)||fields(active).indexOf(e)<0)return;if(rec&&fld!==e)stop();fld=e;prompt(e)});
+function skip(f){if(f.closest('.kxa,.kjs,[role=search]')||f.getAttribute('data-kxf')==='off')return true;if(/mls-search|search/i.test((f.getAttribute('name')||'')+' '+(f.className||'')+' '+(f.getAttribute('action')||'')))return true;
+var L=fields(f);if(L.length<2)return true;if(L.some(function(e){return e.type==='password'}))return true;return false}
+function scan(){[].forEach.call(document.querySelectorAll('form'),function(f){if(f.getAttribute('data-kxf')||skip(f))return;f.setAttribute('data-kxf','1');
+var bar=document.createElement('div');bar.className='kxf-bar';bar.innerHTML='<img src="'+ORB+'" alt=""><span>'+(SRc?'Kai-C (AI), on site: I can help you fill out this form with talk to text.':'Kai-C (AI), on site: talk to text works in Chrome and Edge. You can still type here.')+'</span>'+(SRc?'<button type="button">Help me fill it out</button>':'');
+f.insertBefore(bar,f.firstChild);var b=bar.querySelector('button');if(b)b.addEventListener('click',function(){if(active===f)end();else begin(f,b)})})}
+window.kxFormSay=function(t){if(fld&&active){apply(fld,String(t||''),true);return true}return false};
+window.kxFormHelp=function(f){if(!SRc)return false;scan();f=f||[].filter.call(document.querySelectorAll('form[data-kxf]'),function(x){var r=x.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight})[0]||document.querySelector('form[data-kxf]');if(!f)return false;var b=f.querySelector('.kxf-bar button');begin(f,b);return true};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();window.addEventListener('load',scan);
+})();
+</script>
+<!-- /Kai-C: form helper -->

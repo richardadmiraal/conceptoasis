@@ -62,7 +62,7 @@ if(ch&&e.type==='radio'){if(!final)return;var g=groupOf(e),j=best(t,g.map(optTex
 if(ch&&e.type==='checkbox'){if(!final)return;var g2=groupOf(e),k=best(t,g2.map(optText));if(k<0){show('<b>'+esc(groupLabel(e))+'</b>I heard “'+esc(t)+'”. Say a choice, or “next”.');return}g2[k].checked=!/\b(no|not|uncheck|remove)\b/.test(n);g2[k].dispatchEvent(new Event('change',{bubbles:true}));flash(g2[k].closest('label')||g2[k]);prompt(e);return}
 if(e.type==='checkbox'){if(!final)return;e.checked=!/^(no|nope|uncheck|not)/.test(n);e.dispatchEvent(new Event('change',{bubbles:true}));flash(e.closest('label')||e);setTimeout(function(){move(1)},700);return}
 if(e.type==='email')t=t.toLowerCase().replace(/\s+at\s+/g,'@').replace(/\s+dot\s+/g,'.').replace(/\s/g,'');
-else if(e.type==='tel')t=t.replace(/[^0-9+]/g,'');
+else if(e.type==='tel')t=norm(t.replace(/\boh\b/gi,'0').replace(/\bdouble\s+(\w+)/gi,'$1 $1')).replace(/[^0-9+]/g,'');
 else if(e.type==='number')t=(norm(t).match(/[0-9.]+/)||[''])[0];
 else if(e.tagName==='TEXTAREA'){t=t.charAt(0).toUpperCase()+t.slice(1)}
 e.value=(e.tagName==='TEXTAREA'&&e.getAttribute('data-kxf-base')?e.getAttribute('data-kxf-base'):'')+t;e.dispatchEvent(new Event('input',{bubbles:true}));
