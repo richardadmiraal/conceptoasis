@@ -39,6 +39,10 @@
 .kja .si i{color:#2d333d;border:1px solid rgba(45,51,61,.3)}.kja .si .kk{color:#2d333d}.kja .si b{color:#0a1461}.kja .si span.t{color:#222}
 .kja .go:after,.kja .si:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:kjsShine 6s ease-in-out infinite;pointer-events:none}
 .kja .si:after{animation-delay:3s}
+.kja .rot{display:grid}.kja .rot>a{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s,transform .15s,box-shadow .15s}.kja .rot>a.cur{opacity:1;visibility:visible}
+.kja .xm{background:linear-gradient(120deg,#fff8e6,#f6dc8e 60%,#e9bf5a);border-left:6px solid #b3122e;color:#0a1461!important}
+.kja .xm i{color:#b3122e;border:1px solid rgba(179,18,46,.35)}.kja .xm .kk{color:#b3122e}.kja .xm b{color:#0a1461}.kja .xm span.t{color:#2b2a3f}
+.kja .xm:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:kjsShine 6s ease-in-out infinite;pointer-events:none}
 .kja .ft{grid-column:1/-1;margin:0;font:400 11px/1.4 Arial,sans-serif;color:#7b879f}
 .kja-row{clear:both;padding:0 15px 30px}.kja-row .kja{margin-top:0}
 @media(max-width:700px){.kja{grid-template-columns:1fr}.kja b{font-size:18px}}
@@ -69,12 +73,22 @@ var NM={C:'Chilliwack and District',F:'Fraser Valley',V:'Greater Vancouver'};
 var tail='&status=A&t=-1&i=-1&order=listdate-desc&view=grid&search=1',path=location.pathname;
 function url(k){return path+'?'+B[k].map(function(a){return 'a='+encodeURIComponent('*'+a)}).join('&')+tail}
 [].forEach.call(S.querySelectorAll('.boards a'),function(a){a.href=url(a.getAttribute('data-b'))});
-var ADS=[['af','Affiliate spot','Your business here','Reach people searching homes across the Fraser Valley and Greater Vancouver.','Advertise with us','/contact'],
-['af','Affiliate spot','Your business here','A local service our buyers and sellers will thank you for.','Advertise with us','/contact'],
-['go','Seniors Real Estate Specialist\u00ae','Moving from the family home? Let\u2019s make it easy','A plan, a checklist and a steady hand from start to keys.','How Richard helps','/seniors-real-estate-specialist'],
-['si','RE Tools','Can I afford it? Run the numbers','Monthly payment and down payment in one easy calculator.','Open the calculator','/mortgagecalculator']];
-function ads(){var g=document.createElement('div');g.className='kja';ADS.forEach(function(d){var a=document.createElement('a');a.className=d[0];a.href=d[5];a.target='_blank';a.rel='noopener';
-a.innerHTML='<i>Ad</i><span class="kk"></span><b></b><span class="t"></span><em></em>';a.querySelector('.kk').textContent=d[1];a.querySelector('b').textContent=d[2];a.querySelector('.t').textContent=d[3];a.querySelector('em').textContent=d[4]+' \u2192';g.appendChild(a)});
+var AFF=[['af','Affiliate spot','Your business here','Reach people searching homes across the Fraser Valley and Greater Vancouver.','Advertise with us','/contact'],
+['af','Affiliate spot','Your business here','A local service our buyers and sellers will thank you for.','Advertise with us','/contact']];
+var xmas=new Date()<new Date('2027-01-07T00:00:00-08:00');
+var ROT=[[['go','Seniors Real Estate Specialist\u00ae','Moving from the family home? Let\u2019s make it easy','A plan, a checklist and a steady hand from start to keys.','How Richard helps','/seniors-real-estate-specialist'],
+xmas?['xm','ChristmasPage','Christmas in Chilliwack with the Nutcracker','A real estate header of the day, a cracker to bust and elf ecards to send.','Open the ChristmasPage','/christmaspage']:null,
+['go','55+ and gated communities','Every 55+ home for sale in Chilliwack and Sardis','Plus the communities, with fees, pet and rental rules.','See 55+ homes','/chilliwack-sardis-age-55-gated-communities']],
+[['si','RE Tools','Can I afford it? Run the numbers','Monthly payment and down payment in one easy calculator.','Open the calculator','/mortgagecalculator'],
+['si','CMA Report','What\u2019s your home worth?','A free, no-obligation CMA Report on your home, prepared by Richard Admiraal.','Get my CMA Report','/CMAreport'],
+['si','New on admiraal.ca','Price drops: biggest reductions first','Chilliwack homes with a fresh price cut, newest first.','See the price drops','/chilliwack-price-drops']]];
+function card(d){var a=document.createElement('a');a.className=d[0];a.href=d[5];a.target='_blank';a.rel='noopener';
+a.innerHTML='<i>Ad</i><span class="kk"></span><b></b><span class="t"></span><em></em>';a.querySelector('.kk').textContent=d[1];a.querySelector('b').textContent=d[2];a.querySelector('.t').textContent=d[3];a.querySelector('em').textContent=d[4]+' \u2192';return a}
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ads(){var g=document.createElement('div');g.className='kja';AFF.forEach(function(d){g.appendChild(card(d))});
+ROT.forEach(function(list,n){list=list.filter(Boolean);var r=document.createElement('div');r.className='rot';list.forEach(function(d,i){var c=card(d);if(!i)c.className+=' cur';r.appendChild(c)});g.appendChild(r);
+if(list.length>1&&!still){var k=0,hold=false;r.addEventListener('mouseenter',function(){hold=true});r.addEventListener('mouseleave',function(){hold=false});
+setTimeout(function(){setInterval(function(){if(hold||document.hidden)return;r.children[k].classList.remove('cur');k=(k+1)%r.children.length;r.children[k].classList.add('cur')},8000)},n*4000)}});
 var f=document.createElement('p');f.className='ft';f.textContent='Richard Admiraal, REALTOR\u00ae \u00b7 Advantage Property Management, Real Estate Division';g.appendChild(f);return g}
 var q=new URLSearchParams(location.search),searched=q.has('search')||q.has('a')||q.has('address');
 if(!searched){S.querySelector('.boards').hidden=false;S.querySelector('.hint').hidden=false;var sl=S.querySelector('.kad-slot');sl.appendChild(ads());sl.hidden=false}
