@@ -1,0 +1,43 @@
+<!-- Kai-C: mortgage calculator, local presets (Chilliwack, Sardis, Abbotsford, Hope, Agassiz, Harrison), Dec 10, 2026 -->
+<style>
+#calc-areas{max-width:1180px;margin:18px auto;padding:0 15px;font-family:Arial,sans-serif;color:#111}
+#calc-areas .bx{border:1px solid #e3e7ef;border-left:6px solid #5d6675;border-radius:16px;padding:16px 20px;background:#fff}
+#calc-areas h2{margin:0 0 4px;font:900 24px/1.15 "League Spartan",Arial,sans-serif;color:#0a1461;text-transform:none;letter-spacing:normal}
+#calc-areas p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#222}
+#calc-areas .ar{display:flex;flex-wrap:wrap;gap:8px}
+#calc-areas .ar a{display:inline-flex;flex-direction:column;border:1.5px solid #c9d1e3;border-radius:12px;padding:8px 14px;text-decoration:none!important;background:#fff;min-width:150px}
+#calc-areas .ar a:hover,#calc-areas .ar a.on{border-color:#12a150;background:#f1faf4}
+#calc-areas .ar b{font:800 16px "League Spartan",Arial,sans-serif;color:#0a1461}
+#calc-areas .ar span{font:600 14px Arial,sans-serif;color:#222}
+#calc-areas .note{margin:10px 0 0;font-size:12px;color:#5b6b85}
+#calc-areas .msg{margin:10px 0 0;font:700 14px "League Spartan",Arial,sans-serif;color:#0e8a44}
+</style>
+<section id="calc-areas" aria-label="Mortgage calculator for your area">
+<div class="bx">
+<h2>Mortgage calculator for Chilliwack, Sardis, Abbotsford, Hope, Agassiz and Harrison</h2>
+<p>Start from a typical local home price, then change the numbers below to match the home you have in mind.</p>
+<div class="ar">
+<a href="#area-chilliwack" data-p="622600"><b>Chilliwack</b><span>$622,600</span></a>
+<a href="#area-sardis" data-p="722900"><b>Sardis</b><span>$722,900</span></a>
+<a href="#area-abbotsford" data-p="696600"><b>Abbotsford</b><span>$696,600</span></a>
+<a href="#area-hope" data-p="645200"><b>Hope</b><span>$645,200</span></a>
+<a href="#area-agassiz" data-p="688400"><b>Agassiz</b><span>$688,400</span></a>
+<a href="#area-harrison" data-p="649100"><b>Harrison Hot Springs</b><span>$649,100</span></a>
+</div>
+<p class="msg" hidden></p>
+<p class="note">Typical home = MLS® Home Price Index benchmark price, all home types, November 2026 (Chilliwack and District Real Estate Board; Fraser Valley Real Estate Board for Abbotsford). Your payment depends on your rate, down payment and lender; this is an estimate, not financial advice.</p>
+</div>
+</section>
+<script>
+(function(){var R=document.getElementById('calc-areas');if(!R||R.getAttribute('data-done'))return;R.setAttribute('data-done','1');
+function priceBox(){return [].filter.call(document.querySelectorAll('input[type=text]'),function(i){return i.offsetParent&&!R.contains(i)&&+String(i.value).replace(/[^0-9]/g,'')>=50000})[0]}
+function setP(a,scroll){var p=+a.getAttribute('data-p'),i=priceBox();[].forEach.call(R.querySelectorAll('.ar a'),function(x){x.classList.toggle('on',x===a)});
+var m=R.querySelector('.msg');if(!i){m.hidden=false;m.textContent='Enter '+a.querySelector('span').textContent+' as the home price below.';return}
+i.value=p.toLocaleString('en-CA');['input','change','keyup','blur'].forEach(function(t){i.dispatchEvent(new Event(t,{bubbles:true}))});
+m.hidden=false;m.textContent='Home price set to '+a.querySelector('span').textContent+', a typical '+a.querySelector('b').textContent+' home. Adjust anything below.';if(scroll)i.scrollIntoView({behavior:'smooth',block:'center'})}
+[].forEach.call(R.querySelectorAll('.ar a'),function(a){a.addEventListener('click',function(e){e.preventDefault();try{history.replaceState(null,'',a.getAttribute('href'))}catch(x){}setP(a,true)})});
+function fromHash(){var m=location.hash.match(/^#area-([a-z]+)/);if(!m)return;var a=R.querySelector('a[href="#area-'+m[1]+'"]');if(a)setTimeout(function(){setP(a,false)},600)}
+if(document.readyState==='complete')fromHash();else window.addEventListener('load',fromHash);
+})();
+</script>
+<!-- /Kai-C: mortgage calculator, local presets -->
