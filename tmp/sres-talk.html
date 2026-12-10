@@ -15,11 +15,11 @@
 #talk-to-cynthia .talk.on svg{animation:srtP 1.2s ease-in-out infinite!important}
 @keyframes srtP{50%{transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){#talk-to-cynthia .talk.on svg{animation:none!important}}
-#talk-to-cynthia label{display:block!important;margin:18px 0 6px!important;font:700 19px Arial,sans-serif!important;color:#111!important}
+#talk-to-cynthia label{text-transform:none!important;letter-spacing:normal!important;display:block!important;margin:18px 0 6px!important;font:700 19px Arial,sans-serif!important;color:#111!important}
 #talk-to-cynthia textarea,#talk-to-cynthia input[type=text],#talk-to-cynthia input[type=tel],#talk-to-cynthia input[type=email],#talk-to-cynthia select{width:100%!important;box-sizing:border-box!important;border:2px solid #9aa6bf!important;border-radius:12px!important;padding:14px 16px!important;font:400 21px/1.45 Arial,sans-serif!important;color:#111!important;background:#fff!important}
 #talk-to-cynthia textarea{min-height:200px!important;resize:vertical!important}
 #talk-to-cynthia textarea:focus,#talk-to-cynthia input:focus,#talk-to-cynthia select:focus{outline:3px solid #12a150!important;outline-offset:1px!important;border-color:#12a150!important}
-#talk-to-cynthia .row{display:flex!important;gap:8px!important}#talk-to-cynthia .row input{flex:1!important}
+#talk-to-cynthia .srow{display:flex!important;gap:8px!important}#talk-to-cynthia .srow input{flex:1!important}
 #talk-to-cynthia .mic{flex:0 0 auto!important;width:58px!important;border:2px solid #0a1461!important;background:#fff!important;border-radius:12px!important;cursor:pointer!important;padding:0!important}
 #talk-to-cynthia .mic svg{width:34px!important;height:34px!important;vertical-align:middle!important}#talk-to-cynthia .mic.on{background:#d61e6e!important;border-color:#d61e6e!important}
 #talk-to-cynthia .two{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 16px!important}
@@ -60,8 +60,8 @@
 <textarea id="srt-msg" name="message" required placeholder="For example: We're thinking about moving to something smaller in the next year and would like to talk about where to start."></textarea>
 <p class="help">Kai-C (AI), on site: talk naturally and take your time. I'll put your words in the box. Please check names and numbers before you send. AI can make mistakes.</p>
 <div class="two">
-<div><label for="srt-name">Your name</label><div class="row"><input type="text" id="srt-name" name="name" required autocomplete="name"><button type="button" class="mic" data-for="srt-name" aria-label="Talk your name"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#0a1461"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#fff"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></div>
-<div><label for="srt-phone">Phone number</label><div class="row"><input type="tel" id="srt-phone" name="phone" autocomplete="tel"><button type="button" class="mic" data-for="srt-phone" aria-label="Talk your phone number"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#0a1461"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#fff"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></div>
+<div><label for="srt-name">Your name</label><div class="srow"><input type="text" id="srt-name" name="name" required autocomplete="name"><button type="button" class="mic" data-for="srt-name" aria-label="Talk your name"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#0a1461"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#fff"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></div>
+<div><label for="srt-phone">Phone number</label><div class="srow"><input type="tel" id="srt-phone" name="phone" autocomplete="tel"><button type="button" class="mic" data-for="srt-phone" aria-label="Talk your phone number"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#0a1461"/><rect x="9.4" y="4.6" width="5.2" height="9.2" rx="2.6" fill="#fff"/><path d="M7.3 11.2a4.7 4.7 0 0 0 9.4 0M12 15.9v2.6M9.4 18.9h5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></div>
 <div><label for="srt-email">Email (optional)</label><input type="email" id="srt-email" name="email" autocomplete="email"></div>
 <div><label for="srt-when">Best time to call</label><select id="srt-when" name="best_time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
 </div>
