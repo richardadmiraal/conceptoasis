@@ -68,6 +68,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
 .msg{font-size:14px;color:var(--mut)}
 .promise{margin:12px 0 0;font:600 12.5px/1.6 Inter;letter-spacing:.03em;color:var(--mint)}
 .hp{position:absolute;left:-9999px}
+.filtab{position:fixed;right:0;bottom:90px;z-index:2147482999;display:flex;align-items:center;gap:6px;border:0;border-radius:0 12px 12px 0;background:#141b45;color:#fff;font:800 11px Orbitron,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 8px 10px 10px;padding-right:max(8px,env(safe-area-inset-right,0px));cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35);writing-mode:vertical-rl;transform:rotate(180deg);border:1px solid #33408a;border-right:0}.filtab:hover{background:#2b6fe0}.filtab img{width:22px;height:22px;transform:rotate(180deg);border-radius:50%;background:#fff;padding:2px}.filtab[hidden]{display:none}@media print{.filtab{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .hero{position:relative;overflow:hidden;border-radius:26px;margin-top:22px;min-height:340px;display:grid;place-items:center;align-content:center;gap:16px;padding:40px 18px;background:#03050f;border:1px solid #1d2a4a}
@@ -161,6 +162,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
     </section>
   </form>
 
+  <button type="button" class="filtab" id="filtab" hidden aria-label="Ask Fil, your AI business advisor">Ask Fil<img src="../assets/img/fil-owl.svg" alt=""></button>
   <aside class="fil" aria-live="polite">
     <div class="hd"><img src="../assets/img/fil-owl.svg" alt=""><div><b>Fil</b><small>your AI business advisor · on this form</small></div></div>
     <div class="say" id="say">Hi, I’m Fil. I can Fil this form out with you. Drop your files and CLaiRE will start reading, or let’s talk it through: I ask, you answer, and I fill in the form.</div>
@@ -315,5 +317,6 @@ function f(now){var t=(now-t0)/1000,g=x.createRadialGradient(W/2,H/2,10,W/2,H/2,
  $('wskip').onclick=function(){if(rec){try{rec.abort()}catch(e){}}rec=null;next()};$('wstop').onclick=function(){stop('Stopped. Tap again any time.')};
  if(!SR){document.addEventListener('keydown',function(e){if(on&&e.key==='Enter'&&e.target&&Q[i]&&e.target.id===Q[i][0]&&e.target.tagName==='INPUT'){e.preventDefault();next()}})}
 })();
-</script></body>
+</script><script>(function(){var t=document.getElementById('filtab'),f=document.querySelector('.fil');if(!t||!f||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){t.hidden=e[0].isIntersecting}).observe(f);t.addEventListener('click',function(){f.scrollIntoView({behavior:'smooth',block:'start'});var b=document.getElementById('fwalk');if(b)setTimeout(function(){b.focus({preventScroll:true})},450)})})();</script>
+</body>
 </html>
