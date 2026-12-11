@@ -69,6 +69,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
 .promise{margin:12px 0 0;font:600 12.5px/1.6 Inter;letter-spacing:.03em;color:var(--mint)}
 .hp{position:absolute;left:-9999px}
 .filtab{position:fixed;right:0;bottom:90px;z-index:2147482999;display:flex;align-items:center;gap:6px;border:0;border-radius:0 12px 12px 0;background:#141b45;color:#fff;font:800 11px Orbitron,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 8px 10px 10px;padding-right:max(8px,env(safe-area-inset-right,0px));cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35);writing-mode:vertical-rl;transform:rotate(180deg);border:1px solid #33408a;border-right:0}.filtab:hover{background:#2b6fe0}.filtab img{width:22px;height:22px;transform:rotate(180deg);border-radius:50%;background:#fff;padding:2px}.filtab[hidden]{display:none}@media print{.filtab{display:none}}
+.fq{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.fq small{width:100%;color:var(--mut);font-size:12px}.fq button{border:1px solid #33408a;background:#0a0e24;color:#dfe6ff;border-radius:999px;padding:6px 10px;font-size:12.5px;cursor:pointer}.fq button:hover{border-color:#66ffd1;color:#66ffd1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .hero{position:relative;overflow:hidden;border-radius:26px;margin-top:22px;min-height:340px;display:grid;place-items:center;align-content:center;gap:16px;padding:40px 18px;background:#03050f;border:1px solid #1d2a4a}
@@ -93,7 +94,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
   <section class="hero" aria-label="Plan to site">
     <canvas id="sky" aria-hidden="true"></canvas>
     <a class="reco" href="#s1" aria-label="Plan to site. Buy, introductory offer: just C$450 + GST. Start below."><b>+</b><span class="pill"><img src="../assets/img/coco-logo.webp" alt=""><span class="pt"><span>plan to site</span><small>buy · introductory offer: just C$450 + GST · see what it includes</small></span><i></i></span></a>
-    <ul class="inc" aria-label="What it includes"><li><b>your plan</b> with Fil (AI), checked by a person</li><li><b>your site</b> original, up to 10 pages</li><li><b>your form</b> co|co contact form with talk to text</li><li><b>+ domain</b> set up for you</li><li><b>+ Google Business Profile</b> set up for you</li><li><b>hosting</b> C$20 / month after launch</li></ul>
+    <ul class="inc" aria-label="What it includes"><li><b>your plan</b> with Fil (AI), checked by a person</li><li><b>your site</b> original, up to 10 pages</li><li><b>your form</b> co|co contact form with talk to text</li><li><b>+ domain</b> extra: we can register and connect one for you (you own it; its fee and our time are quoted separately)</li><li><b>+ Google Business Profile</b> set up for you</li><li><b>hosting</b> C$20 / month after launch</li></ul>
   </section>
   <span class="kick" style="display:block;margin-top:26px">Plan to site · introductory offer: just C$450 + GST · first 10</span>
   <h1>Together, we fill out your business plan.</h1>
@@ -105,7 +106,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
     <div class="step" id="modebox" style="padding:14px 20px"><div class="opts" role="radiogroup" aria-label="What you need">
       <label><input type="radio" name="mode" value="plan" checked><span><b>Plan to site</b> · C$450 + GST<small>business plan + an original site, up to 10 pages · hosting C$20 / month after launch</small></span></label>
       <label><input type="radio" name="mode" value="site"><span><b>Site to plan</b> · C$450 + GST<small>start from your website: a business plan + a fresh original site · hosting C$20 / month after launch</small></span></label>
-      <label><input type="radio" name="mode" value="quote"><span><b>Get a custom quote</b> · from C$1,490<small>store, bookings, logins, or something bigger · no payment now</small></span></label></div>
+      <label><input type="radio" name="mode" value="quote"><span><b>Custom order</b> · from C$1,490<small>store, bookings, logins, or something bigger · tell us, we quote · no payment now</small></span></label></div>
       <div class="grp" id="needs" hidden><b>What do you need? (tick any)</b><div class="opts">
       <label><input type="checkbox" name="need" value="Online store"><span>Online store</span></label><label><input type="checkbox" name="need" value="Bookings"><span>Bookings</span></label><label><input type="checkbox" name="need" value="Member logins"><span>Member logins</span></label><label><input type="checkbox" name="need" value="More than 10 pages"><span>More than 10 pages</span></label><label><input type="checkbox" name="need" value="Not sure, advise me"><span>Not sure, advise me</span></label></div>
       <label class="f"><span>Anything else we should know</span><textarea id="qnote" maxlength="1500" data-mic placeholder="Tell us about the site you have in mind."></textarea></label></div></div>
@@ -158,7 +159,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
       </div>
       <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="pay"><button class="btn" type="submit" id="go">Continue to secure payment</button><span class="msg" id="msg" role="status"></span></div>
-      <p class="promise">Secure checkout by Stripe · AI-built, human-checked · up to 10 pages · two rounds of changes on your preview · your plan PDF is yours to keep · + domain and Google Business Profile set-up · hosting C$20 / month after launch · <a href="../terms/">terms</a></p>
+      <p class="promise">Secure checkout by Stripe · AI-built, human-checked · up to 10 pages · two rounds of changes on your preview (a third: +C$50) · your plan PDF is yours to keep · + Google Business Profile set-up · a domain is extra, quoted separately · hosting C$20 / month after launch · <a href="../terms/">terms</a></p>
     </section>
   </form>
 
@@ -167,6 +168,7 @@ input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
     <div class="hd"><img src="../assets/img/fil-owl.svg" alt=""><div><b>Fil</b><small>your AI business advisor · on this form</small></div></div>
     <div class="say" id="say">Hi, I’m Fil. I can Fil this form out with you. Drop your files and CLaiRE will start reading, or let’s talk it through: I ask, you answer, and I fill in the form.</div>
     <div class="walk"><button type="button" class="wgo" id="fwalk">🎙 Talk it through with Fil</button><div class="wctl" id="wctl" hidden><button type="button" id="wskip">skip</button><button type="button" id="wstop">stop</button><label><input type="checkbox" id="wread"> Fil reads the questions aloud</label></div><div class="wheard" id="wheard" aria-live="polite"></div></div>
+    <div class="fq" aria-label="Questions for Fil"><small>Ask Fil</small><button type="button" data-q="edits">How many changes do I get?</button><button type="button" data-q="happy">What if I’m not happy?</button><button type="button" data-q="own">Who owns my site?</button><button type="button" data-q="domain">What about my domain?</button><button type="button" data-q="cancel">How do I cancel hosting?</button></div>
     <ul class="log" id="log"></ul>
     <div class="prev" id="prev"><div class="bar" id="pbar"><i></i><span id="pnm">Your business</span></div><div class="bd"><h4 id="ph">Your business</h4><p id="pt">Your tagline here.</p></div></div>
   </aside>
@@ -318,5 +320,6 @@ function f(now){var t=(now-t0)/1000,g=x.createRadialGradient(W/2,H/2,10,W/2,H/2,
  if(!SR){document.addEventListener('keydown',function(e){if(on&&e.key==='Enter'&&e.target&&Q[i]&&e.target.id===Q[i][0]&&e.target.tagName==='INPUT'){e.preventDefault();next()}})}
 })();
 </script><script>(function(){var t=document.getElementById('filtab'),f=document.querySelector('.fil');if(!t||!f||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){t.hidden=e[0].isIntersecting}).observe(f);t.addEventListener('click',function(){f.scrollIntoView({behavior:'smooth',block:'start'});var b=document.getElementById('fwalk');if(b)setTimeout(function(){b.focus({preventScroll:true})},450)})})();</script>
+<script>(function(){var A={edits:"Two rounds of changes come with your site. Tell me on your preview, typing or talking, and we make them. Want a third round? It’s C$50 + GST.",happy:"Your business plan comes first as a PDF, and it’s yours to keep. If we can’t deliver, say your preview isn’t ready when we said, you get a full refund. We don’t refund for a change of mind once work has started, so tell me early what you want.",own:"Once you’ve paid in full, the plan, the report and your site’s content are yours to use. We keep our own templates and tools.",domain:"A domain is extra. We can register one in your name and point it at your site, or connect the one you already own. You stay the owner either way.",cancel:"Hosting is C$20 a month after launch. Cancel any time by emailing info@conceptoasis.com: it runs to the end of the month you’ve paid for."};var s=document.getElementById('say');document.querySelectorAll('.fq button').forEach(function(b){b.addEventListener('click',function(){var t=A[b.dataset.q]+" (Fil is AI. The terms page has the full details.)";s.textContent=t;var r=document.getElementById('wread');if(r&&r.checked&&window.speechSynthesis){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(A[b.dataset.q]))}catch(e){}}})})})();</script>
 </body>
 </html>
