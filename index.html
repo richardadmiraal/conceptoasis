@@ -65,7 +65,7 @@ h1,h2{margin:0;font:800 clamp(28px,5.2vw,64px)/1.04 Inter,sans-serif;text-wrap:b
 <section class="s2" id="training" aria-label="We're busy training our AI agents to better serve you"><canvas id="c" aria-hidden="true"></canvas>
   <div class="in">
     <span class="k">Sailz dePt · in training</span>
-    <h2>We’re busy training our AI agents<br>to better serve you.</h2>
+    <h1>We’re busy training our AI agents<br>to better serve you.</h1>
     <nav class="links" aria-label="Open now"><a href="https://conceptoasis.com/training/sailz/">watch Sailz train →</a><a href="https://profile.recomemo.com/join">sign up for a reco</a><a href="https://memo-wire.com">memo-wire</a><a href="https://file-xo.com">File XO</a></nav>
     <p class="ent"><b>building forms and platforms</b> · contact ConceptOasis: we may be available to consult for your enterprise · <a href="mailto:info@conceptoasis.com">info@conceptoasis.com</a></p>
     <a class="ad" href="https://www.freeadmiralrich.com/alpine/" target="_blank" rel="noopener"><svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36 L40 35 L70 32 L100 25 L112 27 L150 15 L190 4 L220 12 L256 16 L290 8 L300 2" fill="none" stroke="#fbf8f2" stroke-width="1.4" stroke-linejoin="round"/><rect x="36" y="30" width="9" height="4" rx="1" fill="#fbf8f2"/></svg><em>Ad · banner_ama</em><b>ALPINE</b><span>new single · Free Admiral Rich &amp; ReColin</span></a>
@@ -92,7 +92,7 @@ function ship(x,cx,cy,s,t,ph,hue){x.save();x.translate(cx,cy);x.rotate(Math.sin(
  x.fillStyle='#2ee6b8';x.fillRect(4,3,14,6);x.strokeStyle='#111';x.lineWidth=1.2;x.strokeRect(4,3,14,6);x.restore()}
 
 // top: the two spacecraft over a quiet starfield
-(function(){var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,D=Math.min(2,devicePixelRatio||1),t0=performance.now(),S=[],PL=[{x:.08,y:.72,r:.09,c:'232,51,90',v:.004,n:'deals'},{x:.3,y:.15,r:.035,c:'159,180,255',v:.007,n:'learnthis'},{x:.62,y:.82,r:.06,c:'102,255,209',v:.005,ring:1,n:'watchthis'},{x:.86,y:.3,r:.12,c:'91,107,255',v:.003,ring:1,n:'freeadmiralrich'},{x:.47,y:.62,r:.025,c:'255,217,59',v:.009},{x:1.05,y:.55,r:.05,c:'255,159,192',v:.006,n:'gamenight'},{x:.18,y:.4,r:.02,c:'201,214,240',v:.011},{x:.72,y:.1,r:.03,c:'46,230,184',v:.008,n:'techtools'}];for(var i=0;i<260;i++)S.push({x:R(i),y:R(i*3.1),z:R(i*7.7)});
+(function(){var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,D=Math.min(2,devicePixelRatio||1),t0=performance.now(),S=[],PL=[{x:.08,y:.72,r:.09,c:'232,51,90',v:.004,n:'shopping'},{x:.3,y:.15,r:.035,c:'159,180,255',v:.007,n:'learning'},{x:.62,y:.82,r:.06,c:'102,255,209',v:.005,ring:1,n:'watch this'},{x:.86,y:.3,r:.12,c:'91,107,255',v:.003,ring:1,n:'freeadmiralrich'},{x:.47,y:.62,r:.025,c:'255,217,59',v:.009},{x:1.05,y:.55,r:.05,c:'255,159,192',v:.006,n:'games'},{x:.18,y:.4,r:.02,c:'201,214,240',v:.011},{x:.72,y:.1,r:.03,c:'46,230,184',v:.008,n:'technology'}];for(var i=0;i<260;i++)S.push({x:R(i),y:R(i*3.1),z:R(i*7.7)});
  function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}size();addEventListener('resize',size);
  function f(now){var t=(now-t0)/1000;var g=x.createRadialGradient(W/2,H*.45,10,W/2,H*.45,Math.hypot(W,H)*.6);g.addColorStop(0,'#10245a');g.addColorStop(.5,'#060c22');g.addColorStop(1,'#02030a');x.fillStyle=g;x.fillRect(0,0,W,H);
   PL.forEach(function(p){var px=((p.x-t*p.v)%1.3+1.3)%1.3*W-W*.15,py=p.y*H,pr=Math.min(W,H)*p.r;
