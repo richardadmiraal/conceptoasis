@@ -1,4 +1,84 @@
-<!-- Kai-C: listings first, v17c (lower Talk to Text bar also when the site-wide Ask Kai-C loads first; v17b calculator links preset to the hub area; Greendale, Promontory, Garrison, Ryder, Cultus count as Sardis; area ads per hub, Talk to Text bar on every hub; v16e Ask Kai-C: clear, 1000-char count, listen then recommend, Search our site | Message Richard | form help; v16d RE Tools pill, lower Talk to Text bar, chat message to Richard; v16c Dec 10, 2026, gold 55+ fixed, silver tools rotate; form helper hook; v15b Dec 8). Order: title bar, banner ad, newest listings, search hub, weather, stats, about, the rest, videos last. -->
+<!-- Kai-C: listings first, v17d (Talk to Text runs live MLS searches: area, type, price, bedrooms, with follow-up questions; v17c lower Talk to Text bar also when the site-wide Ask Kai-C loads first; v17b calculator links preset to the hub area; Greendale, Promontory, Garrison, Ryder, Cultus count as Sardis; area ads per hub, Talk to Text bar on every hub; v16e Ask Kai-C: clear, 1000-char count, listen then recommend, Search our site | Message Richard | form help; v16d RE Tools pill, lower Talk to Text bar, chat message to Richard; v16c Dec 10, 2026, gold 55+ fixed, silver tools rotate; form helper hook; v15b Dec 8). Order: title bar, banner ad, newest listings, search hub, weather, stats, about, the rest, videos last. -->
+<script>/* Kai-C: talk to text -> live MLS search (Dec 10, 2026).
+ * "Langley townhomes", "condos in Abbotsford East under 500", "3 bedroom house Sardis".
+ * Reads area, home type, price and bedrooms, asks up to two short questions
+ * (price range, then bedrooms), then goes to /quick-mls-search-results.
+ * Area names come from the site's own MLS search (cached on the device for a week). */
+(function(){if(window.kxMls)return;
+var HOME=location.origin+'/';
+var TYPES=[[/\b(condos?|apartments?|apt|suites? in a building)\b/,'apartmentcondo','condos'],[/\b(town ?homes?|town ?houses?|row ?homes?|rowhouses?)\b/,'townhouse','townhomes'],
+ [/\bhalf[- ]duplex(es)?\b/,'half-duplex','half duplexes'],[/\bduplex(es)?\b/,'duplex','duplexes'],[/\b(manufactured|mobile)( homes?)?\b/,'manufactured-home','manufactured homes'],
+ [/\b(lots?|land|bare land|building lots?)\b/,'land','land and lots'],[/\b(cabins?|recreational|rec propert(y|ies))\b/,'recreational','recreational properties'],
+ [/\b(houses?|detached|single[- ]family|ranchers?|bungalows?|acreages?)\b/,'single-family-residence','houses']];
+var GEN=/\b(homes?|listings?|for sale|propert(y|ies)|real estate|places?)\b/;
+var ASK={burnaby:[['Burnaby North','*burnaby-north'],['Burnaby South','*burnaby-south'],['Burnaby East','*burnaby-east']],
+ vancouver:[['Vancouver West','*vancouver-west'],['Vancouver East','*vancouver-east'],['North Vancouver','*north-vancouver'],['West Vancouver','*west-vancouver']],
+ delta:[['North Delta','*n-delta'],['Ladner','*ladner'],['Tsawwassen','*tsawwassen']]};
+var ALIAS=[[/\b(east abbotsford|abbotsford east|east abby|abby east)\b/,'abbotsford-east','Abbotsford East'],[/\babby\b/,'*abbotsford','Abbotsford'],[/\bchwk\b/,'*chilliwack','Chilliwack'],
+ [/\bcultus( lake)?\b/,'*cultus-lake-area','Cultus Lake'],[/\bharrison( hot springs| lake)?\b/,'*harrison-lake','Harrison'],[/\b(hope bc|in hope|hope area)\b/,'*hope-area','Hope'],
+ [/\bfort langley\b/,'fort-langley','Fort Langley'],[/\bwhite rock\b/,'white-rock','White Rock'],[/\bsouth surrey\b/,'*south-surrey-white-rock','South Surrey and White Rock'],[/\bnorth surrey\b/,'*north-surrey','North Surrey'],
+ [/\bnorth van(couver)?\b/,'*north-vancouver','North Vancouver'],[/\bwest van(couver)?\b/,'*west-vancouver','West Vancouver'],[/\bnorth delta\b/,'*n-delta','North Delta'],[/\bnew west(minster)?\b/,'*new-westminster','New Westminster'],
+ [/\bpoco|port coquitlam\b/,'*port-coquitlam','Port Coquitlam'],[/\bport moody\b/,'*port-moody','Port Moody'],[/\bmaple ridge\b/,'*maple-ridge','Maple Ridge'],[/\bpitt meadows\b/,'*pitt-meadows','Pitt Meadows']];
+function norm(s){return (' '+s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9$.,+\- ]/g,' ').replace(/\s+/g,' ')+' ')}
+var AREAS=null;
+function loadAreas(cb){try{var c=JSON.parse(localStorage.getItem('kxMlsAreas')||'null');if(c&&c.t>Date.now()-6048e5&&c.a&&c.a.length>100){AREAS=c.a;return cb()}}catch(e){}
+ fetch(HOME+'quick-mls-search-results',{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html'),seen={},a=[];
+  [].forEach.call(d.querySelectorAll('select[name=a] option'),function(o){var v=o.value;if(!v||v==='*-1'||seen[v])return;seen[v]=1;a.push([v,o.textContent.trim().replace(/^All /,'').replace(/&/g,'and')])});
+  if(a.length>100){AREAS=a;try{localStorage.setItem('kxMlsAreas',JSON.stringify({t:Date.now(),a:a}))}catch(e){}}cb()}).catch(function(){cb()})}
+function money(n){return n>=1e6?'$'+(Math.round(n/1e5)/10)+'M':'$'+Math.round(n/1e3)+'K'}
+function num(s){s=s.replace(/[$,\s]/g,'');var m=s.match(/^([\d.]+)(k|m|million|thousand)?$/);if(!m)return null;var v=parseFloat(m[1]),u=m[2]||'';if(/^m/.test(u))v*=1e6;else if(/^(k|t)/.test(u))v*=1e3;else if(v<20)v*=1e6;else if(v<5000)v*=1e3;return v>=50000?Math.round(v):null}
+var NUMW={one:1,two:2,three:3,four:4,five:5,six:6};
+function prices(l){var q={},m,N='\\$?[\\d.,]+\\s?(?:k|m|million|thousand)?';
+ if(m=l.match(new RegExp('(between|from)?\\s('+N+')\\s(and|to|-)\\s('+N+')'))){var a=num(m[2]),b=num(m[4]);if(a&&b){q.c=Math.min(a,b);q.d=Math.max(a,b);return q}}
+ if(m=l.match(new RegExp('(under|below|less than|up to|max(imum)?|no more than|budget( of)?|around)\\s('+N+')'))){var v=num(m[4]);if(v)q.d=v}
+ if(m=l.match(new RegExp('(over|above|more than|at least|min(imum)?|from)\\s('+N+')'))){var w=num(m[3]);if(w)q.c=w}
+ return q}
+function beds(l){var m=l.match(/\b(\d|one|two|three|four|five|six)\+?\s?(bed|beds|bedroom|bedrooms|br|bdrm|bdrms)\b/);if(!m)return null;return NUMW[m[1]]||+m[1]}
+function findArea(l){for(var i=0;i<ALIAS.length;i++)if(ALIAS[i][0].test(l))return{a:ALIAS[i][1],al:ALIAS[i][2]};
+ for(var k in ASK)if(new RegExp('\\b'+k+'\\b').test(l)&&!new RegExp('\\b(north|west|east|south|new) '+k).test(l))return{ask:k};
+ if(!AREAS)return null;var best=null;AREAS.forEach(function(x){var nm=x[1].toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();if(nm.length<3)return;
+  if(l.indexOf(' '+nm+' ')>=0){var sc=nm.length+(x[0][0]==='*'?0.5:0);if(!best||sc>best.sc)best={a:x[0],al:x[1],sc:sc}}});return best}
+var SKIP=/\b(open houses?|price drops?|news|weather|calculator|mortgage|cma|worth|top ?10|top ten|hub|message|richard|cynthia|form)\b/;
+function pre(l){if(SKIP.test(l))return false;for(var i=0;i<TYPES.length;i++)if(TYPES[i][0].test(l))return true;var p=prices(l);return GEN.test(l)||!!(p.c||p.d)||!!beds(l)}
+function clean(text){return norm(text).replace(/^ (search( for)?|find( me)?|show( me)?|look(ing)? for|i want|i need|im looking for|any|what are the) /,' ')}
+function parse(text){var l=clean(text);if(SKIP.test(l))return null;
+ var ty=null;for(var i=0;i<TYPES.length;i++)if(TYPES[i][0].test(l)){ty=TYPES[i];break}
+ var p=prices(l),b=beds(l);if(!ty&&!GEN.test(l)&&!p.c&&!p.d&&!b)return null;
+ var ar=findArea(l);if(!ar)return null;
+ return{a:ar.a,al:ar.al,ask:ar.ask,t:ty?ty[1]:'-1',tl:ty?ty[2]:'homes',c:p.c||0,d:p.d||0,b:b||0,priced:!!(p.c||p.d)}}
+function url(q){var u=HOME+'quick-mls-search-results?status=A&a='+encodeURIComponent(q.a)+'&t='+q.t;if(q.c)u+='&c='+q.c;if(q.d)u+='&d='+q.d;if(q.b)u+='&b='+q.b;return u+'&order=listdate-desc&view=grid&search=1'}
+function desc(q){var s=q.tl+' in '+q.al;if(q.c&&q.d)s+=', '+money(q.c)+' to '+money(q.d);else if(q.d)s+=', up to '+money(q.d);else if(q.c)s+=', '+money(q.c)+' and up';if(q.b)s+=', '+q.b+'+ bedrooms';return s}
+var S=null;
+function ranges(t){return t==='apartmentcondo'?[[0,400000],[400000,550000],[550000,700000],[700000,0]]:t==='townhouse'?[[0,600000],[600000,800000],[800000,1000000],[1000000,0]]:t==='land'||t==='manufactured-home'||t==='recreational'?[[0,300000],[300000,600000],[600000,1000000],[1000000,0]]:[[0,800000],[800000,1100000],[1100000,1500000],[1500000,0]]}
+function rlab(r){return r[0]&&r[1]?money(r[0])+' to '+money(r[1]):r[1]?'Under '+money(r[1]):'Over '+money(r[0])}
+function step(){var q=S.q,say=S.say;
+ if(q.ask){S.st='area';say('Which part of '+q.ask.replace(/^./,function(c){return c.toUpperCase()})+'?',ASK[q.ask].map(function(o){return{t:o[0],f:function(){q.a=o[1];q.al=o[0];q.ask=null;step()}}}));return}
+ if(!q.priced){S.st='price';say('What price range would work best for you?',ranges(q.t).map(function(r){return{t:rlab(r),f:function(){q.c=r[0];q.d=r[1];q.priced=true;S.say_me(rlab(r));step()}}}).concat([{t:'Any price',f:function(){q.priced=true;S.say_me('Any price');step()}}]));return}
+ if(!q.b&&q.t!=='land'&&q.t!=='recreational'&&!S.bedsAsked){S.bedsAsked=1;S.st='beds';say('How many bedrooms?',[[1,'1+'],[2,'2+'],[3,'3+'],[4,'4+']].map(function(o){return{t:o[1],f:function(){q.b=o[0];S.say_me(o[1]+' bedrooms');step()}}}).concat([{t:'Any',f:function(){S.say_me('Any');step()}}]));return}
+ go()}
+function go(){var q=S.q,u=url(q);S.st='go';S.say('Please wait for the search results: '+desc(q)+'. We will navigate to the search results now.',[{t:'Go now →',h:u}]);var s=S;s.timer=setTimeout(function(){if(S===s)location.href=u},2600)}
+window.kxMls={
+ pending:function(){return !!(S&&S.st&&S.st!=='go')},
+ cancel:function(){if(S&&S.timer)clearTimeout(S.timer);S=null},
+ /* returns true if it took the message */
+ start:function(text,say,me,find,fallback){var self=this;if(!pre(clean(text)))return false;
+  function run(){var q=parse(text);if(!q)return false;if(S&&S.timer)clearTimeout(S.timer);S={q:q,say:say,say_me:me||function(){},st:'',bedsAsked:0};
+   var page=null;try{if(find){var p=find(clean(text).trim());if(p&&p.h&&!/quick-mls-search-results/.test(p.h))page=p}}catch(e){}
+   say('Searching your request on the site now: '+desc(q)+'.',page?[{t:'Or open our page: '+page.t,h:page.h}]:[]);
+   setTimeout(step,500);return true}
+  if(AREAS||findArea(clean(text)))return run();
+  loadAreas(function(){if(!run()&&fallback)fallback()});return true},
+ /* typed or spoken answer while a question is open */
+ answer:function(text){if(!this.pending())return false;var l=norm(text),q=S.q;
+  if(/^ (no|cancel|stop|never ?mind) /.test(l)){this.cancel();return true}
+  if(S.st==='area'){var opts=ASK[q.ask]||[];for(var i=0;i<opts.length;i++)if(l.indexOf(opts[i][0].toLowerCase().split(' ')[0])>=0||l.indexOf(opts[i][0].toLowerCase())>=0){q.a=opts[i][1];q.al=opts[i][0];q.ask=null;step();return true}this.cancel();return false}
+  if(S.st==='price'){if(/\b(any|doesnt matter|no limit|whatever)\b/.test(l)){q.priced=true;step();return true}var p=prices(l);if(!p.c&&!p.d){var v=num(l.trim());if(v)p.d=v}if(p.c||p.d){q.c=p.c||0;q.d=p.d||0;q.priced=true;var bb=beds(l);if(bb)q.b=bb;step();return true}this.cancel();return false}
+  if(S.st==='beds'){if(/\b(any|doesnt matter)\b/.test(l)){step();return true}var m=l.match(/\b(\d|one|two|three|four|five|six)\b/);if(m){q.b=NUMW[m[1]]||+m[1];step();return true}this.cancel();return false}
+  return false},
+ parse:parse,url:url,load:loadAreas};
+loadAreas(function(){});
+})();
+</script>
 <style>/* v16 light, airy, sparse (Dec 10, 2026): white starry title, no navy swaths */
 #kc-hero .desc{background-color:#fff!important;background-image:radial-gradient(1.2px 1.2px at 12% 30%,#c9d1e3 50%,transparent 51%),radial-gradient(1px 1px at 38% 70%,#d5dbe5 50%,transparent 51%),radial-gradient(1.4px 1.4px at 63% 22%,#c9d1e3 50%,transparent 51%),radial-gradient(1px 1px at 82% 64%,#d5dbe5 50%,transparent 51%),radial-gradient(1.2px 1.2px at 92% 18%,#c9d1e3 50%,transparent 51%)!important;color:#111!important;border:1px solid #e3e7ef!important;padding:20px 24px 16px!important}
 #kc-hero .desc i{color:#5b6b85!important}
@@ -98,7 +178,7 @@ var ta=box.querySelector('textarea'),log=box.querySelector('.log'),mic=box.query
 function sync(){cx.hidden=!ta.value;cnt.textContent=ta.value.length+' / 1000';ta.style.height='48px';ta.style.height=Math.min(140,Math.max(48,ta.scrollHeight))+'px'}ta.addEventListener('input',sync);
 cx.addEventListener('click',function(){if(window.kxRec)try{window.kxRec.stop()}catch(e){}ta.value='';sync();ta.focus()});
 var fb=box.querySelector('[data-a=form]');function formsHere(){return !!document.querySelector('form[data-kxf], form#ttt-form, form.ma-f')}
-box.querySelector('[data-a=find]').addEventListener('click',function(){var v=ta.value.trim();if(v){handle('search '+v)}else{say('What would you like to find? Talk or type a place, street, MLS\u00ae number or page, then tap the arrow.');ta.focus()}});
+box.querySelector('[data-a=find]').addEventListener('click',function(){var v=ta.value.trim();if(v){handle('search '+v)}else{say('What would you like to find? Try \u201cLangley townhomes under 700K\u201d, a street, an MLS\u00ae number or a page, then tap the arrow.');ta.focus()}});
 box.querySelector('[data-a=msg]').addEventListener('click',function(){var v=ta.value.trim();if(v){me(v);ta.value='';sync()}MF=null;startMsg(v)});
 fb.addEventListener('click',function(){me('Help me fill out this form');handle2form()});
 function handle2form(){if(window.kxFormHelp&&window.kxFormHelp()){say('Happy to help. I\u2019ll follow along box by box: tap my orb beside each box and talk. Say \u201cnext\u201d to move on. Nothing is sent until you tap Send.');close();return}say('There\u2019s no form on this page. I can help you send Richard a message instead.',[{t:'Message Richard',f:function(){startMsg('')}}])}
@@ -126,7 +206,8 @@ if(MF.s==='review'){if(/^(send|yes|send it|send to richard)$/.test(l)){send();re
 function review(){var d=MF.d;say('Here’s your message for Richard:\n“'+d.message+'”\n'+d.name+' · '+(d.phone||d.email)+' · best time: '+d.best_time+'\nPlease don’t include bank, account or ID numbers. Ready to send?',[{t:'Send to Richard',f:function(){me('Send to Richard');send()}},{t:'Start over',f:function(){me('Start over');flow('start over')}},{t:'Cancel',f:function(){me('Cancel');flow('cancel')}}])}
 function send(){if(!MF||MF.s!=='review')return;var d=MF.d,fd=new FormData();fd.append('_subject','Ask Kai-C: message for Richard (talk to text)');fd.append('form','Ask Kai-C chat on '+location.pathname);fd.append('page',location.href);for(var k in d)fd.append(k,d[k]);MF.s='sending';say('Sending…');
 fetch('https://formspree.io/f/xbggejnn',{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;MF=null;say('Sent! Richard will be in touch'+(/morning|afternoon|evening/i.test(d.best_time)?' in the '+d.best_time.toLowerCase():'')+'. Thank you, '+d.name.split(' ')[0]+'.')}).catch(function(){MF.s='review';say('Sorry, that didn’t go through. Please try again, or call 604-701-2955.',[{t:'Try again',f:function(){send()}}])})}
-function handle(q){q=q.trim();if(!q)return;me(q);ta.value='';sync();if(MF){if(MF.s!=='msg'&&/^(show me|search|find|look for|open|go to|take me|what’s|what is|whats|help me fill|price drops|newest listings)/i.test(q.trim())){MF=null;say('I’ve set your message to Richard aside. Tap Message Richard any time to start again.')}else{flow(q);return}}var l=q.toLowerCase().replace(/[.!?]+$/,'');var m;
+function handle(q){q=q.trim();if(!q)return;me(q);ta.value='';sync();if(window.kxMls&&window.kxMls.answer(q))return;if(MF){if(MF.s!=='msg'&&/^(show me|search|find|look for|open|go to|take me|what’s|what is|whats|help me fill|price drops|newest listings)/i.test(q.trim())){MF=null;say('I’ve set your message to Richard aside. Tap Message Richard any time to start again.')}else{flow(q);return}}var l=q.toLowerCase().replace(/[.!?]+$/,'');var m;
+if(window.kxMls&&window.kxMls.start(q,say,me,window.kxFind,function(){say('I couldn\u2019t match that to an area yet. Try something like \u201cLangley townhomes under 700K\u201d.',[{t:'Send this to Richard',f:function(){startMsg(q)}}])}))return;
 if(m=l.match(/^(search( for)?|find|look for|listings? (in|for))\s+(.+)/)){var term=m[4];if(sb){sb.value=term;say('Searching listings for “'+term+'”…');var g=btn.previousSibling;setTimeout(function(){var go2=null,n=sb.parentNode;for(var k=0;k<4&&n&&!go2;k++){go2=[].filter.call(n.querySelectorAll('button,a'),function(b){return /^\s*go/i.test(b.textContent)})[0];n=n.parentNode}if(go2)go2.click();else if(sb.form)sb.form.submit()},700)}return}
 if(/(send|message|tell|email|call|contact).{0,20}richard|^contact|^call me/.test(l)){var rest=q.replace(/^.*?richard[:,]?\s*/i,'');startMsg(rest&&rest!==q?rest:'');return}
 if(/fill (out )?(this|the) form|help (me )?(with|fill)/.test(l)){if(window.kxFormHelp&&window.kxFormHelp()){say('Happy to help. I\u2019ll follow along box by box: tap my orb beside each box and talk. Say \u201cnext\u201d to move on. Nothing is sent until you tap Send.');return}var f=document.querySelector('form.ma-f, form#ttt-form');say('Happy to help. Tap a box in the form and tap “Speak”, or use the mic beside each box. I’ll put your words in.');if(f){if(window.kxTalk&&f.id==='ttt-form'){var R=document.getElementById('talk-to-richard');if(R&&R.classList.contains('closed'))window.kxTalk()}else f.scrollIntoView({behavior:'smooth',block:'start'})}close();return}
