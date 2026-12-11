@@ -1,0 +1,39 @@
+<!-- Kai-C: ChristmasPage sleigh radar, playlist and music dock (restored Dec 10, 2026; the code was dropped in the header machine v2 update) -->
+<script>(function(){if(window.kxXmasRadar)return;window.kxXmasRadar=1;
+function $(i){return document.getElementById(i)}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function go(){
+/* sleigh radar */
+(function(){var cv=$('rcv');if(!cv)return;var x=cv.getContext('2d'),W=420,C=W/2,R=196,a=0;var blips=[];for(var i=0;i<7;i++)blips.push({r:40+Math.random()*150,t:Math.random()*6.28,l:0});
+var now=function(){return new Date(new Date().toLocaleString('en-US',{timeZone:'America/Vancouver'}))};
+function frame(){x.clearRect(0,0,W,W);var g=x.createRadialGradient(C,C,10,C,C,R);g.addColorStop(0,'#0b2a2a');g.addColorStop(1,'#03140f');x.fillStyle=g;x.beginPath();x.arc(C,C,R,0,6.283);x.fill();
+x.strokeStyle='rgba(95,227,154,.35)';x.lineWidth=1;for(var k=1;k<=4;k++){x.beginPath();x.arc(C,C,R*k/4,0,6.283);x.stroke()}x.beginPath();x.moveTo(C-R,C);x.lineTo(C+R,C);x.moveTo(C,C-R);x.lineTo(C,C+R);x.stroke();
+x.save();x.translate(C,C);x.rotate(a);var sg=x.createLinearGradient(0,0,R,0);sg.addColorStop(0,'rgba(95,227,154,.0)');sg.addColorStop(1,'rgba(95,227,154,.55)');x.fillStyle=sg;x.beginPath();x.moveTo(0,0);x.arc(0,0,R,-0.45,0);x.closePath();x.fill();x.restore();
+blips.forEach(function(b){var d=((a-b.t)%6.283+6.283)%6.283;if(d<0.06)b.l=1;b.l*=0.985;if(b.l>0.05){x.fillStyle='rgba(95,227,154,'+b.l+')';x.beginPath();x.arc(C+Math.cos(b.t)*b.r,C+Math.sin(b.t)*b.r,3,0,6.283);x.fill()}});
+var n=now(),eve=(n.getMonth()==11&&n.getDate()==24);var st={t:-1.5708,r:R-14};var sd=((a-st.t)%6.283+6.283)%6.283;var sl=Math.max(0.25,1-sd/6.283);
+x.fillStyle='rgba(255,80,90,'+(eve?1:sl)+')';x.beginPath();x.arc(C+Math.cos(st.t)*st.r,C+Math.sin(st.t)*st.r,eve?7:5,0,6.283);x.fill();x.font='bold 11px sans-serif';x.fillStyle='rgba(255,200,200,'+sl+')';x.textAlign='center';x.fillText(eve?'SANTA':'NORTH POLE',C,C-R+32);
+x.fillStyle='#ffd35a';x.beginPath();x.arc(C,C,4,0,6.283);x.fill();x.fillStyle='#ffd35a';x.fillText('CHILLIWACK',C,C+18);
+a+=0.025;requestAnimationFrame(frame)}frame();
+function tick(){var n=now(),y=n.getFullYear();var eve=new Date(y,11,24,0,0,0);if(n.getMonth()==11&&n.getDate()>25)eve=new Date(y+1,11,24);var ms=eve-n;
+if(n.getMonth()==11&&(n.getDate()==24||n.getDate()==25)){$('rcl').textContent='Christmas Eve';$('rct').textContent='SANTA IS FLYING';}
+else{var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;$('rct').textContent=d+'d '+('0'+h).slice(-2)+'h '+('0'+m).slice(-2)+'m '+('0'+s).slice(-2)+'s'}}
+tick();setInterval(tick,1000);
+var n=now(),day=(n.getMonth()==11)?Math.min(n.getDate(),24):0;var ready=Math.min(100,Math.round(70+day*1.25)),load=Math.min(100,Math.round(20+day*3.34));
+setTimeout(function(){$('rrb').style.width=ready+'%';$('rsb').style.width=load+'%'},300);$('rrp').textContent=ready+'%';$('rsp').textContent=load+'%';
+var lines=(day>=24)?['> SLEIGH AIRBORNE','> heading south over the Pacific Northwest','> kids of Chilliwack: lights out!','> follow live: NORAD Tracks Santa']:['> scanning North Pole sector...','> sleigh status: in the hangar','> Rudolph nose check: '+(day%2?'bright':'very bright'),'> elves on shift: '+(1200+day*37),'> Chilliwack chimneys logged: '+(day*1450+9800).toLocaleString(),'> all quiet. Santa is making his list.'];
+var box=$('rst'),i=0;function out(){if(i<lines.length){box.textContent+=(i?'\n':'')+lines[i];i++;setTimeout(out,700)}}out()})();
+/* playlist */
+(function(){var SG=["A Holly Jolly Christmas", "All I Want for Christmas Is You", "Auld Lang Syne", "Away in a Manger", "Baby, It's Cold Outside", "Blue Christmas", "Carol of the Bells", "Christmas (Baby Please Come Home)", "The Christmas Song", "Deck the Halls", "Ding Dong Merrily on High", "Do You Hear What I Hear?", "Feliz Navidad", "The First Noel", "Frosty the Snowman", "Go Tell It on the Mountain", "God Rest Ye Merry Gentlemen", "Good King Wenceslas", "Hark! The Herald Angels Sing", "Have Yourself a Merry Little Christmas", "Here Comes Santa Claus", "The Holly and the Ivy", "Home for the Holidays", "I'll Be Home for Christmas", "It's Beginning to Look a Lot Like Christmas", "It's the Most Wonderful Time of the Year", "Jingle Bell Rock", "Jingle Bells", "Joy to the World", "Last Christmas", "Let It Snow", "The Little Drummer Boy", "Little Saint Nick", "Mele Kalikimaka", "Must Be Santa", "The Nutcracker Suite", "Nuttin' for Christmas", "O Christmas Tree", "O Come, All Ye Faithful", "O Holy Night", "O Little Town of Bethlehem", "Rockin' Around the Christmas Tree", "Rudolph the Red-Nosed Reindeer", "Run Rudolph Run", "Santa Baby", "Santa Claus Is Coming to Town", "Silent Night", "Silver Bells", "Sleigh Ride", "The Twelve Days of Christmas", "Underneath the Tree", "Up on the Housetop", "We Wish You a Merry Christmas", "What Child Is This?", "White Christmas", "Winter Wonderland", "Wonderful Christmastime"];var fav=ls('xq_fav')||[];var b=$('pls');
+SG.forEach(function(t){var d=document.createElement('div');var c=document.createElement('input');c.type='checkbox';c.checked=fav.indexOf(t)>=0;c.title='Add to my favourites';c.onchange=function(){var k=fav.indexOf(t);if(c.checked&&k<0)fav.push(t);if(!c.checked&&k>=0)fav.splice(k,1);ls('xq_fav',fav);$('plok').textContent=fav.length+' in my favourites'};
+var a=document.createElement('a');a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(t+' Christmas song');a.target='_blank';a.rel='noopener';a.textContent=t;d.appendChild(c);d.appendChild(a);b.appendChild(d)});
+$('plok').textContent=fav.length?fav.length+' in my favourites':'';
+$('plmy').onclick=function(){if(!fav.length){$('plok').textContent='Tick a few songs first.';return}window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(fav.slice(0,5).join(' | ')+' Christmas'),'_blank','noopener')};
+$('plcl').onclick=function(){fav=[];ls('xq_fav',fav);[].forEach.call(b.querySelectorAll('input'),function(c){c.checked=false});$('plok').textContent=''}})();
+/* music dock */
+(function(){var d=$('mdock'),f=$('mfr'),cur='';function play(id){if(cur!=id){f.innerHTML='<iframe src="https://open.spotify.com/embed/playlist/'+id+'?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify Christmas playlist"></iframe>';cur=id}d.classList.add('on');d.classList.remove('min');$('mpill').style.display='none'}
+[].forEach.call(document.querySelectorAll('.xq [data-pl]'),function(b){b.onclick=function(){play(b.getAttribute('data-pl'))}});
+$('mpill').onclick=function(){play(cur||'37i9dQZF1DX6R7QUWePReA')};$('mmin').onclick=function(){d.classList.toggle('min')};$('mx').onclick=function(){d.classList.remove('on');f.innerHTML='';cur='';$('mpill').style.display='block'}})();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();</script>
+<!-- /Kai-C: ChristmasPage sleigh radar, playlist and music dock -->
