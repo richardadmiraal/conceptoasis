@@ -79,9 +79,17 @@ html,body{margin:0;background:#06081a;color:#e8eef6;font:16px/1.5 Inter,system-u
 .ct-dz.over{background:#e6fbf6}.ct-dz input{position:absolute;width:1px;height:1px;opacity:0}.ct-dz b{font:800 20px "JetBrains Mono",monospace;background:#fff;padding:0 8px}.ct-dz span{font-size:13px;color:#333;background:#fff;padding:0 6px}
 #ctlist{list-style:none;margin:6px 0 0;padding:0;font:600 13px "JetBrains Mono",monospace;background:#fff}#ctlist:empty{display:none}
 .ct{overflow:hidden}.ct-in{position:relative;max-width:640px;margin:0 auto}
-.ct-fx{position:absolute;z-index:0;width:min(1100px,190%);right:-55%;top:-30%;opacity:.9;pointer-events:none;transform:rotate(-12deg)}
-.ct-fx2{position:absolute;z-index:2;width:min(300px,46%);right:-30%;top:-12%;opacity:.95;pointer-events:none;transform:rotate(18deg)}
-@media(max-width:560px){.ct-fx{width:180%;right:-70%;top:-12%}.ct-fx2{width:55%;right:-20%;top:-6%}}
+.ct-fx{position:absolute;z-index:0;width:min(1250px,120%);right:-14%;top:-26%;opacity:.9;pointer-events:none;transform:rotate(-12deg)}
+.ct-fx2{position:absolute;z-index:2;width:min(240px,26%);right:-11%;top:-11%;opacity:.95;pointer-events:none;transform:rotate(18deg)}
+@media(max-width:860px){.ct-fx{width:170%;right:-60%;top:-8%}.ct-fx2{width:46%;right:-14%;top:-3%}}
+.ct-in{max-width:1180px!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 28px;align-items:start}
+@media(max-width:860px){.ct-in{grid-template-columns:1fr;max-width:600px!important}}
+.ct-in .ctf{margin:24px 0 0;max-width:none;padding:20px;gap:10px}
+.ct-in .ctf h2{font-size:clamp(24px,3vw,32px)}
+.ct-in .ctf textarea{min-height:96px}
+.ptf .ct-go{text-decoration:none;display:inline-block}
+.ptf{background:linear-gradient(140deg,rgba(255,227,194,.82) 0%,rgba(233,212,240,.76) 55%,rgba(191,238,232,.8) 100%)!important}
+.ct-fine a{color:#111}
 </style>
 </head>
 <body>
@@ -131,6 +139,16 @@ html,body{margin:0;background:#06081a;color:#e8eef6;font:16px/1.5 Inter,system-u
   </div>
 </section>
 <section class="ct" id="contact" aria-label="Contact ConceptOasis"><div class="ct-in"><img class="ct-fx" src="assets/img/coco-feathers.webp" alt="" aria-hidden="true"><img class="ct-fx2" src="assets/img/coco-feathers.webp" alt="" aria-hidden="true">
+  <form class="ctf ptf" id="ptf" novalidate>
+    <a class="ct-tab" href="https://conceptoasis.com/" title="A co|co form, from conceptoasis.com">co|co form ↗</a>
+    <span class="k">plan to site</span>
+    <h2>Start your plan:</h2>
+    <p class="ct-say">Generating a small business website for your enterprise. We'll do our best to be of service to you.</p>
+    <div class="ct-ai"><b>Fil-xo</b><span>AI · writes your business plan with you; your site is built from it. A person checks both.</span></div>
+    <label class="ct-m">Tell us about your business<textarea id="ptm" maxlength="1500" placeholder="What you do, who for, and where. Type, or tap the mic and just talk."></textarea><button type="button" class="ct-mic" id="ptmic" aria-label="Talk instead of typing" hidden>🎤</button></label>
+    <a class="ct-go" id="ptgo" href="https://conceptoasis.com/plan-to-site/#s1">Start my plan →</a>
+    <p class="ct-fine">Introductory offer: C$450 + GST for your plan and your site. <a href="https://plantosite.conceptoasis.com/">See what it includes</a>.</p>
+  </form>
   <form class="ctf" id="ctf" novalidate>
     <a class="ct-tab" href="https://conceptoasis.com/" title="A co|co form, from conceptoasis.com">co|co form ↗</a>
     <span class="k">concept oasis company</span>
@@ -238,6 +256,15 @@ function ship(x,cx,cy,s,t,ph,hue){x.save();x.translate(cx,cy);x.rotate(Math.sin(
   Promise.all(FILES.map(b64)).then(function(files){return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'contact ConceptOasis',name:n,email:em,company:$('ctc').value.trim(),message:m,files:files})})})
    .then(function(r){if(!r.ok)throw 0;f.innerHTML='<h2>Form submitted.</h2><p class="ct-done">Thank you, '+n.replace(/[<>&"]/g,'')+'. We\'ll be in touch at '+em.replace(/[<>&"]/g,'')+'.</p>'})
    .catch(function(){g.disabled=false;g.textContent='Send to co|co →';err.textContent='That did not send. Please try again, or email info@conceptoasis.com.'})});
+})();
+
+// plan to site small form: talk-to-text and a link that carries what they wrote
+(function(){var $=function(i){return document.getElementById(i)},m=$('ptm');if(!m)return;
+ function href(){var v=m.value.trim();$('ptgo').href='https://conceptoasis.com/plan-to-site/'+(v?'?about='+encodeURIComponent(v):'')+'#s1'}m.addEventListener('input',href);
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('ptmic'),rec=null;
+ if(SR){b.hidden=false;b.onclick=function(){if(rec){rec.stop();return}try{rec=new SR()}catch(e){return}rec.lang=navigator.language||'en-CA';rec.continuous=true;rec.interimResults=false;
+  rec.onresult=function(e){var t='';for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)t+=e.results[i][0].transcript;if(t){m.value=(m.value?m.value.replace(/\s*$/,' '):'')+t.trim();href()}};
+  rec.onend=rec.onerror=function(){rec=null;b.classList.remove('on')};try{rec.start();b.classList.add('on')}catch(e){rec=null}}}
 })();
 </script>
 </body>
