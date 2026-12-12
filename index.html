@@ -75,6 +75,9 @@ html,body{margin:0;background:#06081a;color:#e8eef6;font:16px/1.5 Inter,system-u
 .ct-err{margin:0;min-height:1em;font-size:13px;color:#b8325a}
 .ct-fine{margin:0;font-size:12px;color:#555}.sel{user-select:all;color:#111;font-weight:600}
 .ct-done{color:#0d8f9c;font-weight:600}
+.ct-dz{display:grid;gap:4px;justify-items:center;text-align:center;padding:22px 14px;border:3px dashed #111;border-radius:18px;background:rgba(255,255,255,.75) radial-gradient(#111 1px,transparent 1.4px) 0 0/12px 12px;cursor:pointer}
+.ct-dz.over{background:#e6fbf6}.ct-dz input{position:absolute;width:1px;height:1px;opacity:0}.ct-dz b{font:800 20px "JetBrains Mono",monospace;background:#fff;padding:0 8px}.ct-dz span{font-size:13px;color:#333;background:#fff;padding:0 6px}
+#ctlist{list-style:none;margin:6px 0 0;padding:0;font:600 13px "JetBrains Mono",monospace;background:#fff}#ctlist:empty{display:none}
 </style>
 </head>
 <body>
@@ -126,13 +129,14 @@ html,body{margin:0;background:#06081a;color:#e8eef6;font:16px/1.5 Inter,system-u
 <section class="ct" id="contact" aria-label="Contact ConceptOasis">
   <form class="ctf" id="ctf" novalidate>
     <span class="k">concept oasis company</span>
-    <h2>Can we help you?</h2>
-    <p class="ct-say">Consulting for companies: we'll look creatively at your company. Tell us what you're working on.</p>
+    <h2>How can we help you?</h2>
+    <p class="ct-say">Consulting for companies: we'll look creatively at your company. Start by dropping in anything you have.</p>
+    <label class="ct-dz" id="ctdz"><input type="file" id="ctf_files" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.txt,.csv,.xls,.xlsx"><b>Drop it here</b><span>A plan, a flyer, a logo, a spreadsheet: up to 10 files, 3 MB in all. Or tap to choose.</span><ul id="ctlist"></ul></label>
     <div class="ct-ai"><b>Fil-xo</b><span>AI · the file-wise owl, your assistant on this form. A person at co|co reads every message and replies.</span></div>
     <label>Your name<input id="ctn" name="name" autocomplete="name" required maxlength="120"></label>
     <label>Email<input id="cte" name="email" type="email" autocomplete="email" required maxlength="160"></label>
     <label>Company <small>(optional)</small><input id="ctc" name="company" autocomplete="organization" maxlength="160"></label>
-    <label class="ct-m">How can we help?<textarea id="ctm" name="message" required maxlength="2000" placeholder="Type, or tap the mic and just talk."></textarea><button type="button" class="ct-mic" id="ctmic" aria-label="Talk instead of typing" hidden>🎤</button></label>
+    <label class="ct-m">How can we help?<textarea id="ctm" name="message" maxlength="2000" placeholder="Type, or tap the mic and just talk."></textarea><button type="button" class="ct-mic" id="ctmic" aria-label="Talk instead of typing" hidden>🎤</button></label>
     <p class="ct-err" id="cterr" role="alert"></p>
     <button class="ct-go" type="submit" id="ctgo">Send to co|co →</button>
     <p class="ct-fine">Or email <span class="sel">info@conceptoasis.com</span>. We use what you send only to reply.</p>
@@ -215,11 +219,18 @@ function ship(x,cx,cy,s,t,ph,hue){x.save();x.translate(cx,cy);x.rotate(Math.sin(
  if(SR){b.hidden=false;b.onclick=function(){if(rec){rec.stop();return}try{rec=new SR()}catch(e){return}rec.lang=navigator.language||'en-CA';rec.continuous=true;rec.interimResults=false;
   rec.onresult=function(e){var t='';for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)t+=e.results[i][0].transcript;if(t){var m=$('ctm');m.value=(m.value?m.value.replace(/\s*$/,' '):'')+t.trim()}};
   rec.onend=rec.onerror=function(){rec=null;b.classList.remove('on')};try{rec.start();b.classList.add('on')}catch(e){rec=null}}}
+ var FILES=[],OK=/\.(pdf|docx?|png|jpe?g|txt|csv|xlsx?)$/i,dz=$('ctdz'),fi=$('ctf_files');
+ function add(list){var err=$('cterr');err.textContent='';[].forEach.call(list,function(fl){if(FILES.length>=10){err.textContent='Up to 10 files.';return}if(!OK.test(fl.name)){err.textContent=fl.name+': that type of file can\'t be sent here.';return}var tot=FILES.reduce(function(a,x){return a+x.size},0);if(tot+fl.size>3*1024*1024){err.textContent='That would be over 3 MB in all. For bigger files, email info@conceptoasis.com.';return}FILES.push(fl)});$('ctlist').innerHTML=FILES.map(function(x){return '<li>'+x.name.replace(/[<>&"]/g,'')+'</li>'}).join('')}
+ fi.addEventListener('change',function(){add(fi.files);fi.value=''});
+ ['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('over')})});
+ ['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove('over')})});
+ dz.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files)});
+ function b64(fl){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res({name:fl.name,type:fl.type,data:String(r.result).split(',')[1]})};r.onerror=rej;r.readAsDataURL(fl)})}
  f.addEventListener('input',function(){$('cterr').textContent=''});
  f.addEventListener('submit',function(e){e.preventDefault();var n=$('ctn').value.trim(),em=$('cte').value.trim(),m=$('ctm').value.trim(),err=$('cterr');
-  if(!n){err.textContent='Add your name first.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Add an email we can reply to.';return}if(!m){err.textContent='Tell us a little about what you need.';return}
+  if(!n){err.textContent='Add your name first.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Add an email we can reply to.';return}if(!m&&!FILES.length){err.textContent='Drop in a file or tell us a little about what you need.';return}
   var g=$('ctgo');g.disabled=true;g.textContent='Sending…';
-  fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'contact ConceptOasis',name:n,email:em,company:$('ctc').value.trim(),message:m})})
+  Promise.all(FILES.map(b64)).then(function(files){return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'contact ConceptOasis',name:n,email:em,company:$('ctc').value.trim(),message:m,files:files})})})
    .then(function(r){if(!r.ok)throw 0;f.innerHTML='<h2>Thank you, '+n.replace(/[<>&"]/g,'')+'.</h2><p class="ct-done">We have it. A person at co|co will reply to '+em.replace(/[<>&"]/g,'')+'.</p>'})
    .catch(function(){g.disabled=false;g.textContent='Send to co|co →';err.textContent='That did not send. Please try again, or email info@conceptoasis.com.'})});
 })();
