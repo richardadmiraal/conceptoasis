@@ -57,6 +57,21 @@ html,body{margin:0;background:#06081a;color:#e8eef6;font:16px/1.5 Inter,system-u
 @media (max-width:560px){#birds{top:25vh;height:18vh}}
 .ad-top{position:relative;z-index:2;align-self:flex-end;margin:2vh max(20px,env(safe-area-inset-right,0px)) 0 20px;max-width:min(460px,calc(100% - 40px))}
 @media (max-width:560px){.ad-top{align-self:stretch;margin-top:12px}}
+.ct{background:#06081a;padding:56px max(20px,env(safe-area-inset-right,0px)) 64px max(20px,env(safe-area-inset-left,0px));border-top:1px solid #1d2a4a}
+.ctf{max-width:640px;margin:0 auto;display:grid;gap:12px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.8);border-radius:0 14px 14px 14px;padding:22px;position:relative;box-shadow:4px 4px 0 #3cc6c0}
+.ctf:before{content:"co|co form";position:absolute;left:-1.5px;top:-24px;height:24px;padding:4px 12px 0;border:1.5px solid rgba(255,255,255,.8);border-bottom:0;border-radius:8px 8px 0 0;background:#3cc6c0;color:#06081a;font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em}
+.ctf h2{margin:0;font:800 clamp(26px,4vw,40px)/1.1 Inter,sans-serif;color:#fff}
+.ct-say{margin:0;color:#c9d6f0}
+.ct-ai{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:13px;color:#a8eef0;border:1px dashed #3cc6c0;border-radius:10px;padding:8px 12px}.ct-ai b{color:#fff}
+.ctf label{display:grid;gap:5px;font-size:14px;color:#e8eef6}.ctf small{color:#9fb0d6}
+.ctf input,.ctf textarea{font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid #9fb0d6;background:#0b1030;color:#fff;width:100%}
+.ctf textarea{min-height:120px;resize:vertical;padding-right:52px}
+.ct-m{position:relative}.ct-mic{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:1.5px solid #fff;background:#141a4a;cursor:pointer;font-size:16px}.ct-mic.on{background:#ff7a6b}
+.ct-go{justify-self:start;background:#fff;color:#06081a;border:0;border-radius:999px;padding:12px 22px;font:700 15px Inter,sans-serif;cursor:pointer;box-shadow:4px 4px 0 #ff7a6b}
+.ct-go[disabled]{opacity:.6;cursor:wait}
+.ct-err{margin:0;min-height:1em;font-size:13px;color:#ff9fae}
+.ct-fine{margin:0;font-size:12px;color:#9fb0d6}.sel{user-select:all;color:#fff}
+.ct-done{color:#7fd6a8;font-weight:600}
 </style>
 </head>
 <body>
@@ -100,10 +115,26 @@ html,body{margin:0;background:#06081a;color:#e8eef6;font:16px/1.5 Inter,system-u
     <span class="k">ask sailz dePt · in training</span>
     <h1>We’re busy training our AI agents<br>to better serve you.</h1>
     <nav class="links" aria-label="Open now"><a href="https://conceptoasis.com/training/sailz/">watch ask sailz train →</a><a href="https://profile.recomemo.com/join">sign up for a reco</a><a href="https://memo-wire.com">memo-wire</a><a href="https://file-xo.com">File XO</a></nav>
-    <p class="ent"><b>building forms and platforms</b> · contact ConceptOasis: we may be available to consult for your enterprise · <a href="mailto:info@conceptoasis.com">info@conceptoasis.com</a></p>
+    <p class="ent"><b>building forms and platforms</b> · <a href="#contact">contact ConceptOasis</a>: can we help you?</p>
     <a class="ad" href="https://www.freeadmiralrich.com/alpine/" target="_blank" rel="noopener"><svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36 L40 35 L70 32 L100 25 L112 27 L150 15 L190 4 L220 12 L256 16 L290 8 L300 2" fill="none" stroke="#fbf8f2" stroke-width="1.4" stroke-linejoin="round"/><rect x="36" y="30" width="9" height="4" rx="1" fill="#fbf8f2"/></svg><em>Ad · banner_ama</em><b>ALPINE</b><span>new single · Free Admiral Rich &amp; ReColin</span></a>
   </div>
 </section>
+<section class="ct" id="contact" aria-label="Contact ConceptOasis">
+  <form class="ctf" id="ctf" novalidate>
+    <span class="k">concept oasis company</span>
+    <h2>Can we help you?</h2>
+    <p class="ct-say">Consulting for companies: we'll look creatively at your company. Tell us what you're working on.</p>
+    <div class="ct-ai"><b>Fil</b><span>AI · your assistant on this form. A person at co|co reads every message and replies.</span></div>
+    <label>Your name<input id="ctn" name="name" autocomplete="name" required maxlength="120"></label>
+    <label>Email<input id="cte" name="email" type="email" autocomplete="email" required maxlength="160"></label>
+    <label>Company <small>(optional)</small><input id="ctc" name="company" autocomplete="organization" maxlength="160"></label>
+    <label class="ct-m">How can we help?<textarea id="ctm" name="message" required maxlength="2000" placeholder="Type, or tap the mic and just talk."></textarea><button type="button" class="ct-mic" id="ctmic" aria-label="Talk instead of typing" hidden>🎤</button></label>
+    <p class="ct-err" id="cterr" role="alert"></p>
+    <button class="ct-go" type="submit" id="ctgo">Send to co|co →</button>
+    <p class="ct-fine">Or email <span class="sel">info@conceptoasis.com</span>. We use what you send only to reply.</p>
+  </form>
+</section>
+
 <footer class="foot">Concept Oasis Company (co|co) · <a href="/terms/">Terms</a> · Our crew are AI, and say so.</footer>
 <script>
 var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -169,6 +200,21 @@ function ship(x,cx,cy,s,t,ph,hue){x.save();x.translate(cx,cy);x.rotate(Math.sin(
   x.font='600 10px "JetBrains Mono",monospace';x.fillStyle='rgba(102,255,209,.85)';x.textAlign='left';x.fillText('ASK SAILZ.DEPT // MODEL IN TRAINING',e2+8,e2+16);x.textAlign='right';x.fillText('REVIEW: HUMAN · V DC',W-e2-8,e2+16);x.textAlign='left';x.fillStyle='rgba(232,51,90,.9)';x.fillText(Math.floor(t*2)%2?'● TRAINING':'○ TRAINING',e2+8,e2+32);
   for(var lb=0;lb<5;lb++){var yb=e2+46+lb*9,ub=(t*(.4+lb*.13)+lb*.3)%1;x.fillStyle='rgba(102,255,209,.12)';x.fillRect(e2+8,yb,120,2);x.fillStyle=lb===2?'rgba(232,51,90,.85)':'rgba(102,255,209,.85)';x.fillRect(e2+8,yb,120*ub,2);}
   if(!red)requestAnimationFrame(f)}requestAnimationFrame(f);})();
+
+// contact form: the co|co forms service, with talk-to-text
+(function(){var $=function(i){return document.getElementById(i)},f=$('ctf');if(!f)return;
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('ctmic'),rec=null;
+ if(SR){b.hidden=false;b.onclick=function(){if(rec){rec.stop();return}try{rec=new SR()}catch(e){return}rec.lang=navigator.language||'en-CA';rec.continuous=true;rec.interimResults=false;
+  rec.onresult=function(e){var t='';for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)t+=e.results[i][0].transcript;if(t){var m=$('ctm');m.value=(m.value?m.value.replace(/\s*$/,' '):'')+t.trim()}};
+  rec.onend=rec.onerror=function(){rec=null;b.classList.remove('on')};try{rec.start();b.classList.add('on')}catch(e){rec=null}}}
+ f.addEventListener('input',function(){$('cterr').textContent=''});
+ f.addEventListener('submit',function(e){e.preventDefault();var n=$('ctn').value.trim(),em=$('cte').value.trim(),m=$('ctm').value.trim(),err=$('cterr');
+  if(!n){err.textContent='Add your name first.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Add an email we can reply to.';return}if(!m){err.textContent='Tell us a little about what you need.';return}
+  var g=$('ctgo');g.disabled=true;g.textContent='Sending…';
+  fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'contact ConceptOasis',name:n,email:em,company:$('ctc').value.trim(),message:m})})
+   .then(function(r){if(!r.ok)throw 0;f.innerHTML='<h2>Thank you, '+n.replace(/[<>&"]/g,'')+'.</h2><p class="ct-done">We have it. A person at co|co will reply to '+em.replace(/[<>&"]/g,'')+'.</p>'})
+   .catch(function(){g.disabled=false;g.textContent='Send to co|co →';err.textContent='That did not send. Please try again, or email info@conceptoasis.com.'})});
+})();
 </script>
 </body>
 </html>
