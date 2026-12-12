@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "plantosite.conceptoasis.com" }], "destination": "/plantosite.html" }
+  ]
+}
