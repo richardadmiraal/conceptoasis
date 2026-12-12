@@ -1,5 +1,5 @@
 {
-  "rewrites": [
-    { "source": "/", "has": [{ "type": "host", "value": "plantosite.conceptoasis.com" }], "destination": "/plantosite.html" }
+  "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "plantosite.conceptoasis.com" }], "destination": "/plantosite.html", "permanent": false }
   ]
 }
