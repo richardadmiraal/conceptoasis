@@ -59,12 +59,12 @@ html,body{margin:0;background:#06081a;color:#e8eef6;font:16px/1.5 Inter,system-u
 .ad-top{position:relative;z-index:2;align-self:flex-end;margin:2vh max(20px,env(safe-area-inset-right,0px)) 0 20px;max-width:min(460px,calc(100% - 40px))}
 @media (max-width:560px){.ad-top{align-self:stretch;margin-top:12px}}
 .ct{background:#06081a;padding:56px max(20px,env(safe-area-inset-right,0px)) 64px max(20px,env(safe-area-inset-left,0px));border-top:1px solid #1d2a4a}
-.ctf{max-width:640px;margin:24px auto 0;display:grid;gap:12px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)),url(assets/img/coco-feathers.webp) right -60px top -40px/min(420px,80%) no-repeat,#fff;color:#111;border:3px solid #111;border-radius:0 22px 22px 22px;padding:24px;position:relative;box-shadow:8px 8px 0 #3cc6c0}
+.ctf{max-width:640px;margin:24px auto 0;display:grid;gap:12px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.58)),url(assets/img/coco-feathers.webp) right -90px top -70px/min(640px,120%) no-repeat,linear-gradient(140deg,#bfeee8 0%,#e9d4f0 45%,#ffe3c2 100%);color:#111;border:3px solid #111;border-radius:0 22px 22px 22px;padding:24px;position:relative;box-shadow:8px 8px 0 #3cc6c0}
 .ctf:before{content:"co|co form";position:absolute;left:-3px;top:-27px;height:27px;padding:5px 14px 0;border:3px solid #111;border-bottom:0;border-radius:10px 10px 0 0;background:#fff;color:#111;font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em}
 .ctf .k{color:#0d8f9c}
 .ctf h2{margin:0;font:800 clamp(26px,4vw,40px)/1.1 Inter,sans-serif;color:#111}
 .ct-say{margin:0;color:#333}
-.ct-ai{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:13px;color:#333;border:2px dashed #111;border-radius:12px;padding:8px 12px}.ct-ai b{color:#111;font-family:"JetBrains Mono",monospace}
+.ct-ai{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:13px;color:#333;border:2px dashed #111;border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.7)}.ct-ai b{color:#111;font-family:"JetBrains Mono",monospace}
 .ctf label{display:grid;gap:5px;font:600 14px Inter,sans-serif;color:#111}.ctf small{color:#666;font-weight:400}
 .ctf input,.ctf textarea{font:16px Inter,sans-serif;padding:11px 13px;border-radius:14px;border:2.5px solid #111;background:rgba(255,255,255,.9);color:#111;width:100%}
 .ctf input:focus,.ctf textarea:focus{outline:3px solid #3cc6c0;outline-offset:1px}
@@ -75,7 +75,7 @@ html,body{margin:0;background:#06081a;color:#e8eef6;font:16px/1.5 Inter,system-u
 .ct-err{margin:0;min-height:1em;font-size:13px;color:#b8325a}
 .ct-fine{margin:0;font-size:12px;color:#555}.sel{user-select:all;color:#111;font-weight:600}
 .ct-done{color:#0d8f9c;font-weight:600}
-.ct-dz{display:grid;gap:4px;justify-items:center;text-align:center;padding:22px 14px;border:3px dashed #111;border-radius:18px;background:rgba(255,255,255,.75) radial-gradient(#111 1px,transparent 1.4px) 0 0/12px 12px;cursor:pointer}
+.ct-dz{display:grid;gap:4px;justify-items:center;text-align:center;padding:22px 14px;border:3px dashed #111;border-radius:18px;background:rgba(255,255,255,.55) radial-gradient(#111 1px,transparent 1.4px) 0 0/12px 12px;cursor:pointer}
 .ct-dz.over{background:#e6fbf6}.ct-dz input{position:absolute;width:1px;height:1px;opacity:0}.ct-dz b{font:800 20px "JetBrains Mono",monospace;background:#fff;padding:0 8px}.ct-dz span{font-size:13px;color:#333;background:#fff;padding:0 6px}
 #ctlist{list-style:none;margin:6px 0 0;padding:0;font:600 13px "JetBrains Mono",monospace;background:#fff}#ctlist:empty{display:none}
 </style>
@@ -231,7 +231,7 @@ function ship(x,cx,cy,s,t,ph,hue){x.save();x.translate(cx,cy);x.rotate(Math.sin(
   if(!n){err.textContent='Add your name first.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Add an email we can reply to.';return}if(!m&&!FILES.length){err.textContent='Drop in a file or tell us a little about what you need.';return}
   var g=$('ctgo');g.disabled=true;g.textContent='Sending…';
   Promise.all(FILES.map(b64)).then(function(files){return fetch('https://profile.recomemo.com/api/form',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'contact ConceptOasis',name:n,email:em,company:$('ctc').value.trim(),message:m,files:files})})})
-   .then(function(r){if(!r.ok)throw 0;f.innerHTML='<h2>Thank you, '+n.replace(/[<>&"]/g,'')+'.</h2><p class="ct-done">We have it. A person at co|co will reply to '+em.replace(/[<>&"]/g,'')+'.</p>'})
+   .then(function(r){if(!r.ok)throw 0;f.innerHTML='<h2>Form submitted.</h2><p class="ct-done">Thank you, '+n.replace(/[<>&"]/g,'')+'. We\'ll be in touch at '+em.replace(/[<>&"]/g,'')+'.</p>'})
    .catch(function(){g.disabled=false;g.textContent='Send to co|co →';err.textContent='That did not send. Please try again, or email info@conceptoasis.com.'})});
 })();
 </script>
