@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<script>/* night-front: day or night by the visitor's own clock (night 18:00-5:59). Preview: ?night=1 or ?day=1 */
+(function(){try{var q=location.search,h=new Date().getHours(),n=/[?&]night=1/.test(q)?true:/[?&]day=1/.test(q)?false:(h<6||h>=18);if(n)document.documentElement.classList.add('night')}catch(e){}})();</script>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -90,11 +92,15 @@ html,body{margin:0;background:#06081a;color:#e8eef6;font:16px/1.5 Inter,system-u
 .ptf .ct-go{text-decoration:none;display:inline-block}
 .ptf{background:linear-gradient(140deg,rgba(255,227,194,.82) 0%,rgba(233,212,240,.76) 55%,rgba(191,238,232,.8) 100%)!important}
 .ct-fine a{color:#111}
+/* night-front */
+.hz-night{display:none;object-fit:cover;object-position:50% 100%}
+.night .hz-day{display:none}.night .hz-night{display:block}
+.nc{display:none}.night .nc{display:inline}
 </style>
 </head>
 <body>
 <main class="stage">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 520" preserveAspectRatio="xMidYMax slice" role="img" class="hz"><title>Space to sky to field to city</title><desc>Approved horizon sketch, Dec 12, 2026: deep space with the aviators' craft, bands of co|co colours, farm fields and a teal river, and a low-rise futurist city with glass domes in front.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 520" preserveAspectRatio="xMidYMax slice" role="img" class="hz hz-day"><title>Space to sky to field to city</title><desc>Approved horizon sketch, Dec 12, 2026: deep space with the aviators' craft, bands of co|co colours, farm fields and a teal river, and a low-rise futurist city with glass domes in front.</desc>
 <rect x="0" y="0" width="680" height="520" fill="#06081a"/>
 <rect x="0" y="206" width="680" height="10" fill="#141a4a"/>
 <rect x="0" y="216" width="680" height="10" fill="#ff7a6b"/>
@@ -116,6 +122,8 @@ html,body{margin:0;background:#06081a;color:#e8eef6;font:16px/1.5 Inter,system-u
 <g fill="#ffffff" opacity="0.75"><rect x="180" y="420" width="16" height="50"/><rect x="202" y="434" width="18" height="36"/><rect x="226" y="426" width="14" height="44"/><rect x="444" y="414" width="16" height="56"/><rect x="466" y="402" width="20" height="68"/><rect x="492" y="422" width="16" height="48"/></g>
 <g fill="#2f5d3a"><circle cx="134" cy="466" r="7"/><circle cx="286" cy="466" r="7"/><circle cx="398" cy="466" r="7"/><circle cx="562" cy="466" r="7"/></g>
 </svg>
+<img class="hz hz-night" id="hzn" alt="co|co at night: stars, the dusk co|co lines, a moonlit field and river, and a lit-window city with glowing domes" width="680" height="640">
+<script>if(document.documentElement.classList.contains('night'))document.getElementById('hzn').src='assets/img/night-horizon.svg';</script>
 
 <canvas id="birds" aria-hidden="true"></canvas>
 <header class="top"><a class="logo" href="/">co|co</a><a class="crew" href="/xo-ai/">our crew</a></header>
@@ -166,7 +174,7 @@ html,body{margin:0;background:#06081a;color:#e8eef6;font:16px/1.5 Inter,system-u
   </form></div>
 </section>
 
-<footer class="foot">Concept Oasis Company (co|co) · <a href="/terms/">Terms</a> · Our crew are AI, and say so.</footer>
+<footer class="foot">Concept Oasis Company (co|co) · <a href="/terms/">Terms</a> · Our crew are AI, and say so.<span class="nc"> · Night city after Free Admiral Rich's <i>#kindoflonelyhere</i> and <i>Birds on a Wire</i>, drawn in code by Kai-C xo (AI).</span></footer>
 <script>
 var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function R(i){var v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
