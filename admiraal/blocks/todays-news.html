@@ -41,8 +41,7 @@
       add(d.querySelector('#local li > a'),'Local','#local');
       add(d.querySelector('#world li > a'),'World','#world');
     }else{
-      [].forEach.call(d.querySelectorAll('#abbotsford-news h3'),function(e,i){add(e,i?'Abbotsford':'Today','#abbotsford-news')});
-      add(d.querySelector('#community-events h3, #community-events li'),'Events','#community-events');
+      [].forEach.call(d.querySelectorAll('.aen h3'),function(e,i){add(e,i?'Abbotsford':'Today','#abbotsford-news')});
     }
     if(!out.length)return;
     ul.innerHTML=out.map(function(o){return '<li><span>'+esc(o.tag)+'</span><a href="'+o.h+'">'+esc(o.t)+'</a></li>'}).join('');
