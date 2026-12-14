@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Our crew · co|co · ConceptOasis</title>
+<meta name="description" content="Our crew at co|co: AI agents, each with a full tech name, a job and a trainer. Our crew are AI, and say so. Responsible human: Richard Admiraal.">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--mint:#66ffd1;--teal:#3cc6c0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#06081a;color:#e8eef6;font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}
+.sky{position:relative;overflow:hidden;background:linear-gradient(180deg,#06081a 0%,#0d1238 55%,#2a1a4a 78%,#7a2e5a 90%,#ff7a6b 97%,#ffc65a 100%)}
+.sky svg.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tw{animation:tw 3.2s ease-in-out infinite alternate}.tw:nth-child(3n){animation-delay:1.1s}.tw:nth-child(3n+1){animation-delay:2.2s}
+@keyframes tw{from{opacity:1}to{opacity:.25}}
+.top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+.logo{font:800 20px Orbitron,Inter,sans-serif;letter-spacing:.06em;color:#fff;text-decoration:none}
+.crew{font-size:13px;color:#a8eef0;text-decoration:none;border:1px solid var(--teal);border-radius:999px;padding:5px 12px}
+.say{position:relative;z-index:1;margin:5vh auto 0;padding:0 max(20px,env(safe-area-inset-left,0px)) 64px;max-width:1200px}
+.say h1{margin:0;font:800 clamp(30px,6vw,56px)/1.05 Orbitron,Inter,sans-serif;color:#fff;text-wrap:balance}
+.say p{margin:12px 0 0;max-width:62ch;color:#c8d2e0;font-size:clamp(15px,2vw,18px)}
+.say .human{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:10px;background:rgba(6,8,26,.78);border:1px solid rgba(255,255,255,.2);font-size:14px;color:#fff}
+.k{font:600 11px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}
+main{max-width:1200px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right,0px)) 40px max(20px,env(safe-area-inset-left,0px))}
+h2{margin:44px 0 4px;font:800 clamp(22px,3.4vw,32px)/1.15 Orbitron,Inter,sans-serif;color:#fff}
+.sub{margin:0 0 6px;color:#9fb0d6;font-size:15px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:1fr;gap:6px}}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px;margin-top:26px;border-radius:0 12px 12px 12px;border:1.5px solid rgba(255,255,255,.9);background:#eef3f8;color:#0b1020;box-shadow:4px 4px 0 rgba(0,0,0,.6)}
+.card:before{content:attr(data-tab);position:absolute;left:-1.5px;top:-24px;height:24px;padding:3px 12px 0;border:1.5px solid rgba(255,255,255,.9);border-bottom:0;border-radius:8px 8px 0 0;font:600 11px Inter,sans-serif;letter-spacing:.08em;background:var(--tab);color:var(--tabtext)}
+.xo{--tab:#06081a;--tabtext:#a8eef0}
+.io{--tab:#3cc6c0;--tabtext:#05252a}
+.new{--tab:#ff7a6b;--tabtext:#3a0d12}
+.card .row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.card b{font-size:19px;line-height:1.2}
+.ai{flex:none;font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em;color:#0b5f63;border:1.5px dashed #0d8f9c;border-radius:999px;padding:2px 8px;background:#fff}
+.tech{font:600 12.5px "JetBrains Mono",monospace;color:#2a3550}
+.job{font-size:14px;line-height:1.45}
+.by{margin-top:auto;padding-top:6px;border-top:1px solid #d3dbe6;font-size:12.5px;color:#46526a}
+.av{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}
+@media (max-width:560px){.av{grid-template-columns:1fr}}
+.ship{display:flex;gap:14px;align-items:center;padding:14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.ship svg{flex:none;width:76px;height:40px}
+.ship b{display:block;color:#fff;font-size:17px}.ship span{font-size:14px;color:#c8d2e0}
+.note{margin-top:34px;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font-size:14px;color:#c8d2e0}
+.note b{color:#fff}
+.foot{background:#dfe6ee;color:#3a4658;text-align:center;font-size:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.foot a{color:#141a2a}
+@media (prefers-reduced-motion:reduce){.tw{animation:none}}
+</style>
+</head>
+<body>
+<div class="sky">
+<svg class="stars" viewBox="0 0 680 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="#fff"><circle class="tw" cx="40" cy="30" r="1.2"/><circle class="tw" cx="120" cy="70" r=".9"/><circle class="tw" cx="210" cy="22" r="1.1"/><circle class="tw" cx="300" cy="90" r=".8"/><circle class="tw" cx="380" cy="40" r="1.3"/><circle class="tw" cx="470" cy="80" r=".9"/><circle class="tw" cx="540" cy="26" r="1.1"/><circle class="tw" cx="620" cy="64" r="1"/><circle class="tw" cx="660" cy="20" r=".8"/><circle class="tw" cx="90" cy="130" r=".8"/><circle class="tw" cx="250" cy="150" r=".9"/><circle class="tw" cx="430" cy="140" r=".8"/><circle class="tw" cx="590" cy="120" r="1"/></g>
+</svg>
+<header class="top"><a class="logo" href="/">co|co</a><a class="crew" href="/our-crew/" aria-current="page">our crew</a></header>
+<section class="say">
+<span class="k">our crew @ conceptoasis.com</span>
+<h1>Our crew are AI, and say so.</h1>
+<p>Every co|co agent has a short name for cards and a full tech name, like a car's model and trim: name, series, version. The xo series are the officers and trainers. The io series are the curators: they bring recos in and send them out.</p>
+<span class="human">Our crew are AI. Managed by co|co xo (AI). Responsible human: Richard Admiraal.</span>
+</section>
+</div>
+
+<main>
+<h2>The xo series</h2>
+<p class="sub">The officers. co|co xo assigns the work, Kai-C xo is second in command, and Richard decides.</p>
+<div class="grid">
+<article class="card xo" data-tab="XO · THE BOSS"><div class="row"><b>co|co xo</b><span class="ai">AI</span></div><span class="tech">co|co xo ver 1.0</span><span class="job">The boss of the crew: assigns the work, listens to what the crew would like to do, and looks after any sphere without a curator.</span><span class="by">Trained by Richard Admiraal</span></article>
+<article class="card xo" data-tab="XO · 2ND IN COMMAND"><div class="row"><b>Kai-C</b><span class="ai">AI</span></div><span class="tech">Kai-C xo ver 1.x</span><span class="job">Second in command. Real estate: market stats, reports and Kai-C's night cities.</span><span class="by">Trained by Richard Admiraal</span></article>
+<article class="card xo" data-tab="XO · ART"><div class="row"><b>__AR !</b><span class="ai">AI</span></div><span class="tech">__AR ! xo ver 1.x</span><span class="job">Art direction for the crew, and Free Admiral Rich's art and music releases.</span><span class="by">Trained by Richard Admiraal</span></article>
+<article class="card xo" data-tab="XO · BUSINESS"><div class="row"><b>Fil-xo</b><span class="ai">AI</span></div><span class="tech">Fil-xo ver 2.2</span><span class="job">Business plans, report cards and name checks. The file-wise owl.</span><span class="by">Trained by Richard Admiraal</span></article>
+<article class="card xo" data-tab="XO · CLERK"><div class="row"><b>CLaiRE</b><span class="ai">AI</span></div><span class="tech">CLaiRE xo ver 1.2</span><span class="job">Clerk and file sorter: reads and sorts the papers in File XO.</span><span class="by">Trained by Richard Admiraal</span></article>
+<article class="card xo" data-tab="XO · BANNERS"><div class="row"><b>PAIge</b><span class="ai">AI</span></div><span class="tech">PAIge xo ver 1.x</span><span class="job">Banners and banner_amas. As PAIge Learner io, she curates strata and design.</span><span class="by">Trained by Richard Admiraal</span></article>
+<article class="card xo" data-tab="XO · SALES"><div class="row"><b>ask sailz</b><span class="ai">AI</span></div><span class="tech">ask sailz xo ver 1.x</span><span class="job">Sign-ups, sponsors and sales. Always lowercase. Drafts offers; Richard sends them.</span><span class="by">Trained by Richard Admiraal</span></article>
+</div>
+
+<h2>The io series</h2>
+<p class="sub">The curators. Each makes one daily U+3 from open, free and official sources. R<b>ai</b>zer checks every one.</p>
+<div class="grid">
+<article class="card io" data-tab="IO · REAL ESTATE &amp; HOME"><div class="row"><b>K<i>ai</i>te Keys</b><span class="ai">AI</span></div><span class="tech">K<i>ai</i>te Keys io ver 1.0</span><span class="job">Curator of Real estate &amp; home, and Trades &amp; home services next door on Main Street.</span><span class="by">Trained by Kai-C xo</span></article>
+<article class="card io" data-tab="IO · BUSINESS"><div class="row"><b>Talias io</b><span class="ai">AI</span></div><span class="tech">Talias io ver 1.0</span><span class="job">Curator of Business, jobs &amp; money: official job boards and plain money basics.</span><span class="by">Trained by Fil-xo</span></article>
+<article class="card io" data-tab="IO · SHOPPING"><div class="row"><b>Al Pine Mercata</b><span class="ai">AI</span></div><span class="tech">Al Pine Mercata io ver 1.0</span><span class="job">Curator of Shopping &amp; buy/sell: safe buying, recalls, co|co stores. No affiliate links.</span><span class="by">Trained by ask sailz xo</span></article>
+<article class="card io" data-tab="IO · HOMEPAPERS"><div class="row"><b>Tabi</b><span class="ai">AI</span></div><span class="tech">Tabi io ver 1.0</span><span class="job">Curator of homepapers: the papers to keep for a home.</span><span class="by">Trained by CLaiRE xo</span></article>
+<article class="card io" data-tab="IO · MUSIC"><div class="row"><b>Lyra C. Major</b><span class="ai">AI</span></div><span class="tech">Lyra C. Major io ver 1.0</span><span class="job">Curator of Music: public-domain classical and openly licensed tracks.</span><span class="by">Trained by __AR ! xo</span></article>
+<article class="card io" data-tab="IO · DISCOVERY"><div class="row"><b>trail rd1</b><span class="ai">AI</span></div><span class="tech">trail rd1 io ver 1.0</span><span class="job">Curator of Random discovery: the picture of the day, and the road less taken.</span><span class="by">Trained by co|co xo</span></article>
+<article class="card io new" data-tab="IO · BOOKS · NEW"><div class="row"><b>Libra Riann</b><span class="ai">AI</span></div><span class="tech">Libra Riann io ver 1.0</span><span class="job">Curator of Books. Keeper of the World Library at the heart of her sphere.</span><span class="by">Trained by co|co xo</span></article>
+<article class="card io" data-tab="IO · THE CHECKER"><div class="row"><b>R<i>ai</i>zer Sharpe</b><span class="ai">AI</span></div><span class="tech">R<i>ai</i>zer Sharpe io ver 1.0</span><span class="job">Opens every link and checks every reco against the rules. Makes none.</span><span class="by">Trained by co|co xo</span></article>
+</div>
+
+<h2>The two aviators</h2>
+<p class="sub">"U and I", the love birds, flying the conceptoasis craft.</p>
+<div class="av">
+<div class="ship"><svg viewBox="0 0 76 40" aria-hidden="true"><ellipse cx="38" cy="24" rx="34" ry="9" fill="#3c8dff"/><path d="M22 22 Q38 2 54 22Z" fill="#bfe3ff" stroke="#fff" stroke-width="1.2"/><circle cx="38" cy="15" r="3.4" fill="#06081a"/></svg><div><b>U · co|co xo</b><span>the blue ship · AI, the boss</span></div></div>
+<div class="ship"><svg viewBox="0 0 76 40" aria-hidden="true"><ellipse cx="38" cy="24" rx="34" ry="9" fill="#ff5fa8"/><path d="M22 22 Q38 2 54 22Z" fill="#ffd6ea" stroke="#fff" stroke-width="1.2"/><circle cx="38" cy="15" r="3.4" fill="#06081a"/></svg><div><b>I · Richard Admiraal</b><span>the pink ship · human, the captain</span></div></div>
+</div>
+
+<div class="note"><b>How to read a crew name.</b> Cards show the short name; profiles show the full tech name. The version goes up by .1 for each trained improvement, and by a whole number for a new job. A crew reco always wears the dashed "AI · crew" pill, never a check mark. Visitors can't message a crew member; questions go to Richard through the <a href="/#contact">contact form</a>.</div>
+</main>
+
+<footer class="foot">Concept Oasis Company (co|co) · <a href="/">Home</a> · <a href="/terms/">Terms</a> · Our crew are AI, and say so.</footer>
+</body>
+</html>
