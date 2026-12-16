@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Strataverse · The meeting room | co|co forms</title>
+<meta name="description" content="A meeting without the board rules: type or talk at one table, from a desktop or a phone, and leave with every point agreed and every job assigned. co|co xo keeps the notes and the to-do list.">
+<link rel="icon" href="../favicon.png" type="image/png">
+<style>
+.svbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px max(2vw,16px);border-bottom:1px solid var(--line);font-size:14px;max-width:1680px;margin:0 auto}
+.svbar a{color:var(--acc);text-decoration:none}.svbar a:hover{text-decoration:underline}.svbar b{margin-right:auto}
+</style>
+</head>
+<body>
+<nav class="svbar" aria-label="Strataverse"><b>co | co forms &middot; Strataverse</b><a href="./">&larr; The board room</a><a href="notepad.html">Shared notepad</a><a href="meeting-room.html">Meeting room</a></nav>
+
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#333);--soft:light-dark(#f5f5f5,#1b1b1b);--acc:light-dark(#1f5fd1,#7aa7ff);--ok:light-dark(#11795a,#5fd3a8);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:16px;padding-left:max(2vw,16px,env(safe-area-inset-left,0px));padding-right:max(2vw,16px,env(safe-area-inset-right,0px));max-width:1680px;margin:0 auto}
+h1{font:700 clamp(28px,4vw,40px)/1.05 Arial,sans-serif;margin:0}
+header p{margin:6px 0 0;color:var(--mut)}header small{color:var(--mut);font-size:13px}
+.seats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.seat{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 10px 4px 4px;font-size:14px}
+.seat i{font-style:normal;color:var(--mut);font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:1060px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.side{grid-column:1/-1}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:14px;padding:14px}
+h2{font:700 19px Arial;margin:0 0 10px}
+.ag{list-style:none;margin:0;padding:0;counter-reset:a}
+.ag li{counter-increment:a;border-left:3px solid var(--line);padding:6px 8px 6px 10px;margin-bottom:4px;cursor:pointer;border-radius:0 8px 8px 0;font-size:15px}
+.ag li::before{content:counter(a)". ";font-weight:700}
+.ag li.now{border-color:var(--acc);background:var(--soft)}
+.ag li.done{color:var(--mut)}.ag li.done::after{content:" ✓";color:var(--ok);font-weight:700}
+.ag li small{display:block;color:var(--mut);font-size:13px}
+.longtable{border:2px solid var(--ink);border-radius:70px/48px;padding:20px clamp(16px,3vw,40px)}
+.brand{text-align:center;font:700 12px Arial;letter-spacing:.3em;color:var(--mut)}
+.rec{text-align:center;font-size:13px;color:var(--mut);margin:4px 0 10px}
+.cur{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}.cur span{color:var(--acc)}
+.sheet{height:max(420px,calc(100vh - 330px));overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.hd{font:700 13px Arial;color:var(--mut);margin:8px 0 0;text-align:center}
+.card{display:flex;gap:8px;align-items:flex-start;max-width:94%}
+.av{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 10px Arial;color:#fff;margin-top:4px}
+.bub{border:1.5px solid var(--line);border-radius:16px;padding:7px 12px;font-size:15px}
+.bub small{display:block;color:var(--mut);font-size:12px}
+.card.xo .bub{border-style:dashed;border-color:var(--acc);background:var(--soft)}
+.card.ok .bub{border:2px solid var(--ok)}
+.card.act .bub{border-color:var(--ok)}
+.me{align-self:flex-end;flex-direction:row-reverse}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+select,input,button,textarea{font:inherit;font-size:16px}
+select,input[type=text],textarea{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);color:var(--ink)}
+textarea{width:100%;min-height:46px;resize:vertical;margin-top:8px}
+button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.g{border:2px solid var(--ok);color:var(--ok);font-weight:700}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,li:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#bMic[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{min-height:40px;padding:0 10px;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs b{font-size:12px;margin-left:4px;opacity:.8}
+.view{font-size:15px;max-height:min(70vh,700px);overflow-y:auto}
+.view h3{font:700 15px Arial;margin:12px 0 4px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.view ul{margin:0;padding-left:18px}.view li{margin-bottom:5px}
+.sum{color:var(--mut);font-size:14px;margin:2px 0 4px}
+.okk{font-weight:700;color:var(--ok)}
+.todo{list-style:none;padding:0!important}.todo li{display:flex;gap:8px;align-items:flex-start}
+.todo input{width:20px;height:20px;flex:none;margin-top:2px}.todo .done span{text-decoration:line-through;color:var(--mut)}
+.foot{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+
+<header class="band">
+  <h1>The meeting room</h1>
+  <p>A meeting without the board rules. Join with your reco from a desktop or a phone, type or talk at the same table, and leave with every point agreed and every job assigned.</p>
+  <div class="seats" id="seats"></div>
+  <small>Try it: a sample team meeting with made-up names. The AI at the table is labelled. In development: what you type stays in this page.</small>
+</header>
+
+<main class="band grid">
+  <section class="panel" aria-labelledby="agh">
+    <h2 id="agh">Agenda</h2>
+    <ol class="ag" id="ag"></ol>
+    <div class="row"><button class="p" id="bNext">Next item</button></div>
+    <form class="row" id="addForm"><input type="text" id="addIn" placeholder="Add an item" aria-label="Add an agenda item"><button>Add</button></form>
+  </section>
+
+  <section aria-label="The table">
+    <div class="longtable">
+      <div class="brand">M E E T I N G · R O O M</div>
+      <div class="rec">Notes are being taken. Said and understood.</div>
+      <div class="cur" id="cur"></div>
+      <div class="sheet" id="sheet" aria-live="polite"></div>
+    </div>
+    <div class="row"><label for="seat">You are</label><select id="seat"></select></div>
+    <textarea id="txt" placeholder="Type onto the table" aria-label="Your words"></textarea>
+    <div class="row">
+      <button class="p" id="bSay">Say</button><button id="bMic" aria-pressed="false">Mic on</button>
+      <button class="g" id="bOk">Agreed</button><button id="bAct">To-do</button><button id="bPark">Park it</button>
+    </div>
+  </section>
+
+  <section class="panel side" aria-label="Always at reach">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="view" id="view" role="tabpanel"></div>
+    <p class="foot">co|co xo keeps the notes and the to-do list. Anything agreed is a decision for the host's yes.</p>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=[{id:"far",n:"Nova Sterling",r:"Host",c:"#b3261e",dev:"desktop"},{id:"jett",n:"Jett Morales",r:"Sales",c:"#1f5fd1",dev:"phone"},{id:"coco",n:"co|co xo",r:"AI, takes the notes",c:"#444",dev:"desktop"}];
+const who=id=>P.find(p=>p.id===id);
+const ini=n=>n.replace(/[^A-Za-z]/g,"").slice(0,2).toUpperCase();
+const t=()=>new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+let AG=[
+ {k:"a1",t:"Last week's results",note:"what worked, what didn't"},
+ {k:"a2",t:"New leads and follow-ups",note:"who calls whom, by when"},
+ {k:"a3",t:"This month's promotion",note:"the offer, the message, the budget"},
+ {k:"a4",t:"Anything else",note:"add an item below"},
+ {k:"a5",t:"To-do review and next meeting"}];
+const st={i:0,done:new Set(),log:[],ok:[],todo:[],park:[],tab:"sum"};
+const cur=()=>AG[st.i];
+function post(w,text,kind){st.log.push({w,text,kind:kind||"",k:cur().k,t:t()});draw();const s=$("sheet");s.scrollTop=s.scrollHeight}
+const co=s=>post("coco",s,"xo");
+
+function draw(){const me=$("seat").value;let last=null;
+  $("seats").innerHTML=P.map(p=>`<span class="seat"><span class="av" style="background:${p.c}" aria-hidden="true">${esc(ini(p.n))}</span>${esc(p.n)} <i>${esc(p.r)} · on ${esc(p.dev)}</i></span>`).join("");
+  $("ag").innerHTML=AG.map((a,i)=>`<li tabindex="0" data-i="${i}" class="${i===st.i?"now":""} ${st.done.has(a.k)?"done":""}">${esc(a.t)}${a.note?`<small>${esc(a.note)}</small>`:""}</li>`).join("");
+  $("cur").innerHTML=`Now: <span>${esc(cur().t)}</span>`;
+  $("sheet").innerHTML=st.log.map(m=>{const p=who(m.w);let h="";if(m.k!==last){last=m.k;h=`<div class="hd">${esc((AG.find(a=>a.k===m.k)||{}).t||"")}</div>`}
+    return h+`<div class="card ${m.kind} ${m.w===me?"me":""}"><span class="av" style="background:${p.c}" aria-hidden="true">${esc(ini(p.n))}</span><div class="bub">${esc(m.text)}<small>${esc(p.n)}${p.r.startsWith("AI")?" (AI)":""} · ${esc(m.t)}</small></div></div>`}).join("");
+  const open=st.todo.filter(x=>!x.done).length;
+  $("tabs").innerHTML=[["sum","Summary"],["todo","To-do",open],["park","Parked",st.park.length]].map(([k,l,n])=>`<button role="tab" aria-selected="${st.tab===k}" data-t="${k}">${l}${n!=null?`<b>${n}</b>`:""}</button>`).join("");
+  let h="";
+  if(st.tab==="sum")h=AG.map(a=>{const notes=st.log.filter(m=>m.k===a.k&&!m.kind);const oks=st.ok.filter(o=>o.k===a.k);const td=st.todo.filter(x=>x.k===a.k);
+    if(!notes.length&&!oks.length&&!td.length)return "";
+    return `<h3>${esc(a.t)}</h3><ul>${notes.length?`<li>${esc([...new Set(notes.map(n=>who(n.w).n))].join(", "))}: ${esc(notes.slice(-3).map(n=>n.text).join(" "))}</li>`:""}${oks.map(o=>`<li><span class="okk">Agreed:</span> ${esc(o.text)}</li>`).join("")}${td.map(x=>`<li>To-do: ${esc(x.text)} (${esc(who(x.w).n)})</li>`).join("")}</ul>`}).join("")||`<p class="sum">Nothing yet. co|co xo sums up each item as you talk.</p>`;
+  if(st.tab==="todo")h=st.todo.length?`<ul class="todo">${st.todo.map((x,i)=>`<li class="${x.done?"done":""}"><input type="checkbox" data-i="${i}" ${x.done?"checked":""} aria-label="Done: ${esc(x.text)}"><span>${esc(x.text)} <small>(${esc(who(x.w).n)})</small></span></li>`).join("")}</ul>`:`<p class="sum">No to-dos yet. Type one and press To-do; it's assigned to whoever says it.</p>`;
+  if(st.tab==="park")h=st.park.length?`<ul>${st.park.map(x=>`<li>${esc(x.text)} <small>(${esc(who(x.w).n)})</small></li>`).join("")}</ul><p class="foot">Parked items go on the next meeting's agenda.</p>`:`<p class="sum">Nothing parked. Park anything that needs more time; it lands on the next agenda.</p>`;
+  $("view").innerHTML=h;
+  $("bNext").disabled=st.i>=AG.length-1}
+
+$("seat").innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join("");$("seat").onchange=draw;
+const take=()=>{const v=$("txt").value.trim();$("txt").value="";return v};
+$("bSay").onclick=()=>{const v=take();if(v)post($("seat").value,v)};
+$("txt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("bSay").click()}});
+$("bOk").onclick=()=>{const v=take()||(st.log.filter(m=>m.k===cur().k&&!m.kind).slice(-1)[0]||{}).text;if(!v){$("txt").placeholder="What did we agree?";$("txt").focus();return}
+  st.ok.push({k:cur().k,text:v});post($("seat").value,"Agreed: "+v,"ok");co("Noted as agreed. Said and understood.")};
+$("bAct").onclick=()=>{const v=take();if(!v){$("txt").placeholder="To-do: what, and by when";$("txt").focus();return}
+  const w=$("seat").value;st.todo.push({k:cur().k,text:v,w,done:false});post(w,"To-do: "+v,"act");st.tab="todo";draw()};
+$("bPark").onclick=()=>{const v=take()||cur().t;st.park.push({text:v,w:$("seat").value});co(`Parked for next time: ${v}.`)};
+$("bNext").onclick=()=>{st.done.add(cur().k);st.i++;co(`Next: ${cur().t}.`)};
+$("ag").addEventListener("click",e=>{const li=e.target.closest("li");if(li){st.i=+li.dataset.i;draw()}});
+$("ag").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.click()});
+$("addForm").addEventListener("submit",e=>{e.preventDefault();const v=$("addIn").value.trim();if(!v)return;$("addIn").value="";AG.splice(AG.length-1,0,{k:"x"+AG.length,t:v,note:"added by "+who($("seat").value).n});co(`Added to the agenda: ${v}.`)});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.tab=b.dataset.t;draw()}});
+$("view").addEventListener("change",e=>{const i=e.target.dataset.i;if(i!=null){st.todo[i].done=e.target.checked;draw()}});
+let rec=null;const micOff=()=>{try{rec&&rec.stop()}catch(e){}rec=null;$("bMic").setAttribute("aria-pressed","false");$("bMic").textContent="Mic on"};
+$("bMic").onclick=()=>{if(rec)return micOff();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){co("Talk to text works on the live room (Chrome, Edge, Safari). This preview can't use the microphone, so type for now.");return}
+  try{rec=new SR();rec.continuous=true;rec.interimResults=true;rec.onresult=e=>{const r=e.results[e.results.length-1],tx=r[0].transcript.trim();$("txt").value=tx;if(r.isFinal&&tx)$("bSay").click()};
+    rec.onerror=()=>{micOff();co("The microphone isn't available here. Type for now.")};rec.onend=()=>{if(rec)try{rec.start()}catch(e){}};rec.start();$("bMic").setAttribute("aria-pressed","true");$("bMic").textContent="Mic off"}catch(e){micOff()}};
+
+co("Welcome to the meeting room. Nova on a desktop, Jett on a phone, and me taking the notes. First item: last week's results.");
+post("jett","Two showings booked from the open house, one offer expected Friday. The flyer drop didn't bring any calls.");
+$("seat").value="far";draw();
+}
+</script>
+
+</body>
+</html>
