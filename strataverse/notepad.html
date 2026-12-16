@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Strataverse · The shared notepad | co|co forms</title>
+<meta name="description" content="The board table's shared notepad: everyone types or talks onto one sheet, the agenda runs the meeting, and the strata's xo-ai files each note, keeps the to-do list and drafts the minutes for the President to approve.">
+<link rel="icon" href="../favicon.png" type="image/png">
+<style>
+.svbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px max(2vw,16px);border-bottom:1px solid var(--line);font-size:14px;max-width:1680px;margin:0 auto}
+.svbar a{color:var(--acc);text-decoration:none}.svbar a:hover{text-decoration:underline}.svbar b{margin-right:auto}
+</style>
+</head>
+<body>
+<nav class="svbar" aria-label="Strataverse"><b>co | co forms &middot; Strataverse</b><a href="./">&larr; The board room</a><a href="notepad.html">Shared notepad</a><a href="meeting-room.html">Meeting room</a></nav>
+
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#333);--soft:light-dark(#f5f5f5,#1b1b1b);--acc:light-dark(#1f5fd1,#7aa7ff);--ok:light-dark(#11795a,#5fd3a8);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:18px;padding-left:max(2vw,16px,env(safe-area-inset-left,0px));padding-right:max(2vw,16px,env(safe-area-inset-right,0px));max-width:1680px;margin:0 auto}
+h1{font:700 clamp(28px,4vw,40px)/1.05 Arial,sans-serif;margin:0}
+header p{margin:6px 0 0;color:var(--mut)}header small{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.grid.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid.wide .tablebox{grid-column:1/-1;order:-1}.grid.wide .sheet{height:max(520px,calc(100vh - 230px))}
+.tbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tbar label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.tbar input[type=range]{width:140px;accent-color:var(--acc)}
+main.band.big{max-width:none}
+.sheet .bub{font-size:calc(15px * var(--tz,1))}.sheet .bub small{font-size:calc(12px * var(--tz,1))}.sheet .hd{font-size:calc(13px * var(--tz,1))}
+.grid.wide .sheet{height:max(520px,calc((100vh - 230px) * var(--th,1)))}
+@media(max-width:1060px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.reach{grid-column:1/-1}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:14px;padding:14px}
+h2{font:700 19px Arial;margin:0 0 10px}
+.ag{list-style:none;margin:0;padding:0;counter-reset:a}
+.ag li{counter-increment:a;border-left:3px solid var(--line);padding:6px 8px 6px 10px;margin-bottom:4px;cursor:pointer;border-radius:0 8px 8px 0}
+.ag li::before{content:counter(a)". ";font-weight:700}
+.ag li.now{border-color:var(--acc);background:var(--soft)}
+.ag li.done{color:var(--mut)}.ag li.done::after{content:" ✓";color:var(--ok);font-weight:700}
+.ag li small{display:block;color:var(--mut);font-size:13px}
+.ag li.sub{margin-left:16px}
+.addnb{display:flex;gap:6px;margin-top:10px}
+.longtable{border:2px solid var(--ink);border-radius:70px/48px;padding:20px clamp(16px,3vw,40px)}
+.brand{text-align:center;font:700 12px Arial;letter-spacing:.3em;color:var(--mut)}
+.rec{text-align:center;font-size:13px;color:var(--mut);margin:4px 0 10px}
+.rec i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px}
+.cur{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.cur span{color:var(--acc)}
+.sheet{height:max(440px,calc(100vh - 300px));overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.hd{font:700 13px Arial;color:var(--mut);margin:8px 0 0;text-align:center}
+.card{display:flex;gap:8px;align-items:flex-start;max-width:94%}
+.av{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 10px Arial;color:#fff;margin-top:4px}
+.bub{border:1.5px solid var(--line);border-radius:16px;padding:7px 12px;font-size:15px}
+.bub small{display:block;color:var(--mut);font-size:12px}
+.card.xo .bub{border-style:dashed;border-color:var(--acc);background:var(--soft)}
+.card.mot .bub{border:2px solid var(--acc)}
+.card.act .bub{border-color:var(--ok)}
+.me{align-self:flex-end;flex-direction:row-reverse}
+.inp{margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+select,input,button,textarea{font:inherit;font-size:16px}
+input[type=text],select,textarea{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);color:var(--ink)}
+textarea{width:100%;min-height:46px;resize:vertical}
+button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.m{border:2px solid var(--acc);color:var(--acc);font-weight:700}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,li:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#bMic[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.zone{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.zone button{border:0;border-radius:0}
+.zone button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.zone button.r[aria-pressed=true]{background:var(--red);color:#fff}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{min-height:40px;padding:0 10px;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs b{font-size:12px;margin-left:4px;opacity:.8}
+.view{font-size:15px;max-height:min(70vh,700px);overflow-y:auto}
+.view h3{font:700 15px Arial;margin:12px 0 4px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.view ul{margin:0;padding-left:18px}.view li{margin-bottom:5px}
+.sum{color:var(--mut);font-size:14px;margin:2px 0 4px}
+.dec{font-weight:700;color:var(--ok)}
+.todo{list-style:none;padding:0!important}
+.todo li{display:flex;gap:8px;align-items:flex-start}
+.todo input{width:20px;height:20px;flex:none;margin-top:2px}
+.todo .done span{text-decoration:line-through;color:var(--mut)}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 7px;color:var(--mut);white-space:nowrap}
+.tag.ans{border-color:var(--ok);color:var(--ok)}
+.foot{font-size:13px;color:var(--mut);margin-top:10px}
+.priv{margin-top:10px;border:1px dashed var(--red);border-radius:10px;padding:8px 10px;font-size:14px}
+.priv b{color:var(--red)}
+</style>
+
+<header class="band">
+  <h1>The shared notepad</h1>
+  <p>One white sheet for the whole table. Everyone types or talks (mic on, talk to text); Harbourview xo files each note under the agenda item, sums it up and previews the official minutes. Past business, new business, the to-do list and the minutes are always one tap away.</p>
+  <small>Try it: Harbourview Strata Council is a made-up strata with sample names. Strataverse runs on BOD_gov by Concept Oasis Company. In development: what you type stays in this page.</small>
+</header>
+
+<main class="band grid">
+  <section class="panel" aria-labelledby="agh">
+    <h2 id="agh">Agenda</h2>
+    <ol class="ag" id="ag"></ol>
+    <div class="row" id="chairAg"><button class="p" id="bNext">Next item</button><button id="bSUag">Approved</button></div>
+    <form class="addnb" id="nbForm"><input type="text" id="nbIn" placeholder="Add new business" aria-label="Add new business"><button>Add</button></form>
+    <p class="foot">Built by Harbourview xo from last meeting's open items and new business sent in. The President approves it and moves the table along.</p>
+  </section>
+
+  <section class="tablebox" aria-label="The white sheet">
+    <div class="tbar"><label for="tSize">Table size <input type="range" id="tSize" min="1" max="4" step="1" value="1"></label><button id="bWide" aria-pressed="false">Extend the table</button></div>
+    <div class="longtable">
+      <div class="brand">B O D _ G O V · HARBOURVIEW</div>
+      <div class="rec"><i></i>Notes are being taken, for the record. Our motto: said and understood.</div>
+      <div class="cur" id="cur"></div>
+      <div class="sheet" id="sheet" aria-live="polite"></div>
+    </div>
+    <div class="inp">
+      <div class="row"><label for="seat">You are</label><select id="seat"></select>
+        <span class="zone" role="group" aria-label="Where your words go"><button id="zPub" aria-pressed="true">On the table</button><button class="r" id="zPri" aria-pressed="false">Red zone (private)</button></span></div>
+      <textarea id="txt" placeholder="Type onto the table" aria-label="Your words"></textarea>
+      <div class="row">
+        <button class="p" id="bSay">Say</button><button id="bMic" aria-pressed="false">Mic on</button><button class="m" id="bMot">Motion</button><button id="bAct">To-do</button><button id="bBusy">Everyone at once</button>
+        <span id="chairMot"><button class="p" id="bSU">Passed</button><button id="bYes">Passed by vote</button><button id="bNo">Defeated</button></span>
+      </div>
+      <div class="priv" id="priv" hidden></div>
+    </div>
+  </section>
+
+  <section class="panel reach" aria-label="Always at reach">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="view" id="view" role="tabpanel"></div>
+    <p class="foot">Minutes are a preview until the President finalizes them. Harbourview xo is AI: it files, sums up and drafts, never votes, and gives no legal advice.</p>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=[{id:"far",n:"Alex",r:"President",c:"#b3261e",pres:1},{id:"dana",n:"Dana",r:"Vice-president",c:"#1f5fd1"},{id:"marco",n:"Marco",r:"Treasurer",c:"#11795a"},{id:"priya",n:"Priya",r:"Council member",c:"#8a4fd1"}];
+const FIL={id:"fil",n:"Harbourview xo",r:"xo-ai, AI",c:"#c08a2e"};
+const who=id=>P.find(p=>p.id===id)||FIL;
+const ini=n=>n.replace(/[^A-Za-z]/g,"").slice(0,2).toUpperCase();
+const t=()=>new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+
+/* last meeting: what carries forward (past business) */
+const PAST=[
+ {id:"p1",title:"Roof leaks over units 3 and 7",from:"Nov 18 minutes",open:"Marco to get two repair quotes",keys:/roof|leak|quote/i,ans:null},
+ {id:"p2",title:"EV charging survey of owners",from:"Nov 18 minutes",open:"Priya to survey owners",keys:/\bev\b|charg|survey/i,ans:null},
+ {id:"p3",title:"East stairwell light",from:"Nov 18 minutes",open:"Dana to call the electrician",keys:/stair|light|electric/i,ans:null}];
+const NEW=[{id:"n1",title:"Landscaping contract renewal",by:"dana"},{id:"n2",title:"Depreciation report update",by:"marco"}];
+const TODO=[{text:"Get two roof repair quotes",who:"marco",due:"Dec 10",done:false,from:"Nov 18"},{text:"Survey owners on EV charging",who:"priya",due:"Dec 15",done:false,from:"Nov 18"},{text:"Call the electrician about the stairwell light",who:"dana",due:"Nov 25",done:true,from:"Nov 18"}];
+
+function agenda(){return [
+ {k:"open",t:"Call to order and sign-in"},
+ {k:"agenda",t:"Approve the agenda"},
+ {k:"mins",t:"Adopt the Nov 18 minutes"},
+ {k:"arising",t:"Business arising",head:1},
+ ...PAST.map(p=>({k:p.id,t:p.title,sub:1,note:"open: "+p.open})),
+ {k:"treas",t:"Treasurer's report"},
+ {k:"newb",t:"New business",head:1},
+ ...NEW.map(n=>({k:n.id,t:n.title,sub:1,note:"from "+who(n.by).n})),
+ {k:"todo",t:"Review the to-do list"},
+ {k:"next",t:"Next meeting and adjournment"}]}
+let AG=agenda();
+const st={i:0,done:new Set(),log:[],notes:{},mot:null,decs:[],priv:[],zone:"pub",tab:"min",fin:false};
+
+const cur=()=>AG[st.i];
+const match=text=>{const p=PAST.find(x=>x.keys.test(text));return p?p.id:null};
+function post(w,text,kind,fk){const it=cur();st.log.push({w,text,kind:kind||"",k:it.k,t:t()});if(!kind||kind==="act"||kind==="mot")(st.notes[fk||(kind==="mot"?it.k:match(text))||it.k]??=[]).push({w,text,kind});drawAll();const sh=$("sheet");sh.scrollTop=sh.scrollHeight}
+const xo=s=>post("fil",s,"xo");
+
+function drawAg(){$("ag").innerHTML=AG.map((a,i)=>`<li tabindex="0" data-i="${i}" class="${i===st.i?"now":""} ${st.done.has(a.k)?"done":""} ${a.sub?"sub":""}">${esc(a.t)}${a.note?`<small>${esc(a.note)}</small>`:""}</li>`).join("")}
+function drawSheet(){const me=$("seat").value;let last=null;
+  $("sheet").innerHTML=st.log.map(m=>{const p=who(m.w);let h="";if(m.k!==last){last=m.k;const a=AG.find(x=>x.k===m.k);h=`<div class="hd">${esc(a?a.t:"")}</div>`}
+    return h+`<div class="card ${m.kind} ${m.w===me?"me":""}"><span class="av" style="background:${p.c}" aria-hidden="true">${esc(ini(p.n))}</span><div class="bub">${esc(m.text)}<small>${esc(p.n)}${p.r.includes("AI")?" (AI)":""} · ${esc(m.t)}</small></div></div>`}).join("");
+  $("cur").innerHTML=`Now: <span>${esc(cur().t)}</span>${st.mot?` · motion on the floor`:""}`}
+
+/* the xo-ai's summary of one agenda item */
+function summary(k){const n=st.notes[k]||[];const talk=n.filter(x=>!x.kind);const people=[...new Set(talk.map(x=>who(x.w).n))];
+  const decs=st.decs.filter(d=>d.k===k),acts=TODO.filter(a=>a.k===k);
+  return {talk,people,decs,acts}}
+function minutesHTML(){return AG.filter(a=>!a.head).map(a=>{const s=summary(a.k);const p=PAST.find(x=>x.id===a.k);
+  const lines=[];
+  if(a.k==="open"&&st.done.has("open"))lines.push("Called to order by the President. Present: "+P.map(x=>x.n).join(", ")+"; Harbourview xo (xo-ai, AI) taking the minutes.");
+  if(s.talk.length)lines.push(`Discussion (${s.people.join(", ")}): `+s.talk.slice(-3).map(x=>x.text).join(" "));
+  s.decs.forEach(d=>lines.push(`<span class="dec">${d.ok?"Resolved, that":"Defeated, that"}</span> ${esc(d.text)} <span class="tag">${esc(d.how)}</span>`));
+  s.acts.forEach(x=>lines.push(`To-do: ${esc(x.text)} (${esc(who(x.who).n)})`));
+  if(p&&p.ans)lines.push(`<span class="tag ans">answers past business</span> ${esc(p.ans)}`);
+  if(!lines.length)return "";
+  return `<h3>${esc(a.t)}</h3><ul>${lines.map(l=>`<li>${l.includes("<span")?l:esc(l)}</li>`).join("")}</ul>`}).join("")||`<p class="sum">Nothing yet. As the table talks, Harbourview xo files each note here under its agenda item.</p>`}
+
+const TABS=[["min","Minutes"],["past","Past business"],["new","New business"],["todo","To-do"]];
+function drawReach(){
+  const openT=TODO.filter(x=>!x.done).length,openP=PAST.filter(p=>!p.ans).length;
+  $("tabs").innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${st.tab===k}" data-t="${k}">${l}${k==="todo"?`<b>${openT}</b>`:k==="past"?`<b>${openP}</b>`:k==="new"?`<b>${NEW.length}</b>`:""}</button>`).join("");
+  let h="";
+  if(st.tab==="min")h=`<p class="sum">${st.fin?"<b>Final, approved by the President.</b>":"Preview of the official minutes, drafted live by Harbourview xo (AI)."}</p>`+minutesHTML();
+  if(st.tab==="past")h=PAST.map(p=>`<h3>${esc(p.title)}</h3><p class="sum">From the ${esc(p.from)}. Open: ${esc(p.open)}.</p>${p.ans?`<p><span class="tag ans">answered</span> ${esc(p.ans)}</p>`:`<p class="sum">Not answered yet. On today's agenda under Business arising.</p>`}`).join("");
+  if(st.tab==="new")h=NEW.map(n=>{const s=summary(n.id);return `<h3>${esc(n.title)}</h3><p class="sum">Raised by ${esc(who(n.by).n)}. ${s.talk.length?`${s.talk.length} notes so far`:"Not discussed yet"}${s.decs.length?"; decided":""}.</p>`}).join("");
+  if(st.tab==="todo")h=`<ul class="todo">${TODO.map((x,i)=>`<li class="${x.done?"done":""}"><input type="checkbox" data-i="${i}" ${x.done?"checked":""} aria-label="Done: ${esc(x.text)}"><span>${esc(x.text)} <small>(${esc(who(x.who).n)}${x.due?`, by ${esc(x.due)}`:""}; from ${esc(x.from)})</small></span></li>`).join("")}</ul><p class="foot">${TODO.filter(x=>x.done).length} done, ${openT} open. Open items carry forward to the next agenda.</p>`;
+  $("view").innerHTML=h}
+
+function ui(){const me=$("seat").value,pres=who(me).pres,k=cur().k;
+  $("chairAg").hidden=!pres;$("chairMot").hidden=!pres||!st.mot;
+  $("bNext").disabled=st.i>=AG.length-1||!!st.mot||st.fin;
+  $("bSUag").hidden=!["agenda","mins"].includes(k)||st.done.has(k);
+  $("bMot").disabled=!!st.mot||st.fin;["bSay","bAct","bBusy"].forEach(b=>$(b).disabled=st.fin);
+  $("priv").hidden=!st.priv.some(p=>p.w===me);
+  $("priv").innerHTML=`<b>Your red zone</b> (only you see these): `+st.priv.filter(p=>p.w===me).map(p=>esc(p.text)).join(" · ");
+  $("txt").placeholder=st.zone==="pri"?"A private note, just for you":"Type onto the table"}
+function drawAll(){drawAg();drawSheet();drawReach();ui()}
+
+/* sorting: link a note to past business it answers */
+function sortNote(text,w){const k=cur().k;const p=PAST.find(x=>x.keys.test(text))||PAST.find(x=>x.id===k);
+  if(p&&!p.ans&&/\b(done|fixed|received|got|came back|completed|have the|results?)\b/i.test(text)){p.ans=`${who(w).n}: ${text}`;
+    const td=TODO.find(x=>x.from==="Nov 18"&&p.keys.test(x.text));if(td)td.done=true;
+    xo(`Filed under "${p.title}"${p.id!==k?" (Harbourview xo moved it there from the current item)":""}. This answers past business from the ${p.from}; the to-do is ticked done.`)}}
+
+$("seat").innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.n)}, ${esc(p.r)}</option>`).join("");
+$("seat").onchange=drawAll;
+$("bWide").onclick=()=>{const on=document.querySelector(".grid").classList.toggle("wide");$("bWide").setAttribute("aria-pressed",on);$("bWide").textContent=on?"Standard view":"Extend the table";try{localStorage.setItem("bodWide",on?"1":"")}catch(e){}};
+try{if(localStorage.getItem("bodWide"))$("bWide").click()}catch(e){}
+const size=v=>{v=+v;const m=document.querySelector("main");m.style.setProperty("--tz",[1,1.15,1.3,1.5][v-1]);m.style.setProperty("--th",[1,1.3,1.6,2][v-1]);m.classList.toggle("big",v>1);if(v>1&&!document.querySelector(".grid").classList.contains("wide"))$("bWide").click();try{localStorage.setItem("bodSize",v)}catch(e){}};
+$("tSize").oninput=e=>size(e.target.value);
+try{const v=localStorage.getItem("bodSize");if(v){$("tSize").value=v;size(v)}}catch(e){}
+$("zPub").onclick=()=>{st.zone="pub";$("zPub").setAttribute("aria-pressed","true");$("zPri").setAttribute("aria-pressed","false");ui()};
+$("zPri").onclick=()=>{st.zone="pri";$("zPri").setAttribute("aria-pressed","true");$("zPub").setAttribute("aria-pressed","false");ui()};
+const take=()=>{const v=$("txt").value.trim();$("txt").value="";return v};
+$("bSay").onclick=()=>{const v=take();if(!v)return;const w=$("seat").value;
+  if(st.zone==="pri"){st.priv.push({w,text:v});ui();return}
+  post(w,v);sortNote(v,w)};
+let rec=null;const micOff=()=>{try{rec&&rec.stop()}catch(e){}rec=null;$("bMic").setAttribute("aria-pressed","false");$("bMic").textContent="Mic on"};
+$("bMic").onclick=()=>{if(rec)return micOff();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){xo("Talk to text works on the live table (Chrome, Edge, Safari). This preview can't use the microphone, so type for now.");return}
+  try{rec=new SR();rec.continuous=true;rec.interimResults=true;
+    rec.onresult=e=>{const r=e.results[e.results.length-1],tx=r[0].transcript.trim();if(!r.isFinal){$("txt").value=tx;return}$("txt").value=tx;if(tx)$("bSay").click()};
+    rec.onerror=()=>{micOff();xo("The microphone isn't available here. Type for now; on the live table your words land on the sheet as you speak.")};
+    rec.onend=()=>{if(rec)try{rec.start()}catch(e){}};
+    rec.start();$("bMic").setAttribute("aria-pressed","true");$("bMic").textContent="Mic off"}catch(e){micOff()}};
+$("txt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("bSay").click()}});
+$("bMot").onclick=()=>{const v=take();if(!v){$("txt").placeholder="Type the motion: “that we …”";$("txt").focus();return}
+  const w=$("seat").value;const mt=v.replace(/^i move (that )?/i,"").replace(/^that /i,"");st.mot={w,text:mt,k:match(mt)||cur().k};post(w,"I move that "+st.mot.text,"mot");xo("A motion has been called. President: Passed if no one objects, or take the vote.")};
+function decide(ok,how){const m=st.mot;st.decs.push({k:m.k,text:m.text,ok,how});st.mot=null;post("far",ok?`${how.startsWith("passed, no")?"No objection. ":""}Passed: ${m.text}.`:`Defeated: ${m.text}.`,"mot");
+  const p=PAST.find(x=>x.id===m.k);if(ok&&p&&!p.ans){p.ans="Resolved: "+m.text;const td=TODO.find(x=>p.keys.test(x.text));if(td)td.done=true}
+  xo(`Recorded in the minutes under "${AG.find(a=>a.k===m.k).t}".`)}
+$("bSU").onclick=()=>decide(true,"passed, no objection · said and understood");
+$("bYes").onclick=()=>decide(true,"passed by vote");
+$("bNo").onclick=()=>decide(false,"defeated by vote");
+$("bAct").onclick=()=>{const v=take();if(!v){$("txt").placeholder="To-do: what, and by when";$("txt").focus();return}
+  const w=$("seat").value;TODO.push({text:v,who:w,due:"",done:false,from:"today",k:match(v)||cur().k});post(w,"To-do: "+v,"act");st.tab="todo";drawReach()};
+$("bNext").onclick=()=>{st.done.add(cur().k);do{st.i++}while(AG[st.i].head&&st.i<AG.length-1);
+  const k=cur().k;const p=PAST.find(x=>x.id===k),n=NEW.find(x=>x.id===k);
+  xo(p?`Business arising: ${p.title}. Last time: ${p.open}. ${p.ans?"Already answered.":"Marco, Dana, Priya: any update?"}`:n?`New business: ${n.title}, raised by ${who(n.by).n}.`:k==="todo"?`To-do review: ${TODO.filter(x=>!x.done).length} open. Unfinished items carry to the next agenda.`:k==="next"?"Next meeting: same time next month. President, adjourn when ready.":`Now: ${cur().t}.`);
+  if(k==="next"){st.done.add("next")}};
+$("bSUag").onclick=()=>{const k=cur().k;st.done.add(k);st.decs.push({k,text:k==="agenda"?"the agenda be approved as presented":"the Nov 18 minutes be adopted as circulated",ok:true,how:"approved, no objection"});post("far",(k==="agenda"?"The agenda is approved":"The Nov 18 minutes are adopted")+". Said and understood.","mot");$("bNext").click()};
+$("ag").addEventListener("click",e=>{const li=e.target.closest("li");if(!li||!who($("seat").value).pres||st.mot)return;st.i=+li.dataset.i;if(AG[st.i].head)st.i++;drawAll()});
+$("ag").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.click()});
+$("nbForm").addEventListener("submit",e=>{e.preventDefault();const v=$("nbIn").value.trim();if(!v)return;$("nbIn").value="";const w=$("seat").value;const id="n"+(NEW.length+1);NEW.push({id,title:v,by:w});
+  const at=AG.findIndex(a=>a.k==="todo");AG.splice(at,0,{k:id,t:v,sub:1,note:"from "+who(w).n});if(at<=st.i)st.i++;xo(`Added to New business: ${v}.`)});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.tab=b.dataset.t;drawReach()}});
+$("view").addEventListener("change",e=>{const i=e.target.dataset.i;if(i!=null){TODO[i].done=e.target.checked;drawReach()}});
+$("bBusy").onclick=()=>{[["marco","Both roof quotes came back: $4,200 and $5,100."],["dana","I'd go with the lower one if they can start in January."],["priya","Owners keep asking about the roof timing."],["coco","I can draft the owner notice once you decide."]].forEach(([w,s],i)=>setTimeout(()=>{post(w,s);sortNote(s,w)},i*200));
+  setTimeout(()=>xo("Four notes at once, all filed under the roof leaks. Summary in the minutes preview."),1000)};
+
+/* the meeting is open, with the agenda approved and moving */
+st.done.add("open");st.i=1;
+xo("Called to order: 5 of 5 directors signed in. I've built today's agenda from the Nov 18 minutes (3 open items) and 2 new business items sent in.");
+$("seat").value="far";drawAll();
+}
+</script>
+
+</body>
+</html>
