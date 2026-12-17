@@ -1,0 +1,16 @@
+<!-- Kai-C Nov 28 2026: on building pages with no photos, show the live Street View (from the page's embed) as the header, instead of "Photos coming soon". Dec 16: also on buildings listed in SVP (Richard prefers Street View there). -->
+<script>(function(){
+if(!/^\/buildings\/view\//.test(location.pathname))return;
+// Dec 16: buildings where Richard prefers Street View over the uploaded photos (id: Street View embed URL).
+var SVP={'33418':'https://maps.google.com/maps?layer=c&cbll=49.1055996,-121.9681225&cbp=11,185,0,0,-6&source=embed&output=svembed'};
+function go(){var hero=document.querySelector('section.listing-hero');if(!hero||hero.querySelector('.kc-svhero'))return;
+ var bid=(location.pathname.match(/^\/buildings\/view\/(\d+)/)||[])[1],pref=SVP[bid];
+ var it=hero.querySelector('.item.active')||hero.querySelector('.item');if(!pref&&(!it||!/photos-coming-soon|no_photo/.test(getComputedStyle(it).backgroundImage)))return;
+ var src=pref||null,emb=null;if(!src)[].forEach.call(document.querySelectorAll('iframe'),function(f){if(!src&&/maps\.google\.com\/maps\?layer=c/.test(f.src)){src=f.src;emb=f;}});if(!src)return;
+ if(pref){[].forEach.call(hero.querySelectorAll('.carousel-control,.carousel-indicators,.listing-photo-lightbox-link'),function(e){e.style.display='none'});}
+ hero.style.position='relative';var st=document.createElement('style');st.textContent='section.listing-main-info{position:relative;z-index:7;pointer-events:none;background:linear-gradient(0deg,rgba(10,20,40,.72),rgba(10,20,40,0))!important}section.listing-main-info a,section.listing-main-info button{pointer-events:auto}';document.head.appendChild(st);var f=document.createElement('iframe');f.className='kc-svhero';f.src=src;f.title='Street View';f.setAttribute('allowfullscreen','');
+ f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5';hero.appendChild(f);
+ var tip=document.createElement('div');tip.textContent='Drag to look around';tip.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:16px;z-index:6;background:rgba(10,20,97,.85);color:#fff;font:700 12px/1 -apple-system,Segoe UI,sans-serif;padding:7px 11px;border-radius:999px;pointer-events:none';hero.appendChild(tip);setTimeout(function(){tip.style.transition='opacity .8s';tip.style.opacity='0';},5000);
+ if(emb&&emb.parentNode)emb.parentNode.removeChild(emb);}
+var n=0,t=setInterval(function(){n++;try{go();}catch(e){}if(document.querySelector('.kc-svhero')||n>50)clearInterval(t);},300);
+})();</script>

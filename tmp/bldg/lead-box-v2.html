@@ -1,0 +1,34 @@
+<!-- Kai-C: building page lead box with talk to text (site-wide body code, building pages only). v2 Dec 16, 2026: friendlier, more compact, page fonts (Montserrat headings, Raleway text). No literal closing textarea tag in this code (RN's editor breaks on it). -->
+<script>(function(){
+if(window.__kxBLB||!/^\/buildings\/view\//.test(location.pathname))return;window.__kxBLB=1;
+function go(){
+var anchor=document.querySelector('.listing-detail-description');if(!anchor||document.getElementById('kx-blb'))return;
+var h=document.querySelector('h1');var B=(h?h.textContent:'this building').replace(/\s+/g,' ').trim().replace(/\s*-\s*(GATED COMMUNITY|AGE 55\+? COMMUNITY)$/i,'').replace(/[<>]/g,'');
+var BN=/^the\s/i.test(B)?B:'the '+B;if(!/\b(building|estates|place|tower|towers|community|park|village)\s*$/i.test(B))BN+=' building';
+var HF='Montserrat,"Helvetica Neue",Helvetica,Arial,sans-serif',TF='Raleway,"Helvetica Neue",Arial,sans-serif';
+var css='#kx-blb{margin:24px 0;border:1px solid #d9dce3;border-top:4px solid #0a1461;border-radius:12px;background:#fff;padding:18px 18px 14px;font:16px/1.5 '+TF+';color:#22283a;box-shadow:0 2px 10px rgba(10,20,97,.06)}#kx-blb *{box-sizing:border-box;font-family:inherit}'+
+'#kx-blb h3{font:700 21px/1.25 '+HF+';color:#0a1461;margin:0 0 4px;text-transform:none;letter-spacing:0}#kx-blb .sub{margin:0 0 12px;color:#4a5160;font-size:15px}'+
+'#kx-blb .opts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}#kx-blb .opts label{display:inline-flex;align-items:center;border:1px solid #c9cfdb;border-radius:999px;padding:7px 14px;cursor:pointer;font:600 14px/1.2 '+HF+';color:#0a1461;background:#f6f7fb}#kx-blb .opts input{position:absolute;opacity:0;width:1px;height:1px}#kx-blb .opts label:has(input:checked){border-color:#0a1461;background:#0a1461;color:#fff}#kx-blb .opts label:has(input:focus-visible){outline:2px solid #12a150;outline-offset:2px}'+
+'#kx-blb .msg{position:relative}#kx-blb textarea,#kx-blb input[type=text]{width:100%;font:16px/1.4 '+TF+';padding:10px 12px;border:1px solid #b8c0d2;border-radius:10px;margin:0 0 8px;background:#fff;color:#22283a}#kx-blb textarea{padding-right:92px;resize:vertical;min-height:76px}#kx-blb textarea:focus,#kx-blb input:focus{outline:none;border-color:#0a1461;box-shadow:0 0 0 3px rgba(10,20,97,.12)}'+
+'#kx-blb .mic{position:absolute;right:8px;top:8px;border:0;border-radius:999px;background:#eef0f7;color:#0a1461;font:600 13px/1 '+HF+';padding:8px 11px;cursor:pointer}#kx-blb .mic.on{background:#d61e6e;color:#fff}'+
+'#kx-blb .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:600px){#kx-blb .two{grid-template-columns:1fr}#kx-blb h3{font-size:19px}}'+
+'#kx-blb .send{width:100%;border:0;border-radius:999px;background:#12a150;color:#fff;font:700 16px/1 '+HF+';padding:13px;cursor:pointer;margin-top:2px}#kx-blb .send:hover{background:#0e8a44}#kx-blb .ok{display:none;background:#eefaf2;border-radius:10px;padding:12px;font-weight:600;color:#0a1461;margin-top:8px}#kx-blb .fine{font-size:11.5px;line-height:1.45;color:#5b6b85;margin:10px 0 0}';
+var w=document.createElement('section');w.id='kx-blb';
+w.innerHTML='<style>'+css+'</style><h3>Own here, or interested in buying here?</h3><p class="sub">Richard knows '+BN+'. Send him a message.</p>'+
+'<form action="https://formspree.io/f/xbggejnn" method="POST"><input type="hidden" name="_subject" value=""><input type="hidden" name="form" value="Building page lead box"><input type="hidden" name="building" value=""><input type="hidden" name="page" value="">'+
+'<div class="opts" role="radiogroup" aria-label="What can Richard help with?"><label><input type="radio" name="request" value="I own here: what is my place worth?" checked>I own here: what\'s my place worth?</label><label><input type="radio" name="request" value="Follow this building for new listings">Follow this building for new listings</label><label><input type="radio" name="request" value="Question for Richard">Ask Richard a question</label></div>'+
+'<div class="msg"><textarea name="message" rows="3" aria-label="Your message"><\/textarea><button type="button" class="mic" aria-label="Talk to text">\u{1F3A4} Talk</button></div>'+
+'<div class="two"><input type="text" name="name" placeholder="Your name" required autocomplete="name" aria-label="Your name"><input type="text" name="contact" placeholder="Email or phone" required aria-label="Email or phone"></div>'+
+'<button type="submit" class="send">Send to Richard</button><div class="ok">Thank you! Richard will be in touch soon.</div>'+
+'<p class="fine">Goes to Richard by email. Talk to text uses your browser\'s speech service. Richard Admiraal, REALTOR®, Admiraal Real Estate, Advantage Property Management, Real Estate Division.</p></form>';
+anchor.parentNode.insertBefore(w,anchor.nextSibling);
+var f=w.querySelector('form');f.elements.building.value=B;f.elements.page.value=location.href;f.elements._subject.value='Building lead: '+B;
+var ta=f.elements.message,PH={0:'Your unit number and any updates (optional)',1:'Anything you\'re looking for, like bedrooms or budget (optional)',2:'Your question'};
+function ph(){var i=[].indexOf.call(f.querySelectorAll('.opts input'),f.querySelector('.opts input:checked'));ta.placeholder=PH[i]||'';ta.required=(i===2)}ph();f.querySelectorAll('.opts input').forEach(function(r){r.addEventListener('change',ph)});
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=w.querySelector('.mic'),cur=null;
+if(!SR){mic.style.display='none';ta.style.paddingRight='12px'}else{mic.addEventListener('click',function(){if(cur){cur.stop();return}var r=new SR(),base=ta.value?ta.value.replace(/\s*$/,' '):'';r.lang='en-CA';r.interimResults=true;r.continuous=true;r.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;ta.value=base+t};r.onend=function(){cur=null;mic.classList.remove('on');mic.textContent='\u{1F3A4} Talk'};r.onerror=r.onend;cur=r;mic.classList.add('on');mic.textContent='\u23F9 Stop';r.start()})}
+f.addEventListener('submit',function(e){e.preventDefault();if(cur)cur.stop();var s=f.querySelector('.send');s.disabled=true;s.textContent='Sending...';fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;f.querySelector('.ok').style.display='block';s.style.display='none'}).catch(function(){s.disabled=false;s.textContent='Please try again'})});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();</script>
+<!-- /Kai-C: building page lead box -->
