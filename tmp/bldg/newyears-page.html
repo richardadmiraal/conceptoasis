@@ -1,0 +1,99 @@
+<!-- Kai-C: New Year's page (RN custom code widget). Montserrat headings, Raleway text. -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.ny-wrap{font-family:Raleway,Arial,sans-serif;color:#eef1ff;background:radial-gradient(ellipse at 50% -10%,#24307a 0%,#0a1461 38%,#060b33 100%);border-radius:14px;padding:34px 22px 26px;position:relative;overflow:hidden;max-width:1180px;margin:0 auto}
+.ny-wrap *{box-sizing:border-box}
+.ny-stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 30%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 88% 40%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 22% 60%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 60% 70%,#fff4 50%,transparent 51%)}
+.ny-head{text-align:center;position:relative}
+.ny-kick{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#f3c64f}
+.ny-h1{font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:clamp(30px,5vw,54px);line-height:1.05;margin:10px 0 8px;color:#fff}
+.ny-h1 span{color:#f3c64f}
+.ny-sub{font-size:17px;color:#cfd6ff;max-width:640px;margin:0 auto}
+.ny-big{margin:26px auto 6px;text-align:center}
+.ny-big .lbl{font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#aab4ef}
+.ny-big .t{font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:clamp(34px,6vw,64px);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ny-big .t small{font-size:.38em;color:#aab4ef;font-weight:700;margin:0 6px 0 2px}
+.ny-h2{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:22px;color:#fff;margin:34px 0 4px;text-align:center}
+.ny-note{text-align:center;color:#aab4ef;font-size:14px;margin:0 0 14px}
+.ny-clock{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px;position:relative}
+.ny-city{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px}
+.ny-city .n{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:15px;color:#fff}
+.ny-city .lt{font-size:13px;color:#aab4ef;margin-top:2px}
+.ny-city .cd{font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:17px;margin-top:6px;color:#f3c64f;font-variant-numeric:tabular-nums}
+.ny-city.done{background:linear-gradient(135deg,rgba(243,198,79,.22),rgba(214,30,110,.18));border-color:#f3c64f}
+.ny-city.done .cd{color:#fff}
+.ny-city.home{border:2px solid #12a150}
+.ny-city.home .n:after{content:" (home)";font-weight:600;color:#7ee2a8;font-size:12px}
+.ny-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.ny-vid{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden}
+.ny-frame{position:relative;padding-top:56.25%;background:#000;cursor:pointer}
+.ny-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ny-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ny-play{position:absolute;left:50%;top:50%;width:66px;height:46px;margin:-23px 0 0 -33px;background:#d61e6e;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.ny-play:after{content:"";position:absolute;left:26px;top:13px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.ny-frame:hover .ny-play{background:#12a150}
+.ny-cap{padding:12px 14px 14px}
+.ny-cap .c{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:16px;color:#fff}
+.ny-cap .w{font-size:13px;color:#f3c64f;margin-top:2px}
+.ny-cap .d{font-size:14px;color:#cfd6ff;margin-top:6px;line-height:1.45}
+.ny-cap .s{font-size:12px;color:#8b95cf;margin-top:6px}
+.ny-cap a{color:#8fb0ff}
+.ny-foot{text-align:center;font-size:12px;color:#8b95cf;margin-top:26px;line-height:1.6}
+.ny-foot a{color:#8fb0ff}
+</style>
+<div class="ny-wrap" id="kx-ny">
+<div class="ny-stars"></div>
+<div class="ny-head">
+<div class="ny-kick">Admiraal Real Estate</div>
+<div class="ny-h1">Happy New Year <span id="ny-yr">2027</span></div>
+<div class="ny-sub">Watch midnight travel around the world, then catch the world's great fireworks shows right here.</div>
+</div>
+<div class="ny-big"><div class="lbl" id="ny-biglbl">Countdown to midnight in Chilliwack</div><div class="t" id="ny-bigt">&nbsp;</div></div>
+
+<div class="ny-h2">Midnight around the world</div>
+<div class="ny-note">Times shown in your own time zone. Each city flips to Happy New Year when it gets there.</div>
+<div class="ny-clock" id="ny-clock"></div>
+
+<div class="ny-h2">The world's best fireworks</div>
+<div class="ny-note">Last year's shows, in the order midnight reaches them. Tap a video to play it.</div>
+<div class="ny-vids" id="ny-vids"></div>
+
+<div class="ny-foot">Curated by Kai-C: just my opinion. Videos play from YouTube and belong to the channels named on each one. AI can make mistakes.<br>
+Richard Admiraal, REALTOR&reg; &middot; Admiraal Real Estate &middot; Advantage Property Management - Real Estate Division &middot; <a href="https://www.admiraal.ca/">admiraal.ca</a></div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('kx-ny');if(!root)return;
+var now0=new Date(),Y=(now0.getMonth()==0&&now0.getDate()<=20)?now0.getFullYear():now0.getFullYear()+1;
+document.getElementById('ny-yr').textContent=Y;
+var C=[
+['Kiritimati, Kiribati','Pacific/Kiritimati'],['Auckland','Pacific/Auckland'],['Sydney','Australia/Sydney'],['Tokyo','Asia/Tokyo'],['Taipei','Asia/Taipei'],['Hong Kong','Asia/Hong_Kong'],['New Delhi','Asia/Kolkata'],['Dubai','Asia/Dubai'],['Paris and Berlin','Europe/Paris'],['London','Europe/London'],['Rio de Janeiro','America/Sao_Paulo'],['New York and Toronto','America/Toronto'],['Calgary','America/Edmonton'],['Chilliwack and Vancouver','America/Vancouver',1],['Honolulu','Pacific/Honolulu']];
+function off(tz,d){var p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(d).forEach(function(x){p[x.type]=x.value});return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-d.getTime()}
+function mid(tz){var g=Date.UTC(Y,0,1);var t=g-off(tz,new Date(g));return g-off(tz,new Date(t))}
+var box=document.getElementById('ny-clock'),els=[];
+C.forEach(function(c){var m=mid(c[1]);var d=document.createElement('div');d.className='ny-city'+(c[2]?' home':'');
+var lt=new Date(m).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+d.innerHTML='<div class="n">'+c[0]+'</div><div class="lt">Midnight there: '+lt+'</div><div class="cd"></div>';box.appendChild(d);els.push([d,m,c])});
+function f(ms){var s=Math.floor(ms/1000),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60),se=s%60;function z(n){return(n<10?'0':'')+n}
+return (dd?dd+'d ':'')+z(h)+':'+z(mi)+':'+z(se)}
+var home=mid('America/Vancouver'),bt=document.getElementById('ny-bigt'),bl=document.getElementById('ny-biglbl');
+function tick(){var n=Date.now();els.forEach(function(e){var left=e[1]-n,cd=e[0].querySelector('.cd');if(left<=0){e[0].classList.add('done');cd.textContent='Happy New Year!'}else{e[0].classList.remove('done');cd.textContent=f(left)}});
+var l=home-n;if(l<=0){bl.textContent='From all of us at Admiraal Real Estate';bt.innerHTML='Happy New Year!'}else{var s=Math.floor(l/1000);bt.innerHTML=Math.floor(s/86400)+'<small>days</small>'+Math.floor(s%86400/3600)+'<small>hrs</small>'+Math.floor(s%3600/60)+'<small>min</small>'+(s%60)+'<small>sec</small>'}}
+tick();setInterval(tick,1000);
+var V=[
+['Auckland','Sky Tower','New Zealand is one of the first big cities to see the new year, with fireworks launched from its tallest tower.','xnxN0mT8z4Q','Associated Press'],
+['Sydney','Harbour Bridge and Opera House','Sydney calls itself the New Year\'s Eve capital of the world. Last year brought a waterfall off the bridge and fireworks from the pylons.','5Q7jjPFQrIY','sydneyfireworks'],
+['Taipei','Taipei 101','A six-minute show fired from the sides of the Taipei 101 tower, floor by floor.','WHfOadBHwL8','Global News'],
+['Dubai','Burj Khalifa','Fireworks, lights and drones on the world\'s tallest building.','mXKiwl2LspE','LiveNOW from FOX'],
+['London','Big Ben and the London Eye','Big Ben strikes twelve, then about 12,000 fireworks over the Thames.','FuzyX3q1crY','BBC'],
+['Rio de Janeiro','Copacabana Beach','Two million people in white on the beach for a 12-minute show over the ocean.','63CIig6tQUc','Associated Press'],
+['New York','Times Square','The ball drop, confetti and fireworks over Times Square.','aIsDH0iJunY','Dick Clark\'s New Year\'s Rockin\' Eve']];
+var vb=document.getElementById('ny-vids');
+V.forEach(function(v){var c=els.filter(function(e){return e[2][0].indexOf(v[0])>-1||(v[0]=='New York'&&e[2][1]=='America/Toronto')||(v[0]=='Rio de Janeiro'&&e[2][1]=='America/Sao_Paulo')})[0];
+var d=document.createElement('div');d.className='ny-vid';
+d.innerHTML='<div class="ny-frame" role="button" tabindex="0" aria-label="Play '+v[0]+' fireworks"><img loading="lazy" alt="'+v[0]+' fireworks" src="https://i.ytimg.com/vi/'+v[3]+'/hqdefault.jpg"><span class="ny-play"></span></div>'+
+'<div class="ny-cap"><div class="c">'+v[0]+'</div><div class="w">'+v[1]+(c?' &middot; midnight there is '+new Date(c[1]).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})+' your time':'')+'</div><div class="d">'+v[2]+'</div><div class="s">Video: '+v[4]+' on <a href="https://www.youtube.com/watch?v='+v[3]+'" target="_blank" rel="noopener">YouTube</a></div></div>';
+var fr=d.querySelector('.ny-frame');function go(){fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v[3]+'?autoplay=1&rel=0" title="'+v[0]+' fireworks" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';fr.style.cursor='default';fr.onclick=null}
+fr.onclick=go;fr.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}};vb.appendChild(d)});
+})();
+</script>
