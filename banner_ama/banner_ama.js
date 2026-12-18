@@ -1,4 +1,5 @@
 /* Banner_ama: co|co's banner ad, a folder with a reco inside (U + 3).
+   The folder (drop zone) opens the sponsor's reco on recomemo when c.reco is set; otherwise the advertised page.
    Use:  <div data-banner-ama="file-xo" data-size="leader|box|strip" data-site="admiraal|recomemo"></div>
          <script src="https://conceptoasis.com/banner_ama/banner_ama.js" defer></script>
    Every banner says it's an ad and who the sponsor is. Max 12 recos in a folder; banners use U + 3. */
@@ -63,7 +64,7 @@
     var mk=esc(c.mark).replace('-xo','-<i>xo</i>');
     el.className='bama '+size+(site==='recomemo'?' rcm':''); el.setAttribute('role','complementary'); el.setAttribute('aria-label','Advertisement: '+c.sponsor);
     el.innerHTML='<span class="tab">Ad · Sponsor: '+esc(c.sponsor)+'</span><div class="fold">'+
-      '<a class="dz" href="'+tag(c.href,site,camp)+'" rel="sponsored noopener" target="_blank" aria-label="'+esc(c.dz||'drop zone')+'">'+(c.box||'')+'<span>'+esc(c.dz||'drop zone')+'</span></a>'+'<div class="brand"><div class="mk">'+(c.logo||'')+'<span>'+mk+'</span></div><div class="love">'+esc(c.love)+'</div></div>'+
+      '<a class="dz" href="'+tag(c.reco||c.href,site,camp)+'" rel="sponsored noopener" target="_blank" aria-label="'+esc(c.dz||'drop zone')+'">'+(c.box||'')+'<span>'+esc(c.dz||'drop zone')+'</span></a>'+'<div class="brand"><div class="mk">'+(c.logo||'')+'<span>'+mk+'</span></div><div class="love">'+esc(c.love)+'</div></div>'+
       '<div class="mid"><div class="hl" aria-live="off">'+esc(c.lines[0])+'</div><div class="u3"><a href="'+tag(c.u.h,site,camp)+'" rel="sponsored noopener" target="_blank"><b>U</b>'+esc(c.u.l)+'</a>'+
         c.three.map(function(x,i){ return '<a href="'+tag(x.h,site,camp)+'" rel="sponsored noopener" target="_blank"><b>'+(i+1)+'</b>'+esc(x.l)+'</a>'; }).join('')+'</div></div>'+
       '<a class="go" href="'+tag(c.href,site,camp)+'" rel="sponsored noopener" target="_blank">'+esc(c.cta)+'</a></div>'+
