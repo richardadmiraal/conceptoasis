@@ -3,7 +3,9 @@
 <style>
 .kxhelp{max-width:1170px;margin:26px auto 10px;padding:0 15px;font-family:Raleway,Arial,sans-serif;color:#161e4a;box-sizing:border-box}
 .kxhelp *{box-sizing:border-box}
-.kxhelp .top{display:flex;gap:28px;align-items:stretch;flex-wrap:wrap;margin-bottom:8px}
+.kxhelp .top{position:relative;display:flex;gap:28px;align-items:stretch;flex-wrap:wrap;margin-bottom:8px;padding:18px 20px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#f7f8ff,#fff)}
+.kxhelp .top>*{position:relative;z-index:1}
+.kxhelp .top canvas.mkt{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .kxhelp .hello{flex:999 1 480px;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .kxhelp h2{margin:0;font:800 30px/1.15 Montserrat,Arial,sans-serif;color:#0a1461}
 .kxhelp .tr{margin:0;font:500 16px/1.45 Raleway,Arial,sans-serif;color:#161e4a}
@@ -43,7 +45,7 @@
 @media(max-width:520px){.kxhelp .kxrow{grid-template-columns:1fr}.kxhelp h2{font-size:24px}.kxhelp a.card{min-height:0}}
 </style>
 <section class="kxhelp" aria-label="How can we help you">
-<div class="top">
+<div class="top"><canvas class="mkt" id="kxhmkt" aria-hidden="true"></canvas>
 <div class="hello">
 <h2>Hi, how can we help you?</h2>
 <p class="tr">We trade real estate property assets in the here and now real estate market.</p>
@@ -75,4 +77,19 @@ f.onsubmit=function(e){e.preventDefault();var q=document.getElementById('kxhq').
 document.getElementById('kxhmic').onclick=function(){panel(function(){var m=[].filter.call(document.querySelectorAll('[class*="kxa"] button.mic,[id*="kxa"] button.mic,[class*="kxa"] .mic'),function(e){return e.offsetParent})[0];if(m)m.click()})};
 var mv=document.getElementById('kxhmov');mv.onclick=function(){var i=document.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/khKlU3bN2-4?autoplay=1&rel=0';i.title='Chilliwack market report, November 2026';i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;mv.parentNode.replaceChild(i,mv)};
 })();
+
+/* market motion behind the greeting: candles rising and falling, two waves (decoration only, no real prices) */
+(function(){var c=document.getElementById('kxhmkt');if(!c||!c.getContext)return;var x=c.getContext('2d'),W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1),t=0,run=true,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var N=46,bars=[],v=0.5;for(var i=0;i<N;i++){v+= (Math.random()-.48)*.12;v=Math.max(.15,Math.min(.9,v));bars.push(v)}
+function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+function draw(){x.clearRect(0,0,W,H);var bw=W/N,off=(t*18)%bw;
+for(var i=0;i<N;i++){var a=bars[i],b=bars[(i+1)%N],up=b>=a,x0=i*bw-off+bw*.2,top=H*(1-Math.max(a,b)*.75),bot=H*(1-Math.min(a,b)*.75);
+x.fillStyle=up?'rgba(18,161,80,.16)':'rgba(214,30,110,.14)';x.fillRect(x0,top,bw*.55,Math.max(2,bot-top));
+x.fillStyle='rgba(10,20,97,.10)';x.fillRect(x0+bw*.26,top-8,1.5,bot-top+16)}
+for(var k=0;k<2;k++){x.beginPath();for(var px=0;px<=W;px+=6){var y=H*(.72+k*.12)+Math.sin(px/90+t*(k?1.3:.9))*10+Math.sin(px/37-t*.7)*4;px?x.lineTo(px,y):x.moveTo(px,y)}x.strokeStyle=k?'rgba(255,140,40,.22)':'rgba(43,58,158,.22)';x.lineWidth=2;x.stroke()}}
+function tick(){if(!run)return;t+=1/60;if(t*18>=W/N*(1)){}if(Math.floor(t*18/(W/N))>Math.floor((t-1/60)*18/(W/N))){bars.shift();var l=bars[bars.length-1]+(Math.random()-.48)*.14;bars.push(Math.max(.15,Math.min(.9,l)))}draw();requestAnimationFrame(tick)}
+size();window.addEventListener('resize',function(){size();draw()});
+if(still){draw();return}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){var was=run;run=e[0].isIntersecting;if(run&&!was)requestAnimationFrame(tick)}).observe(c)}
+requestAnimationFrame(tick)})();
 </script>
