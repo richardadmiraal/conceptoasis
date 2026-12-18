@@ -8,9 +8,9 @@
     'admiraal':{sponsor:'Admiraal Real Estate',mark:'admiraal.ca',theme:'adm',pic:'https://conceptoasis.com/banner_ama/admiraal/aa-reco.png',bg:'https://conceptoasis.com/banner_ama/admiraal/aa-bg.png',love:'for when you just want to search real estate in Chilliwack and District, Fraser Valley, GVR',campaign:'admiraal-reco',dz:'my reco',
       disc:'Richard Admiraal, REALTOR\u00ae \u00b7 Admiraal Real Estate \u00b7 Advantage Property Management - Real Estate Division',
       lines:['Trading real estate property assets in the current real estate market in Chilliwack.','Follow new listings here.'],
-      reco:'https://profile.recomemo.com/admiraalrealestate',
-      u:{l:'my profile',h:'https://profile.recomemo.com/admiraalrealestate'},
-      three:[{l:'admiraal.ca',h:'https://www.admiraal.ca/'},{l:'CMA Report',h:'https://www.admiraal.ca/cmareport'},{l:'Search Hubs',h:'https://www.admiraal.ca/'}],
+      reco:'https://www.admiraal.ca/',
+      u:{l:'admiraal.ca',h:'https://www.admiraal.ca/'},
+      three:[{l:'CMA Report',h:'https://www.admiraal.ca/cmareport'},{l:'mortgage calculator',h:'https://www.admiraal.ca/mortgagecalculator'},{l:'price drops',h:'https://www.admiraal.ca/chilliwack-price-drops'}],
       cta:'Follow new listings \u2192',href:'https://www.admiraal.ca/chilliwack'},
     'file-xo':{sponsor:'File XO',mark:'file-xo',love:'we love deal sheets!',
       lines:['Drop your deal. CLaiRE sorts it.','Deal sheets, done before you’re home.','One fair deal for your brokerage.','Every member gets a recomemo profile.'],
@@ -49,7 +49,7 @@
   '.bama.adm.box .hl{font-size:14.5px;line-height:1.2}.bama.adm .u3{gap:4px;margin-top:5px}.bama.adm .u3 a{font-size:11px;padding:3px 8px 3px 3px}.bama.adm.box .go{padding:8px 14px;font-size:13px;text-align:center}'+
   '.bama.adm.leader .fold{gap:12px;padding:8px 14px}.bama.adm.leader .mk img{height:22px}.bama.adm.leader .love{font-size:10px;line-height:1.25;max-width:170px}.bama.adm.leader .u3{display:none}.bama.adm.leader .hl{font-size:15px;line-height:1.2}.bama.adm.leader .dz{width:64px}'+
   '.bama.adm .fold{background-repeat:no-repeat;background-position:right -30px bottom -20px,0 0;background-size:78% auto,auto}'+
-  '.bama.adm .mk{font:800 22px/1 Montserrat,sans-serif;color:#0a1461;letter-spacing:-.02em}'+
+  '.bama.adm .mk{display:none}.bama.adm .love{margin-top:0;font-size:11.5px}'+
   '.bama .dz .pic{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.bama.adm .dz{padding:0;background:none;box-shadow:0 3px 10px rgba(10,20,97,.25);border:3px solid #fff;overflow:hidden}.bama.adm .dz span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'+
   '.bama.adm.leader .fold{background-position:right 150px center,0 0;background-size:auto 150%,auto}'+
   /* recomemo: black folder, mint and pink, dotted like the pills */
