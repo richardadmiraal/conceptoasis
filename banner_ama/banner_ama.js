@@ -49,7 +49,7 @@
   '.bama.adm.box .hl{font-size:14.5px;line-height:1.2}.bama.adm .u3{gap:4px;margin-top:5px}.bama.adm .u3 a{font-size:11px;padding:3px 8px 3px 3px}.bama.adm.box .go{padding:8px 14px;font-size:13px;text-align:center}'+
   '.bama.adm.leader .fold{gap:12px;padding:8px 14px}.bama.adm.leader .mk img{height:22px}.bama.adm.leader .love{font-size:10px;line-height:1.25;max-width:170px}.bama.adm.leader .u3{display:none}.bama.adm.leader .hl{font-size:15px;line-height:1.2}.bama.adm.leader .dz{width:64px}'+
   '.bama.adm .fold{background-repeat:no-repeat;background-position:right -30px bottom -20px,0 0;background-size:78% auto,auto}'+
-  '.bama.adm .mk{display:none}.bama.adm .love{margin-top:0;font-size:11.5px}'+
+  '.bama.adm{text-align:left}.bama.adm .mk{display:none}.bama.adm .love{margin-top:0;font-size:11.5px}'+
   '.bama .dz .pic{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.bama.adm .dz{padding:0;background:none;box-shadow:0 3px 10px rgba(10,20,97,.25);border:3px solid #fff;overflow:hidden}.bama.adm .dz span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'+
   '.bama.adm.leader .fold{background-position:right 150px center,0 0;background-size:auto 150%,auto}'+
   /* recomemo: black folder, mint and pink, dotted like the pills */
