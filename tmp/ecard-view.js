@@ -36,13 +36,14 @@ v.innerHTML='<div class="sn"></div><div class="in"><div class="kk">A Christmas c
 '<div class="bt"><a class="b1" href="#xecard">Make one back</a><a class="b2" href="#xcrack">See the ChristmasPage</a></div>'+
 '<div class="ft">Made on the ChristmasPage at <a href="https://www.admiraal.ca/christmaspage">admiraal.ca</a>. Richard Admiraal, REALTOR\u00ae, Admiraal Real Estate, Advantage Property Management - Real Estate Division.</div></div>';
 v.querySelector('.ea').textContent=(to?'For '+to:'For you')+(from?' \u00b7 from '+from:'');
-document.body.appendChild(v);document.documentElement.style.overflow='hidden';
+document.body.appendChild(v);document.documentElement.style.overflow='hidden';var kc=$('kxcov');if(kc)kc.parentNode.removeChild(kc);if(window.kxCardCode&&history.replaceState)history.replaceState(null,'','/card#'+window.kxCardCode);
 var env=v.querySelector('.env');
 function open(){if(env.classList.contains('op'))return;env.classList.add('op');setTimeout(function(){var c=card.cloneNode(true);c.removeAttribute('id');var w=document.createElement('div');w.className='xq';w.appendChild(c);v.querySelector('.cw').appendChild(w);v.classList.add('done');v.scrollTop=0},950)}
 env.onclick=open;env.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();open()}};
-function close(target){document.documentElement.style.overflow='';v.parentNode.removeChild(v);var t=$(target);if(t)setTimeout(function(){t.scrollIntoView({behavior:'smooth'})},60)}
+function close(target){document.documentElement.style.overflow='';if(history.replaceState)history.replaceState(null,'','/christmaspage');v.parentNode.removeChild(v);var t=$(target);if(t)setTimeout(function(){t.scrollIntoView({behavior:'smooth'})},60)}
 v.querySelector('.b1').onclick=function(e){e.preventDefault();close('xecard')};
 v.querySelector('.b2').onclick=function(e){e.preventDefault();close('xcrack')};
 }
-if(/[#&](e|card)=/.test(location.hash)){if(document.readyState=='complete')setTimeout(show,300);else window.addEventListener('load',function(){setTimeout(show,300)})}
+function cov(){var k=$('kxcov');if(k)k.parentNode.removeChild(k)}
+if(/[#&](e|card)=/.test(location.hash)){if(document.readyState!='loading')setTimeout(show,0);else document.addEventListener('DOMContentLoaded',function(){setTimeout(show,0)});window.addEventListener('load',function(){setTimeout(cov,1500)})}else cov();
 })();

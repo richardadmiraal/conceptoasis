@@ -1,0 +1,7 @@
+<!-- Kai-C: ecard cover (top of widget 1). Hides the page while a card link opens; reads admiraal.ca/card#CODE cards. Dec 17, 2026 -->
+<script>(function(){var h=location.hash,m=h.match(/^#c=([2-9A-HJ-NP-Z]{5,8})$/i);if(!m&&!/[#&](e|card)=/.test(h))return;
+var s=document.createElement('style');s.textContent='#kxcov{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147482999;background:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,#f6ecd9 60%,#efe0c4 100%);display:flex;align-items:center;justify-content:center;font:700 16px Montserrat,Arial,sans-serif;color:#7a0f22;letter-spacing:.04em}';document.head.appendChild(s);
+var c=document.createElement('div');c.id='kxcov';c.textContent='Opening your card\u2026';(document.body||document.documentElement).appendChild(c);
+if(!m)return;var code=m[1].toUpperCase();
+try{var x=new XMLHttpRequest();x.open('GET','https://conceptoasis.com/api/cards?c='+code,false);x.send();var j=JSON.parse(x.responseText);if(x.status==200&&j.d){window.kxCardCode=code;history.replaceState(null,'','/christmaspage#e='+j.d);return}}catch(err){}
+c.parentNode.removeChild(c);history.replaceState(null,'','/christmaspage#xecard')})();</script>
