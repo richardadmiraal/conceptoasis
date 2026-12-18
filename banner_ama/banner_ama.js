@@ -5,12 +5,13 @@
    Every banner says it's an ad and who the sponsor is. Max 12 recos in a folder; banners use U + 3. */
 (function(){
   var C={
-    'admiraal':{sponsor:'Admiraal Real Estate',mark:'admiraal.ca',love:'a 21-year REALTOR\u00ae',campaign:'admiraal-ecard',dz:'what\u2019s it worth?',
+    'admiraal':{sponsor:'Admiraal Real Estate',mark:'admiraal.ca',theme:'adm',img:'https://s.realtyninja.com/static/media/med/11330_f73ae7de_Admiraal_Real_Estate_-_logo.png',love:'CADREB President\u2019s Club 33 years in a row',campaign:'admiraal-reco',dz:'my reco',
       disc:'Richard Admiraal, REALTOR\u00ae \u00b7 Admiraal Real Estate \u00b7 Advantage Property Management - Real Estate Division',
-      lines:['Thinking of a move in 2027?','What is your home worth? Free CMA report.','Every MLS\u00ae listing, Chilliwack to Abbotsford East.','CADREB President\u2019s Club 33 years in a row.'],
-      u:{l:'admiraal.ca',h:'https://www.admiraal.ca/'},
-      three:[{l:'CMA report',h:'https://www.admiraal.ca/cmareport'},{l:'price drops',h:'https://www.admiraal.ca/chilliwack-price-drops'},{l:'ChristmasPage',h:'https://www.admiraal.ca/christmaspage'}],
-      cta:'Free CMA report \u2192',href:'https://www.admiraal.ca/cmareport',logo:'<svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22 24 7l18 15v19a2 2 0 0 1-2 2H30V30H18v13H8a2 2 0 0 1-2-2z" fill="currentColor"/><path d="M20 21h8v6h-8z" fill="#fff"/></svg>',box:'<svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M22 58 60 26l38 32v44a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="#fff"/><path d="M50 106V78h20v28"/><path d="M14 64 60 24l46 40"/><path d="M78 36V24h12v22"/></svg>'},
+      lines:['Trading real estate property assets in the current real estate market in Chilliwack.','Follow new listings here.'],
+      reco:'https://profile.recomemo.com/admiraalrealestate',
+      u:{l:'my profile',h:'https://profile.recomemo.com/admiraalrealestate'},
+      three:[{l:'admiraal.ca',h:'https://www.admiraal.ca/'},{l:'CMA Report',h:'https://www.admiraal.ca/cmareport'},{l:'Search Hubs',h:'https://www.admiraal.ca/'}],
+      cta:'Follow new listings \u2192',href:'https://www.admiraal.ca/chilliwack',box:'<svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M22 58 60 26l38 32v44a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="#fff"/><path d="M50 106V78h20v28"/><path d="M14 64 60 24l46 40"/><path d="M78 36V24h12v22"/></svg>'},
     'file-xo':{sponsor:'File XO',mark:'file-xo',love:'we love deal sheets!',
       lines:['Drop your deal. CLaiRE sorts it.','Deal sheets, done before you’re home.','One fair deal for your brokerage.','Every member gets a recomemo profile.'],
       u:{l:'file-xo.com',h:'https://file-xo.com/'},
@@ -36,6 +37,14 @@
   '.bama.box{width:300px}.bama.box .fold{grid-template-columns:1fr;gap:10px;min-height:250px;padding:16px;align-content:space-between}.bama.box .hl{font-size:21px}'+
   '.bama.strip{width:320px}.bama.strip .fold{grid-template-columns:1fr auto;gap:10px;min-height:100px;padding:10px 12px}.bama.strip .mk{font-size:20px}.bama.strip .hl{font-size:14px}.bama.strip .u3,.bama.strip .love{display:none}.bama.strip .go{padding:8px 12px;font-size:13px}.bama.strip .brand,.bama.strip .mid{grid-column:1}.bama.strip .go{grid-column:2;grid-row:1/3}'+
   '@media(max-width:760px){.bama.leader{width:320px}.bama.leader .fold{grid-template-columns:1fr auto;min-height:100px;padding:10px 12px}.bama.leader .u3,.bama.leader .love{display:none}.bama.leader .mk{font-size:20px}.bama.leader .hl{font-size:14px}.bama.leader .brand,.bama.leader .mid{grid-column:1}.bama.leader .go{grid-column:2;grid-row:1/3;padding:8px 12px;font-size:13px}}'+
+  /* Admiraal Real Estate brand: navy, fuchsia hard shadow, green go button, Montserrat + Raleway */
+  '.bama.adm{--n:#0a1461;--i:#161e4a;font-family:Raleway,"Open Sans",sans-serif}.bama.adm .tab{background:#0a1461;font:700 11px/1.4 Montserrat,sans-serif;letter-spacing:.06em}'+
+  '.bama.adm .fold{border-color:#0a1461;box-shadow:6px 5px 0 #d61e6e;background:linear-gradient(135deg,#fff 55%,#eef1ff)}'+
+  '.bama.adm .mk img{display:block;height:26px;width:auto;max-width:100%}.bama.adm .love{color:#d61e6e;font:700 11px/1.3 Montserrat,sans-serif}'+
+  '.bama.adm .hl{font:800 17px/1.2 Montserrat,sans-serif;color:#0a1461}.bama.adm.box .hl{font-size:17px}'+
+  '.bama.adm .u3 a{border-color:#0a1461;color:#0a1461;font-family:Montserrat,sans-serif}.bama.adm .u3 a b{background:#0a1461}.bama.adm .u3 a:nth-child(2),.bama.adm .u3 a:nth-child(3),.bama.adm .u3 a:nth-child(4){background:#fff}.bama.adm .u3 a:first-child{background:#fde7f2;border-color:#d61e6e}.bama.adm .u3 a:first-child b{background:#d61e6e}'+
+  '.bama.adm .go{background:#12a150;font-family:Montserrat,sans-serif}.bama.adm .go:hover{background:#0e8a44}'+
+  '.bama.adm .dz{color:#0a1461;background:radial-gradient(circle at 30% 25%,#fff,#e8ecff)}.bama.adm .disc{font-family:Raleway,sans-serif}'+
   /* recomemo: black folder, mint and pink, dotted like the pills */
   '.bama.rcm{--n:#0b0b0d}.bama.rcm .fold{border-width:3px;box-shadow:6px 5px 0 #0b0b0d}.bama.rcm .tab{background:#0b0b0d;color:#66ffd1}'+
   '.bama.rcm .go{background:#66ffd1;color:#0b0b0d;border:2.5px solid #0b0b0d}.bama.rcm .go:hover{background:#2ee6b8}'+
@@ -62,16 +71,16 @@
   function tag(h,site,camp){ var u=new URL(h); u.searchParams.set('utm_source','banner_ama'); u.searchParams.set('utm_medium',site); u.searchParams.set('utm_campaign',camp||'file-xo-launch'); return u.href; }
   function draw(el){ var c=C[el.getAttribute('data-banner-ama')]; if(!c) return; var size=el.getAttribute('data-size')||'leader', site=el.getAttribute('data-site')||'admiraal', camp=c.campaign;
     var mk=esc(c.mark).replace('-xo','-<i>xo</i>');
-    el.className='bama '+size+(site==='recomemo'?' rcm':''); el.setAttribute('role','complementary'); el.setAttribute('aria-label','Advertisement: '+c.sponsor);
+    el.className='bama '+size+(site==='recomemo'?' rcm':'')+(c.theme?' '+c.theme:''); el.setAttribute('role','complementary'); el.setAttribute('aria-label','Advertisement: '+c.sponsor);
     el.innerHTML='<span class="tab">Ad · Sponsor: '+esc(c.sponsor)+'</span><div class="fold">'+
-      '<a class="dz" href="'+tag(c.reco||c.href,site,camp)+'" rel="sponsored noopener" target="_blank" aria-label="'+esc(c.dz||'drop zone')+'">'+(c.box||'')+'<span>'+esc(c.dz||'drop zone')+'</span></a>'+'<div class="brand"><div class="mk">'+(c.logo||'')+'<span>'+mk+'</span></div><div class="love">'+esc(c.love)+'</div></div>'+
+      '<a class="dz" href="'+tag(c.reco||c.href,site,camp)+'" rel="sponsored noopener" target="_blank" aria-label="'+esc(c.dz||'drop zone')+'">'+(c.box||'')+'<span>'+esc(c.dz||'drop zone')+'</span></a>'+'<div class="brand"><div class="mk">'+(c.img?'<img src="'+c.img+'" alt="'+esc(c.sponsor)+'">':(c.logo||'')+'<span>'+mk+'</span>')+'</div><div class="love">'+esc(c.love)+'</div></div>'+
       '<div class="mid"><div class="hl" aria-live="off">'+esc(c.lines[0])+'</div><div class="u3"><a href="'+tag(c.u.h,site,camp)+'" rel="sponsored noopener" target="_blank"><b>U</b>'+esc(c.u.l)+'</a>'+
         c.three.map(function(x,i){ return '<a href="'+tag(x.h,site,camp)+'" rel="sponsored noopener" target="_blank"><b>'+(i+1)+'</b>'+esc(x.l)+'</a>'; }).join('')+'</div></div>'+
       '<a class="go" href="'+tag(c.href,site,camp)+'" rel="sponsored noopener" target="_blank">'+esc(c.cta)+'</a></div>'+
       '<div class="disc">'+(c.disc?esc(c.disc)+' · ':'')+'Banner_ama · co|co</div>';
     var hl=el.querySelector('.hl'), i=0, still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!still) setInterval(function(){ hl.style.opacity=0; setTimeout(function(){ i=(i+1)%c.lines.length; hl.textContent=c.lines[i]; hl.style.opacity=1; },500); },4500); }
-  function go(){ if(!document.getElementById('bama-css')){ var s=document.createElement('style'); s.id='bama-css'; s.textContent=CSS; document.head.appendChild(s); }
+  function go(){ if(!document.getElementById('bama-css')){ var s=document.createElement('style'); s.id='bama-css'; s.textContent=CSS; document.head.appendChild(s); if(!document.getElementById('bama-fonts')){ var f=document.createElement('link'); f.id='bama-fonts'; f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Raleway:wght@500;600&display=swap'; document.head.appendChild(f); } }
     [].forEach.call(document.querySelectorAll('[data-banner-ama]'),draw); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
