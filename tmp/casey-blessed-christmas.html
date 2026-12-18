@@ -3,8 +3,9 @@
 <style>
 .kxcasey{max-width:900px;margin:24px auto 40px;padding:0 15px;font-family:Raleway,Arial,sans-serif;color:#1c2340;box-sizing:border-box}
 .kxcasey *{box-sizing:border-box}
-.kxcasey .scene{position:relative;border:3px solid #0b0b0d;border-radius:0 14px 14px 14px;overflow:hidden;box-shadow:6px 5px 0 #0b0b0d;background:#0d1b3d}
+.kxcasey .scene{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(13,27,61,.28);background:#0d1b3d}
 .kxcasey .tabr{display:inline-block;margin:0 0 -3px;padding:4px 12px;border-radius:8px 8px 0 0;background:#0b0b0d;color:#66ffd1;font:700 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.kxcasey .art{position:relative}
 .kxcasey svg.ch{display:block;width:100%;height:auto}
 .kxcasey .snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2.5px 2.5px at 10% 10%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 30% 40%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 55% 20%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 75% 55%,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 90% 30%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 45% 75%,#fff 50%,transparent 51%);background-size:260px 260px;animation:kxcsn 16s linear infinite;opacity:.85}
 @keyframes kxcsn{from{background-position:0 0}to{background-position:50px 520px}}
@@ -13,34 +14,35 @@
 .kxcasey .playing .win{animation-duration:1.6s}
 @media(prefers-reduced-motion:reduce){.kxcasey .snow,.kxcasey .win{animation:none}}
 .kxcasey svg.in{display:none}.kxcasey .inside svg.in{display:block}.kxcasey .inside svg.ch:not(.in){display:none}.kxcasey .inside .snow{display:none}
-.kxcasey .door{position:absolute;right:14px;bottom:14px;z-index:2;height:40px;padding:0 16px;border:2.5px solid #0b0b0d;border-radius:999px;background:#66ffd1;color:#0b0b0d;font:700 13px Raleway,Arial,sans-serif;cursor:pointer;box-shadow:3px 3px 0 #0b0b0d}
-.kxcasey .door:hover{background:#2ee6b8}
+.kxcasey .door{position:absolute;right:14px;bottom:14px;z-index:3;height:40px;padding:0 18px;border:1px solid rgba(255,255,255,.6);border-radius:999px;background:#8e1d2c;color:#fff;font:600 14px Raleway,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.kxcasey .door:hover{background:#a8243a}
 .kxcasey .inside .title h2{color:#3a2414!important;text-shadow:none}.kxcasey .inside .title p{color:#7a0f22;text-shadow:none}
 .kxcasey .title{position:absolute;left:0;right:0;top:12px;text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45)}
 .kxcasey .title h2{color:#fff!important;margin:0;font:700 clamp(24px,4vw,38px)/1.1 "Playfair Display",Georgia,serif}
 .kxcasey .title p{margin:4px 0 0;font:italic 600 clamp(14px,2vw,18px) "Playfair Display",Georgia,serif;color:#f6e7b8}
-.kxcasey .pl{margin-top:22px;background:#fff;border:3px solid #0b0b0d;border-radius:14px;box-shadow:6px 5px 0 #0b0b0d;padding:16px 18px}
-.kxcasey .now{display:flex;align-items:center;gap:14px}
-.kxcasey .pp{flex:none;width:56px;height:56px;border-radius:50%;border:2.5px solid #0b0b0d;cursor:pointer;background:#66ffd1;color:#0b0b0d;display:grid;place-items:center}
-.kxcasey .pp svg{width:24px;height:24px}
-.kxcasey .pp:hover{background:#2ee6b8}
+.kxcasey .board{display:none;position:absolute;z-index:2;right:2.5%;top:14%;width:32%;max-height:68%;overflow:auto;background:linear-gradient(#6b4529,#4f321c);border:5px solid #3a2414;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.4);padding:10px 10px 8px;color:#f6e7b8}
+.kxcasey .inside .board{display:block}
+.kxcasey .board h3{margin:0 0 6px;text-align:center;font:700 15px/1.2 "Playfair Display",Georgia,serif;color:#f6e7b8;letter-spacing:.04em}
+.kxcasey .now{display:flex;align-items:center;gap:10px;padding:6px 4px 8px;border-bottom:1px solid rgba(246,231,184,.25)}
+.kxcasey .pp{flex:none;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;background:#f6e7b8;color:#3a2414;display:grid;place-items:center}
+.kxcasey .pp svg{width:20px;height:20px}
+.kxcasey .pp:hover{background:#fff3cf}
 .kxcasey .nt{flex:1;min-width:0}
-.kxcasey .nt b{display:block;font:700 18px/1.2 "Playfair Display",Georgia,serif;color:#1c2340}
-.kxcasey .nt span{font:600 13px Raleway,Arial,sans-serif;color:#6b5a48}
-.kxcasey .bar{height:6px;border-radius:3px;background:#eadfc8;margin-top:8px;overflow:hidden}
-.kxcasey .bar i{display:block;height:100%;width:0;background:#e8288a}
-.kxcasey ol{margin:14px 0 0;padding:0;list-style:none;columns:2;column-gap:22px}
-.kxcasey li{break-inside:avoid}
-.kxcasey li button{width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:7px 8px;border-radius:8px;font:600 14.5px/1.3 Raleway,Arial,sans-serif;color:#1c2340}
-.kxcasey li button:hover{background:#f3ead6}
-.kxcasey li button[aria-current="true"]{background:#66ffd1;color:#0b0b0d;outline:2px solid #0b0b0d}
-.kxcasey li em{font-style:normal;opacity:.6;margin-right:6px}
-.kxcasey .note{margin-top:12px;font:500 13px/1.5 Raleway,Arial,sans-serif;color:#6b5a48}
-@media(max-width:600px){.kxcasey ol{columns:1}}
+.kxcasey .nt b{display:block;font:700 14px/1.2 "Playfair Display",Georgia,serif;color:#fff}
+.kxcasey .nt span{font:600 11px Raleway,Arial,sans-serif;color:#d9c4a0}
+.kxcasey .bar{height:4px;border-radius:2px;background:rgba(246,231,184,.25);margin-top:6px;overflow:hidden}
+.kxcasey .bar i{display:block;height:100%;width:0;background:#f2c14e}
+.kxcasey ol{margin:6px 0 0;padding:0;list-style:none}
+.kxcasey li button{width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:4px 6px;border-radius:5px;font:600 12.5px/1.3 Raleway,Arial,sans-serif;color:#f6e7b8}
+.kxcasey li button:hover{background:rgba(255,255,255,.1)}
+.kxcasey li button[aria-current="true"]{background:#f6e7b8;color:#3a2414}
+.kxcasey li em{font-style:normal;display:inline-block;min-width:20px;opacity:.7}
+.kxcasey .note{margin:16px 4px 0;font:500 14px/1.6 Raleway,Arial,sans-serif;color:#5b5045;text-align:center}
+@media(max-width:700px){.kxcasey .board,.kxcasey .inside .board{display:block;position:static;width:auto;max-height:none;margin-top:12px;border-width:4px}.kxcasey .scene{overflow:visible;background:none;box-shadow:none}.kxcasey .art{border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(13,27,61,.25)}}
 </style>
 <section class="kxcasey" aria-label="Casey Admiraal, A Blessed Christmas">
-<span class="tabr">reco · faith sphere</span>
 <div class="scene" id="kxcScene">
+<div class="art">
 <svg class="ch" viewBox="0 0 900 520" role="img" aria-label="A little old church in the snow at night, outside the domed cities, with a forest and a wolf on the hill">
 <defs>
 <linearGradient id="kxcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1633"/><stop offset=".65" stop-color="#1d3366"/><stop offset="1" stop-color="#3a4f86"/></linearGradient>
@@ -220,17 +222,20 @@
 <rect width="900" height="520" fill="url(#kxiLight)"/>
 </svg>
 <div class="snow"></div>
-<button type="button" class="door" id="kxcDoor">Step inside</button>
+<button type="button" class="door" id="kxcDoor">Step inside to listen</button>
 <div class="title"><h2>Casey Admiraal</h2><p>A Blessed Christmas</p></div>
 </div>
-<div class="pl">
+<div class="board" aria-label="Hymn board: tonight's hymns">
+<h3>Tonight’s hymns</h3>
 <div class="now">
 <button type="button" class="pp" id="kxcPP" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
 <div class="nt"><b id="kxcT">Excelsis Deo</b><span>Casey Admiraal at the organ</span><div class="bar"><i id="kxcBar"></i></div></div>
 </div>
 <ol id="kxcL"></ol>
-<p class="note">Casey recorded A Blessed Christmas on his Johannus organ, in the living room of his home: his own arrangements of old hymns and carols. His son Richard introduced him to the recording crew and producer, and is pleased to send these songs out again.</p>
 </div>
+</div>
+<p class="note">Casey recorded A Blessed Christmas on his Johannus organ, in the living room of his home: his own arrangements of old hymns and carols. His son Richard introduced him to the recording crew and producer, and is pleased to send these songs out again.</p>
+
 <audio id="kxcA" preload="none"></audio>
 </section>
 <script>
@@ -249,7 +254,7 @@ A.onpause=function(){pp.innerHTML=PLAY;pp.setAttribute('aria-label','Play');sc.c
 A.ontimeupdate=function(){if(A.duration)bar.style.width=(A.currentTime/A.duration*100)+'%'};
 A.onended=function(){if(cur<T.length-1)go(cur+1,true)};
 A.onerror=function(){tt.textContent='Casey’s recordings are being added. Please check back soon.';pp.innerHTML=PLAY};
-var door=document.getElementById('kxcDoor');function inside(on){sc.classList.toggle('inside',on);door.textContent=on?'Back outside':'Step inside'}
+var door=document.getElementById('kxcDoor');function inside(on){sc.classList.toggle('inside',on);door.textContent=on?'Back outside':'Step inside to listen'}
 door.onclick=function(){inside(!sc.classList.contains('inside'))};
 btns[0].setAttribute('aria-current','true');
 })();
