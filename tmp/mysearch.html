@@ -1,0 +1,92 @@
+<!-- Kai-C: "Customize your search" (admiraal.ca/mysearch), preview Dec 18, 2026. Builds a quick-mls-search-results link; "Save my search" keeps it as a short private link (conceptoasis.com/api/cards, kind listings, deleted after 90 days). Montserrat + Raleway. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Raleway:wght@500;600&display=swap">
+<style>
+.kxms{max-width:980px;margin:24px auto 40px;padding:0 15px;font-family:Raleway,Arial,sans-serif;color:#161e4a;box-sizing:border-box}
+.kxms *{box-sizing:border-box}
+.kxms h1{margin:0 0 6px;font:800 32px/1.15 Montserrat,Arial,sans-serif;color:#0a1461}
+.kxms .lead{margin:0 0 22px;font:500 16px/1.5 Raleway,Arial,sans-serif}
+.kxms .saved{display:none;margin:0 0 18px;padding:12px 16px;border-radius:10px;background:#eafaf1;border:2px solid #12a150;font:600 15px/1.4 Raleway,Arial,sans-serif}
+.kxms .box{border:2.5px solid #0a1461;border-radius:12px;box-shadow:6px 5px 0 #d61e6e;background:#fff;padding:20px 22px;display:flex;flex-direction:column;gap:18px}
+.kxms fieldset{border:0;margin:0;padding:0}
+.kxms legend{padding:0;margin:0 0 8px;font:800 13px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5b6b85}
+.kxms .chips{display:flex;flex-wrap:wrap;gap:8px}
+.kxms .chips label{position:relative;cursor:pointer}
+.kxms .chips input{position:absolute;opacity:0;pointer-events:none}
+.kxms .chips span{display:inline-block;padding:8px 14px;border:2px solid #0a1461;border-radius:999px;font:700 13.5px Montserrat,Arial,sans-serif;color:#0a1461;background:#fff}
+.kxms .chips label:hover span{background:#eef1ff}
+.kxms .chips input:checked+span{background:#0a1461;color:#fff}
+.kxms .chips input:focus-visible+span{outline:3px solid #d61e6e;outline-offset:2px}
+.kxms .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kxms .row label{display:flex;flex-direction:column;gap:5px;font:700 13px Montserrat,Arial,sans-serif;color:#0a1461}
+.kxms select{height:44px;border:2px solid #0a1461;border-radius:8px;padding:0 10px;font:600 14px Raleway,Arial,sans-serif;color:#161e4a;background:#fff}
+.kxms .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kxms .acts button,.kxms .share a,.kxms .share button{height:46px;padding:0 20px;border:0;border-radius:999px;cursor:pointer;font:700 14px Montserrat,Arial,sans-serif;text-decoration:none;display:inline-flex;align-items:center}
+.kxms .go{background:#12a150;color:#fff}.kxms .go:hover{background:#0e8a44}
+.kxms .sv{background:#fff;color:#0a1461;border:2px solid #0a1461!important}.kxms .sv:hover{background:#eef1ff}
+.kxms .count{font:600 14px Raleway,Arial,sans-serif;color:#5b6b85}
+.kxms .share{display:none;flex-direction:column;gap:10px;padding:14px 16px;border-radius:10px;background:#f7f8ff;border:2px dashed #0a1461}
+.kxms .share .ln{font:700 16px Montserrat,Arial,sans-serif;color:#0a1461;word-break:break-all}
+.kxms .share .bt{display:flex;flex-wrap:wrap;gap:8px}
+.kxms .share a,.kxms .share button{height:40px;padding:0 14px;font-size:13px;background:#0a1461;color:#fff}
+.kxms .priv{margin-top:22px;padding:16px 18px;border-radius:10px;background:#f7f8fc;font:500 14px/1.55 Raleway,Arial,sans-serif}
+.kxms .priv h2{margin:0 0 6px;font:800 16px Montserrat,Arial,sans-serif;color:#0a1461}
+.kxms .priv p{margin:0 0 6px}
+.kxms .cr{margin-top:14px;font:500 12px/1.5 Raleway,Arial,sans-serif;color:#5b6b85}
+@media(max-width:700px){.kxms .row{grid-template-columns:repeat(2,minmax(0,1fr))}.kxms h1{font-size:26px}}
+</style>
+<section class="kxms" aria-label="Customize your search">
+<h1>Customize your search</h1>
+<p class="lead">Pick your areas, home types, price and size. See every active MLS® listing that fits, then save it as your own private link to come back to.</p>
+<p class="saved" id="kxmsSaved">Your saved search is loaded. Change anything you like, then tap Show my listings.</p>
+<form class="box" id="kxmsF">
+<fieldset><legend>Areas</legend><div class="chips" id="kxmsA"></div></fieldset>
+<fieldset><legend>Home type</legend><div class="chips" id="kxmsT"></div></fieldset>
+<div class="row">
+<label>Min price<select id="kxmsC"></select></label>
+<label>Max price<select id="kxmsD"></select></label>
+<label>Bedrooms<select id="kxmsB"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
+<label>Bathrooms<select id="kxmsR"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+</div>
+<div class="acts"><button type="submit" class="go">Show my listings →</button><button type="button" class="sv" id="kxmsSave">Save my search</button><span class="count" id="kxmsN"></span></div>
+<div class="share" id="kxmsShare"><span>Your private search link:</span><span class="ln" id="kxmsLink"></span><div class="bt"><button type="button" id="kxmsCopy">Copy the link</button><a id="kxmsMail" href="#" target="_blank" rel="noopener">Email it to me</a><a id="kxmsText" href="#">Text it to me</a></div></div>
+</form>
+<div class="priv">
+<h2>Is my search private?</h2>
+<p>Mostly, because no one else knows about it. Your search lives behind a short link that only you have. It isn't listed anywhere, and search engines can't find it.</p>
+<p>We don't ask for your name, email or phone, and we don't track who opens it. Anyone you share the link with can open it, so share it only with people you'd like to see it. Saved searches are deleted after 90 days.</p>
+<p>Want a heads-up when a new listing fits? Message Richard and he'll set up MLS® alerts for you.</p>
+</div>
+<p class="cr">Listings: MLS® data from the Chilliwack and District Real Estate Board, Fraser Valley Real Estate Board and Greater Vancouver REALTORS®. Richard Admiraal, REALTOR® · Admiraal Real Estate · Advantage Property Management - Real Estate Division.</p>
+</section>
+<script>
+(function(){
+var F=document.getElementById('kxmsF');if(!F)return;
+var A=[['*chilliwack','Chilliwack'],['*sardis','Sardis'],['promontory','Promontory'],['*east-chilliwack','East Chilliwack'],['*yarrow','Yarrow'],['*cultus-lake-area','Cultus Lake'],['*agassiz','Agassiz'],['*harrison-lake','Harrison'],['*hope-area','Hope'],['abbotsford-east','Abbotsford East'],['*abbotsford','All Abbotsford'],['*mission','Mission'],['*langley','Langley']];
+var T=[['single-family-residence','House'],['townhouse','Townhouse'],['apartmentcondo','Apartment / condo'],['half-duplex','Half duplex'],['duplex','Duplex'],['manufactured-home','Manufactured home'],['manufactured-on-land','Manufactured on land'],['land','Land'],['recreational','Recreational']];
+var P=[0,300000,400000,500000,600000,700000,800000,900000,1000000,1250000,1500000,2000000,3000000];
+function chips(id,list,name){var d=document.getElementById(id);list.forEach(function(x){var l=document.createElement('label');var i=document.createElement('input');i.type='checkbox';i.name=name;i.value=x[0];var s=document.createElement('span');s.textContent=x[1];l.appendChild(i);l.appendChild(s);d.appendChild(l)})}
+chips('kxmsA',A,'a');chips('kxmsT',T,'t');
+function money(v){return v>=1000000?'$'+(v/1000000)+'M':'$'+(v/1000)+'K'}
+var c=document.getElementById('kxmsC'),dd=document.getElementById('kxmsD');
+c.add(new Option('Any',''));dd.add(new Option('Any',''));P.slice(1).forEach(function(v){c.add(new Option(money(v),v));dd.add(new Option(money(v),v))});
+function q(){var p=['status=A'];var a=[].map.call(F.querySelectorAll('input[name=a]:checked'),function(i){return i.value});var t=[].map.call(F.querySelectorAll('input[name=t]:checked'),function(i){return i.value});
+(a.length?a:['*-1']).forEach(function(v){p.push('a='+encodeURIComponent(v))});(t.length?t:['-1']).forEach(function(v){p.push('t='+encodeURIComponent(v))});
+[['b','kxmsB'],['r','kxmsR'],['c','kxmsC'],['d','kxmsD']].forEach(function(k){var v=document.getElementById(k[1]).value;if(v)p.push(k[0]+'='+v)});
+p.push('i=-1','order=listdate-desc','view=grid','search=1');return p.join('&')}
+function url(){return 'https://www.admiraal.ca/quick-mls-search-results?'+q()}
+function load(s){var o={};s.split('&').forEach(function(kv){var x=kv.split('=');var k=x[0],v=decodeURIComponent(x[1]||'');(o[k]=o[k]||[]).push(v)});
+[].forEach.call(F.querySelectorAll('input[name=a],input[name=t]'),function(i){i.checked=(o[i.name]||[]).indexOf(i.value)>-1});
+[['b','kxmsB'],['r','kxmsR'],['c','kxmsC'],['d','kxmsD']].forEach(function(k){if(o[k[0]])document.getElementById(k[1]).value=o[k[0]][0]})}
+var tm;function count(){clearTimeout(tm);tm=setTimeout(function(){var n=document.getElementById('kxmsN');n.textContent='Counting…';fetch('/quick-mls-search-results?'+q(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.replace(/<[^>]+>/g,' ').match(/of\s+([\d,]+)\s+results/i);n.textContent=m?m[1]+' active listings fit':(/No (?:listings|results)/i.test(h)?'No active listings fit yet. Try a wider search.':'')}).catch(function(){n.textContent=''})},400)}
+F.addEventListener('change',count);
+F.onsubmit=function(e){e.preventDefault();window.open(url(),'_blank','noopener')};
+document.getElementById('kxmsSave').onclick=function(){var b=this;b.disabled=true;b.textContent='Saving…';
+fetch('https://conceptoasis.com/api/cards',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:'listings',d:q()})}).then(function(r){return r.ok?r.json():null}).then(function(j){b.disabled=false;b.textContent='Save my search';if(!j||!j.c){alert('Saving did not work just now. Your search still works with Show my listings.');return}
+var L='https://www.admiraal.ca/mysearch#'+j.c;document.getElementById('kxmsLink').textContent=L;var sh=document.getElementById('kxmsShare');sh.style.display='flex';
+var body='My home search on admiraal.ca: '+L;document.getElementById('kxmsMail').href='https://mail.google.com/mail/?view=cm&fs=1&su='+encodeURIComponent('My home search')+'&body='+encodeURIComponent(body);
+document.getElementById('kxmsText').href='sms:'+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
+document.getElementById('kxmsCopy').onclick=function(){var x=this;if(navigator.clipboard)navigator.clipboard.writeText(L).then(function(){x.textContent='Link copied'})}}).catch(function(){b.disabled=false;b.textContent='Save my search'})};
+var code=(location.hash||'').replace(/^#/,'').toUpperCase();
+if(/^[2-9A-HJ-NP-Z]{5,8}$/.test(code)){fetch('https://conceptoasis.com/api/cards?c='+code).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.k=='listings'&&j.d){load(j.d);document.getElementById('kxmsSaved').style.display='block';count()}})}else count();
+})();
+</script>
