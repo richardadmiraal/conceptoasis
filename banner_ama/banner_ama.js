@@ -5,13 +5,13 @@
    Every banner says it's an ad and who the sponsor is. Max 12 recos in a folder; banners use U + 3. */
 (function(){
   var C={
-    'admiraal':{sponsor:'Admiraal Real Estate',mark:'admiraal.ca',theme:'adm',img:'https://s.realtyninja.com/static/media/med/11330_f73ae7de_Admiraal_Real_Estate_-_logo.png',love:'for when you just want to search real estate in Chilliwack and District, Fraser Valley, GVR',campaign:'admiraal-reco',dz:'my reco',
+    'admiraal':{sponsor:'Admiraal Real Estate',mark:'admiraal.ca',theme:'adm',pic:'https://conceptoasis.com/banner_ama/admiraal/aa-reco.png',bg:'https://conceptoasis.com/banner_ama/admiraal/aa-bg.png',love:'for when you just want to search real estate in Chilliwack and District, Fraser Valley, GVR',campaign:'admiraal-reco',dz:'my reco',
       disc:'Richard Admiraal, REALTOR\u00ae \u00b7 Admiraal Real Estate \u00b7 Advantage Property Management - Real Estate Division',
-      lines:['Trading real estate property assets in the current real estate market in Chilliwack.','Follow new listings here.','CADREB President\u2019s Club 33 years in a row.'],
+      lines:['Trading real estate property assets in the current real estate market in Chilliwack.','Follow new listings here.'],
       reco:'https://profile.recomemo.com/admiraalrealestate',
       u:{l:'my profile',h:'https://profile.recomemo.com/admiraalrealestate'},
       three:[{l:'admiraal.ca',h:'https://www.admiraal.ca/'},{l:'CMA Report',h:'https://www.admiraal.ca/cmareport'},{l:'Search Hubs',h:'https://www.admiraal.ca/'}],
-      cta:'Follow new listings \u2192',href:'https://www.admiraal.ca/chilliwack',box:'<svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M22 58 60 26l38 32v44a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="#fff"/><path d="M50 106V78h20v28"/><path d="M14 64 60 24l46 40"/><path d="M78 36V24h12v22"/></svg>'},
+      cta:'Follow new listings \u2192',href:'https://www.admiraal.ca/chilliwack'},
     'file-xo':{sponsor:'File XO',mark:'file-xo',love:'we love deal sheets!',
       lines:['Drop your deal. CLaiRE sorts it.','Deal sheets, done before you’re home.','One fair deal for your brokerage.','Every member gets a recomemo profile.'],
       u:{l:'file-xo.com',h:'https://file-xo.com/'},
@@ -48,6 +48,10 @@
   '.bama.adm.box .fold{gap:6px;padding:10px 14px}.bama.adm.box .mk img{height:22px}.bama.adm.box .love{font-size:10px;line-height:1.3}.bama.adm.box .dz{width:80px}.bama.adm.box .fold{grid-template-columns:1fr 80px!important}'+
   '.bama.adm.box .hl{font-size:14.5px;line-height:1.2}.bama.adm .u3{gap:4px;margin-top:5px}.bama.adm .u3 a{font-size:11px;padding:3px 8px 3px 3px}.bama.adm.box .go{padding:8px 14px;font-size:13px;text-align:center}'+
   '.bama.adm.leader .fold{gap:12px;padding:8px 14px}.bama.adm.leader .mk img{height:22px}.bama.adm.leader .love{font-size:10px;line-height:1.25;max-width:170px}.bama.adm.leader .u3{display:none}.bama.adm.leader .hl{font-size:15px;line-height:1.2}.bama.adm.leader .dz{width:64px}'+
+  '.bama.adm .fold{background-repeat:no-repeat;background-position:right -30px bottom -20px,0 0;background-size:78% auto,auto}'+
+  '.bama.adm .mk{font:800 22px/1 Montserrat,sans-serif;color:#0a1461;letter-spacing:-.02em}'+
+  '.bama .dz .pic{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.bama.adm .dz{padding:0;background:none;box-shadow:0 3px 10px rgba(10,20,97,.25);border:3px solid #fff;overflow:hidden}.bama.adm .dz span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'+
+  '.bama.adm.leader .fold{background-position:right 150px center,0 0;background-size:auto 150%,auto}'+
   /* recomemo: black folder, mint and pink, dotted like the pills */
   '.bama.rcm{--n:#0b0b0d}.bama.rcm .fold{border-width:3px;box-shadow:6px 5px 0 #0b0b0d}.bama.rcm .tab{background:#0b0b0d;color:#66ffd1}'+
   '.bama.rcm .go{background:#66ffd1;color:#0b0b0d;border:2.5px solid #0b0b0d}.bama.rcm .go:hover{background:#2ee6b8}'+
@@ -75,8 +79,8 @@
   function draw(el){ var c=C[el.getAttribute('data-banner-ama')]; if(!c) return; var size=el.getAttribute('data-size')||'leader', site=el.getAttribute('data-site')||'admiraal', camp=c.campaign;
     var mk=esc(c.mark).replace('-xo','-<i>xo</i>');
     el.className='bama '+size+(site==='recomemo'?' rcm':'')+(c.theme?' '+c.theme:''); el.setAttribute('role','complementary'); el.setAttribute('aria-label','Advertisement: '+c.sponsor);
-    el.innerHTML='<span class="tab">Ad · Sponsor: '+esc(c.sponsor)+'</span><div class="fold">'+
-      '<a class="dz" href="'+tag(c.reco||c.href,site,camp)+'" rel="sponsored noopener" target="_blank" aria-label="'+esc(c.dz||'drop zone')+'">'+(c.box||'')+'<span>'+esc(c.dz||'drop zone')+'</span></a>'+'<div class="brand"><div class="mk">'+(c.img?'<img src="'+c.img+'" alt="'+esc(c.sponsor)+'">':(c.logo||'')+'<span>'+mk+'</span>')+'</div><div class="love">'+esc(c.love)+'</div></div>'+
+    el.innerHTML='<span class="tab">Ad · Sponsor: '+esc(c.sponsor)+'</span><div class="fold"'+(c.bg?' style="background-image:url('+c.bg+'),linear-gradient(135deg,#fff 55%,#eef1ff)"':'')+'>'+
+      '<a class="dz" href="'+tag(c.reco||c.href,site,camp)+'" rel="sponsored noopener" target="_blank" aria-label="'+esc(c.dz||'drop zone')+'">'+(c.pic?'<img class="pic" src="'+c.pic+'" alt="">':(c.box||''))+'<span>'+esc(c.dz||'drop zone')+'</span></a>'+'<div class="brand"><div class="mk">'+(c.img?'<img src="'+c.img+'" alt="'+esc(c.sponsor)+'">':(c.logo||'')+'<span>'+mk+'</span>')+'</div><div class="love">'+esc(c.love)+'</div></div>'+
       '<div class="mid"><div class="hl" aria-live="off">'+esc(c.lines[0])+'</div><div class="u3"><a href="'+tag(c.u.h,site,camp)+'" rel="sponsored noopener" target="_blank"><b>U</b>'+esc(c.u.l)+'</a>'+
         c.three.map(function(x,i){ return '<a href="'+tag(x.h,site,camp)+'" rel="sponsored noopener" target="_blank"><b>'+(i+1)+'</b>'+esc(x.l)+'</a>'; }).join('')+'</div></div>'+
       '<a class="go" href="'+tag(c.href,site,camp)+'" rel="sponsored noopener" target="_blank">'+esc(c.cta)+'</a></div>'+
