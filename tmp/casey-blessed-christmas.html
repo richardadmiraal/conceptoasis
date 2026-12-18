@@ -1,0 +1,99 @@
+<!-- Kai-C: "Casey Admiraal: A Blessed Christmas" (preview, Dec 18, 2026). A little old church in the snow (original drawing); the only thing happening is Casey playing his own organ arrangements of public-domain hymns. Audio: conceptoasis.com/admiraal/casey/ (after Richard's OK). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Raleway:wght@500;600&display=swap">
+<style>
+.kxcasey{max-width:900px;margin:24px auto 40px;padding:0 15px;font-family:Raleway,Arial,sans-serif;color:#1c2340;box-sizing:border-box}
+.kxcasey *{box-sizing:border-box}
+.kxcasey .scene{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(10,20,60,.35);background:#0d1b3d}
+.kxcasey svg.ch{display:block;width:100%;height:auto}
+.kxcasey .snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2.5px 2.5px at 10% 10%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 30% 40%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 55% 20%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 75% 55%,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 90% 30%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 45% 75%,#fff 50%,transparent 51%);background-size:260px 260px;animation:kxcsn 16s linear infinite;opacity:.85}
+@keyframes kxcsn{from{background-position:0 0}to{background-position:50px 520px}}
+.kxcasey .win{animation:kxcwin 3.2s ease-in-out infinite alternate}
+@keyframes kxcwin{from{opacity:.82}to{opacity:1}}
+.kxcasey .playing .win{animation-duration:1.6s}
+@media(prefers-reduced-motion:reduce){.kxcasey .snow,.kxcasey .win{animation:none}}
+.kxcasey .title{position:absolute;left:0;right:0;top:18px;text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.kxcasey .title h2{margin:0;font:700 clamp(24px,4vw,38px)/1.1 "Playfair Display",Georgia,serif}
+.kxcasey .title p{margin:4px 0 0;font:italic 600 clamp(14px,2vw,18px) "Playfair Display",Georgia,serif;color:#f6e7b8}
+.kxcasey .pl{margin-top:18px;background:#fffaf0;border:1px solid #e9dcc0;border-radius:14px;padding:16px 18px}
+.kxcasey .now{display:flex;align-items:center;gap:14px}
+.kxcasey .pp{flex:none;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:#7a0f22;color:#fff;display:grid;place-items:center}
+.kxcasey .pp svg{width:24px;height:24px}
+.kxcasey .pp:hover{background:#a3122f}
+.kxcasey .nt{flex:1;min-width:0}
+.kxcasey .nt b{display:block;font:700 18px/1.2 "Playfair Display",Georgia,serif;color:#1c2340}
+.kxcasey .nt span{font:600 13px Raleway,Arial,sans-serif;color:#6b5a48}
+.kxcasey .bar{height:6px;border-radius:3px;background:#eadfc8;margin-top:8px;overflow:hidden}
+.kxcasey .bar i{display:block;height:100%;width:0;background:#c9a24a}
+.kxcasey ol{margin:14px 0 0;padding:0;list-style:none;columns:2;column-gap:22px}
+.kxcasey li{break-inside:avoid}
+.kxcasey li button{width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:7px 8px;border-radius:8px;font:600 14.5px/1.3 Raleway,Arial,sans-serif;color:#1c2340}
+.kxcasey li button:hover{background:#f3ead6}
+.kxcasey li button[aria-current="true"]{background:#7a0f22;color:#fff}
+.kxcasey li em{font-style:normal;opacity:.6;margin-right:6px}
+.kxcasey .note{margin-top:12px;font:500 13px/1.5 Raleway,Arial,sans-serif;color:#6b5a48}
+@media(max-width:600px){.kxcasey ol{columns:1}}
+</style>
+<section class="kxcasey" aria-label="Casey Admiraal, A Blessed Christmas">
+<div class="scene" id="kxcScene">
+<svg class="ch" viewBox="0 0 900 520" role="img" aria-label="A little old church in the snow at night, its windows glowing">
+<defs>
+<linearGradient id="kxcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1633"/><stop offset=".65" stop-color="#1d3366"/><stop offset="1" stop-color="#3a4f86"/></linearGradient>
+<radialGradient id="kxcGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd884" stop-opacity=".55"/><stop offset="1" stop-color="#ffd884" stop-opacity="0"/></radialGradient>
+<linearGradient id="kxcSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#cfd9ef"/></linearGradient>
+</defs>
+<rect width="900" height="520" fill="url(#kxcSky)"/>
+<g fill="#fff" opacity=".85"><circle cx="90" cy="60" r="1.6"/><circle cx="180" cy="120" r="1.2"/><circle cx="260" cy="40" r="1.4"/><circle cx="640" cy="70" r="1.5"/><circle cx="720" cy="140" r="1.1"/><circle cx="820" cy="50" r="1.6"/><circle cx="560" cy="30" r="1.2"/><circle cx="350" cy="95" r="1"/></g>
+<circle cx="770" cy="95" r="26" fill="#f6efd6" opacity=".9"/>
+<path d="M0 360 Q160 320 320 352 T640 340 T900 350 V520 H0Z" fill="#283c70"/>
+<g fill="#1a2b52"><path d="M70 372 l26 -70 l26 70z"/><path d="M110 380 l20 -54 l20 54z"/><path d="M760 372 l28 -76 l28 76z"/><path d="M808 382 l20 -52 l20 52z"/></g>
+<g fill="#eef3ff"><path d="M78 352 l18 -46 l18 46 q-18 -8 -36 0z" opacity=".7"/><path d="M768 350 l20 -50 l20 50 q-20 -9 -40 0z" opacity=".7"/></g>
+<ellipse cx="450" cy="330" rx="230" ry="150" fill="url(#kxcGlow)"/>
+<g>
+<rect x="360" y="250" width="190" height="130" fill="#e9e2d2"/>
+<path d="M346 256 L455 180 L564 256Z" fill="#6b2a2a"/>
+<path d="M342 258 L455 178 L568 258 L558 262 L455 190 L352 262Z" fill="#fbfdff"/>
+<rect x="420" y="160" width="70" height="98" fill="#e9e2d2"/>
+<path d="M412 164 L455 104 L498 164Z" fill="#6b2a2a"/>
+<path d="M408 166 L455 100 L502 166 L494 168 L455 112 L416 168Z" fill="#fbfdff"/>
+<rect x="452" y="70" width="6" height="34" fill="#d9c27a"/><rect x="442" y="80" width="26" height="6" fill="#d9c27a"/>
+<path class="win" d="M441 196 a14 14 0 0 1 28 0 v26 h-28z" fill="#ffd36b"/>
+<path class="win" d="M382 296 a12 12 0 0 1 24 0 v34 h-24z" fill="#ffcf5e"/>
+<path class="win" d="M504 296 a12 12 0 0 1 24 0 v34 h-24z" fill="#ffcf5e"/>
+<path d="M436 380 v-46 a19 19 0 0 1 38 0 v46z" fill="#5a2f1f"/>
+<path class="win" d="M442 340 a13 13 0 0 1 26 0 v6 h-26z" fill="#ffd36b" opacity=".8"/>
+<rect x="356" y="376" width="198" height="8" fill="#fbfdff"/>
+</g>
+<path d="M0 392 Q220 372 455 386 T900 388 V520 H0Z" fill="url(#kxcSnow)"/>
+<path d="M455 386 C450 430 430 470 400 520 H510 C480 470 462 430 455 386Z" fill="#ffe9b0" opacity=".35"/>
+</svg>
+<div class="snow"></div>
+<div class="title"><h2>Casey Admiraal</h2><p>A Blessed Christmas</p></div>
+</div>
+<div class="pl">
+<div class="now">
+<button type="button" class="pp" id="kxcPP" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+<div class="nt"><b id="kxcT">Excelsis Deo</b><span>Casey Admiraal at the organ</span><div class="bar"><i id="kxcBar"></i></div></div>
+</div>
+<ol id="kxcL"></ol>
+<p class="note">Casey's own organ arrangements of old hymns and carols. Shared with love by his son, Richard Admiraal.</p>
+</div>
+<audio id="kxcA" preload="none"></audio>
+</section>
+<script>
+(function(){
+var A=document.getElementById('kxcA');if(!A)return;
+var BASE='https://conceptoasis.com/admiraal/casey/';
+var T=['Excelsis Deo','Hark the Herald Angels Sing','Silent Night','The Shepherds by Night','Joy to the World','While Shepherds Watch','Comfort Ye My People','Blessed Be the God of Israel','A Great and Mighty Wonder','Glory to God','Full of Glory','Oh Come All Ye Faithful','Nu Zyt Wellecome','Oh Come Emmanuel','All Glory, Laud and Honour'];
+var L=document.getElementById('kxcL'),pp=document.getElementById('kxcPP'),tt=document.getElementById('kxcT'),bar=document.getElementById('kxcBar'),sc=document.getElementById('kxcScene'),cur=0,btns=[];
+var PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+T.forEach(function(n,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<em>'+(i+1)+'</em>';b.appendChild(document.createTextNode(n));b.onclick=function(){go(i,true)};li.appendChild(b);L.appendChild(li);btns.push(b)});
+function src(i){return BASE+(i<9?'0':'')+(i+1)+'.mp3'}
+function go(i,play){cur=i;A.src=src(i);tt.textContent=T[i];btns.forEach(function(b,k){b.setAttribute('aria-current',k==i?'true':'false')});if(play)A.play().catch(function(){})}
+pp.onclick=function(){if(!A.src)go(cur,false);if(A.paused)A.play().catch(function(){});else A.pause()};
+A.onplay=function(){pp.innerHTML=PAUSE;pp.setAttribute('aria-label','Pause');sc.classList.add('playing')};
+A.onpause=function(){pp.innerHTML=PLAY;pp.setAttribute('aria-label','Play');sc.classList.remove('playing')};
+A.ontimeupdate=function(){if(A.duration)bar.style.width=(A.currentTime/A.duration*100)+'%'};
+A.onended=function(){if(cur<T.length-1)go(cur+1,true)};
+btns[0].setAttribute('aria-current','true');
+})();
+</script>
