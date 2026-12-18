@@ -33,16 +33,14 @@ var v=document.createElement('div');v.className='kxev';v.setAttribute('role','di
 v.innerHTML='<div class="sn"></div><div class="in"><div class="kk">A Christmas card for you</div>'+
 '<div class="env" tabindex="0" aria-label="Open your card"><div class="eb"></div><div class="ef"></div><div class="ea"></div><div class="seal">\u2744</div></div>'+
 '<div class="tap">Tap the envelope to open your card</div><div class="cw"></div>'+
-'<div class="bt"><a class="b1" href="#xecard">Make one back</a><a class="b2" href="#xcrack">See the ChristmasPage</a></div>'+
-'<div class="ft">Made on the ChristmasPage at <a href="https://www.admiraal.ca/christmaspage">admiraal.ca</a>. Richard Admiraal, REALTOR\u00ae, Admiraal Real Estate, Advantage Property Management - Real Estate Division.</div></div>';
+'<div class="bt"><a class="b1" href="https://www.admiraal.ca/christmaspage#xecard" target="_blank" rel="noopener">Make one back</a><a class="b2" href="https://www.admiraal.ca/christmaspage" target="_blank" rel="noopener">See the ChristmasPage</a></div>'+
+'<div class="ft">Made on the ChristmasPage at <a href="https://www.admiraal.ca/christmaspage" target="_blank" rel="noopener">admiraal.ca</a>. Richard Admiraal, REALTOR\u00ae, Admiraal Real Estate, Advantage Property Management - Real Estate Division.</div></div>';
 v.querySelector('.ea').textContent=(to?'For '+to:'For you')+(from?' \u00b7 from '+from:'');
 document.body.appendChild(v);document.documentElement.style.overflow='hidden';var kc=$('kxcov');if(kc)kc.parentNode.removeChild(kc);if(window.kxCardCode&&history.replaceState)history.replaceState(null,'','/card#'+window.kxCardCode);
 var env=v.querySelector('.env');
 function open(){if(env.classList.contains('op'))return;env.classList.add('op');setTimeout(function(){var c=card.cloneNode(true);c.removeAttribute('id');var w=document.createElement('div');w.className='xq';w.appendChild(c);v.querySelector('.cw').appendChild(w);v.classList.add('done');v.scrollTop=0},950)}
 env.onclick=open;env.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();open()}};
 function close(target){document.documentElement.style.overflow='';if(history.replaceState)history.replaceState(null,'','/christmaspage');v.parentNode.removeChild(v);var t=$(target);if(t)setTimeout(function(){t.scrollIntoView({behavior:'smooth'})},60)}
-v.querySelector('.b1').onclick=function(e){e.preventDefault();close('xecard')};
-v.querySelector('.b2').onclick=function(e){e.preventDefault();close('xcrack')};
 }
 function cov(){var k=$('kxcov');if(k)k.parentNode.removeChild(k)}
 if(/[#&](e|card)=/.test(location.hash)){if(document.readyState!='loading')setTimeout(show,0);else document.addEventListener('DOMContentLoaded',function(){setTimeout(show,0)});window.addEventListener('load',function(){setTimeout(cov,1500)})}else cov();
