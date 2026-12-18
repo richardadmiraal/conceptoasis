@@ -4,7 +4,7 @@
    Every banner says it's an ad and who the sponsor is. Max 12 recos in a folder; banners use U + 3. */
 (function(){
   var C={
-    'admiraal':{sponsor:'Admiraal Real Estate',mark:'admiraal.ca',love:'a 21-year REALTOR\u00ae',campaign:'admiraal-ecard',
+    'admiraal':{sponsor:'Admiraal Real Estate',mark:'admiraal.ca',love:'a 21-year REALTOR\u00ae',campaign:'admiraal-ecard',dz:'what\u2019s it worth?',
       disc:'Richard Admiraal, REALTOR\u00ae \u00b7 Admiraal Real Estate \u00b7 Advantage Property Management - Real Estate Division',
       lines:['Thinking of a move in 2027?','What is your home worth? Free CMA report.','Every MLS\u00ae listing, Chilliwack to Abbotsford East.','CADREB President\u2019s Club 33 years in a row.'],
       u:{l:'admiraal.ca',h:'https://www.admiraal.ca/'},
@@ -63,7 +63,7 @@
     var mk=esc(c.mark).replace('-xo','-<i>xo</i>');
     el.className='bama '+size+(site==='recomemo'?' rcm':''); el.setAttribute('role','complementary'); el.setAttribute('aria-label','Advertisement: '+c.sponsor);
     el.innerHTML='<span class="tab">Ad · Sponsor: '+esc(c.sponsor)+'</span><div class="fold">'+
-      '<a class="dz" href="'+tag(c.href,site,camp)+'" rel="sponsored noopener" target="_blank" aria-label="drop zone">'+(c.box||'')+'<span>drop zone</span></a>'+'<div class="brand"><div class="mk">'+(c.logo||'')+'<span>'+mk+'</span></div><div class="love">'+esc(c.love)+'</div></div>'+
+      '<a class="dz" href="'+tag(c.href,site,camp)+'" rel="sponsored noopener" target="_blank" aria-label="'+esc(c.dz||'drop zone')+'">'+(c.box||'')+'<span>'+esc(c.dz||'drop zone')+'</span></a>'+'<div class="brand"><div class="mk">'+(c.logo||'')+'<span>'+mk+'</span></div><div class="love">'+esc(c.love)+'</div></div>'+
       '<div class="mid"><div class="hl" aria-live="off">'+esc(c.lines[0])+'</div><div class="u3"><a href="'+tag(c.u.h,site,camp)+'" rel="sponsored noopener" target="_blank"><b>U</b>'+esc(c.u.l)+'</a>'+
         c.three.map(function(x,i){ return '<a href="'+tag(x.h,site,camp)+'" rel="sponsored noopener" target="_blank"><b>'+(i+1)+'</b>'+esc(x.l)+'</a>'; }).join('')+'</div></div>'+
       '<a class="go" href="'+tag(c.href,site,camp)+'" rel="sponsored noopener" target="_blank">'+esc(c.cta)+'</a></div>'+
