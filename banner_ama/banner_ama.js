@@ -5,9 +5,9 @@
    Every banner says it's an ad and who the sponsor is. Max 12 recos in a folder; banners use U + 3. */
 (function(){
   var C={
-    'admiraal':{sponsor:'Admiraal Real Estate',mark:'admiraal.ca',theme:'adm',img:'https://s.realtyninja.com/static/media/med/11330_f73ae7de_Admiraal_Real_Estate_-_logo.png',love:'CADREB President\u2019s Club 33 years in a row',campaign:'admiraal-reco',dz:'my reco',
+    'admiraal':{sponsor:'Admiraal Real Estate',mark:'admiraal.ca',theme:'adm',img:'https://s.realtyninja.com/static/media/med/11330_f73ae7de_Admiraal_Real_Estate_-_logo.png',love:'for when you just want to search real estate in Chilliwack and District, Fraser Valley, GVR',campaign:'admiraal-reco',dz:'my reco',
       disc:'Richard Admiraal, REALTOR\u00ae \u00b7 Admiraal Real Estate \u00b7 Advantage Property Management - Real Estate Division',
-      lines:['Trading real estate property assets in the current real estate market in Chilliwack.','Follow new listings here.'],
+      lines:['Trading real estate property assets in the current real estate market in Chilliwack.','Follow new listings here.','CADREB President\u2019s Club 33 years in a row.'],
       reco:'https://profile.recomemo.com/admiraalrealestate',
       u:{l:'my profile',h:'https://profile.recomemo.com/admiraalrealestate'},
       three:[{l:'admiraal.ca',h:'https://www.admiraal.ca/'},{l:'CMA Report',h:'https://www.admiraal.ca/cmareport'},{l:'Search Hubs',h:'https://www.admiraal.ca/'}],
@@ -40,7 +40,7 @@
   /* Admiraal Real Estate brand: navy, fuchsia hard shadow, green go button, Montserrat + Raleway */
   '.bama.adm{--n:#0a1461;--i:#161e4a;font-family:Raleway,"Open Sans",sans-serif}.bama.adm .tab{background:#0a1461;font:700 11px/1.4 Montserrat,sans-serif;letter-spacing:.06em}'+
   '.bama.adm .fold{border-color:#0a1461;box-shadow:6px 5px 0 #d61e6e;background:linear-gradient(135deg,#fff 55%,#eef1ff)}'+
-  '.bama.adm .mk img{display:block;height:26px;width:auto;max-width:100%}.bama.adm .love{color:#d61e6e;font:700 11px/1.3 Montserrat,sans-serif}'+
+  '.bama.adm .mk img{display:block;height:26px;width:auto;max-width:100%}.bama.adm .love{color:#5b6b85;font:600 11px/1.35 Raleway,sans-serif;max-width:300px}'+
   '.bama.adm .hl{font:800 17px/1.2 Montserrat,sans-serif;color:#0a1461}.bama.adm.box .hl{font-size:17px}'+
   '.bama.adm .u3 a{border-color:#0a1461;color:#0a1461;font-family:Montserrat,sans-serif}.bama.adm .u3 a b{background:#0a1461}.bama.adm .u3 a:nth-child(2),.bama.adm .u3 a:nth-child(3),.bama.adm .u3 a:nth-child(4){background:#fff}.bama.adm .u3 a:first-child{background:#fde7f2;border-color:#d61e6e}.bama.adm .u3 a:first-child b{background:#d61e6e}'+
   '.bama.adm .go{background:#12a150;font-family:Montserrat,sans-serif}.bama.adm .go:hover{background:#0e8a44}'+
