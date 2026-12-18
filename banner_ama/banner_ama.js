@@ -45,8 +45,8 @@
   '.bama.adm .u3 a{border-color:#0a1461;color:#0a1461;font-family:Montserrat,sans-serif}.bama.adm .u3 a b{background:#0a1461}.bama.adm .u3 a:nth-child(2),.bama.adm .u3 a:nth-child(3),.bama.adm .u3 a:nth-child(4){background:#fff}.bama.adm .u3 a:first-child{background:#fde7f2;border-color:#d61e6e}.bama.adm .u3 a:first-child b{background:#d61e6e}'+
   '.bama.adm .go{background:#12a150;font-family:Montserrat,sans-serif}.bama.adm .go:hover{background:#0e8a44}'+
   '.bama.adm .dz{color:#0a1461;background:radial-gradient(circle at 30% 25%,#fff,#e8ecff)}.bama.adm .disc{font-family:Raleway,sans-serif}'+
-  '.bama.adm.box .fold{gap:7px;padding:12px 14px}.bama.adm.box .mk img{height:22px}.bama.adm.box .love{font-size:10px;line-height:1.3}.bama.adm.box .dz{width:80px}.bama.adm.box .fold{grid-template-columns:1fr 80px!important}'+
-  '.bama.adm.box .hl{font-size:14.5px;line-height:1.2;min-height:52px}.bama.adm .u3{gap:4px;margin-top:5px}.bama.adm .u3 a{font-size:11px;padding:3px 8px 3px 3px}.bama.adm.box .go{padding:8px 14px;font-size:13px;text-align:center}'+
+  '.bama.adm.box .fold{gap:6px;padding:10px 14px}.bama.adm.box .mk img{height:22px}.bama.adm.box .love{font-size:10px;line-height:1.3}.bama.adm.box .dz{width:80px}.bama.adm.box .fold{grid-template-columns:1fr 80px!important}'+
+  '.bama.adm.box .hl{font-size:14.5px;line-height:1.2}.bama.adm .u3{gap:4px;margin-top:5px}.bama.adm .u3 a{font-size:11px;padding:3px 8px 3px 3px}.bama.adm.box .go{padding:8px 14px;font-size:13px;text-align:center}'+
   '.bama.adm.leader .fold{gap:12px;padding:8px 14px}.bama.adm.leader .mk img{height:22px}.bama.adm.leader .love{font-size:10px;line-height:1.25;max-width:170px}.bama.adm.leader .u3{display:none}.bama.adm.leader .hl{font-size:15px;line-height:1.2}.bama.adm.leader .dz{width:64px}'+
   /* recomemo: black folder, mint and pink, dotted like the pills */
   '.bama.rcm{--n:#0b0b0d}.bama.rcm .fold{border-width:3px;box-shadow:6px 5px 0 #0b0b0d}.bama.rcm .tab{background:#0b0b0d;color:#66ffd1}'+
