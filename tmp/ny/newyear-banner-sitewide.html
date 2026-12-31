@@ -1,0 +1,15 @@
+<!-- Kai-C: site-wide New Year banner (Dec 31, 2026). Links to admiraal.ca/newyear. Hides itself after Jan 10, 2027, on the New Year page itself, and once a visitor closes it. -->
+<script>
+(function(){try{
+if(Date.now()>Date.UTC(2027,0,11,8)||/^\/newyear/i.test(location.pathname)||/^\/manage/.test(location.pathname))return;
+try{if(localStorage.getItem('kxny27')==='x')return}catch(e){}
+var tries=0;function go(){if(document.getElementById('kx-ny-ban'))return;if(!document.querySelector('header.ah')&&tries++<30){setTimeout(go,100);return}
+var st=document.createElement('style');st.textContent='#kx-ny-ban{max-width:1170px;margin:10px auto 6px;padding:0 15px;display:flex;justify-content:flex-end;font-family:"League Spartan",Arial,sans-serif}#kx-ny-ban .b{position:relative;display:flex;align-items:center;gap:14px;max-width:520px;padding:12px 44px 12px 14px;border-radius:16px;background:radial-gradient(circle at 15% 20%,#24307a,#0a1461 60%,#060b33);color:#fff;text-decoration:none;box-shadow:0 8px 22px rgba(10,20,97,.28);border:2px solid #f3c64f}#kx-ny-ban img{width:46px;height:46px;border-radius:50%;flex:none}#kx-ny-ban .k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f3c64f}#kx-ny-ban .t{font-size:20px;font-weight:800;line-height:1.1}#kx-ny-ban .s{font-size:14px;color:#cfd6ff;margin-top:2px}#kx-ny-ban .x{position:absolute;top:6px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:15px;cursor:pointer}@media(max-width:600px){#kx-ny-ban{justify-content:center}#kx-ny-ban .t{font-size:18px}}';document.head.appendChild(st);
+var w=document.createElement('div');w.id='kx-ny-ban';w.setAttribute('data-nosnippet','');
+w.innerHTML='<a class="b" href="https://www.admiraal.ca/newyear" target="_blank" rel="noopener"><img src="https://conceptoasis.com/admiraal/kai-c.png" alt="" width="46" height="46"><span><span class="k">Happy New Year 2027</span><br><span class="t">Watch midnight travel around the world</span><br><span class="s">A live countdown for every time zone, and the great fireworks shows</span></span></a>';
+var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Close');x.textContent='\u2715';x.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();w.parentNode.removeChild(w);try{localStorage.setItem('kxny27','x')}catch(z){}});w.querySelector('.b').appendChild(x);
+var h=document.querySelector('header.ah');if(h&&h.parentNode)h.parentNode.insertBefore(w,h.nextSibling);else document.body.insertBefore(w,document.body.firstChild)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,50)});else setTimeout(go,50);
+}catch(e){}})();
+</script>
+<!-- /Kai-C: site-wide New Year banner -->
