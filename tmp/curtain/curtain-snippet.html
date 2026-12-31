@@ -1,0 +1,49 @@
+<!-- Kai-C: ChristmasPage curtain, modern (Christmas 2026 is a wrap) + December 2027 event suggestions. Paste at the very top of Custom Code widget 1. Remove in late November 2027. Everything below stays on the page for Google. -->
+<style>
+#xevents,#xsanta,#xsleigh{display:none!important}
+#xlights h2:after{content:" (2026 tour)";font-size:.6em;color:#5b6b85}
+.xcur{position:relative;max-width:1180px;margin:14px auto 24px;border-radius:22px;overflow:hidden;background:#1a0510;box-shadow:0 18px 44px rgba(10,20,97,.28);font-family:"League Spartan",Arial,sans-serif}
+.xcur img{display:block;width:100%;height:auto}
+.xbub{position:absolute;left:30%;top:9%;background:#fff;color:#0a1461;font-weight:800;font-size:clamp(15px,2.2vw,26px);line-height:1;padding:.6em .95em;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.xbub:after{content:"";position:absolute;left:-9px;bottom:30%;width:20px;height:20px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.xcard{position:absolute;right:3.5%;top:50%;transform:translateY(-50%);width:44%;padding:26px 26px 22px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+.xcard h2{margin:0 0 6px;font-size:clamp(26px,3.4vw,42px);font-weight:900;line-height:1.05;color:#fff}
+.xcard .xret{margin:0 0 16px;font-size:clamp(15px,1.6vw,19px);font-weight:600;color:#ffd6e2}
+.xcard h3{margin:0 0 10px;font-size:16px;font-weight:800;color:#fff;letter-spacing:.01em}
+.xev{display:grid;gap:8px}
+.xev input,.xev textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.92);color:#0a1461;font:500 15px Inter,Arial,sans-serif}
+.xev textarea{min-height:58px;resize:vertical}
+.xev .xrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xev button{justify-self:start;padding:11px 20px;border:0;border-radius:999px;background:#12a150;color:#fff;font:800 15px "League Spartan",Arial,sans-serif;cursor:pointer}
+.xev button:hover{background:#0e8a44}
+.xev small{font:400 12px/1.4 Inter,Arial,sans-serif;color:rgba(255,255,255,.8)}
+.xev .xhp{position:absolute;left:-9999px}
+.xok{font:600 16px/1.4 Inter,Arial,sans-serif;color:#fff}
+.xpeek{display:inline-block;margin-top:12px;color:#fff;font:700 14px Inter,Arial,sans-serif;text-decoration:underline}
+@media(max-width:860px){.xcard{position:static;transform:none;width:auto;margin:0;border-radius:0;background:#2a0716;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}.xbub{left:38%;top:8%}}
+</style>
+<div class="xcur" id="xcurtain">
+<picture><source media="(max-width:700px)" srcset="https://s.realtyninja.com/static/media/med/11330_aede714c_christmaspage-curtain-modern-900.jpg"><img src="https://s.realtyninja.com/static/media/med/11330_bb1b61fe_christmaspage-curtain-modern-1600.jpg" alt="A red curtain with the Nutcracker peeking out from the top left corner" width="1600" height="900"></picture>
+<div class="xbub">I'll be back.</div>
+<div class="xcard">
+<h2>Christmas 2026 is a wrap.</h2>
+<p class="xret">The ChristmasPage returns in early December, 2027.</p>
+<h3>Have a Christmas event to add to our December 2027 events list? Suggest it here:</h3>
+<form class="xev" id="xevform">
+<input name="event" required maxlength="120" placeholder="Event name" aria-label="Event name">
+<div class="xrow"><input name="when" maxlength="80" placeholder="Date(s)" aria-label="Date or dates"><input name="where" maxlength="100" placeholder="Where" aria-label="Where"></div>
+<textarea name="details" maxlength="600" placeholder="Website or details (optional)" aria-label="Website or details"></textarea>
+<input name="email" type="email" maxlength="120" placeholder="Your email, if we can ask you about it (optional)" aria-label="Your email (optional)">
+<input class="xhp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Suggest this event</button>
+<small>Goes to Richard Admiraal at Admiraal Real Estate. We'll only use your email to ask about this event.</small>
+</form>
+<a class="xpeek" href="#xafter">Peek behind the curtain</a>
+</div>
+</div>
+<div id="xafter"></div>
+<script>
+(function(){var f=document.getElementById('xevform');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';var fd=new FormData(f);fd.append('_subject','ChristmasPage: event suggestion for December 2027');fd.append('form','ChristmasPage curtain: December 2027 events');fd.append('page',location.href);
+fetch('https://formspree.io/f/xbggejnn',{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;var p=document.createElement('p');p.className='xok';p.textContent='Thank you! Your event is on our list for December 2027.';f.parentNode.replaceChild(p,f)}).catch(function(){b.disabled=false;b.textContent='Suggest this event';f.querySelector('small').textContent='Sorry, that didn\u2019t go through. Please try again, or call 604-701-2955.'})})})();
+</script>
+<!-- /Kai-C: ChristmasPage curtain -->
